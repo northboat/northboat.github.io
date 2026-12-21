@@ -1,0 +1,4104 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>LANs and Network Routing &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="LANs and Network Routing &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="IEEE 802 LAN and WAN technologies, network-layer forwarding, and routing algorithms and protocols such as RIP and OSPF">
+  
+  
+    <meta name="keywords" content="Computer Networks,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/cs/computer-systems/computer-networks/lan-and-routing/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/cs/computer-systems/computer-networks/lan-and-routing/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/cs/computer-systems/computer-networks/lan-and-routing/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/cs/computer-systems/computer-networks/lan-and-routing/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="LANs and Network Routing">
+	<meta property="og:description" content="IEEE 802 LAN and WAN technologies, network-layer forwarding, and routing algorithms and protocols such as RIP and OSPF">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="cs">
+		<meta property="article:published_time" content="2023-06-12T00:00:00+08:00">
+		<meta property="article:modified_time" content="2023-06-12T00:00:00+08:00">
+		<meta property="article:tag" content="Computer Networks">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="LANs and Network Routing">
+	<meta name="twitter:description" content="IEEE 802 LAN and WAN technologies, network-layer forwarding, and routing algorithms and protocols such as RIP and OSPF">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/cs/computer-systems/computer-networks/lan-and-routing/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/cs/computer-systems/computer-networks/lan-and-routing/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Computer Science",
+    "name": "LANs and Network Routing",
+    "headline": "LANs and Network Routing",
+    "description": "IEEE 802 LAN and WAN technologies, network-layer forwarding, and routing algorithms and protocols such as RIP and OSPF",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/cs/computer-systems/computer-networks/lan-and-routing/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2023",
+    "dateCreated": "2023-06-12T00:00:00\u002b08:00",
+    "datePublished": "2023-06-12T00:00:00\u002b08:00",
+    
+    "dateModified": "2023-06-12T00:00:00\u002b08:00",
+    
+    "keywords": ["Computer Networks"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/cs/computer-systems/computer-networks/lan-and-routing/",
+    "wordCount":  3252 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Computer Networks",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Computer Systems",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Computer Science",
+            "item": "https://northboat.github.io/en/cs/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "LANs and Network Routing",
+        "item": "https://northboat.github.io/en/cs/computer-systems/computer-networks/lan-and-routing/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="LANs and Network Routing">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/computer-systems/computer-networks/lan-and-routing/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="LANs and Network Routing">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/computer-systems/computer-networks/lan-and-routing/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="局域网与网络路由">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="LANs and Network Routing">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/computer-systems/computer-networks/lan-and-routing/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="LANs and Network Routing">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/computer-systems/computer-networks/lan-and-routing/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="局域网与网络路由">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/rain.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/"
+      >Computer Science</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Computer Systems</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Computer Networks</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/computer-systems/computer-networks/lan-and-routing/"
+      >LANs and Network Routing</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        LANs and Network Routing
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-12T00:00:00&#43;08:00">2023-06-12</time><span class="px-2 text-primary-500">&middot;</span><span>3252 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-networks/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Networks
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#lans-and-wans">LANs and WANs</a>
+      <ul>
+        <li><a href="#lan">LAN</a>
+          <ul>
+            <li><a href="#8023-protocol">802.3 protocol</a></li>
+            <li><a href="#80211-protocol">802.11 protocol</a></li>
+            <li><a href="#8021q-protocol">802.1Q protocol</a></li>
+          </ul>
+        </li>
+        <li><a href="#wan">WAN</a>
+          <ul>
+            <li><a href="#ppp-protocol">PPP protocol</a></li>
+            <li><a href="#hdlc-protocol">HDLC protocol</a></li>
+          </ul>
+        </li>
+        <li><a href="#ethernet-switch">Ethernet switch</a></li>
+      </ul>
+    </li>
+    <li><a href="#network-layer-functions">Network layer functions</a>
+      <ul>
+        <li><a href="#connecting-heterogeneous-networks">Connecting heterogeneous networks</a></li>
+        <li><a href="#routing-and-forwarding">Routing and forwarding</a></li>
+        <li><a href="#sdn">SDN</a></li>
+        <li><a href="#congestion-control">Congestion control</a></li>
+      </ul>
+    </li>
+    <li><a href="#routing-algorithms-and-protocols">Routing algorithms and protocols</a>
+      <ul>
+        <li><a href="#distance-vector-routing">Distance-vector routing</a></li>
+        <li><a href="#link-state-routing">Link-state routing</a></li>
+        <li><a href="#hierarchical-routing">Hierarchical routing</a></li>
+        <li><a href="#routing-protocols">Routing protocols</a>
+          <ul>
+            <li><a href="#rip">RIP</a></li>
+            <li><a href="#ospf">OSPF</a></li>
+            <li><a href="#bgp-4">BGP-4</a></li>
+          </ul>
+        </li>
+        <li><a href="#routers">Routers</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#lans-and-wans">LANs and WANs</a>
+      <ul>
+        <li><a href="#lan">LAN</a>
+          <ul>
+            <li><a href="#8023-protocol">802.3 protocol</a></li>
+            <li><a href="#80211-protocol">802.11 protocol</a></li>
+            <li><a href="#8021q-protocol">802.1Q protocol</a></li>
+          </ul>
+        </li>
+        <li><a href="#wan">WAN</a>
+          <ul>
+            <li><a href="#ppp-protocol">PPP protocol</a></li>
+            <li><a href="#hdlc-protocol">HDLC protocol</a></li>
+          </ul>
+        </li>
+        <li><a href="#ethernet-switch">Ethernet switch</a></li>
+      </ul>
+    </li>
+    <li><a href="#network-layer-functions">Network layer functions</a>
+      <ul>
+        <li><a href="#connecting-heterogeneous-networks">Connecting heterogeneous networks</a></li>
+        <li><a href="#routing-and-forwarding">Routing and forwarding</a></li>
+        <li><a href="#sdn">SDN</a></li>
+        <li><a href="#congestion-control">Congestion control</a></li>
+      </ul>
+    </li>
+    <li><a href="#routing-algorithms-and-protocols">Routing algorithms and protocols</a>
+      <ul>
+        <li><a href="#distance-vector-routing">Distance-vector routing</a></li>
+        <li><a href="#link-state-routing">Link-state routing</a></li>
+        <li><a href="#hierarchical-routing">Hierarchical routing</a></li>
+        <li><a href="#routing-protocols">Routing protocols</a>
+          <ul>
+            <li><a href="#rip">RIP</a></li>
+            <li><a href="#ospf">OSPF</a></li>
+            <li><a href="#bgp-4">BGP-4</a></li>
+          </ul>
+        </li>
+        <li><a href="#routers">Routers</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">LANs and WANs
+    <div id="lans-and-wans" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#lans-and-wans" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>IEEE&rsquo;s (Institute of Electrical and Electronics Engineers) classic contribution: the 802 series of protocols for LANs</p>
+
+<h3 class="relative group">LAN
+    <div id="lan" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#lan" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>LAN implementations follow the IEEE802 series of protocols, such as</p>
+<ul>
+<li>802.3, Ethernet (bus topology)</li>
+<li>802.5, Token Ring (ring topology)</li>
+<li>802.11, wireless LAN (star topology)</li>
+</ul>
+
+<h4 class="relative group">802.3 protocol
+    <div id="8023-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#8023-protocol" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Ethernet, wired LAN</p>
+</blockquote><p>The Ethernet protocol uses CSMA-CD for medium access control and transmits data through broadcast and MAC address identification</p>
+<p>A MAC address is 6B long: the first 24 bits indicate the NIC manufacturer, and the last 24 bits are the NIC serial number; both are burned in when the NIC is manufactured, and it is unique</p>
+<p>Ethernet MAC frame format</p>
+<ul>
+<li>6 + 6 + 2 + 46~1500 + 4</li>
+<li>source address + destination address + frame type + data field + checksum (FCS)</li>
+</ul>
+<p>The maximum is 1518B, and the <strong>minimum is 64B</strong>. This is because we assume a wired LAN transmission rate of 10Mb/s and a contention period of 51.2μs, so
+</p>
+$$
+L_{min} = 51.2\times10^{-6}\times10^7 = 512b = 64B
+$$<p>
+The maximum comes from the rule that the data field of an Ethernet MAC frame is at most 1500</p>
+<p>Ethernet characteristics under various transmission media; these need to be memorized</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230624004151086.png">
+<p>Among the media above, T means twisted pair, the numbers 2/5 indicate coaxial cable (the larger the number, the thicker the cable and the longer the segment), and FL means fiber</p>
+<p>Other Ethernet variants</p>
+<ul>
+<li>Fast Ethernet: reduces distance between stations, raises transmission rate, keeps the minimum frame length</li>
+<li>Gigabit Ethernet (1Gb/s): can be half-duplex or full-duplex; note that in half-duplex mode the actual bandwidth is half the rated bandwidth</li>
+<li>10 Gigabit Ethernet (10Gb/s): only supports duplex communication, no collisions, can use either twisted pair or fiber</li>
+</ul>
+<p>Note that all types of Ethernet share the same broadcast domain, which means all information is broadcast on the bus, and the broadcast targets even include the station sending the signal itself</p>
+
+<h4 class="relative group">802.11 protocol
+    <div id="80211-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#80211-protocol" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Wireless LAN</p>
+</blockquote><p>Wireless LAN protocol, using CSMA-CA for medium access control</p>
+<table>
+	<thead>
+			<tr>
+					<th>Component</th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>BSS</td>
+					<td>Basic Service Set</td>
+			</tr>
+			<tr>
+					<td>AP</td>
+					<td>Access Point; needs an SSID assigned</td>
+			</tr>
+			<tr>
+					<td>DS</td>
+					<td>Distribution System, used to connect different Basic Service Sets</td>
+			</tr>
+			<tr>
+					<td>base station</td>
+					<td>Base station, divided into mobile and fixed</td>
+			</tr>
+			<tr>
+					<td>ESS</td>
+					<td>Extended Service Set</td>
+			</tr>
+	</tbody>
+</table>
+<p>Roaming of a mobile base station: within one ESS, a base station roams from one BSS to another; it still belongs to the same ESS, but the access point AP changes</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230624003738858.png">
+<p>The three addresses of the 802.11 header (30 B in total)</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230624004010500.png">
+<p>They are divided into two kinds, <code>to AP</code> and <code>from AP</code>, distinguished by two flag bits. Among the three addresses, the first is always the address of the direct station sending the frame, the second is always the address of the direct station receiving the frame, and the third</p>
+<ul>
+<li>if <code>to AP</code>, it is the final destination MAC address</li>
+<li>if <code>from AP</code>, it is the source physical address of the frame</li>
+</ul>
+<p>802.3 frames and 802.11 frames can be converted into each other; only some header fields need to be changed. When encapsulating a network-layer IP datagram, it is first converted into an 802.3 frame through the ARP protocol, and then encapsulated as an 802.11 frame in the LAN</p>
+<p>Why does 802.1Q use CSMA-CA instead of Ethernet&rsquo;s CSMA-CD to reduce collisions?</p>
+<ul>
+<li>The signal of a wireless LAN is weak, so collision detection (CD) is difficult</li>
+<li>Many stations in a wireless LAN cannot sense all stations in the LAN, so collision detection is impossible at all (this is a necessary condition for CSMA-CD, namely that no hidden stations exist)</li>
+</ul>
+
+<h4 class="relative group">802.1Q protocol
+    <div id="8021q-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#8021q-protocol" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>VLAN, Virtual LAN</p>
+</blockquote><p>One Ethernet is one broadcast domain; even if you split the Ethernet using switches, it is still one broadcast domain</p>
+<p>The Virtual LAN (VLAN) protocol <strong>adds a 4B VLAN tag</strong> on top of the 802.3 Ethernet MAC frame to form an 802.1Q frame (maximum length 1522), logically dividing the LAN into several small broadcast domains</p>
+<p>VLAN can partition both collision domains and broadcast domains (Ethernet switches can only partition collision domains)</p>
+<p>There are commonly three ways to partition a VLAN</p>
+<ul>
+<li>based on NIC address (MAC address)</li>
+<li>based on network-layer address (IP address)</li>
+<li>based on switch port</li>
+</ul>
+
+<h3 class="relative group">WAN
+    <div id="wan" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#wan" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A WAN is the core part of the Internet; naturally, a LAN is the edge part of the Internet. Note that the Internet can connect different types of networks (such as LANs and WANs), which LANs and WANs obviously cannot do; this is indeed a major difference between the Internet and WANs</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230624013140827.png">
+<p>My understanding is that the complex networks of LANs and WANs together form the Internet, in which devices such as switches and routers connect and relay various networks</p>
+<p>Compared with LANs, WANs cover an extremely large area and involve the lower three layers of the ISO network architecture; the protocols mainly used are at the network layer (LANs mainly at the link layer), which is determined by the protocol mainly used when the network encapsulates data</p>
+<p>The important problems WANs solve: route selection and packet forwarding (also the main problems solved at the network layer)</p>
+<ul>
+<li>Given packet forwarding, the data transmission must adopt <strong>store-and-forward</strong> and <strong>packet switching technology</strong></li>
+</ul>
+<p>In a WAN, data is ultimately transmitted as a bit stream and inevitably passes through the link layer (just like a LAN: it receives upper-layer messages, encapsulates them into frames under the corresponding link-layer protocol, and finally transmits them as a bit stream over the physical medium). The link-layer protocols used by WANs are the PPP protocol and the HDLC protocol</p>
+
+<h4 class="relative group">PPP protocol
+    <div id="ppp-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ppp-protocol" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Point to Point protocol, a <strong>serial-line, full-duplex, byte-oriented, connection-oriented</strong> link-layer transmission protocol, <strong>used on the link directly connecting two nodes</strong></p>
+<p>PPP is based on the SLIP protocol, which only applies to encapsulating network-layer data using the IP protocol at the link layer</p>
+<p>The PPP protocol consists of three parts</p>
+<ul>
+<li>LCP: Link Control Protocol, used for establishing and tearing down link connections, etc.</li>
+<li>NCP: Network Control Protocol; PPP allows multiple network-layer protocols to be used at the same time, and NCP adapts to different network-layer protocols, establishing and configuring logical connections for the network-layer protocols</li>
+<li>A framing method, that is, specifying the PPP frame format</li>
+</ul>
+<p>PPP frame format</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230624014627934.png">
+<p>Here F is the flag field, marking the start and end of the frame; A is the address field; C is the control field; the protocol field indicates the network-layer protocol in use (as mentioned earlier, PPP is compatible with different network-layer protocols); FCS is our old friend the checksum, taking 2B here</p>
+<p>It is explicitly stated here that the information part SDU of a PPP frame is the PDU of the layer above, namely the IP datagram (message). Let&rsquo;s review (n-1 denotes the encapsulated previous layer)
+</p>
+$$
+PDU_n = PCI_n + PDU_{n-1}
+$$<p>
+PPP frames use head and tail characters for delimiting: the head and tail flag is 7E, that is 0111 1110, indicating the start and end of the frame; a 7E in the information field is handled by an escape character; the escape character of PPP frames is 7D, so a 7E in the information field is represented as 7D7E</p>
+<p>Since PPP is point-to-point (host-to-host), there is definitely no collision and no need for collision detection/avoidance at all, so there is no minimum frame limit, and naturally no restriction that the information field must be at least 46B</p>
+<p>You can see that all fields of a PPP frame are segmented by bytes, meaning the length of a PPP frame is always an integer number of bytes; this is also why PPP is called a byte-oriented link-layer protocol</p>
+
+<h4 class="relative group">HDLC protocol
+    <div id="hdlc-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hdlc-protocol" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>HDLC is the foundation of the PPP protocol</p>
+<p>It is rarely used nowadays; it is a bit-oriented protocol using head and tail bit string delimiting, with 01111110 marking the start and end of the frame; for the information field, it uses 0-bit stuffing for five consecutive 1s (that is, upon encountering five consecutive 1s, it stuffs a 0 after them) to achieve transparent transmission</p>
+
+<h3 class="relative group">Ethernet switch
+    <div id="ethernet-switch" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ethernet-switch" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Switch</p>
+</blockquote><p>Differences among Ethernet switches, hubs and Virtual LANs</p>
+<table>
+	<thead>
+			<tr>
+					<th>Switch</th>
+					<th>Hub</th>
+					<th>Virtual LAN technology (VLAN)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Isolates collision domains, does not isolate broadcast domains</td>
+					<td>Isolates nothing, pure broadcast</td>
+					<td>Isolates both collision domains and broadcast domains</td>
+			</tr>
+			<tr>
+					<td>Multi-port bridge</td>
+					<td>Multi-port repeater</td>
+					<td>802.1Q frame</td>
+			</tr>
+	</tbody>
+</table>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230624020104254.png">
+<p>Choose B, D</p>
+<p>Switch bandwidth: each port exclusively uses the bandwidth of its own port, and the total bandwidth (total capacity) of the switch is the sum of the bandwidths of all ports</p>
+<ul>
+<li>note that a switch can be full-duplex or half-duplex; if it is a half-duplex switch, its total bandwidth is <strong>half</strong> the sum of the bandwidths of all ports</li>
+</ul>
+<p>Switch self-learning algorithm: maintain a switching table; whenever a station sends a frame into the switch from its corresponding port, write its MAC address and corresponding port into the switching table, and at the same time first look for the corresponding port in the switching table according to the frame&rsquo;s destination address</p>
+<ul>
+<li>if present, send it to the corresponding port</li>
+<li>if absent, broadcast to all ports except the incoming port</li>
+</ul>
+<p>Note that only a station that sends into the switch has its port entry written; if an entry already exists, update it</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230624020547542.png">
+<p>Here choose D. It is not hard to see that this useless Hub isolates nothing and directly broadcasts to all devices connected to it (at least physically the transmission definitely goes through; the frame is merely dropped), whereas for the Switch, because H2 has previously sent a frame in, the switching table has an entry corresponding to its MAC address when sending the acknowledgment frame, so it can be sent directly to the corresponding port without broadcasting</p>
+<p>Note that the prefix of switch here is Ethernet switch—does that mean there are also WAN switches? Definitely; in the Internet concept diagram above, the various WANs that form the core part are connected through switches, and WANs and LANs are connected through routers</p>
+<p>There is a leftover question: why is it $2^{n-1}$? I didn&rsquo;t understand it</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230625005406123.png">
+
+<h2 class="relative group">Network layer functions
+    <div id="network-layer-functions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#network-layer-functions" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>I have doubts about the entire network transmission process. The network layer claims to unify different networks of the lower three layers, such as LANs and WANs, through the same IP protocol. But packets are at the network layer, frame headers and trailers wrap around the outside of the packet, and ultimately data is transmitted as a bit stream over the physical link. Even if different networks recognize the so-called unified IP packet at the network layer, how do they decapsulate the different frames to obtain this SDU?</p>
+<p>That is, you unify things through a network-layer protocol, but the network-layer protocol is on the inner layer of the data and cannot be recognized first on reception (you recognize the frame first and then get the IP packet). So how do you identify a piece of bit data through data that cannot be recognized first?</p>
+</blockquote><p>The entire computer network is an undirected graph, involving some simple graph algorithms for path selection (routing)</p>
+
+<h3 class="relative group">Connecting heterogeneous networks
+    <div id="connecting-heterogeneous-networks" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#connecting-heterogeneous-networks" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Connecting heterogeneous networks: the so-called unification of different networks of the lower three layers means connecting networks that use different lower-three-layer protocols by relaying with routers, forming a large internetwork. This is different from Ethernet switches and hubs, both of which only expand the broadcast domain, equivalent to extending the same network, and do not connect other networks</p>
+
+<h3 class="relative group">Routing and forwarding
+    <div id="routing-and-forwarding" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#routing-and-forwarding" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Routing and forwarding: route selection and packet forwarding; the latter is carried out based on the information of the former</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230625010813622.png">
+
+<h3 class="relative group">SDN
+    <div id="sdn" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#sdn" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Basic concept of SDN: Software Definition Network (Software-Defined Networking), which controls the two main functions of a network, routing and forwarding, through software, dividing the network into two layers: the control layer and the data layer. The former is responsible for routing using a centralized control approach, and the latter is responsible for forwarding using distributed processing (in ordinary networks, both are distributed)</p>
+<ul>
+<li>Separation of control and forwarding functions</li>
+<li>Centralization of the control plane</li>
+<li>Open and programmable interfaces</li>
+</ul>
+
+<h3 class="relative group">Congestion control
+    <div id="congestion-control" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#congestion-control" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Congestion control: the phenomenon in which excessive packets cause network performance to degrade is called congestion. Normally, as network load increases linearly, network throughput should also increase linearly; when packets gradually increase and network load rises, network throughput grows slowly or even stops growing—consider that the network is already congested (the number of dropped packets has already seriously affected network performance)</p>
+<p>The difference between flow control and congestion control: flow control is point-to-point, merely limiting the traffic of the sender (through the sliding window mechanism), whereas congestion control is a global network problem involving all hosts and routers in the network</p>
+<p>Methods of congestion control: open-loop control (prevention) and closed-loop control (feedback-based)</p>
+
+<h2 class="relative group">Routing algorithms and protocols
+    <div id="routing-algorithms-and-protocols" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#routing-algorithms-and-protocols" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Every node maintains a routing table (a node can be regarded as a router), recording the path and cost to another node (undirected acyclic graph)</p>
+
+<h3 class="relative group">Distance-vector routing
+    <div id="distance-vector-routing" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#distance-vector-routing" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>RIP/OSPF</p>
+</blockquote><p>Recall Floyd&rsquo;s algorithm for multi-source shortest paths in graph algorithms: traverse the direct edges of all nodes and update the shortest distance between nodes using the following formula
+</p>
+$$
+<V_i,V_j> = min\,\{<V_i,V_j>, <V_i,V_k>+<V_k,V_j>\}
+$$<p>
+Distance-vector routing algorithm: each node sends its own routing table directly to all adjacent nodes; after receiving a routing table, a node updates its own routing table using the same update formula as Floyd&rsquo;s algorithm</p>
+<p>The timing of updates is</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230625012639765.png">
+<p>The routing table is sent to all adjacent nodes: each time after the routing table has been updated</p>
+<p>The problem of <strong>routing loops</strong> (what is that?): when slow convergence causes routers to receive useless routing information, routing loops are very likely to occur</p>
+<p>An example</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230625014804805.png">
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230625014825628.png">
+<p>Maintain such a routing table</p>
+<table>
+	<thead>
+			<tr>
+					<th>Source node\Destination node</th>
+					<th>A</th>
+					<th>B</th>
+					<th>C</th>
+					<th>D</th>
+					<th>E</th>
+					<th>F</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>B</td>
+					<td>5</td>
+					<td>0</td>
+					<td>8</td>
+					<td>12</td>
+					<td>6</td>
+					<td>2</td>
+			</tr>
+			<tr>
+					<td>D</td>
+					<td>16</td>
+					<td>12</td>
+					<td>6</td>
+					<td>0</td>
+					<td>9</td>
+					<td>10</td>
+			</tr>
+			<tr>
+					<td>E</td>
+					<td>7</td>
+					<td>6</td>
+					<td>3</td>
+					<td>9</td>
+					<td>0</td>
+					<td>4</td>
+			</tr>
+			<tr>
+					<td>C</td>
+					<td>min(11,19,12)</td>
+					<td>6</td>
+					<td>0</td>
+					<td>3</td>
+					<td>5</td>
+					<td>min(8,13,9)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Therefore, the shortest paths from C to the remaining nodes are [11,6,0,3,5,8]; choose B</p>
+<p>Another example</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230625015333782.png">
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230625015402530.png">
+<p>With the same update strategy, given</p>
+<table>
+	<thead>
+			<tr>
+					<th>Source node\Destination node</th>
+					<th>A</th>
+					<th>B</th>
+					<th>C</th>
+					<th>D</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>E</td>
+					<td>8</td>
+					<td>10</td>
+					<td>12</td>
+					<td>6</td>
+			</tr>
+	</tbody>
+</table>
+<p>and the routing table given in the question, we have</p>
+<table>
+	<thead>
+			<tr>
+					<th>Source node\Destination node</th>
+					<th>Net1</th>
+					<th>Net2</th>
+					<th>Net3</th>
+					<th>Net4</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>E</td>
+					<td>min(9,33,32,28)</td>
+					<td>min(20,45,42,34)</td>
+					<td>min(32,28,28,42)</td>
+					<td>min(44,40,20,30)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Therefore, the shortest distances from E to the nets are [9,29,28,20], so choose D</p>
+
+<h3 class="relative group">Link-state routing
+    <div id="link-state-routing" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#link-state-routing" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>BGP</p>
+</blockquote><p>Dijkstra&rsquo;s algorithm: select the current node, update the distances to all directly connected nodes (non-adjacent distances are recorded as ∞), select the node with the smallest distance as the new current node, and consider the shortest path from the previous node to the source to be determined (actually it is exactly the same as Prim&rsquo;s algorithm, only the purpose differs: here the sum of weights is required to be minimal)</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230625013336992.png">
+<p>In the link-state routing algorithm, the routing tables of all nodes are consistent, recording the shortest routes from the current node to all other nodes in the entire network; each node maintains a single-source shortest-path routing table</p>
+<p>When the routing table of the current node changes, it sends its complete routing table to all nodes in the network except the directly connected ones; this operation is called the <strong>flooding method</strong>, like a flood, mass-sending the routing table</p>
+<p>Nodes that receive a routing table update their own shortest-path table to all nodes, i.e., their routing table, using Dijkstra&rsquo;s algorithm, completing one update</p>
+
+<h3 class="relative group">Hierarchical routing
+    <div id="hierarchical-routing" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hierarchical-routing" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>It just divides the routing and forwarding of each network into two kinds: routing inside the autonomous system and routing outside the autonomous system (that is, routing that connects other routers)</p>
+<img src="/cs/computer-systems/computer-networks/lan-and-routing/image-20230625013857144.png">
+<p>Every router (autonomous system) knows the details of how its own area forwards packets to the destination, but knows nothing at all about the internal structure of other areas</p>
+
+<h3 class="relative group">Routing protocols
+    <div id="routing-protocols" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#routing-protocols" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">RIP
+    <div id="rip" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rip" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Application-layer protocol; RIP information is transmitted between routers through UDP datagrams. It transmits the single-source shortest paths from its own node to all nodes to adjacent router nodes. When a router receives a UDP datagram containing RIP data from an adjacent node, it updates its own single-source shortest paths to any node according to the adjacent node&rsquo;s single-source shortest paths. The update rules are as follows</p>
+<ul>
+<li>When the current routing table has no entry to a certain node but the received UDP datagram table has one, write it directly into the current routing table and add 1 to the path length</li>
+<li>When the current routing table has an entry to u, assuming the length is n, but the distance to u in the received routing table is u-2, update the entry to u in the current routing table to the received one, and rewrite the length as n-1</li>
+<li>In all other cases, make no change</li>
+</ul>
+<p>It can be seen that the RIP protocol constructs its own single-source shortest paths (fewest hops) from the single-source shortest paths of adjacent nodes; when the distance is &gt;=16, we consider the node unreachable</p>
+<p>The RIP protocol may suffer from slow convergence when network conditions are poor, and its overhead keeps growing as the number of nodes increases (as network scale expands), so it is generally suitable for smaller networks</p>
+
+<h4 class="relative group">OSPF
+    <div id="ospf" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ospf" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Network-layer protocol; OSPF data is transmitted between routers through IP packets. Through the flooding method, it sends the distances from its own node to adjacent nodes to every node; on each send, every node updates the shortest paths to the nodes it knows to be reachable using Dijkstra&rsquo;s algorithm, based on the distance of each edge and the reachability of that node</p>
+<ul>
+<li>OSPF uses Hello packets to maintain connections with neighbors</li>
+</ul>
+<p>In the first iteration, each node sends only the distances to nodes directly adjacent to itself to the remaining nodes; in the first update, each node obtains the shortest paths to all nodes indirectly connected to it one hop away</p>
+<p>And so on: in the process of continuous sending, nodes keep acquiring shortest-path distances to nodes farther from themselves, thereby constructing a unified routing table</p>
+<ul>
+<li>To reduce the cost of the flooding method, OSPF also divides the same network hierarchically into different areas, the topmost of which is called the backbone area; flooding is performed within areas (the more types of areas, the more complex the transmission)</li>
+</ul>
+<p>Unlike RIP, OSPF has no slow convergence problem and is suitable for larger networks</p>
+<p>In addition, OSPF&rsquo;s path weight is not simply the hop count (lowest cost); it can be dynamically adjusted according to the transmission rate of adjacent nodes, giving the network more flexible choices for judging the optimal path</p>
+
+<h4 class="relative group">BGP-4
+    <div id="bgp-4" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#bgp-4" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Network-layer protocol; BGP information is transmitted between gateway routers through TCP connections. Each transmission carries the complete routing process, that is, the entire path (both RIP and OSPF transmit next-hop-based routing information)</p>
+<p>Each autonomous system (AS) maintains a BGP speaker; the autonomous systems construct routes by transmitting BGP protocol information through TCP connections between their BGP speakers</p>
+
+<h3 class="relative group">Routers
+    <div id="routers" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#routers" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A network-layer device, a multi-port bridge, and the only device among the lower three layers that can partition broadcast domains. Why can&rsquo;t a bridge? It has only one port, damn it—how could it partition anything; to partition you need at least two, right?</p>
+<ul>
+<li>To mitigate broadcast storms: add routers</li>
+</ul>
+<p>And repeaters and switches certainly cannot partition broadcast domains either; devices connected by these two still belong to the same LAN, and when transmitting MAC frames, they are broadcast to every host in the LAN</p>
+<p>Routing table and forwarding table; the latter is based on the former</p>
+<p>Routing table</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">routing_table</span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nb">int</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="n">dist</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nb">int</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="n">mask</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nb">int</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="o">`</span><span class="k">next</span><span class="o">`</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nb">varchar</span><span class="w"> </span><span class="n">port</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">);</span></span></span></code></pre></div></div>
+<p>Forwarding table</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">routing_table</span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nb">int</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="n">dist</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nb">varchar</span><span class="w"> </span><span class="n">port</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">);</span></span></span></code></pre></div></div>
+<p>Why is there no distance option? Add it yourself according to the question</p>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fcs%2Fcomputer-systems%2Fcomputer-networks%2Flan-and-routing%2F&amp;subject=LANs&#43;and&#43;Network&#43;Routing"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Physical and Data Link Layers"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/computer-networks/physical-and-data-link-layer/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Physical and Data Link Layers
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-07T00:00:00&#43;08:00">2023-06-07</time><span class="px-2 text-primary-500">&middot;</span><span>3730 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">18 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-networks/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Networks
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Machine Learning"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/engineering-practice/data-analysis/machine-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Machine Learning
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-07T00:00:00&#43;08:00">2023-06-07</time><span class="px-2 text-primary-500">&middot;</span><span>5728 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">12 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-analysis/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Analysis
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Searching and Sorting"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/data-structure/searching-and-sorting/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Searching and Sorting
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-05-30T00:00:00&#43;08:00">2023-05-30</time><span class="px-2 text-primary-500">&middot;</span><span>5024 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-structures/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Structures
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Non-Linear Structures"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/data-structure/non-linear-structure/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Non-Linear Structures
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-05-25T00:00:00&#43;08:00">2023-05-25</time><span class="px-2 text-primary-500">&middot;</span><span>4241 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-structures/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Structures
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Vector Algebra, Solid Geometry, and Infinite Series"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/advanced-mathematics/vector-algebra-geometry-and-series/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Vector Algebra, Solid Geometry, and Infinite Series
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-05-03T00:00:00&#43;08:00">2023-05-03</time><span class="px-2 text-primary-500">&middot;</span><span>2697 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">6 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/advanced-mathematics/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Advanced Mathematics
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Linear Structures"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/data-structure/linear-structure/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Linear Structures
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-04-28T21:52:47&#43;08:00">2023-04-28</time><span class="px-2 text-primary-500">&middot;</span><span>5273 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-structures/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Structures
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Symmetric Encryption"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/cryptography-engineering/symmetric-encryption/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Symmetric Encryption
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-04-26T00:00:00&#43;08:00">2023-04-26</time><span class="px-2 text-primary-500">&middot;</span><span>3251 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/cryptography-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Cryptography Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Systems of Linear Equations and Eigenvalues"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Systems of Linear Equations and Eigenvalues
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-04-06T00:00:00&#43;08:00">2023-04-06</time><span class="px-2 text-primary-500">&middot;</span><span>4506 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/linear-algebra/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Linear Algebra
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Microcomputer Principles and Interfacing Technology"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/integrated-circuits/microcomputer-principles-and-interfacing/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Microcomputer Principles and Interfacing Technology
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-03-29T00:00:00&#43;08:00">2023-03-29</time><span class="px-2 text-primary-500">&middot;</span><span>3332 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/integrated-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Integrated Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/cs/computer-systems/computer-networks/ip-and-transport-applications/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;IP and Transport Applications
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-06-25T00:00:00&#43;08:00">2023-06-25</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/cs/computer-systems/computer-networks/physical-and-data-link-layer/">
+              <span class="leading-6">
+                Physical and Data Link Layers&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-06-07T00:00:00&#43;08:00">2023-06-07</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

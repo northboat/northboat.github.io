@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>后端开发 on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/</link>
+    <description>Recent content in 后端开发 on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Thu, 18 Sep 2025 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Java 基础</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/java-fundamentals/</link>
+      <pubDate>Fri, 12 Feb 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/java-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Java OOP&#xD;&#xA;    &lt;div id=&#34;java-oop&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#java-oop&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;面向对象编程（OOP）的三大要素&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Web 基础</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/web-fundamentals/</link>
+      <pubDate>Sun, 28 Feb 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/web-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Web 服务器&#xD;&#xA;    &lt;div id=&#34;web-服务器&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#web-%e6%9c%8d%e5%8a%a1%e5%99%a8&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Web 服务器概述&#xD;&#xA;    &lt;div id=&#34;web-服务器概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#web-%e6%9c%8d%e5%8a%a1%e5%99%a8%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;web 即网页&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>JUC 基础</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/juc-fundamentals/</link>
+      <pubDate>Mon, 12 Jul 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/juc-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Java JUC&#xD;&#xA;    &lt;div id=&#34;java-juc&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#java-juc&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;JUC 是 JDK 中一个包&lt;code&gt;java.util.concurrent&lt;/code&gt;的缩写&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Spring Boot 基础</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/spring-boot-fundamentals/</link>
+      <pubDate>Fri, 13 Sep 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/spring-boot-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Spring Boot&#xD;&#xA;    &lt;div id=&#34;spring-boot&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#spring-boot&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;什么是 IOC&#xD;&#xA;    &lt;div id=&#34;什么是-ioc&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%bb%80%e4%b9%88%e6%98%af-ioc&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Inversion of Control（IoC）控制反转，通过 DI 依赖注入（Dependency Injection）的方式（如 @Autowired 注入）实现对象之间的松耦合关系。程序运行时，依赖对象由辅助程序动态生成并注入到被依赖对象中，动态绑定两者的使用关系&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Golang 基础</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/golang-fundamentals/</link>
+      <pubDate>Sun, 23 Mar 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/golang-fundamentals/</guid>
+      <description>&lt;p&gt;Go 无继承，Go 的编码天然就是模块化的，天然适配微服务，符合云原生直觉，Java 的继承过于臃肿以至于总是撑爆领域&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Agent 开发</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/agent-development/</link>
+      <pubDate>Thu, 18 Sep 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/agent-development/</guid>
+      <description>&lt;p&gt;优化 Agent 的逻辑和优化人类无异&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Agent 概述&#xD;&#xA;    &lt;div id=&#34;agent-概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#agent-%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Agent 是什么&#xD;&#xA;    &lt;div id=&#34;agent-是什么&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#agent-%e6%98%af%e4%bb%80%e4%b9%88&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;智能体是能自主感知环境、决策并执行动作以达成目标的实体&lt;/strong&gt;。核心能力是&lt;strong&gt;工具调用&lt;/strong&gt;——把 LLM 连到外部世界。&lt;/li&gt;&#xA;&lt;li&gt;Agent vs Workflow：Workflow 是人工编排的固定步骤，Agent 让模型自主决定工具调用与规划，更灵活但不可控。选型看任务开放性：边界清晰用 Workflow，模糊探索用 Agent。&lt;/li&gt;&#xA;&lt;li&gt;LLM 能力链：输入 Prompt → LLM → output（纯文本）。通过工具调用，Agent 能访问数据库/API/知识库，突破纯文本限制。&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;div class=&#34;highlight-wrapper&#34;&gt;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-mermaid&#34; data-lang=&#34;mermaid&#34;&gt;flowchart LR&#xD;&#xA;    U[用户请求] --&amp;gt; LLM[LLM 推理]&#xD;&#xA;    LLM --&amp;gt;|决策| T[工具调用]&#xD;&#xA;    T --&amp;gt; DB[(数据库 / API / 知识库)]&#xD;&#xA;    DB --&amp;gt;|结果| LLM&#xD;&#xA;    LLM --&amp;gt; A[自主回答]&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;智能体架构&#xD;&#xA;    &lt;div id=&#34;智能体架构&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%99%ba%e8%83%bd%e4%bd%93%e6%9e%b6%e6%9e%84&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Agent 系统可拆解成若干模块，按需求组合：&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

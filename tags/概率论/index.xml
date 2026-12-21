@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>概率论 on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/tags/%E6%A6%82%E7%8E%87%E8%AE%BA/</link>
+    <description>Recent content in 概率论 on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Mon, 19 Jun 2023 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/tags/%E6%A6%82%E7%8E%87%E8%AE%BA/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>随机变量及其概率分布</title>
+      <link>https://northboat.github.io/sec/mathematics/probability-theory/random-variables-and-distributions/</link>
+      <pubDate>Wed, 01 Jun 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/probability-theory/random-variables-and-distributions/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;随机事件和概率&#xD;&#xA;    &lt;div id=&#34;随机事件和概率&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e9%9a%8f%e6%9c%ba%e4%ba%8b%e4%bb%b6%e5%92%8c%e6%a6%82%e7%8e%87&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;随机事件、事件间的关系与运算&#xD;&#xA;    &lt;div id=&#34;随机事件事件间的关系与运算&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e9%9a%8f%e6%9c%ba%e4%ba%8b%e4%bb%b6%e4%ba%8b%e4%bb%b6%e9%97%b4%e7%9a%84%e5%85%b3%e7%b3%bb%e4%b8%8e%e8%bf%90%e7%ae%97&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;一些名词解释&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>数字特征、大数定律和中心极限</title>
+      <link>https://northboat.github.io/sec/mathematics/probability-theory/numerical-characteristics-lln-and-clt/</link>
+      <pubDate>Mon, 19 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/probability-theory/numerical-characteristics-lln-and-clt/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;离散随机变量数学特征&#xD;&#xA;    &lt;div id=&#34;离散随机变量数学特征&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%a6%bb%e6%95%a3%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e6%95%b0%e5%ad%a6%e7%89%b9%e5%be%81&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;数学期望&#xD;&#xA;    &lt;div id=&#34;数学期望&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%95%b0%e5%ad%a6%e6%9c%9f%e6%9c%9b&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;一维离散随机变量得数学期望定义：数学期望即所有值乘以其发生概率之和&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>数理统计、参数估计和假设检验</title>
+      <link>https://northboat.github.io/sec/mathematics/probability-theory/statistics-estimation-and-hypothesis-testing/</link>
+      <pubDate>Sun, 19 Jun 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/probability-theory/statistics-estimation-and-hypothesis-testing/</guid>
+      <description>&lt;p&gt;在实际应用中，很多情况事先并不知道随机变量的分布函数是什么，有的时候即便知道服从什么样的分布类型，但是却不清楚具体的参数是什么，这就需要借助于统计的知识加以明确&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

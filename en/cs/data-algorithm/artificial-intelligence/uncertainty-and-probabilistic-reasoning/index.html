@@ -1,0 +1,4742 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Uncertain Knowledge and Probabilistic Reasoning &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Uncertain Knowledge and Probabilistic Reasoning &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Probability fundamentals, Bayesian networks and decision networks, VPI, reasoning and decision-making under uncertainty">
+  
+  
+    <meta name="keywords" content="Artificial Intelligence,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Uncertain Knowledge and Probabilistic Reasoning">
+	<meta property="og:description" content="Probability fundamentals, Bayesian networks and decision networks, VPI, reasoning and decision-making under uncertainty">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="cs">
+		<meta property="article:published_time" content="2022-04-27T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-04-27T00:00:00+08:00">
+		<meta property="article:tag" content="Artificial Intelligence">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Uncertain Knowledge and Probabilistic Reasoning">
+	<meta name="twitter:description" content="Probability fundamentals, Bayesian networks and decision networks, VPI, reasoning and decision-making under uncertainty">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Computer Science",
+    "name": "Uncertain Knowledge and Probabilistic Reasoning",
+    "headline": "Uncertain Knowledge and Probabilistic Reasoning",
+    "description": "Probability fundamentals, Bayesian networks and decision networks, VPI, reasoning and decision-making under uncertainty",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2022",
+    "dateCreated": "2022-04-27T00:00:00\u002b08:00",
+    "datePublished": "2022-04-27T00:00:00\u002b08:00",
+    
+    "dateModified": "2022-04-27T00:00:00\u002b08:00",
+    
+    "keywords": ["Artificial Intelligence"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/",
+    "wordCount":  5653 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Artificial Intelligence",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Data \u0026 Algorithms",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Computer Science",
+            "item": "https://northboat.github.io/en/cs/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Uncertain Knowledge and Probabilistic Reasoning",
+        "item": "https://northboat.github.io/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Uncertain Knowledge and Probabilistic Reasoning">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Uncertain Knowledge and Probabilistic Reasoning">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="不确定知识和概率推理">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Uncertain Knowledge and Probabilistic Reasoning">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Uncertain Knowledge and Probabilistic Reasoning">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="不确定知识和概率推理">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/waves.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/"
+      >Computer Science</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Data &amp; Algorithms</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Artificial Intelligence</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/"
+      >Uncertain Knowledge and Probabilistic Reasoning</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Uncertain Knowledge and Probabilistic Reasoning
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-27T00:00:00&#43;08:00">2022-04-27</time><span class="px-2 text-primary-500">&middot;</span><span>5653 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">12 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#probability">Probability</a>
+      <ul>
+        <li><a href="#random-variables">Random Variables</a></li>
+        <li><a href="#joint-distributions">Joint Distributions</a></li>
+        <li><a href="#probabilistic-models">Probabilistic Models</a></li>
+        <li><a href="#conditional-distributions">Conditional Distributions</a>
+          <ul>
+            <li><a href="#probabilistic-inference">Probabilistic Inference</a></li>
+            <li><a href="#inference-by-enumeration">Inference by Enumeration</a></li>
+            <li><a href="#the-chain-rule">The Chain Rule</a></li>
+            <li><a href="#bayes-rule">Bayes Rule</a></li>
+          </ul>
+        </li>
+        <li><a href="#independence">Independence</a></li>
+      </ul>
+    </li>
+    <li><a href="#bayes-nets">Bayes&rsquo; Nets</a>
+      <ul>
+        <li><a href="#representation">Representation</a>
+          <ul>
+            <li><a href="#big-picture">Big Picture</a></li>
+            <li><a href="#graphical-model-notation">Graphical Model Notation</a></li>
+            <li><a href="#bayes-net-semantics">Bayes&rsquo; Net Semantics</a></li>
+          </ul>
+        </li>
+        <li><a href="#conditional-independence">Conditional Independence</a>
+          <ul>
+            <li><a href="#d-separation">D-Separation</a></li>
+          </ul>
+        </li>
+        <li><a href="#probabilistic-inference-1">Probabilistic Inference</a>
+          <ul>
+            <li><a href="#inference-by-enumeration-1">Inference by Enumeration</a></li>
+            <li><a href="#variable-elimination">Variable Elimination</a></li>
+            <li><a href="#sampling">Sampling</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#decision-networks-and-vpi">Decision Networks and VPI</a>
+      <ul>
+        <li><a href="#decision-network">Decision Network</a></li>
+        <li><a href="#vpi">VPI</a></li>
+        <li><a href="#pomdps">POMDPs</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#probability">Probability</a>
+      <ul>
+        <li><a href="#random-variables">Random Variables</a></li>
+        <li><a href="#joint-distributions">Joint Distributions</a></li>
+        <li><a href="#probabilistic-models">Probabilistic Models</a></li>
+        <li><a href="#conditional-distributions">Conditional Distributions</a>
+          <ul>
+            <li><a href="#probabilistic-inference">Probabilistic Inference</a></li>
+            <li><a href="#inference-by-enumeration">Inference by Enumeration</a></li>
+            <li><a href="#the-chain-rule">The Chain Rule</a></li>
+            <li><a href="#bayes-rule">Bayes Rule</a></li>
+          </ul>
+        </li>
+        <li><a href="#independence">Independence</a></li>
+      </ul>
+    </li>
+    <li><a href="#bayes-nets">Bayes&rsquo; Nets</a>
+      <ul>
+        <li><a href="#representation">Representation</a>
+          <ul>
+            <li><a href="#big-picture">Big Picture</a></li>
+            <li><a href="#graphical-model-notation">Graphical Model Notation</a></li>
+            <li><a href="#bayes-net-semantics">Bayes&rsquo; Net Semantics</a></li>
+          </ul>
+        </li>
+        <li><a href="#conditional-independence">Conditional Independence</a>
+          <ul>
+            <li><a href="#d-separation">D-Separation</a></li>
+          </ul>
+        </li>
+        <li><a href="#probabilistic-inference-1">Probabilistic Inference</a>
+          <ul>
+            <li><a href="#inference-by-enumeration-1">Inference by Enumeration</a></li>
+            <li><a href="#variable-elimination">Variable Elimination</a></li>
+            <li><a href="#sampling">Sampling</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#decision-networks-and-vpi">Decision Networks and VPI</a>
+      <ul>
+        <li><a href="#decision-network">Decision Network</a></li>
+        <li><a href="#vpi">VPI</a></li>
+        <li><a href="#pomdps">POMDPs</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          <p>Probabilistic Reasoning</p>
+<p>Probabilistic Reasoning</p>
+
+<h2 class="relative group">Probability
+    <div id="probability" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#probability" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>Probability theory: the foundation of modeling and computation under uncertainty, and of artificial intelligence</p>
+</blockquote><p>example: Ghostbusters</p>
+<ul>
+<li>In a two-dimensional grid, one or more ghosts are hidden</li>
+<li>Probe-marked coordinates: the darker the color, the closer the ghost, but there is a probability of error; each point can be marked only once, and each mark costs points</li>
+<li>Fire: ends the game; if you hit a ghost you win, if you miss you lose</li>
+</ul>
+<p>Models: here meaning the enormous joint distribution, a huge probability lookup table</p>
+
+<h3 class="relative group">Random Variables
+    <div id="random-variables" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#random-variables" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Random variables</p>
+<p>Simple classification</p>
+<ul>
+<li>
+<p>R = is it raining（treu/false）</p>
+</li>
+<li>
+<p>T = is it hot or cold（hot/cold）</p>
+</li>
+<li>
+<p>D = how long will it take to drive to work（[0, x)）</p>
+<p>continuous random variable</p>
+</li>
+<li>
+<p>L = where is ghost（{0，0}，{0，1}&hellip;）</p>
+</li>
+</ul>
+<p>Somewhat like <code>state &amp; domain</code> (state and domain) in CSP problems</p>
+<p>Usually random variables are discrete variables</p>
+<p>In a real model, a random variable having probability 0 is devastating; the probabilities sum to 1</p>
+<p>Abbreviated notation</p>
+<ul>
+<li>P(hot) = P(T=hot)</li>
+</ul>
+
+<h3 class="relative group">Joint Distributions
+    <div id="joint-distributions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#joint-distributions" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Joint distribution: the core of a probabilistic model</p>
+<p>The key to giving recommendation probabilities</p>
+</blockquote><p>A joint distribution probability, i.e., the probability constraining the values of a series of random variables, is like a truth table</p>
+<ul>
+<li><code>P(X1=x1,X2=x2,...,Xn=xn)</code></li>
+<li><code>P(x1,x2,...xn)</code></li>
+</ul>
+<p>n variables with n domain distrbution size：d^n</p>
+<p>You can never write out the entire probability space</p>
+
+<h3 class="relative group">Probabilistic Models
+    <div id="probabilistic-models" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#probabilistic-models" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A probabilistic model is a set of variables and their probabilities, like a huge CSP problem: variables correspond to states, probabilities correspond to values, and constraints exist among the variables</p>
+<p><strong>Event</strong></p>
+<p>An event is a joint outcome of a set of random variables; through the joint probability table we can compute the probability of any event</p>
+<p><strong>Marginal Distributions</strong></p>
+<p>Marginal distribution: a subtabulation of the joint distribution</p>
+<p>If we have random variables x and y and their joint distribution table a, and we separately extract the probability distribution table b for x, then b is a marginal distribution of a</p>
+<p><strong>Conditional Probabilities</strong></p>
+<p>Conditional probability, where a and b are both events</p>
+<ul>
+<li>P(a|b) = P(a, b) / P(b)</li>
+</ul>
+<p>That is, the probability of a occurring given that b has occurred, which can be computed from the joint probability and the marginal probability</p>
+
+<h3 class="relative group">Conditional Distributions
+    <div id="conditional-distributions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#conditional-distributions" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Conditional distribution: here W and T are both variables, and the conditional distribution will be a set of probabilities, namely the probability distribution relationship of variable W given that T is hot</p>
+<ul>
+<li>P(W|T=hot)</li>
+</ul>
+<p>It is based on the fact that an event has occurred (a specific value), rather than a probability distribution table, which distinguishes it from a marginal distribution</p>
+<ul>
+<li>
+<p><code>P(W=s|T=c) = P(W=s, T=c) / ΣP(W=wi, T=c)</code></p>
+<p>That is, a certain conditional probability is the probability that both its condition and itself occur, divided by the sum of the probabilities of all possible occurrences</p>
+</li>
+</ul>
+<p>The set of probabilities of all these events is the conditional distribution table of W|T</p>
+<p>The general way to compute a conditional distribution:</p>
+<blockquote><p>the algorithms for base nets</p>
+</blockquote><ul>
+<li>Select all rows in the probability distribution table that satisfy the condition</li>
+<li>Adjust their probabilities proportionally so that their sum is 1</li>
+</ul>
+
+<h4 class="relative group">Probabilistic Inference
+    <div id="probabilistic-inference" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#probabilistic-inference" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Probabilistic inference</p>
+</blockquote><p>Infer unknown probabilities from known probabilities based on evidence, obtaining the desired probability</p>
+
+<h4 class="relative group">Inference by Enumeration
+    <div id="inference-by-enumeration" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#inference-by-enumeration" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Inference by enumeration</p>
+<ul>
+<li>
+<p>Evidence variables: E1&hellip;Ek=e1&hellip;ek</p>
+<p>Known facts</p>
+</li>
+<li>
+<p>Query* variable: Q</p>
+<p>Query variable, i.e., the question to be inferred, the result we want to compute</p>
+</li>
+<li>
+<p>Hidden variables: H1&hellip;Hr</p>
+<p>Facts not yet confirmed, also unknown variables</p>
+</li>
+</ul>
+<p>Inference process</p>
+<p>step 1：select the entries consistent with the evidence</p>
+<ul>
+<li>Query out a joint probability distribution table related to Q</li>
+</ul>
+<p>step 2：sum out H to get joint（联合） of Query and evidence</p>
+<ul>
+<li>
+<p>Query</p>
+<p>Merge rows with the same features according to Q. If Q is inferring the weather, then temperature and season will be hidden variables; you will collapse the hidden variables, extracting all <code>W=sun</code> and <code>W=rain</code> rows and merging them into two rows (subtable)</p>
+</li>
+<li>
+<p>Evidence</p>
+<p>Based on known evidence (conditions), filter the useful probability distributions; for example, if it is known to be winter, then all rows with <code>S!=冬天</code> will be removed</p>
+<p>The more conditions, the fewer the filtering results</p>
+</li>
+</ul>
+<p>step 3：normalize</p>
+<ul>
+<li>That is, scale the sum of probabilities proportionally to 1, converting it into a normalized probability table</li>
+</ul>
+<p>All hidden variables have the potential to be converted into evidence</p>
+<p>Obvious problems</p>
+<ul>
+<li>
+<p>worst case time complexity O(d^n)</p>
+<p>Query the entire joint probability distribution table</p>
+</li>
+<li>
+<p>space complexity O(d^n) to store the joint distribution</p>
+<p>Requires O(d^n) space to store the joint probability table</p>
+</li>
+</ul>
+<p>How to produce joint distribution?</p>
+<p><strong>The Product Rule</strong></p>
+<ul>
+<li><code>P(y) * P(x|y) = P(x,y)</code></li>
+</ul>
+<p>Infer the joint probability distribution from local conditional distributions</p>
+
+<h4 class="relative group">The Chain Rule
+    <div id="the-chain-rule" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-chain-rule" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The chain rule, a generalization of <code>P(y) * P(x|y) = P(x,y)</code></p>
+<ul>
+<li><code>P(x1,x2,x3) = P(x1) * P(x2|x1) * P(x3|x1x2)</code></li>
+<li><code>P(x1,x2,...,xn) = ∏P(xi|x1...xi-1)</code></li>
+</ul>
+<p>First obtain <code>P(x1)</code>, via the conditions <code>P(x1),P(x2|x1)</code> compute <code>P(x2,x1)</code>, via <code>P(x2,x1),P(x3|x1,x2)</code> obtain <code>P(x3,x1,x2)</code>, and so on; eventually you can obtain <code>P(x1,x2,...,xn)</code></p>
+
+<h4 class="relative group">Bayes Rule
+    <div id="bayes-rule" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#bayes-rule" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Product rule: <code>P(x,y) = P(x|y)P(y) = P(y|x)P(x)</code></p>
+<p>Rearranging gives: <code>P(x|y) = (P(y|x)/P(y)) * P(x)</code></p>
+<p>why it&rsquo;s helpful?</p>
+<p>By transforming conditions (building conditions in reverse conditions), model through simpler conditions</p>
+<p><strong>Inference with Bayes&rsquo; Rule</strong></p>
+<p>Example: diagnosing a case <code>P(致病因素|症状)</code></p>
+<ul>
+<li>
+<p><code>P(cause|effect) = (P(effect|cause)P(cause)) / P(effect)</code></p>
+</li>
+<li>
+<p>cause: meningitis</p>
+</li>
+<li>
+<p>effect: stiff neck</p>
+</li>
+</ul>
+<p>Given: the probability of a stiff neck in the general population, and the probability of a stiff neck among meningitis patients</p>
+<p>When you don&rsquo;t know whether you have meningitis, because there are no symptoms, but suddenly your neck becomes stiff, you need to reconsider the probability that you have meningitis</p>
+<p>The idea of tracing back from effect to cause: continuously updating the probability of the cause from more effects to make it accurate</p>
+<p><strong>Probabilistic Models</strong></p>
+<blockquote><p>Probabilistic modeling</p>
+</blockquote><ul>
+<li>describe how (a part of) the world works</li>
+</ul>
+<p>Modeling is always a process of simplification</p>
+<ul>
+<li>Where to get the variables</li>
+<li>How to compute the probabilities</li>
+<li>How to learn</li>
+</ul>
+<blockquote><p>All models are wrong, but some are useful</p>
+<p>——Geoge E. P. Box</p>
+</blockquote><p>Our task is to propose useful models</p>
+<p><strong>Utility</strong></p>
+<blockquote><p>The utility of a model</p>
+</blockquote><ul>
+<li>Infer unknown variables</li>
+<li>Prediction, causal inference</li>
+<li>Make rational decisions based on known variables</li>
+</ul>
+
+<h3 class="relative group">Independence
+    <div id="independence" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#independence" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Independence of random variables</p>
+</blockquote><ul>
+<li><code>P(x,y) = P(x)P(y)</code></li>
+<li><code>P(x|y) = P(y)</code></li>
+</ul>
+<p>The conditional probability equals the probability itself, meaning that whether y occurs has no effect on whether x occurs; x and y are mutually independent, being two one-dimensional tables rather than a joint two-dimensional table. For example, the heads and tails of a coin flip do not affect each other; the two are independent</p>
+<p>Many things are not completely independent much of the time</p>
+<p>How to test whether they are independent?</p>
+<p>Whether the product of the marginal probabilities equals the joint probability: if equal, they are independent; if not, they are correlated</p>
+<p>Independent cases like coin flips are rare; we can infer a very large probability distribution table from just one set of probabilities (because it doesn&rsquo;t change each time)</p>
+<ul>
+<li>Variables often interact, because when you are modeling, why would you choose two completely unrelated variables to include?</li>
+<li>More often there is conditional independence (Conditional Independence)</li>
+</ul>
+<p><strong>Conditional Independence</strong></p>
+<blockquote><p>Conditional independence</p>
+</blockquote><p>Well, that is to say, the correlation between a and b requires condition c; for example, a is finding a cavity, b is having a toothache, and c is having teeth</p>
+<p>Then, <code>P(a|b) != P(a)</code> if and only if <code>c</code> holds; otherwise <code>P(a|b) = P(a)</code>, i.e., a and b are mutually independent</p>
+<ul>
+<li>
+<p>Toothache and finding a cavity are independent when there are no teeth</p>
+<p>toothcache ⊥ catch | no tooth</p>
+</li>
+</ul>
+<p>Conditional independence:</p>
+<ul>
+<li>
+<p><code>P(x,y|z) = P(x|z)P(y|z)</code></p>
+</li>
+<li>
+<p><code>P(x|z,y) = P(x|z)</code></p>
+<p>When z occurs, x and y are independent; whether y occurs does not affect the probability of x occurring</p>
+</li>
+</ul>
+<p>think about these domain</p>
+<ul>
+<li>traffic</li>
+<li>umbrella</li>
+<li>raining</li>
+</ul>
+<p>When it rains, traffic and umbrella are correlated; when it doesn&rsquo;t rain, they are independent</p>
+<ul>
+<li>fire</li>
+<li>smoke</li>
+<li>alarm</li>
+</ul>
+<p>When there is no smoke, fire and alarm will be uncorrelated (smoke alarm)</p>
+<p>For a chain rule</p>
+<ul>
+<li><code>P(x,y,z) = P(z)P(y|z)P(x|z,y)</code></li>
+</ul>
+<p>If x and y are conditionally independent given z, then this rule can be simplified to</p>
+<ul>
+<li>
+<p><code>P(x,y,z) = P(z)P(y|z)P(x|z)</code></p>
+<p>That is, simplify <code>P(x|z,y)</code> to <code>P(x|y)</code></p>
+</li>
+</ul>
+<p>This way we can determine a joint probability table with fewer variable keys</p>
+<img src="/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/image-20220515143931060.png">
+
+<h2 class="relative group">Bayes&rsquo; Nets
+    <div id="bayes-nets" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#bayes-nets" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>Bayesian networks</p>
+<p>A technique for building probabilistic models, managing and reasoning about uncertainty beyond scale</p>
+</blockquote>
+<h3 class="relative group">Representation
+    <div id="representation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#representation" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Representation</p>
+</blockquote>
+<h4 class="relative group">Big Picture
+    <div id="big-picture" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#big-picture" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Is a probabilistic model equivalent to an entire probability distribution table?</p>
+<ul>
+<li>Mathematically this is fine</li>
+<li>The size is exponential, really large</li>
+<li>Difficult to learn and evaluate</li>
+</ul>
+<p><strong>Example</strong></p>
+<p>Insurance: car insurance</p>
+<ul>
+<li>a lot of variables: age, car, skill&hellip;</li>
+<li>accident: want to predict</li>
+</ul>
+<p>All these variables build a large relationship network based on their connections</p>
+
+<h4 class="relative group">Graphical Model Notation
+    <div id="graphical-model-notation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#graphical-model-notation" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Graphical model notation</p>
+</blockquote><p>just like CSPs</p>
+<ul>
+<li>nodes: variables</li>
+<li>domains: the domain, the values of a variable</li>
+<li>arcs: arcs represent conditional independence</li>
+</ul>
+<p><strong>Example</strong></p>
+<ol>
+<li>Coin Flips</li>
+</ol>
+<p>The coin flip problem, absolute independence, corresponds to a bunch of nodes with no arcs</p>
+<ol start="2">
+<li>Traffic</li>
+</ol>
+<p>The traffic problem, with variables weather and traffic</p>
+<ul>
+<li>
+<p>model 1: independence</p>
+</li>
+<li>
+<p>model 2: rain causes traffic</p>
+<p>The arrow points from rain to traffic</p>
+</li>
+</ul>
+<p>model 2 is better</p>
+<ol start="3">
+<li>Traffic II</li>
+</ol>
+<p>Traffic problem II, with variables traffic T, rain R, low pressure L, roof dripping D, a ball game B, and tooth cavity C</p>
+<ul>
+<li>Low pressure affects rain</li>
+<li>Rain affects traffic, roof dripping, and the ball game</li>
+<li>The ball game affects traffic</li>
+<li>Tooth cavity is independent of the other variables</li>
+</ul>
+<ol start="4">
+<li>Alarm Network</li>
+</ol>
+<p>The alarm network, with variables burglary B, alarm A, Mary calling M, John calling J, and earthquake E</p>
+<ul>
+<li>Burglary causes the alarm to go off</li>
+<li>Earthquake causes the alarm to go off</li>
+<li>The alarm going off causes Mary and John to call</li>
+</ul>
+
+<h4 class="relative group">Bayes&rsquo; Net Semantics
+    <div id="bayes-net-semantics" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#bayes-net-semantics" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Definition of a Bayesian network: a topological structure</p>
+</blockquote><p>A Bayesian network is a set of nodes, with each variable x corresponding to a node</p>
+<p>Among these nodes there is a directed acyclic graph corresponding to the relationships (causal relationships) among variables; note that there are no directed cycles in the graph</p>
+<p>A node may have multiple causes; the effect inherits some functions of the causes and grows exponentially, which I understand as the conditional probability continuously changing during propagation</p>
+<p>The probability of each node is a conditional probability relative to its parent nodes; integrating all the conditional probabilities can yield a joint probability table, via the chain rule or otherwise</p>
+<p>CPT: conditional probability table (conditional probability table)</p>
+<p>Not necessarily a causal relationship; XOR and the like are also possible</p>
+<p><strong>Probabilities in BNs</strong></p>
+<p>Based on the chain rule, an extension of the chain rule</p>
+<p><code>P(x1,x2,...,xn) = ∏ P(xi|parents(Xi))</code></p>
+<p>Bayesian networks provide the guarantee that the node probabilities will be obtained through the product</p>
+<p>The above examples can be drawn with a topology graph, and the corresponding computation methods provided</p>
+<p>In a Bayesian network, causal relationships are weakened, represented by numbers and letters; the program does not know the causality behind these numbers and letters, it only obtains a huge joint probability distribution table</p>
+
+<h3 class="relative group">Conditional Independence
+    <div id="conditional-independence" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#conditional-independence" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Conditional independence</p>
+</blockquote><p><strong>Size of a Bayes&rsquo; Net</strong></p>
+<p>N Boolean variables: <code>2^N</code></p>
+<p>N-node net and nodes have up to k parents: <code>O(N*2^(k+1))</code></p>
+<p>If one simply computes the joint probability distribution, exponential growth will bog down the algorithm</p>
+<p>Bayesian networks effectively alleviate this</p>
+<ul>
+<li>Conditional probability tables are much smaller than the complete joint probability table</li>
+</ul>
+<p><strong>Assumptions</strong></p>
+<p>We always represent the current variable&rsquo;s probability through the product of conditional probabilities; unlike the chain rule, which adjusts all conditions, Bayesian networks adjust only according to the parent probabilities, caring only about the parent nodes</p>
+<p>For example: X ——&gt; Y ——&gt; Z ——&gt; W</p>
+<p>Chain rule: <code>P(x,y,z,w) = P(x)P(y|x)P(z|x,y)P(w|x,y,z)</code></p>
+<p>BNs: <code>P(x,y,z,w) = P(x)P(y|x)P(z|y)P(w|z)</code></p>
+<ul>
+<li>Simplification based on conditional independence</li>
+<li>Conditional independence is transitive; e.g., here w and z are conditionally independent given y, we can also say w and x are conditionally independent given y or z</li>
+</ul>
+<p>Another example: X ——&gt; Y ——&gt; Z</p>
+<p>Are X and Z guaranteed to be independent?</p>
+<p>They are not guaranteed to be independent; X can affect Z when Y occurs. For example, low pressure causes rain, and rain causes traffic jams, so we conclude that low pressure can cause traffic jams when low pressure causes rain</p>
+<p>When X occurs and the probability of Y occurring is 0, X and Z remain independent, just like X being the heads of a coin flip and Y being tails; then we can say this Bayesian network is a bit dumb</p>
+
+<h4 class="relative group">D-Separation
+    <div id="d-separation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#d-separation" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>D-separation algorithm</p>
+<p>Divide all states into triples for judgment</p>
+<ul>
+<li>Chain type</li>
+<li><code>^</code> type</li>
+<li><code>v</code> type</li>
+</ul>
+<p>Determine the independence relationship of states based on whether the path is active</p>
+</blockquote>
+<h5 class="relative group">Causal Chains
+    <div id="causal-chains" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#causal-chains" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Chain type</p>
+<p>Example: X（low pressure） ——&gt; Y （rain）——&gt; Z（traffic）</p>
+<ul>
+<li>
+<p>Cannot guarantee X/Z independence</p>
+</li>
+<li>
+<p>Can guarantee X/Z independence given condition Y, obtaining simplification</p>
+<p><code>P(z|x,y) = P(x,y,z)/P(x,y) = P(x)P(y|x)P(z|y)/P(x)P(y|x) = P(z|y)</code></p>
+<p>From the formula we can see that the current node&rsquo;s probability depends only on its parent nodes</p>
+</li>
+</ul>
+
+<h5 class="relative group">Common Cause
+    <div id="common-cause" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#common-cause" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>^ type, common cause, i.e., one cause corresponds to multiple effects; two or more effects are caused by the same condition</p>
+<p>Conditional probability selection</p>
+<p>Example: X ——&gt; Y ——&gt; Z/W</p>
+<ul>
+<li>
+<p>Usually X/Z are not independent</p>
+</li>
+<li>
+<p>X and Z/W are conditionally independent given Y; when Y occurs, X definitely occurs and has no effect on Z/W</p>
+<p><code>P(z|x,y) = P(z|y)</code></p>
+</li>
+</ul>
+
+<h5 class="relative group">Common Effect
+    <div id="common-effect" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#common-effect" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>v type, common effect, i.e., multiple causes may lead to the same result. One result can be caused by multiple factors</p>
+<p>Example: X/Y ——&gt; Z</p>
+<ul>
+<li>
+<p>In this example, are X/Y independent</p>
+<p>yes</p>
+</li>
+<li>
+<p>Are X/Y conditionally independent given Z</p>
+<p>no; when Z occurs, both X/Y are possible; when we have evidence that X occurred, then the probability of Y occurring will decrease</p>
+</li>
+</ul>
+<p><strong>The General Case</strong></p>
+<p>The general case, taking triples as an example</p>
+<p>Reachability: reachability</p>
+<p>Usually in a Bayesian network some evidence nodes are hidden, and inference is performed by observing the results of other nodes in the Bayesian graph</p>
+<p>Active/Inactive Paths</p>
+<ul>
+<li>Chain structure: no evidence in the middle, active</li>
+<li><code>V</code> structure: evidence in the middle, active</li>
+<li><code>^</code> structure: no evidence in the middle, active</li>
+</ul>
+<blockquote><p>The above is an outline of D-separation</p>
+</blockquote><p>Query: <code>Xi⊥Xj | {Xk1,...,Xkn}</code></p>
+<p>Check: examine all paths between Xi and Xj; if any path is active, then Xi and Xj are not mutually independent; otherwise they are independent</p>
+<p>Example：</p>
+<p>R/B ——&gt; T ——&gt; T'</p>
+<ul>
+<li>R⊥B: yes (independent)</li>
+<li>R⊥B|T: no (correlated)</li>
+<li>R⊥B|T&rsquo;: no (correlated)</li>
+</ul>
+<p>L ——&gt; R ——&gt; D/T，B ——&gt; T ——&gt; T'</p>
+<ul>
+<li>L⊥T&rsquo;|T: yes (R-T-T&rsquo; is inactive)</li>
+<li>L⊥B: yes</li>
+<li>L⊥B|T: no (conditionally correlated)</li>
+<li>L⊥B|T&rsquo;: no</li>
+<li>L⊥B|T,R: yes</li>
+</ul>
+<p>R ——&gt; T/D，T/D ——&gt; S</p>
+<ul>
+<li>T⊥D: no (^ type active)</li>
+<li>T⊥D|R: yes (^ type inactive, v type inactive)</li>
+<li>T⊥D|R,S: no (v type active)</li>
+</ul>
+<p>Why and how do we investigate all independencies?</p>
+<p>The D-separation algorithm based on Bayesian networks</p>
+<p>Different Bayesian structures may represent the same logical independence relationships; the performance of different structures</p>
+<ul>
+<li>X &lt;—— Y ——&gt; Z</li>
+<li>X ——&gt; Y ——&gt; Z</li>
+<li>X &lt;—— Y &lt;—— Z</li>
+</ul>
+<p>All three structures above can represent: <code>X⊥Z|Y</code></p>
+<p>Logically they are equivalent, but in specific cases we should choose the more reasonable structure</p>
+<img src="/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/image-20220508231247.png">
+<p><strong>Summary</strong></p>
+<p>The D-separation algorithm gives us a method to check independence; running it for all variable sets yields a complete list of all independencies</p>
+<p>There is one problem: when a variable is completely independent of all other variables, it is hard to discover and add to the list</p>
+
+<h3 class="relative group">Probabilistic Inference
+    <div id="probabilistic-inference-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#probabilistic-inference-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Probabilistic inference</p>
+</blockquote><p>A directed acyclic graph, using <code>arc</code> to represent the influence (conditional probability) between variables, representing the conditional distribution of each variable</p>
+<p>Each node is a probability set, storing the conditional probabilities inherited from its parent nodes</p>
+<ul>
+<li>the more parents u have, the more action there is inside that node</li>
+</ul>
+<p>The joint probability of a node will be the product of the probabilities of all its parent nodes</p>
+<ul>
+<li><code>P(x1,x1,...,xn) = ΠP(xi|parents(Xi)), (i∈[i,n])</code></li>
+</ul>
+<p>They will expand into a huge joint probability table, requiring more optimized algorithms</p>
+<p>Inference by enumeration: alarm network</p>
+<p>The classic alarm model can obtain the likelihood of any combination of events through five small conditional probability distribution tables, and obtain high-dimensional combined likelihood results through linear combination and multiplication; this is a small application of inference by enumeration</p>
+
+<h4 class="relative group">Inference by Enumeration
+    <div id="inference-by-enumeration-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#inference-by-enumeration-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Inference by enumeration</p>
+</blockquote><p>Given a bunch of joint distribution probabilities, usually a bunch of conditional probabilities, to define a Bayesian network</p>
+<ul>
+<li>
+<p>Posterior probability</p>
+<p><code>P(Q|E1=e1...Ek=ek)</code></p>
+</li>
+<li>
+<p>Most likely explanation</p>
+<p><code>argmax P(Q=q|E1=e1...)</code></p>
+</li>
+</ul>
+<p><strong>Inference by Enumeration</strong></p>
+<blockquote><p>Very simple, very slow</p>
+</blockquote><p>Query variables, hidden variables, <code>P(Q|e1...ek)</code></p>
+<ol>
+<li>
+<p>If we have a joint probability table, what we need to do is delete the rows that do not comply with the evidence; the sum of the probabilities of the remaining rows is less than 1, and this sum is called the <strong>likelihood of the evidence</strong></p>
+</li>
+<li>
+<p>Sum out the hidden variables (irrelevant variables), collapsing and merging them together (ignoring hidden variables)</p>
+</li>
+<li>
+<p>Finally, normalize the sum of probabilities to 1, obtaining the probability you want to query</p>
+</li>
+</ol>
+<p>The above is the general computation process when we have the entire Bayesian network</p>
+<p>When time and space are limited and the entire Bayesian network cannot be obtained, computation is performed through conditional probabilities</p>
+<p>For example, if you want to obtain the probability of a certain value, you analyze all paths that can reach this value and compute all possibilities, such as</p>
+<ul>
+<li>A ——&gt; B ——&gt; C</li>
+<li>D ——&gt; B ——&gt; C</li>
+</ul>
+<p>To obtain the probability of C occurring, compute the likelihood of all paths causing C to occur/not occur: e.g., a occurs, b occurs, c occurs; a does not occur, b occurs, c occurs; d occurs, b occurs, c occurs&hellip;</p>
+<p>Summarize all these probabilities and normalize them (probability sum to 1)</p>
+<p>The probability of c occurring among all the cases thus obtained is the inferred probability of c occurring</p>
+
+<h4 class="relative group">Variable Elimination
+    <div id="variable-elimination" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#variable-elimination" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Variable elimination</p>
+</blockquote><p>In inference by enumeration, we still use the probabilities of all paths to compose an n-dimensional joint probability table, and then extract the result from this table</p>
+<p>Is there a way to avoid expanding to n dimensions, and instead compute step by step, keeping inference at low dimensions?</p>
+<p>Interleave probability computations to avoid the exponential explosion</p>
+<p><strong>Factor Zoo</strong></p>
+<blockquote><p>Factor zoo</p>
+</blockquote><ol>
+<li>P(X,Y)</li>
+</ol>
+<p>joint distribution</p>
+<p>Consider the joint probability distribution <code>P(X,Y)</code> of two variables; when both variables are uncertain and have two options, the overall probability distribution table is 2-dimensional (represented by a 2D array), and the probabilities sum to <code>1</code></p>
+<ol start="2">
+<li>P(x0, Y)</li>
+</ol>
+<p>selected joint</p>
+<p>When a variable is chosen and its value fixed, such as <code>P(x0,Y)</code>, the probability distribution table immediately shrinks to <code>2x1</code> rows, and the probability sum is <code>P(x0)</code>; at this point variable <code>X</code> is called the selected joint</p>
+<ul>
+<li>All rows with <code>X != x0</code> are eliminated</li>
+</ul>
+<p>At this point the probability distribution table is reduced to 1 dimension, and we can effectively reduce the size of the data structure (table)</p>
+<ol start="3">
+<li>P(Y|x0)</li>
+</ol>
+<p>single condition</p>
+<p>Also reduced to a 1-dimensional problem; unlike case 2, its probability sum is 1, and what is obtained is the probability distribution of Y</p>
+<ol start="4">
+<li>P(Y|X)</li>
+</ol>
+<p>family of conditionals</p>
+<p>The sum is greater than 1, a series of probability distributions</p>
+<ol start="5">
+<li>P(y|X)</li>
+</ol>
+<p>specified family</p>
+<p>The result of the conditional probability is known, but the cause has multiple choices, and its probability sum is uncertain</p>
+<p><strong>example</strong></p>
+<p>R ——&gt; T ——&gt; L</p>
+<img src="/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/image-20220515143931060.png">
+<p>Eliminate useless conditional probabilities</p>
+<ul>
+<li>Eliminate the rows with <code>-l</code></li>
+</ul>
+<p>joining factors (merging conditional variables)</p>
+<ul>
+<li>
+<p>like a database join</p>
+</li>
+<li>
+<p><code>P(R) x P(T|R) = P(R,T)</code></p>
+<p>Multiply the probabilities of the corresponding rows</p>
+</li>
+</ul>
+<p>Multiple joins</p>
+<ul>
+<li>Just like a database join, connecting different tables through the same fields, except that this process adds multiplication</li>
+<li>This way you always obtain a higher-dimensional probability distribution table</li>
+</ul>
+<p>Eliminate (variable elimination): marginalization</p>
+<ul>
+<li>Obviously, multiple joins are actually joining step by step; before each join, we collapse some irrelevant variables. For example, if P(L|T) is known and we want P(L), then R is an irrelevant variable; after obtaining P(R,L), compressing and collapsing R simplifies the computation and reduces the dimension</li>
+<li>Join while simplifying (eliminating variables)</li>
+<li>multiple join + multiple eliminate = inference by enumerateion</li>
+</ul>
+<p>Marginalizing Early: Variable elimination (early marginalization (collapsing))</p>
+<ul>
+<li>When a variable is not important, immediately eliminate and collapse it, reducing the dimensionality</li>
+<li>Check this for every join until the simplest answer is obtained</li>
+</ul>
+<p>Evidence</p>
+<ul>
+<li>Start with evidence</li>
+</ul>
+<p>When evidence appears, delete all rows that do not comply with the evidence, locking the data source (query+evidence)</p>
+<p>Then perform inference by enumeration or variable elimination on this set of evidence-compliant data sources</p>
+<p>Finally, normalize the obtained probabilities (probability sum to 1)</p>
+<p><strong>General Variable Elimination</strong></p>
+<ul>
+<li>Query: P(Q|E1=e1&hellip;Ek=ek)</li>
+<li>Start with initial factors: Local CPTs</li>
+<li>Pick out hidden variable H, use it then eliminate H</li>
+<li>Join all remaining and normalize the result</li>
+</ul>
+<p>Note the rules of joining; if <code>P(B),P(E),P(j,m|B,E)</code> are known</p>
+<p>Joining and elimination should be like this:</p>
+<ul>
+<li><code>P(E)xP(j,m|B,E) = P(j,m,E|B)</code></li>
+<li><code>P(j,m,E|B) = P(j,m|B)</code></li>
+</ul>
+<p>The first join turns the condition into an effect, and in the second step this irrelevant effect is collapsed (variable elimination)</p>
+<img src="/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/image-20220515151102382.png">
+<p>Variable ordering</p>
+<p>The order in which variables are introduced determines the order in which they are eliminated; in different elimination processes, the intermediate probability matrices produced will differ; be sure to avoid producing exponential-sized matrices</p>
+<ul>
+<li>When a parent node corresponds to n child nodes, this join will be n-dimensional</li>
+</ul>
+<p>How to find a good variable ordering?</p>
+<ul>
+<li>In practice, there are usually regular good orderings</li>
+<li>Use Bayesian networks to solve CSP problems</li>
+<li>NP hard</li>
+</ul>
+
+<h4 class="relative group">Sampling
+    <div id="sampling" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#sampling" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Approximate Inference</p>
+<p>Sampling: the trade-off between computation and accuracy</p>
+<p>Sampling is also a form of learning, like a simulation (probabilistic simulation), faster than brute-force computation, but it may be completely wrong; yet there are always ways to prevent it from finding wrong probabilities</p>
+</blockquote><p>Compute an approximate posterior probability, representing different states of a variable by different decimal intervals, e.g., <code>(0.1,0.5)</code> red, <code>[0.5,0.7]</code> green</p>
+
+<h5 class="relative group">Prior Sampling
+    <div id="prior-sampling" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#prior-sampling" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<blockquote><p>Prior sampling</p>
+</blockquote><p>P(Q)</p>
+<p>Sample: a snapshot of the states of the variables</p>
+<p>That is, for a series of conditional probability distributions, decide the state of each variable by flipping a coin (not a fair coin, but one based on the conditional probabilities), turning it into evidence, until a result probability is obtained, serving as one sample (snapshot)</p>
+<p>It is simply flipping coins in order to obtain the target probability</p>
+<ul>
+<li><code>S(PS)(x1...xn) = ΠP(xi|parents(Xi)) = P(x1...xn)</code></li>
+<li><code>S(PS)</code> is one sample from prior sampling</li>
+</ul>
+<p>Usually we have millions of samples, using counts rather than probabilities to obtain results</p>
+<p>Among these samples, compute probabilities directly by division (an empirical probability); as the number of samples increases, the empirical probability continuously approaches the true probability</p>
+
+<h5 class="relative group">Rejection Sampling
+    <div id="rejection-sampling" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rejection-sampling" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<blockquote><p>Rejection sampling</p>
+</blockquote><p>P(Q|e)</p>
+<p>We enter the sampling procedure with some desired states; if a sample does not match the expectation, it is rejected (discarded)</p>
+<p>Obtain samples in the same way, then discard samples that do not match the expectation (evidence), and perform division on the remaining samples to obtain the probability</p>
+
+<h5 class="relative group">Likelihood Weighting
+    <div id="likelihood-weighting" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#likelihood-weighting" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<blockquote><p>Likelihood weighting</p>
+</blockquote><p>P(Q|e)</p>
+<p>We fix the evidence nodes so that their states are our evidence, so that none of the final samples need to be rejected (discarded)</p>
+<p>Integrate the evidence into your coin-flipping procedure so that it necessarily occurs, while attaching a weight to this event (transforming the sampling probability obtained from rejected samples into the usual probability on the conditional probability distribution table)</p>
+<ul>
+<li><code>S(WS)(z,e) = ΠP(zi|Parents(Zi))</code></li>
+<li><code>w(z,e) = ΠP(ei|Parents(Ei))</code></li>
+<li><code>S(WS)(z,e) * w(z,e) = ΠP(zi|Parents(Zi)) * ΠP(ei|Parents(Ei))</code></li>
+</ul>
+<p>Perform reasonable assignment of necessary probabilities given the evidence, simulate scenarios under such premises, and sample from top to bottom</p>
+<ul>
+<li>Takes the participation of evidence into account</li>
+</ul>
+<p>Note that in the actual computation here, already-known probabilities are used, such as <code>P(R|+t)</code>, where <code>+t</code> is the evidence</p>
+<p>Known:</p>
+<ul>
+<li><code>+r: +t:0.9, -t:0.1</code></li>
+<li><code>-r: +t:0.5, -t:0.5</code></li>
+</ul>
+<p>Three samples are drawn: <code>(+r,+t),(+r,+t),(-r,+t)</code></p>
+<p>So now we have: <code>w(+r)=0.9+0.9=1.8; w(-r)=0.5</code></p>
+<p>Then we obtain the probabilities: <code>p(+r)=1.8/2.3; p(-r)=0.5/2.3</code></p>
+<p>Because we fixed the values of the variables, we need to weight them, performing a probability estimate</p>
+<p>In this process we did not compute the marginal distribution of R; we only weighted the samples according to the conditional probabilities of R/T and finally computed the probabilities</p>
+
+<h5 class="relative group">Gibbs Sampling
+    <div id="gibbs-sampling" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#gibbs-sampling" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<blockquote><p>Gibbs sampling</p>
+</blockquote><p>P(Q|e)</p>
+<p>We do not traverse the network from top to bottom, but rather use a kind of iteration (iterative improvement)</p>
+<p>Start from a complete instance, which will conform to the existing evidence. For all non-evidence nodes, resample them one by one individually</p>
+<p>steps:</p>
+<ol>
+<li>Fix evidence: fix the evidence nodes</li>
+<li>Initialize other variables: randomly initialize the other nodes according to conditional probabilities</li>
+<li>Repeat: continue initializing these nodes individually
+<ul>
+<li>Choose a non-evidence variable X</li>
+<li>Resample X from <code>P(X|all other variables)</code></li>
+<li>keep doing this</li>
+</ul>
+</li>
+</ol>
+<p>In this way, obtain many samples based on conditional probabilities; as the number of samples increases, the probabilities will approach the true values</p>
+
+<h2 class="relative group">Decision Networks and VPI
+    <div id="decision-networks-and-vpi" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#decision-networks-and-vpi" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>Decision networks and value of information</p>
+</blockquote>
+<h3 class="relative group">Decision Network
+    <div id="decision-network" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#decision-network" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Decision network</p>
+<p>MEU: maximum expected utility</p>
+</blockquote><p>Make decisions based on the likelihoods derived from the Bayesian network</p>
+<p>Decision + Bayesian network likelihood = utility</p>
+<ul>
+<li>chance node: represented by an ellipse</li>
+<li>actions: behaviors, decisions (represented by rectangles)</li>
+<li>utility node: the resulting utility (represented by a diamond)</li>
+<li>ellipse + rectangle = diamond</li>
+</ul>
+<p>A: action, W: weather, U: Utility</p>
+<table>
+	<thead>
+			<tr>
+					<th>A</th>
+					<th>W</th>
+					<th>U(A,W)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>leave</td>
+					<td>sun</td>
+					<td>100</td>
+			</tr>
+			<tr>
+					<td>leave</td>
+					<td>rain</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>take</td>
+					<td>sun</td>
+					<td>20</td>
+			</tr>
+			<tr>
+					<td>take</td>
+					<td>rain</td>
+					<td>70</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>W</th>
+					<th>P(W)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>sun</td>
+					<td>0.7</td>
+			</tr>
+			<tr>
+					<td>rain</td>
+					<td>0.3</td>
+			</tr>
+	</tbody>
+</table>
+<p>Our robot computes the best decision based on utility and executes it, making reasonable actions</p>
+<p>How to choose an action</p>
+<ul>
+<li>
+<p>instantiate all evidence</p>
+<p>Initialize all evidence nodes and fix them</p>
+</li>
+<li>
+<p>set action node(s) each passible way</p>
+<p>List all possible action paths</p>
+</li>
+<li>
+<p>calculate posterior for all parents of utility node, given the evidence</p>
+<p>Compute the posterior distribution (conditional probability distribution) of the parent nodes of each utility node given the evidence</p>
+</li>
+<li>
+<p>calculate expected utility for each action</p>
+<p>Estimate the expected utility for each action based on conditional probabilities and corresponding utilities</p>
+</li>
+<li>
+<p>choose maximizing action</p>
+<p>Choose the action with the best utility estimate as the current decision</p>
+</li>
+</ul>
+<p>That is, weight the different cases of each action and then sum them, obtaining a relatively reasonable average</p>
+<p>For example, if you choose to take an umbrella, you are betting on whether it will rain</p>
+<ul>
+<li>rain 0.3, sun 0.7</li>
+<li>taking an umbrella in rain: 70 points; taking an umbrella in sun: 20 points</li>
+</ul>
+<p>Then your average is <code>EU(take) = 20*0.7+70*0.3=35</code> points</p>
+<p>Similarly, we can compute <code>EU(leave) = 100*0.7+0*0.3 = 70</code> points</p>
+<p>Then under such a reward/punishment system, we will choose <code>optimal action=leave</code>, obtaining the best action</p>
+<p>Maximum expected utility (the maximum among expected utilities)</p>
+<ul>
+<li><code>MEU(o) = maxEU(a) = 70</code></li>
+<li><code>MEU(o)</code>, where <code>o</code> means there is no evidence</li>
+</ul>
+<p>Note that no evidence is currently participating in the Bayesian network</p>
+<p><strong>Decisions as Outcome Trees</strong></p>
+<p>Represent such a decision process as a tree</p>
+<ul>
+<li>The root is the evidence set</li>
+<li>Leaf nodes are utility values (utility)</li>
+<li>Arcs are actions/states (action)</li>
+<li>Remaining nodes are probability variables (state)</li>
+</ul>
+<p>It is like a maximum-expected MDP problem</p>
+<p>What&rsquo;s changed?</p>
+<p>We must compute the probability of the given outcome at each node based on the evidence and the Bayesian network&rsquo;s predictions</p>
+<p>When evidence is added, the probabilities change, and the corresponding utilities change as well</p>
+<p>For example, after the weather forecast says the weather will be bad, the probabilities of sun and rain change</p>
+<table>
+	<thead>
+			<tr>
+					<th>W</th>
+					<th>P（W|F=bad）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>sun</td>
+					<td>0.34</td>
+			</tr>
+			<tr>
+					<td>rain</td>
+					<td>0.66</td>
+			</tr>
+	</tbody>
+</table>
+<p>At this point the best action becomes <code>take</code></p>
+<ul>
+<li><code>MEU(F=bad) = maxEU(a|bad) = 53</code></li>
+</ul>
+<p><strong>Ghostbusters Decision Network</strong></p>
+<p>The evidence is the points you have probed</p>
+
+<h3 class="relative group">VPI
+    <div id="vpi" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#vpi" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Value of information: value of perfect information</p>
+<ul>
+<li>The value of computing information</li>
+</ul>
+<p>Information can make our decisions more accurate</p>
+</blockquote><p>For mutually exclusive problems, one has great value and the other has zero value, the information value is zero; e.g., oil drilling, where only one of areas A/B has oil, and one operation can only choose one of A/B</p>
+<table>
+	<thead>
+			<tr>
+					<th>D</th>
+					<th>O</th>
+					<th>U</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>a</td>
+					<td>a</td>
+					<td>k</td>
+			</tr>
+			<tr>
+					<td>a</td>
+					<td>b</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>b</td>
+					<td>a</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>b</td>
+					<td>b</td>
+					<td>k</td>
+			</tr>
+	</tbody>
+</table>
+<p>At this point the expected utilities of A/B are both <code>k/2</code></p>
+<p>Conduct a survey to reveal the location of the oil; assuming we know the location of the oil, then obviously our best expected utility will become <code>k</code></p>
+<p>Such a survey is like checking the weather forecast in the weather problem</p>
+<ul>
+<li><code>MEU(o) = maxEU(a) = 70</code></li>
+<li><code>MEU(F=bad) = maxEU(a|bad) = 53</code></li>
+<li><code>MEU(F=good) = maxEU(a|good) = 95</code></li>
+</ul>
+<p>Forecasts are likewise inaccurate, i.e., they have their own probability distribution</p>
+<p>Forecast distribution</p>
+<table>
+	<thead>
+			<tr>
+					<th>F</th>
+					<th>P(F)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>good</td>
+					<td>0.59</td>
+			</tr>
+			<tr>
+					<td>bad</td>
+					<td>0.41</td>
+			</tr>
+	</tbody>
+</table>
+<p>The difference given by the forecast</p>
+<ul>
+<li><code>difference = 0.59*95+0.41*53-70 = 7.8</code></li>
+<li><code>VPI =  ΣP(e'|e)MEU(e,e') - MEU(e)</code></li>
+</ul>
+<p>This is VPI: i.e., whether a forecast brings a difference to inference</p>
+<p>A forecast is positive or negative, affecting the size of the predicted MEU</p>
+<p>When we have evidence E=e</p>
+<ul>
+<li><code>MEU(e) = maxΣP(s|e)U(s,a)</code></li>
+</ul>
+<p>When we have evidence <code>e,e'</code></p>
+<ul>
+<li><code>MEU(e,e') = maxΣP(s|e,e')U(s,a)</code></li>
+</ul>
+<p>When our evidence is uncertain, with many values to choose from</p>
+<ul>
+<li><code>MEU(e,E') = maxΣP(e'|e)U(e,e')</code></li>
+</ul>
+<p>From this we obtain VPI as</p>
+<ul>
+<li><code>VPI(E'|e) = MEU(e,E') - MEU(e)</code></li>
+</ul>
+<p>In the weather forecast problem, the decision tree is extended one level by the positive or negative state of the forecast, with corresponding probabilities and predicted values given</p>
+<p><strong>VPI is non-negative</strong>; when your forecast cannot affect your decision, we can say <code>VPI=0</code>, i.e., that information has no value</p>
+<p>According to the degree of impact of information, it is also divided into <code>highly value, low value, 0</code></p>
+<p><strong>Value of Imperfect information</strong>: imperfect information, such as weather forecasts, has many noisy effects; we won&rsquo;t consider such things for now</p>
+<p>Information reveals the value of a random variable</p>
+<p><strong>Question</strong></p>
+<p>VPI(OilLoc) (oil location A/B): k/2</p>
+<p>VPI(ScoutingReport) (predicting oil location): 0-k/2 (has a weak effect)</p>
+<ul>
+<li>k over 2 means k/2</li>
+</ul>
+<p>VPI(scout) (whether a good scout was sent): 0 (does not affect the forecast result, because without a returned forecast, your sending a scout and my obtaining the forecast are mutually independent)</p>
+<p>VPI(Scout|ScoutingReport) (learning how good the scout was, given that a forecast report has been returned): &gt; 0</p>
+
+<h3 class="relative group">POMDPs
+    <div id="pomdps" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#pomdps" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Partially Observable Markov Decision Processes</p>
+<p>Non-deterministic and uncertain problems</p>
+<p>Life is POMDPs</p>
+</blockquote><p>There are multiple outcomes; you don&rsquo;t know where you are, you don&rsquo;t know the rules of the world, you only know what you currently observe</p>
+<p>MDPs have</p>
+<ul>
+<li>states s</li>
+<li>actions a</li>
+<li>transition function P(s&rsquo;|s, a), i.e., P(s, a, s')</li>
+<li>rewards R(s,a,s')</li>
+</ul>
+<p>POMDPs add</p>
+<ul>
+<li>Observations O</li>
+<li>Observation function P(o|s), or O(s, o)</li>
+</ul>
+<p>Its role is to collect observations and evaluate each outcome based on evidence—the perception process. Evaluation computations are usually performed in a Bayesian network</p>
+<p>Often, before moving to the next level, one enters a <code>belief state</code>, performing various probability assessments to weight each state, and then making the best decision based on the transition function and reward function</p>
+<ul>
+<li>belief state</li>
+</ul>
+<p><strong>POMDP Tree</strong></p>
+<p>really very hard</p>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fcs%2Fdata-algorithm%2Fartificial-intelligence%2Funcertainty-and-probabilistic-reasoning%2F&amp;subject=Uncertain&#43;Knowledge&#43;and&#43;Probabilistic&#43;Reasoning"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Markov Decision Processes and Reinforcement Learning"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/mdp-and-reinforcement-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Markov Decision Processes and Reinforcement Learning
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-24T00:00:00&#43;08:00">2022-04-24</time><span class="px-2 text-primary-500">&middot;</span><span>2932 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Search, Constraint Satisfaction, and Games"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/search-constraint-satisfaction-and-games/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Search, Constraint Satisfaction, and Games
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-12T00:00:00&#43;08:00">2022-04-12</time><span class="px-2 text-primary-500">&middot;</span><span>4494 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">22 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Fundamentals of Boolean Algebra and Logic Gates"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Fundamentals of Boolean Algebra and Logic Gates
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-15T00:00:00&#43;08:00">2022-04-15</time><span class="px-2 text-primary-500">&middot;</span><span>4297 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/digital-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Digital Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Assembly Program Design"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/assembly-and-compilers/assembly-programming/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Assembly Program Design
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-09T00:00:00&#43;08:00">2022-04-09</time><span class="px-2 text-primary-500">&middot;</span><span>7590 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/assembly--compilers/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Assembly &amp; Compilers
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Vue.js Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/frontend-development/vuejs-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Vue.js Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-01-17T00:00:00&#43;08:00">2022-01-17</time><span class="px-2 text-primary-500">&middot;</span><span>4706 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/frontend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Frontend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Guide to Entering the Factory"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/blog/factory-guide/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Guide to Entering the Factory
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-03-15T14:27:01&#43;08:00">2021-03-15</time><span class="px-2 text-primary-500">&middot;</span><span>2915 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Compiler Principles Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/assembly-and-compilers/compiler-principles-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Compiler Principles Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-09-12T00:00:00&#43;08:00">2021-09-12</time><span class="px-2 text-primary-500">&middot;</span><span>3080 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/assembly--compilers/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Assembly &amp; Compilers
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="JUC Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/backend-development/juc-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          JUC Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-07-12T00:00:00&#43;08:00">2021-07-12</time><span class="px-2 text-primary-500">&middot;</span><span>6715 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/backend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Backend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Data Science"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/engineering-practice/data-analysis/data-science/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Data Science
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-15T00:00:00&#43;08:00">2021-05-15</time><span class="px-2 text-primary-500">&middot;</span><span>5267 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-analysis/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Analysis
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/cs/data-algorithm/artificial-intelligence/hmm-and-machine-learning/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Hidden Markov Models and Machine Learning
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-05-09T00:00:00&#43;08:00">2022-05-09</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/cs/data-algorithm/artificial-intelligence/mdp-and-reinforcement-learning/">
+              <span class="leading-6">
+                Markov Decision Processes and Reinforcement Learning&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-04-24T00:00:00&#43;08:00">2022-04-24</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

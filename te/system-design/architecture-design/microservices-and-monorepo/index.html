@@ -1,0 +1,4173 @@
+<!doctype html>
+<html
+  lang="zh-cn"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="zh-cn">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>微服务和 Monorepo &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="微服务和 Monorepo &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="微服务的组件拆分与治理，以及 Monorepo 在单仓多包下的架构取舍">
+  
+  
+    <meta name="keywords" content="架构设计,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/te/system-design/architecture-design/microservices-and-monorepo/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/te/system-design/architecture-design/microservices-and-monorepo/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/te/system-design/architecture-design/microservices-and-monorepo/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/te/system-design/architecture-design/microservices-and-monorepo/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="微服务和 Monorepo">
+	<meta property="og:description" content="微服务的组件拆分与治理，以及 Monorepo 在单仓多包下的架构取舍">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="te">
+		<meta property="article:published_time" content="2026-02-04T22:17:19+08:00">
+		<meta property="article:modified_time" content="2026-02-04T22:17:19+08:00">
+		<meta property="article:tag" content="架构设计">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="微服务和 Monorepo">
+	<meta name="twitter:description" content="微服务的组件拆分与治理，以及 Monorepo 在单仓多包下的架构取舍">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"zh-cn","currentLanguageCode":"zh-cn","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/te/system-design/architecture-design/microservices-and-monorepo/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/te/system-design/architecture-design/microservices-and-monorepo/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="复制"
+      data-copied="已复制"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "技术工程",
+    "name": "微服务和 Monorepo",
+    "headline": "微服务和 Monorepo",
+    "description": "微服务的组件拆分与治理，以及 Monorepo 在单仓多包下的架构取舍",
+    "inLanguage": "zh-cn",
+    "url" : "https://northboat.github.io/te/system-design/architecture-design/microservices-and-monorepo/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2026",
+    "dateCreated": "2026-02-04T22:17:19\u002b08:00",
+    "datePublished": "2026-02-04T22:17:19\u002b08:00",
+    
+    "dateModified": "2026-02-04T22:17:19\u002b08:00",
+    
+    "keywords": ["架构设计"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/te/system-design/architecture-design/microservices-and-monorepo/",
+    "wordCount":  6823 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "架构设计",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "系统设计",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "技术工程",
+            "item": "https://northboat.github.io/te/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "微服务和 Monorepo",
+        "item": "https://northboat.github.io/te/system-design/architecture-design/microservices-and-monorepo/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        跳过正文
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="计算机科学"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          计算机科学
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="技术工程"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          技术工程
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="网络空间安全"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          网络空间安全
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="随笔"
+      title="随笔">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          随笔
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="标签"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          标签
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="文章"
+      title="文章">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          文章
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (在新标签页中打开)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="微服务和 Monorepo">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/te/system-design/architecture-design/microservices-and-monorepo/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Microservices and Monorepo">
+              English
+            </span>
+          </a>
+        
+          <a href="/te/system-design/architecture-design/microservices-and-monorepo/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="微服务和 Monorepo">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="切换为深色模式"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="切换为深色模式">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="搜索 (/)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="微服务和 Monorepo">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/te/system-design/architecture-design/microservices-and-monorepo/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Microservices and Monorepo">
+              English
+            </span>
+          </a>
+        
+          <a href="/te/system-design/architecture-design/microservices-and-monorepo/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="微服务和 Monorepo">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="切换为深色模式"
+      title="切换为深色模式"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="搜索 (/)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label=""
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label=""
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only"></span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label=""
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/cs/"
+          aria-label="计算机科学"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            计算机科学
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/te/"
+          aria-label="技术工程"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            技术工程
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/sec/"
+          aria-label="网络空间安全"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            网络空间安全
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/blog/"
+          aria-label="随笔"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="随笔" class="text-2xl font-bold tracking-tight">
+            随笔
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/tags/"
+          aria-label="标签"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            标签
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/archives/"
+          aria-label="文章"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="文章" class="text-2xl font-bold tracking-tight">
+            文章
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (在新标签页中打开)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/ripples.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/te/"
+      >技术工程</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >系统设计</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >架构设计</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/te/system-design/architecture-design/microservices-and-monorepo/"
+      >微服务和 Monorepo</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        微服务和 Monorepo
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2026-02-04T22:17:19&#43;08:00">2026-02-04</time><span class="px-2 text-primary-500">&middot;</span><span>6823 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">14 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="啟用阅读模式"
+    data-title-i18n-disable="啟用阅读模式"
+    data-title-i18n-enable="停用阅读模式">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    架构设计
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="目录">
+  <ul>
+    <li><a href="#微服务系统概述">微服务系统概述</a>
+      <ul>
+        <li><a href="#云原生系统概述">云原生系统概述</a></li>
+        <li><a href="#单体项目改造">单体项目改造</a></li>
+        <li><a href="#微服务开发实践">微服务开发实践</a>
+          <ul>
+            <li><a href="#微服务中间件">微服务中间件</a></li>
+            <li><a href="#微服务注册流程">微服务注册流程</a></li>
+            <li><a href="#protobuf">Protobuf</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#微服务组件">微服务组件</a>
+      <ul>
+        <li><a href="#nacos-配置中心">Nacos 配置中心</a>
+          <ul>
+            <li><a href="#cap-原则">CAP 原则</a></li>
+          </ul>
+        </li>
+        <li><a href="#dubbo-rpc-框架">Dubbo RPC 框架</a>
+          <ul>
+            <li><a href="#nio-和-netty">NIO 和 Netty</a></li>
+          </ul>
+        </li>
+        <li><a href="#higress-网关">Higress 网关</a></li>
+        <li><a href="#sentinel-限流熔断组件">Sentinel 限流熔断组件</a></li>
+        <li><a href="#seata-事务与隔离组件">Seata 事务与隔离组件</a>
+          <ul>
+            <li><a href="#事务读写事故">事务读写事故</a></li>
+            <li><a href="#多阶段提交">多阶段提交</a></li>
+          </ul>
+        </li>
+        <li><a href="#es-搜索引擎">ES 搜索引擎</a></li>
+      </ul>
+    </li>
+    <li><a href="#monorepo-架构">Monorepo 架构</a></li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="目录">
+  <ul>
+    <li><a href="#微服务系统概述">微服务系统概述</a>
+      <ul>
+        <li><a href="#云原生系统概述">云原生系统概述</a></li>
+        <li><a href="#单体项目改造">单体项目改造</a></li>
+        <li><a href="#微服务开发实践">微服务开发实践</a>
+          <ul>
+            <li><a href="#微服务中间件">微服务中间件</a></li>
+            <li><a href="#微服务注册流程">微服务注册流程</a></li>
+            <li><a href="#protobuf">Protobuf</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#微服务组件">微服务组件</a>
+      <ul>
+        <li><a href="#nacos-配置中心">Nacos 配置中心</a>
+          <ul>
+            <li><a href="#cap-原则">CAP 原则</a></li>
+          </ul>
+        </li>
+        <li><a href="#dubbo-rpc-框架">Dubbo RPC 框架</a>
+          <ul>
+            <li><a href="#nio-和-netty">NIO 和 Netty</a></li>
+          </ul>
+        </li>
+        <li><a href="#higress-网关">Higress 网关</a></li>
+        <li><a href="#sentinel-限流熔断组件">Sentinel 限流熔断组件</a></li>
+        <li><a href="#seata-事务与隔离组件">Seata 事务与隔离组件</a>
+          <ul>
+            <li><a href="#事务读写事故">事务读写事故</a></li>
+            <li><a href="#多阶段提交">多阶段提交</a></li>
+          </ul>
+        </li>
+        <li><a href="#es-搜索引擎">ES 搜索引擎</a></li>
+      </ul>
+    </li>
+    <li><a href="#monorepo-架构">Monorepo 架构</a></li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          <p>软件业的人乐于做这样的事 —— 找一些词汇，并把它们引申到大量微妙而又互相矛盾的意义，例如“架构” —— 《Patterns of Enterprise Application Architecture》</p>
+
+<h2 class="relative group">微服务系统概述
+    <div id="微服务系统概述" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%be%ae%e6%9c%8d%e5%8a%a1%e7%b3%bb%e7%bb%9f%e6%a6%82%e8%bf%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>现阶段的代码优化，一个就是单体项目的微服务改造，再一个就是设计模式的优化</p>
+</blockquote><p>微服务并不是什么高级货，软件实施的重点在于如何合理的切割、划分模块，微服务只是一种手段，其核心的思想应当收敛于 DDD</p>
+<ul>
+<li>按层次划分，例如文库的控制面 - 策略层 - 基础层，以此来实现一个统一但解耦的系统，每层又通过不同的微服务进行实现（分层架构）</li>
+<li>按功能划分，例如 AnyDev 将控制面、定时服务、Daemon 功能等拆为小仓开发，再按 mono 大仓组合，每个小仓是一个微服务（组合架构）</li>
+</ul>
+
+<h3 class="relative group">云原生系统概述
+    <div id="云原生系统概述" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%91%e5%8e%9f%e7%94%9f%e7%b3%bb%e7%bb%9f%e6%a6%82%e8%bf%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>SOA、分布式和微服务系统</p>
+<ul>
+<li>SOA（Service Oriented Architecture）：面向服务架构，相比于微服务的设计粒度更大，通常指系统之间的耦合，参与方通常在个位数或十几个</li>
+<li>分布式系统：多服务通过网络协同工作，微服务的个数通常能达到上百个，整个系统对外表现为整体，核心特点为去中心化、并发性、容错能力、扩展性</li>
+<li>微服务系统：分布式系统的一种实现形式，一种模块化思想的实践，本质上通过 HTTP 或其他网络协议进行通讯来实现，核心在于服务拆分、服务之间调用和服务管理</li>
+</ul>
+<p>一般通过成熟的微服务框架或组件解决现成的分布式问题，实现快速开发</p>
+<ul>
+<li>Spring Cloud</li>
+<li>Spring Cloud Alibaba</li>
+<li>Dubbo</li>
+<li>RPC（GRPC、TRPC）</li>
+</ul>
+<p>云计算背景下，软件、平台和基础设施都被视作服务 Service</p>
+<ul>
+<li>SaaS：Software as a Service 软件即服务</li>
+<li>Paas：Platform as a Service 平台即服务</li>
+<li>IaaS：Infrastructure as a Service 基础设施即服务</li>
+</ul>
+<p>云原生是一种很抽象的概念，与传统单体服务相比，存在思想上的设计差异，我暂时理解为一种<strong>主体但协作</strong>的设计理念，虽然定义不仅相同，但云原生系统总是包含以下关键词</p>
+<ol>
+<li>微服务：模块化开发</li>
+<li>容器化：跨平台、弹性部署、高可用容灾</li>
+<li>DevOps：开发运维一体</li>
+<li>持续交付：用模块化 + “小步快跑”代替瀑布开发</li>
+</ol>
+
+<h3 class="relative group">单体项目改造
+    <div id="单体项目改造" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8d%95%e4%bd%93%e9%a1%b9%e7%9b%ae%e6%94%b9%e9%80%a0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>原有 OJ 系统，各模块相互独立，通过 API 接口和分包的方式实现协作</p>
+<ul>
+<li>负责核心业务的后端模块</li>
+<li>负责校验结果的判题模块</li>
+<li>负责编译执行代码的可复用代码沙箱</li>
+</ul>
+<p>基于 Spring Cloud Alibaba + Nacos + Dubbo + Higress 对单体项目进行重构。如何进行改造？从业务需求出发</p>
+<ul>
+<li>用户登录功能：需要改造为分布式登录，使用 Redis 分布式 Session 存储登录用户信息</li>
+<li>有没有用到单机锁？如有需要改造为分布式锁</li>
+<li>有没有用到本地缓存？改造为分布式缓存（Redis）</li>
+<li>需不需要用到分布式事务？比如操作多个库</li>
+</ul>
+<p>于是将项目划分为，各服务共用同一套 DB 数据源</p>
+<ul>
+<li>用户服务</li>
+<li>题目服务</li>
+<li>判题服务</li>
+<li>公共模块</li>
+</ul>
+<p>各个服务的业务能力保持不变，接口保持不变，只是调用关系发生改变，从内部调用变成 RPC 调用，前端的请求地址从 1 个变成 4 个</p>
+<img src="./spring-cloud-alibaba-img.png">
+<ol>
+<li>Nacos 注册中心</li>
+<li>Dubbo 通信框架</li>
+<li>Sentinel 熔断降级</li>
+<li>Seata 分布式事务</li>
+<li>RocketMQ 消息队列</li>
+</ol>
+<p>注意 Spring Cloud Alibaba、Spring Cloud 和 Spring Boot 的对应版本：<a href="https://sca.aliyun.com/docs/2023/overview/version-explain/?spm=7145af80.4cc2c60e.0.0.133270216znaVp"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">版本发布说明-阿里云Spring Cloud Alibaba官网</a></p>
+<p>SCA 最佳实践</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">1. Spring Cloud Gateway：网关
+</span></span><span class="line"><span class="cl">2. Nacos：服务注册和配置中心
+</span></span><span class="line"><span class="cl">3. Sentinel：熔断限流
+</span></span><span class="line"><span class="cl">4. Seata：分布式事务
+</span></span><span class="line"><span class="cl">5. RocketMQ：消息队列，削峰填谷
+</span></span><span class="line"><span class="cl">6. Docker：使用 Docker 进行容器化部署
+</span></span><span class="line"><span class="cl">7. Kubernetes：容器化部署</span></span></code></pre></div></div>
+<img src="./20260111-springcloud-sca.png">
+<p>很多时候，像点赞这种高频操作（是 / 否），实际上并没有直接进行写 DB，而是丢给消息队列或 Redis 去处理，前端查缓存处理</p>
+
+<h3 class="relative group">微服务开发实践
+    <div id="微服务开发实践" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%be%ae%e6%9c%8d%e5%8a%a1%e5%bc%80%e5%8f%91%e5%ae%9e%e8%b7%b5" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">微服务中间件
+    <div id="微服务中间件" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%be%ae%e6%9c%8d%e5%8a%a1%e4%b8%ad%e9%97%b4%e4%bb%b6" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>度子的微服务组件（因为很多时候会对文档进行索引，所以会用到 ES）</p>
+<ul>
+<li>GDP 微服务框架：包含 RPC 调用和 Streaming 流式调用，后者被用作 AI 流式对话（包括 Planner 框架和 MCP 的流式返回）</li>
+<li>Sula 配置中心：等同于 Nacos</li>
+<li>DB：MySQL 持久化和 Redis 缓存</li>
+<li>ES 索引和 BOS 对象存储</li>
+<li>NMQ 消息队列</li>
+</ul>
+<p>腾子的微服务组件，其实都大差不差，有需求才会驱动轮子制造</p>
+<ol>
+<li>TRPC：远程调用框架</li>
+<li>Taihu 太湖：网关</li>
+<li>Rainbow 七彩：配置的统一管理与灰度</li>
+<li>PolarisMesh 北极星：服务治理中心，类 Nacos</li>
+<li>DB：MySQL（GORM）和 Redis</li>
+<li>UDNS 域名分配</li>
+<li>TAT 命令下发</li>
+<li>TDMQ 分布式消息队列</li>
+</ol>
+
+<h4 class="relative group">微服务注册流程
+    <div id="微服务注册流程" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%be%ae%e6%9c%8d%e5%8a%a1%e6%b3%a8%e5%86%8c%e6%b5%81%e7%a8%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>一个微服务接口的实现、注册和调用流程，从前端到 admin 接口到下游的 web-server 服务</p>
+</blockquote><p>proto 层：admin_server.proto：新增 admin 接口</p>
+<p>web-server 后端</p>
+<ul>
+<li>services/devops.go 新增 DevopsService.DevopsEnvStop</li>
+<li>business/devops.go 新增 DevopsController.StopEnv</li>
+</ul>
+<p>admin 后端</p>
+<ul>
+<li>services/env_devops_service.go 新增 AdminDevopsService.StopEnv</li>
+<li>business/devops.go 新增 DevopsController.StopEnv</li>
+</ul>
+<p>admin-app 前端</p>
+<ul>
+<li>codev-service/src/adminApi/api.ts 新增 stopEnv 后端 url，以及接口 batchStopEnv 定义并导出</li>
+<li>修改 codev-admin-app/src/views/devops/nodeManager.vue 前端样式，新增批量休眠按钮以及每个数据行后新增休眠环境按钮，二者均调用 batchStopEnv 接口</li>
+</ul>
+
+<h4 class="relative group">Protobuf
+    <div id="protobuf" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#protobuf" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Protobuf（Protocol Buffers）是 Google 开发的一种语言中立、平台无关、可扩展的结构化数据序列化格式，用于自动化生成模板代码，例如 DTO 数据结构和 RPC 接口</p>
+</blockquote><p>通过 proto 定义 po 数据结构和接口，并通过 protobuf 命令一键生成 pb.go 文件，例如</p>
+<ol>
+<li><strong>admin-server.proto</strong>：新增批量休眠接口，复用了批量操作的入参 BatchEnvIdsReq 和规范出参 AdminEmptyRsp</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-protobuf" data-lang="protobuf"><span class="line"><span class="cl"><span class="c1">// @alias=/admin/devops/env/stopEnv 批量关闭环境
+</span></span></span><span class="line"><span class="cl"><span class="kd">rpc</span> <span class="n">StopEnv</span><span class="p">(</span><span class="n">BatchEnvIdsReq</span><span class="p">)</span> <span class="k">returns</span><span class="p">(</span><span class="n">AdminEmptyRsp</span><span class="p">)</span> <span class="p">{}</span></span></span></code></pre></div></div>
+<ol start="2">
+<li><strong>web-server.proto</strong>：新增接口和入参出参</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-protobuf" data-lang="protobuf"><span class="line"><span class="cl"><span class="c1">// @alias=/devops/env/stop 运维操作休眠环境
+</span></span></span><span class="line"><span class="cl"><span class="kd">rpc</span> <span class="n">DevopsEnvStop</span><span class="p">(</span><span class="n">DevopsEnvStopReq</span><span class="p">)</span> <span class="k">returns</span> <span class="p">(</span><span class="n">DevopsEnvStopRsp</span><span class="p">)</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">message</span> <span class="nc">DevopsEnvStopReq</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">repeated</span> <span class="kt">string</span> <span class="n">envIds</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="kd">message</span> <span class="nc">DevopsEnvStopRsp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int32</span> <span class="n">code</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">string</span> <span class="kd">message</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Data</span> <span class="n">data</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">message</span> <span class="nc">Data</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">repeated</span> <span class="kt">string</span> <span class="n">errorEnvIds</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>通过 trpc 命令指定 proto 文件构建成套的 pb 文件，包括</p>
+<ul>
+<li><code>*.proto</code></li>
+<li><code>*.pb.go</code></li>
+<li><code>*.trpc.go</code></li>
+<li><code>*.pb.validate.go</code></li>
+<li><code>*_mock.go</code></li>
+</ul>
+
+<h2 class="relative group">微服务组件
+    <div id="微服务组件" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%be%ae%e6%9c%8d%e5%8a%a1%e7%bb%84%e4%bb%b6" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>每个微服务组件都是在解决一个分布式问题</p>
+
+<h3 class="relative group">Nacos 配置中心
+    <div id="nacos-配置中心" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#nacos-%e9%85%8d%e7%bd%ae%e4%b8%ad%e5%bf%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>管理微服务的通信资源 → 注册并暴露云函数</p>
+</blockquote><p>Nacos 是一个中心化的配置中心，用于微服务的接口注册和配置统计管理</p>
+<ul>
+<li>对于业务方而言，配置中心的使用是透明的，使用 Nacos 和使用 Eureka 都是打微服务名称</li>
+</ul>
+<p>引入 Nacos 客户端依赖并配置</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;dependency&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;groupId&gt;</span>com.alibaba.cloud<span class="nt">&lt;/groupId&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;artifactId&gt;</span>spring-cloud-starter-alibaba-nacos-discovery<span class="nt">&lt;/artifactId&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;version&gt;</span>2022.0.0.0<span class="nt">&lt;/version&gt;</span> <span class="c">&lt;!-- 根据 Spring Cloud 版本选择 --&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/dependency&gt;</span></span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">server</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="m">8081</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spring</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">application</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">user-service</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">cloud</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">nacos</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">discovery</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">server-addr</span><span class="p">:</span><span class="w"> </span><span class="l">localhost:8848 </span><span class="w"> </span><span class="c"># Nacos 服务器地址</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l">public          </span><span class="w"> </span><span class="c"># 命名空间（默认 public）</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l">DEFAULT_GROUP       </span><span class="w"> </span><span class="c"># 分组（默认 DEFAULT_GROUP）</span></span></span></code></pre></div></div>
+<p>在主类中启动 Nacos 注册服务</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="nd">@SpringBootApplication</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nd">@EnableDiscoveryClient</span><span class="w"> </span><span class="c1">// 启用服务注册与发现（兼容 Nacos）</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">UserServiceApplication</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">SpringApplication</span><span class="p">.</span><span class="na">run</span><span class="p">(</span><span class="n">UserServiceApplication</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>一个正常的<code>Controller</code>层代码</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="nd">@RestController</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nd">@RequestMapping</span><span class="p">(</span><span class="s">&#34;/users&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">class</span> <span class="nc">UserController</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// 查询用户</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">&#34;/{id}&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">User</span><span class="w"> </span><span class="nf">getUser</span><span class="p">(</span><span class="nd">@PathVariable</span><span class="w"> </span><span class="n">Long</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">userService</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">id</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>进行微服务注册</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="nd">@FeignClient</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;user-service&#34;</span><span class="p">)</span><span class="w"> </span><span class="c1">// 服务名需与目标服务在 Nacos 中的名称一致</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">UserServiceClient</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">&#34;/{id}}&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">User</span><span class="w"> </span><span class="nf">getUserById</span><span class="p">(</span><span class="nd">@PathVariable</span><span class="w"> </span><span class="n">Long</span><span class="w"> </span><span class="n">userId</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>当前项目<code>user-service</code>的接口就被注册在地址为<code>localhost:8848</code>的 Nacos 中</p>
+
+<h4 class="relative group">CAP 原则
+    <div id="cap-原则" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#cap-%e5%8e%9f%e5%88%99" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>CAP 原则：一致性（Consistency）、可用性（Availability）和分区容忍性（Partition Tolerance）不可兼得</p>
+<p>什么是一致性、可用性和分区容忍性</p>
+<ul>
+<li>一致性：所有节点在同一时间看到的数据相同</li>
+<li>可用性：每个请求都能得到响应（即使部分节点故障），但不保证是最新数据</li>
+<li>分区容忍性：指系统能够处理网络分区（节点间通信中断）的情况，即使部分节点无法通信，系统仍能正常运行</li>
+</ul>
+<p>CAP 理论的核心是：一个分布式系统不可能同时很好的满足一致性，可用性和分区容错性这三个需求，要么 CA 要么 CP 要么 AP</p>
+<ul>
+<li>CA：单点集群，满足一致性，可用性的系统，通常缺失可扩展性</li>
+<li>CP：满足一致性，分区容忍性的系统，通常性能略低</li>
+<li>AP：满足可用性，分区容忍性的系统，通常一致性要求略低</li>
+</ul>
+<p>在分布式环境中，网络分区是不可避免的（必须要 P），故分布式系统的设计中，变成了 AP 和 CP 系统的选择</p>
+<ul>
+<li>CA 是单点集群，不支持分区</li>
+</ul>
+<p>通常而言，要满足一致性就要牺牲一定的性能，CP 的性能会逊于 AP，但具体使用什么架构一定是从业务出发，例如</p>
+<ul>
+<li>网飞（Netflex）开源的注册中心 Eureka 是一个典型的 CP 系统，因为他更注重实时性（视频流）</li>
+<li>而在支付场景，一定是一致性大于实时性，故而阿里开源的 Nacos 必然要能够满足 AP 原则（Nacos 可以在 CP 和 AP 之间切换）</li>
+</ul>
+
+<h3 class="relative group">Dubbo RPC 框架
+    <div id="dubbo-rpc-框架" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dubbo-rpc-%e6%a1%86%e6%9e%b6" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>RPC（Remote Procedure Call），远程过程调用，RPC 框架封装了底层的网络通信、序列化和反序列化，使远程接口本地调用化</p>
+<ul>
+<li>MCP 的调用本质上也是一种 RPC，只不过用的是 Json 2 协议，通常微服务的 RPC 基于 TCP 或 HTTP</li>
+</ul>
+<p>Dubbo 是阿里开源的 RPC 框架，基于 TCP 的 Hessian 2 协议，性能明显优于 HTTP</p>
+<ol>
+<li>基于 Netty 实现</li>
+<li>支持负载均衡、服务降级、熔断、限流等功能</li>
+<li>支持多种注册中心（如 Zookeeper、Nacos）</li>
+<li>支持 Dubbo 协议、HTTP、REST 等协议</li>
+<li>支持分布式事务解决方案（如 Seata）</li>
+</ol>
+<p>注册中心挂了之后，Dubbo 还能访问到服务吗？分情况，如果之前调用过，Dubbo 会把服务地址缓存在本地，再次调用时不会访问注册中心，这里会存在一致性的问题</p>
+<p>RPC 框架选择</p>
+<ul>
+<li>简单的 HTTP 请求，选择 WebClient（异步或流式场景），Spring Boot 4 新引入了 HTTP Service Clients</li>
+<li>负载均衡和声明式 HTTP 调用，选择 OpenFeign，内置了 Ribbon 做负载均衡</li>
+<li>如果需要高性能的 RPC 调用和更强的服务管理能力，选择 Dubbo / gRPC</li>
+</ul>
+<p>总的来说，基于 TCP 的协议（Dubbo 和 gRPC HTTP2），效率会明显高于使用 HTTP 的 Feign</p>
+
+<h4 class="relative group">NIO 和 Netty
+    <div id="nio-和-netty" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#nio-%e5%92%8c-netty" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>NIO 和 Netty 是很多 RPC 的底层组件</p>
+</blockquote><p>NIO（New Input/Output） 是 Java 1.4 引入的一组用于提供非阻塞输入输出的 API，核心是事件驱动</p>
+<ul>
+<li>监听器监听特定事件，事件发生时，控制器将其广播到每一个监听器</li>
+<li>例如消息队列的一对多模型，实际上也是一种事件驱动，消费者监听并处理特定队列的生产</li>
+</ul>
+<p>Netty 是一个封装了 Java NIO 的底层网络通信组件，Netty 高性能的关键在于</p>
+<ul>
+<li>线程池 + 事件驱动</li>
+<li>零拷贝技术 Zero Copy</li>
+<li>池化内存</li>
+<li>TCP 粘包 / 拆包处理</li>
+</ul>
+
+<h3 class="relative group">Higress 网关
+    <div id="higress-网关" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#higress-%e7%bd%91%e5%85%b3" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>网关的常见用途：权限控制、路由、负载均衡、限流</p>
+</blockquote><p>一个请求的基本路径：<code>LB → Gateway → Server</code></p>
+<img src="./2729274-20230205163347683-397320818.png">
+<p>我更倾向于用后端去做权限校验，而不是网关层，故而网关的作用更多是路由、负载均衡和限流，类似于一个更高级更全面的 Nginx 管理</p>
+<ul>
+<li>实际中也确实如此，真正的用户权限在后端鉴权（因为用户权限落在后端 DB 中），但网关也负责一部分的鉴权，例如是否携带必要的请求头，请求来源是否合法等等过滤</li>
+</ul>
+
+<h3 class="relative group">Sentinel 限流熔断组件
+    <div id="sentinel-限流熔断组件" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#sentinel-%e9%99%90%e6%b5%81%e7%86%94%e6%96%ad%e7%bb%84%e4%bb%b6" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>阿里开源的熔断降级解决方案</p>
+</blockquote><p>限流、熔断和服务降级是三种常用的系统稳定性策略，通常我们说为了保证系统的可用性会把限流、降级、熔断一把梭</p>
+<ul>
+<li>降级：服务端出现问题，客户端降级使用 FallbackMethod 方法，返回一个友好的提示，而不至于忙等</li>
+<li>熔断：达到一定条件后（比如请求故障率达到 60%），直接拒绝服务</li>
+<li>限流：比如点对点消息队列缓慢消费请求，大家排队，一秒钟 N 个，有序进行，秒杀高并发等操作，严禁一窝蜂的过来拥挤</li>
+</ul>
+<p>熔断（Circuit Breaker）：电路保险丝，在分布式系统中，熔断机制包括两部分，一是检测服务是否故障，二是在超过阈值时自动阻止请求，以防止系统崩溃</p>
+<p>熔断器的三种状态</p>
+<ol>
+<li>关闭（Closed）：服务正常运行，请求可以自由通过</li>
+<li>打开（Open）：当错误率达到阈值，熔断器打开，所有请求都会被拒绝，防止系统继续崩溃</li>
+<li>半开（Half-Open）：经过一段时间后，系统尝试放行部分请求进行测试，如果恢复正常，熔断器关闭，否则保持打开状态</li>
+</ol>
+<p>例如</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="nd">@CircuitBreaker</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;paymentService&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">fallbackMethod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;fallbackPayment&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">callPaymentService</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// 调用远程支付服务</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">restTemplate</span><span class="p">.</span><span class="na">getForObject</span><span class="p">(</span><span class="s">&#34;http://payment-service/pay&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">class</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// 熔断后的降级方法</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">fallbackPayment</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">&#34;支付服务不可用，请稍后重试&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">resilience4j.circuitbreaker</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">instances</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">paymentService</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">failureRateThreshold</span><span class="p">:</span><span class="w"> </span><span class="m">50</span><span class="w">  </span><span class="c"># 失败率达到 50% 时触发熔断</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">waitDurationInOpenState</span><span class="p">:</span><span class="w"> </span><span class="l">5000ms </span><span class="w"> </span><span class="c"># 熔断后 5 秒再尝试恢复</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">permittedNumberOfCallsInHalfOpenState</span><span class="p">:</span><span class="w"> </span><span class="m">3</span><span class="w">  </span><span class="c"># 半开状态时允许 3 个请求进行尝试</span></span></span></code></pre></div></div>
+<p>限流（Rate Limiting）：限制请求速率，防止单个服务 QPS 过高被拖垮，例如</p>
+<ul>
+<li>防止流量暴增导致系统崩溃（如双十一购物、秒杀活动）</li>
+<li>防止恶意攻击（如爬虫、DDoS 攻击）</li>
+<li>合理分配系统资源，保障 VIP 用户的优先级</li>
+</ul>
+<p>Spring Cloud Gateway 内置了基于 Redis 令牌桶算法的限流功能，需要同时引入 Redis 和 Gateway 依赖并进行限流规则配置</p>
+<p>什么时候使用熔断？什么时候使用限流？</p>
+<ul>
+<li>熔断：服务出现错误返回是不被允许的，例如微信支付，如果支付接口故障，启用熔断，显示“支付系统繁忙”，而不能让请求挂着造成未知错误</li>
+<li>限流：当你的服务流量暴增时，防止服务器资源被耗尽，例如淘宝双十一，高并发限流，防止流量冲垮系统，运行请求在后台“挂着”</li>
+</ul>
+<p>简单来说：熔断用于保护服务防止雪崩，是兜底机制；限流用于平稳流量，提供稳定性</p>
+
+<h3 class="relative group">Seata 事务与隔离组件
+    <div id="seata-事务与隔离组件" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#seata-%e4%ba%8b%e5%8a%a1%e4%b8%8e%e9%9a%94%e7%a6%bb%e7%bb%84%e4%bb%b6" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>阿里开源的分布式事务解决方案</p>
+</blockquote><p>什么是事务？事务是指一组操作的逻辑单元，这些操作要么全部成功，要么全部失败，事务具有四个基本特性（ACID）</p>
+<ul>
+<li>原子性：事务中的所有操作要么全部完成，要么全部不做</li>
+<li>一致性：事务执行前后，数据库必须保持一致性状态</li>
+<li>隔离性：并发执行的事务之间互不干扰</li>
+<li>持久性：一旦事务提交，其结果是永久性的，即使系统崩溃也不会丢失</li>
+</ul>
+<p>在 Spring 中，可用<code>@Transactional</code> 声明事务，直接在 Service 层对应的方法上进行注解，即可完成一次事务的编写</p>
+<ul>
+<li><code>@Transactional</code> 只能修饰 public 方法</li>
+<li><code>@Transactional</code> 不能自身调用，比如方法 A 和 B 都在 UserService 类中，如果在 A 中调用 B 方法，即使 B 方法有<code>@Transactional</code> 修饰，这个事务也不会生效，这和 Java 的动态代理机制有关</li>
+</ul>
+<p>例如网银系统的一次 SQL 数据库事务写入</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="nd">@Deprecated</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nd">@Transactional</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nd">@Override</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">doWithdrawal</span><span class="p">(</span><span class="n">TransactionDTO</span><span class="w"> </span><span class="n">transactionDTO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">accountMapper</span><span class="p">.</span><span class="na">updateBalanceById</span><span class="p">(</span><span class="n">transactionDTO</span><span class="p">.</span><span class="na">getMyAccount</span><span class="p">(),</span><span class="w"> </span><span class="n">transactionDTO</span><span class="p">.</span><span class="na">getAmount</span><span class="p">().</span><span class="na">negate</span><span class="p">());</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="n">transactionDTO</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Transaction</span><span class="w"> </span><span class="n">transaction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Transaction</span><span class="p">(</span><span class="n">transactionDTO</span><span class="p">.</span><span class="na">getMyAccount</span><span class="p">(),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                                              </span><span class="n">0L</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                                              </span><span class="n">transactionDTO</span><span class="p">.</span><span class="na">getName</span><span class="p">(),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                                              </span><span class="s">&#34;外部账户&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                                              </span><span class="n">transactionDTO</span><span class="p">.</span><span class="na">getAmount</span><span class="p">(),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                                              </span><span class="s">&#34;用户取款&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                                              </span><span class="n">r</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">0</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">1</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">transactionMapper</span><span class="p">.</span><span class="na">insertTransaction</span><span class="p">(</span><span class="n">transaction</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>其中</p>
+<ul>
+<li><code>@Transactional(timeout = 5)</code>：设置超时，单位秒，超过时间未完成则回滚</li>
+<li><code>@Transactional(readOnly = true)</code>：只读事务中不能执行写操作，否则会抛出异常</li>
+<li>事务回滚规则：默认情况下，<code>@Transactional</code> 回滚的是 RunTimeException，如果需要特殊要求，需要指定
+<ul>
+<li><code>@Transactional(rollbackFor = {IOException.class, SQLException.class})</code>：回滚 I/O 和 SQL 异常</li>
+<li><code>@Transactional(noRollbackFor = {NullPointerException.class})</code>：不回滚空指针异常</li>
+</ul>
+</li>
+</ul>
+<p>常见的事务隔离级别，以<code>@Transactional</code>为例，其 <code>isolation</code> 属性用于定义事务的隔离级别</p>
+<table>
+	<thead>
+			<tr>
+					<th>隔离级别</th>
+					<th>防止脏读</th>
+					<th>防止不可重复读</th>
+					<th>防止幻读</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>read uncommitted</td>
+					<td>✗</td>
+					<td>✗</td>
+					<td>✗</td>
+			</tr>
+			<tr>
+					<td>read committed</td>
+					<td>✓</td>
+					<td>✗</td>
+					<td>✗</td>
+			</tr>
+			<tr>
+					<td>repeatable read (MySQL 默认)</td>
+					<td>✓</td>
+					<td>✓</td>
+					<td>部分 ✓（间隙锁）</td>
+			</tr>
+			<tr>
+					<td>serializable</td>
+					<td>✓</td>
+					<td>✓</td>
+					<td>✓</td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="nd">@Transactional</span><span class="p">(</span><span class="n">isolation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Isolation</span><span class="p">.</span><span class="na">REPEATABLE_READ</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">methodB</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// 在可重复读隔离级别下执行</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">事务读写事故
+    <div id="事务读写事故" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8b%e5%8a%a1%e8%af%bb%e5%86%99%e4%ba%8b%e6%95%85" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>脏读</p>
+<ul>
+<li>读到了写过程中的临时数据</li>
+<li>给写加锁，写时不能读</li>
+</ul>
+<p>不可重复读</p>
+<ul>
+<li>例如，在一个事务中，前后重复读同一数据，数据存在改变，说明读的时候有人在写</li>
+<li>给读加锁，读时不能写</li>
+</ul>
+<p>幻读：针对”数据表“层面的事故</p>
+<ul>
+<li>假设我们给数据加了上述的读写锁（读时不写，写时不读），但这里的粒度只针对于这条数据，也就是说，在范围查表的时候，有可能出现同一事务的两次<code>count(*)</code>返回不一样的结果（第一次读之后有人在往表里豪数据）</li>
+<li>对整个数据表加读写锁，彻底串行执行，效率极低</li>
+</ul>
+<p>修改丢失</p>
+<ul>
+<li>ABA 问题，前后两次写，都根据同一源状态进行变更，后一次写覆盖了前一次写的提交，并且第一次写在 DB 中完全没有记录</li>
+<li>对同一条数据写互斥</li>
+</ul>
+
+<h4 class="relative group">多阶段提交
+    <div id="多阶段提交" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%a4%9a%e9%98%b6%e6%ae%b5%e6%8f%90%e4%ba%a4" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>一般而言，解决分布式事务会用到以下几种机制</p>
+</blockquote><p>2PC：两阶段提交，将事务的提交过程分为资源准备和资源提交两个阶段，并且由事务协调者来协调所有事务参与者，如果准备阶段所有事务参与者都预留资源成功，则进行第二阶段的资源提交，否则事务协调者回滚资源</p>
+<p>3PC：三阶段提交协议，是二阶段提交协议的改进版本，三阶段提交有两个改动点</p>
+<ol>
+<li>在协调者和参与者中都引入超时机制</li>
+<li>在第一阶段和第二阶段中插入一个准备阶段，保证了在最后提交阶段之前各参与节点的状态是一致的</li>
+</ol>
+<p>TCC：另一种分布式事务处理方法，它的名称来自于其三个阶段<code>Try, Confirm, Cancel</code>，这种方法主要用于处理在分布式系统中，多个服务需要协同完成一项操作时的一致性问题</p>
+
+<h3 class="relative group">ES 搜索引擎
+    <div id="es-搜索引擎" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#es-%e6%90%9c%e7%b4%a2%e5%bc%95%e6%93%8e" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>模糊查询、全文搜索、语义搜索及关键词搜索的区别？</p>
+</blockquote><p>ES 是什么？一个基于 Lucene 的分布式搜索和分析引擎，主要用于全文检索和日志分析，例如百度文库的文档需要支持全文搜索和语义搜索，就是用的 ES 索引，返回文档 id，控制面再从 BOS 里取内容</p>
+<ul>
+<li>ES 的快速索引核心在于倒排索引和 <a href="https://northboat.github.io/pages/7bc025"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">BM25 算法</a></li>
+<li>ES 的数据一致性基于 Raft 算法，这个算法在很多地方看到过，例如 K8s 里 etcd 的选主</li>
+</ul>
+<p>本质上 ES 就是在做存储，要么是索引，要么是内容</p>
+<ul>
+<li>一种就是像文库做文档的索引，当一个搜索引擎在用</li>
+<li>另一种就是做 DB，比如日志系统，直接用 ES 作为日志的落盘点，典型的就是 ELK 栈，包括华子的 SkyWalking 用的也是 ES</li>
+</ul>
+<p>ELK（Elastic Stack），是以 ElasticSearch 为核心的技术栈，广泛应用在日志数据分析、实时监控等领域</p>
+<ol>
+<li>数据可视化：Kibana</li>
+<li>数据索引和存储：Elasticsearch</li>
+<li>数据清晰：Logstash、Beats</li>
+</ol>
+<p>日志数据流向</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">日志数据 ➡️ FileBeat ➡️ Kafka ➡️ Logstash ➡️ Elasticsearch ➡️ Kibana</span></span></code></pre></div></div>
+<p>DSL 是 elasticsearch 提供的JSON风格的请求语句，用来操作 elasticsearch，实现 CRUD，类似于 SQL</p>
+<p>ES 的索引库和文档</p>
+<ul>
+<li>索引库就是数据表定义</li>
+<li>文档就是数据行</li>
+</ul>
+<p>例如一个 /hotel 的索引库，以 json 的格式通过 <code>PUT /hotel</code> 命令入库（create table）</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;mappings&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;properties&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;keyword&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;name&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;text&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;analyzer&#34;</span><span class="p">:</span> <span class="s2">&#34;ik_max_word&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;copy_to&#34;</span><span class="p">:</span> <span class="s2">&#34;all&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;address&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;keyword&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;index&#34;</span><span class="p">:</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;price&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;integer&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;score&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;integer&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;brand&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;keyword&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;copy_to&#34;</span><span class="p">:</span> <span class="s2">&#34;all&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;city&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;keyword&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;copy_to&#34;</span><span class="p">:</span> <span class="s2">&#34;all&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;starName&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;keyword&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;business&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;keyword&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;location&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;geo_point&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;pic&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;keyword&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;index&#34;</span><span class="p">:</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl">      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;all&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;text&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nt">&#34;analyzer&#34;</span><span class="p">:</span> <span class="s2">&#34;ik_max_word&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>而 /hotel/1 这样的文档就对应一个个具体的酒店，他以 /hotel 规定的 Json 格式（Scheme）存储数据</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="s2">&#34;1&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;如家精选酒店（北京王府井店）&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;address&#34;</span><span class="p">:</span> <span class="s2">&#34;北京市东城区王府井大街88号&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;price&#34;</span><span class="p">:</span> <span class="mi">499</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;score&#34;</span><span class="p">:</span> <span class="mi">92</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;brand&#34;</span><span class="p">:</span> <span class="s2">&#34;如家&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;city&#34;</span><span class="p">:</span> <span class="s2">&#34;北京&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;starName&#34;</span><span class="p">:</span> <span class="s2">&#34;四星级&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;business&#34;</span><span class="p">:</span> <span class="s2">&#34;王府井商业区&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;location&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;lat&#34;</span><span class="p">:</span> <span class="mf">39.915</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;lon&#34;</span><span class="p">:</span> <span class="mf">116.397</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;pic&#34;</span><span class="p">:</span> <span class="s2">&#34;https://example.com/images/homeinns_wangfujing.jpg&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;all&#34;</span><span class="p">:</span> <span class="s2">&#34;如家精选酒店 北京王府井店 四星级 如家 北京&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p><a href="https://www.elastic.co/guide/en/elasticsearch/client/index.html"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">Elasticsearch Clients | Elastic</a>：在 Spring 中引入 ES Client 依赖，通过远程 DSL 操作 ES 库</p>
+
+<h2 class="relative group">Monorepo 架构
+    <div id="monorepo-架构" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#monorepo-%e6%9e%b6%e6%9e%84" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<blockquote><p><a href="https://juejin.cn/post/7215886869199896637"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">带你了解更全面的 Monorepo - 优劣、踩坑、选型带你了解更全面的 Monorepo，本文涵盖了 Monoreo - 掘金</a></p>
+</blockquote><p>简单来说，就是单仓库多模块，与之对应的是 Multirepo，多仓库多模块。这样做的明显优势就是代码更为集中，可以避免代码分散导致的重复劳动</p>
+<ul>
+<li>可看到相关项目全貌，编码非常方便</li>
+<li>依赖调试方便，依赖包迭代场景下，借助工具自动联合编译</li>
+<li>依赖包管理共用，不需要重复占用磁盘空间</li>
+<li>CI / CD 也可以集中配置</li>
+</ul>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fte%2Fsystem-design%2Farchitecture-design%2Fmicroservices-and-monorepo%2F&amp;subject=%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%92%8C&#43;Monorepo"
+          title="通过电子邮件发送"
+          aria-label="通过电子邮件发送">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">相关文章</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="AOP 与容器机制"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/fullstack/runtime-mechanisms/aop-and-container-mechanisms/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          AOP 与容器机制
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-11-16T22:17:19&#43;08:00">2025-11-16</time><span class="px-2 text-primary-500">&middot;</span><span>8275 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">17 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    运行机制
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="IoC 容器"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/fullstack/runtime-mechanisms/ioc-container/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          IoC 容器
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-11-10T22:17:19&#43;08:00">2025-11-10</time><span class="px-2 text-primary-500">&middot;</span><span>13922 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">28 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    运行机制
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="JVM 基础（二）"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          JVM 基础（二）
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-10-29T20:02:21&#43;08:00">2025-10-29</time><span class="px-2 text-primary-500">&middot;</span><span>7624 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">16 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    运行机制
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="JVM 基础（一）"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/fullstack/runtime-mechanisms/jvm-fundamentals-1/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          JVM 基础（一）
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-10-09T03:58:00&#43;08:00">2025-10-09</time><span class="px-2 text-primary-500">&middot;</span><span>7440 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">15 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    运行机制
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Agent 开发"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/fullstack/backend-development/agent-development/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Agent 开发
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-09-18T00:00:00&#43;08:00">2025-09-18</time><span class="px-2 text-primary-500">&middot;</span><span>5818 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    后端开发
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Redis 缓存与分布式"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/system-design/infrastructure/redis-cache-and-distributed/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Redis 缓存与分布式
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-09-09T00:00:00&#43;08:00">2025-09-09</time><span class="px-2 text-primary-500">&middot;</span><span>9085 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    基础设施
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="酒吧舞"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/blog/jiubawu/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          酒吧舞
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-07-06T22:59:01&#43;08:00">2025-07-06</time><span class="px-2 text-primary-500">&middot;</span><span>2805 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">6 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="乒乓球"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/blog/table-tennis/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          乒乓球
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-07-06T18:32:01&#43;08:00">2025-07-06</time><span class="px-2 text-primary-500">&middot;</span><span>1169 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">3 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="登录认证"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/sec/network-security/network-engineering/login-and-authentication/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          登录认证
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-06-22T00:00:00&#43;08:00">2025-06-22</time><span class="px-2 text-primary-500">&middot;</span><span>7156 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">15 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E7%BD%91%E7%BB%9C%E5%B7%A5%E7%A8%8B/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    网络工程
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/te/system-design/architecture-design/design-patterns-and-ddd/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;设计模式与领域驱动
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2026-05-18T22:17:19&#43;08:00">2026-05-18</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="返回顶部"
+    title="返回顶部">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/cs/"
+                title="">
+                
+                计算机科学
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/te/"
+                title="">
+                
+                技术工程
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/sec/"
+                title="">
+                
+                网络空间安全
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/blog/"
+                title="随笔">
+                
+                随笔
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/tags/"
+                title="Tags">
+                
+                标签
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/archives/"
+                title="文章">
+                
+                文章
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        由 <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Blowfish</a> 强力驱动
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="搜索"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="搜索"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="搜索"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="关闭 (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

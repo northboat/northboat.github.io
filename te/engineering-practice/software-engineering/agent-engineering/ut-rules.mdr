@@ -1,0 +1,217 @@
+---
+description: Go单元测试规范(mockey+gomonkey)
+globs: 
+  - "**/*_test.go"
+alwaysApply: true
+---
+
+# Go单元测试规范分类整理
+
+## 1. 信息类规则 (Informational Rules)
+
+### 1.1 测试文件命名
+- 必须：`{source_file}_test.go`
+- 包名：与源文件相同（除白盒测试外）
+
+### 1.2 测试覆盖率标准
+
+| 组件类型       | 行覆盖率 | 分支覆盖率 | 特殊要求               |
+|----------------|----------|------------|------------------------|
+| 控制器层       | ≥80%     | ≥70%       | 覆盖所有HTTP状态码     |
+| 服务层         | ≥85%     | ≥75%       | 覆盖所有错误分支       |
+| 数据访问层     | ≥90%     | ≥80%       | 包含并发测试           |
+| 工具函数       | ≥95%     | ≥85%       | 包含边界条件测试       |
+
+### 1.3 测试设计原则
+1. **独立性**：每个测试用例必须独立运行
+2. **可重复性**：不依赖外部环境状态
+3. **原子性**：单个测试只验证一个逻辑点
+4. **可读性**：测试名应自描述（如`TestLogin_InvalidPassword`）
+
+## 2. 指令类规则 (Directive Rules)
+
+### 2.1 基本结构规范
+
+#### 2.1.1 测试函数模板
+```go
+func Test{FunctionName}(t *testing.T) {
+    type args struct {
+        param1 type1
+        param2 type2
+    }
+    patch := gomonkey.NewPatches()
+    defer patch.Reset()
+
+    tests := []struct {
+        name     string
+        args     args
+        want     any
+        wantErr  bool
+        mockfunc func()
+    }{
+        {
+            name: "正常场景",
+            args: args{...},
+            want: ...,
+            mockfunc: func() {
+                mockey.Mock(Function).Return(value).Build()
+                patch.ApplyFunc(ExternalFunc, func() {...})
+            },
+            wantErr: false,
+        },
+    }
+    
+    for _, tt := range tests {
+        t.Run(tt.name, func(t *testing.T) {
+            tt.mockfunc()
+            got, err := Function(tt.args.param1, tt.args.param2)
+            if (err != nil) != tt.wantErr {
+                t.Errorf("错误不符合预期: %v", err)
+            }
+            if !reflect.DeepEqual(got, tt.want) {
+                t.Errorf("结果不符合预期: got=%v, want=%v", got, tt.want)
+            }
+        })
+    }
+}
+```
+
+## 3. 约束类规则 (Constraint Rules)
+
+### 3.1 Mock规则约束
+- 对于测试文件中已有的单测函数不要修改，只新增/修改当前函数需要生成的单测
+- mock函数时，必须保证与被mock函数的入参和出参类型保持一致
+- mock优先选择mockey方式，如果函数太短再选择gomonkey
+    ```go
+        // 正确示例
+        patch.ApplyFunc(resource.Cipher, func() *fcrypt.Fcrypt {
+			return fcrypt.NewCipher()
+		})
+		patch.ApplyMethod(reflect.TypeOf(&fcrypt.Fcrypt{}), "FcryptHstr2ID", func(_ *fcrypt.Fcrypt, docID string) (uint64, error) {
+			return 0, errors.New("FcryptHstr2ID err")
+		})
+    ```
+
+- gomonkey patch的创建方法必须为 `patch := gomonkey.NewPatches()`
+
+
+## 4. 索引类规则 (Index Rules)
+
+### 4.1 基础Mock方法索引
+```go
+// 函数Mock
+mockey.Mock(Function).Return(value).Build()
+
+// 方法Mock
+mockey.Mock((*Struct).Method).Return(value).Build()
+
+// 带参数的Mock
+mockey.Mock(Function).To(func(arg type) (ret, error) {
+    return value, nil
+}).Build()
+
+// 接口Mock
+type mockImpl struct{ Interface }
+mockey.Mock(NewInterface).Return(&mockImpl{}).Build()
+mockey.Mock((*mockImpl).Method).Return(value).Build()
+```
+
+### 4.2 常用组件Mock索引
+
+#### Redis Mock
+- 注意：以下只有函数中使用redis接口调用才mock
+```go
+type tRedis struct { redis.Client }
+type tBoolCmder struct { redis.BoolCmder }
+type tIntCmder struct { redis.IntCmder }
+type tStringCmder struct { redis.StringCmder }
+
+tR := tRedis{}
+tBC := tBoolCmder{}
+tIC := tIntCmder{}
+tSC := tStringCmder{}
+
+mockey.Mock(basis.GetRedisIns).Return(tR).Build()
+mockey.Mock((*tRedis).SetNX).Return(tBC).Build()
+mockey.Mock((*tBoolCmder).Result).Return(true, nil).Build()
+```
+
+### 2.2 常用组件Mock
+
+#### HTTP相关
+- 注意：请求ghttp.Request函数mock
+```go
+// Request Mock
+req := func() ghttp.Request {
+    httpReq, _ := http.NewRequest("POST", "/path", nil)
+    return ghttp.NewRequest(time.Now(), httpReq)
+}()
+
+// Middleware Mock
+type mockQueue struct{}
+func (m *mockQueue) Next(ctx context.Context, req ghttp.Request) (any, error) {
+    return expectedData, nil
+}
+```
+
+#### 日志组件
+```go
+mockey.Mock(resource.LoggerService).Return(logit.NewSimple(os.Stderr)).Build()
+patch.ApplyFunc(logit.AddAllLevel, func(ctx context.Context, fields ...logit.Field) {})
+```
+
+```go
+// 并行测试
+func TestParallel(t *testing.T) {
+    t.Parallel()
+    // 测试逻辑
+}
+
+// 共享测试数据
+var testCases = []struct{
+    name  string
+    input string
+    want  int
+}{
+    {"case1", "input1", 1},
+}
+```
+
+### 4.3 特殊场景处理
+```go
+// 超时控制
+func TestTimeout(t *testing.T) {
+    ctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)
+    defer cancel()
+    // 测试逻辑
+}
+
+// 竞态检测
+func TestRace(t *testing.T) {
+    var count int
+    mockey.Mock(Function).To(func() { count++ }).Build()
+    // 并发测试
+}
+```
+
+## 5. 验证工具
+
+### 5.1 覆盖率检查
+```bash
+go test -coverprofile=coverage.out ./...
+go tool cover -html=coverage.out
+```
+
+### 5.2 竞态检测
+```bash
+go test -race ./...
+```
+
+### 5.3 基准测试
+```go
+func BenchmarkFunc(b *testing.B) {
+    for i := 0; i < b.N; i++ {
+        // 被测函数
+    }
+}
+```

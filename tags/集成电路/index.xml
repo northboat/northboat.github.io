@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>集成电路 on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/tags/%E9%9B%86%E6%88%90%E7%94%B5%E8%B7%AF/</link>
+    <description>Recent content in 集成电路 on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Sun, 02 Jul 2023 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/tags/%E9%9B%86%E6%88%90%E7%94%B5%E8%B7%AF/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>计算机体系结构基础</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/computer-architecture-fundamentals/</link>
+      <pubDate>Sun, 02 Jul 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/computer-architecture-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;计算机体系结构基础知识&#xD;&#xA;    &lt;div id=&#34;计算机体系结构基础知识&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%ae%a1%e7%ae%97%e6%9c%ba%e4%bd%93%e7%b3%bb%e7%bb%93%e6%9e%84%e5%9f%ba%e7%a1%80%e7%9f%a5%e8%af%86&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;体系结构的层次、定义和分类&#xD;&#xA;    &lt;div id=&#34;体系结构的层次定义和分类&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%bd%93%e7%b3%bb%e7%bb%93%e6%9e%84%e7%9a%84%e5%b1%82%e6%ac%a1%e5%ae%9a%e4%b9%89%e5%92%8c%e5%88%86%e7%b1%bb&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;计算机系统的多级层次结构，从下到上（P2）&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>集成电路设计基础</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/ic-design-fundamentals/</link>
+      <pubDate>Thu, 29 Dec 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/ic-design-fundamentals/</guid>
+      <description>&lt;p&gt;IC（Integrated Circuit），集成电路，芯片&lt;/p&gt;&#xA;&lt;p&gt;常用工具和语言&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>五级流水 CPU 设计与实现</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/five-stage-pipeline-cpu-design/</link>
+      <pubDate>Mon, 02 Jan 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/five-stage-pipeline-cpu-design/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;流水线 CPU&#xD;&#xA;    &lt;div id=&#34;流水线-cpu&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%b5%81%e6%b0%b4%e7%ba%bf-cpu&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;流水线 CPU 概述&#xD;&#xA;    &lt;div id=&#34;流水线-cpu-概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%b5%81%e6%b0%b4%e7%ba%bf-cpu-%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;在单周期 CPU 里，一个 clk 上升沿将完成以下内容：取值 - 译码 - 执行 - 回写&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>微机原理与接口技术</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/microcomputer-principles-and-interfacing/</link>
+      <pubDate>Wed, 29 Mar 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/microcomputer-principles-and-interfacing/</guid>
+      <description>&lt;p&gt;本文记录微机原理与接口技术课程中的四个实验，均在 &lt;code&gt;Tpc-zk-II&lt;/code&gt; 集成开发环境与微机原理与接口技术实验箱上完成，汇编程序在 &lt;code&gt;IDE&lt;/code&gt; 中编译并下载运行，涵盖 8259 中断、8253 定时/计数、8255 并行接口与 ADC0809 模数转换四部分。实验前需检查各种插线是否稳固（&lt;code&gt;USB&lt;/code&gt; 接口、电路板插稳后会亮灯指示），并在 &lt;code&gt;IDE&lt;/code&gt; 中完成硬件检测这一步，&lt;code&gt;IDE&lt;/code&gt; 对汇编代码的报错详细到行，逐行核对即可&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

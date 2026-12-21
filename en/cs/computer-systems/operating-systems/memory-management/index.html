@@ -1,0 +1,4505 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Memory Management &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Memory Management &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Contiguous and non-contiguous memory management, demand paging, and the mechanism of memory-mapped files">
+  
+  
+    <meta name="keywords" content="Operating Systems,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/cs/computer-systems/operating-systems/memory-management/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/cs/computer-systems/operating-systems/memory-management/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/cs/computer-systems/operating-systems/memory-management/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/cs/computer-systems/operating-systems/memory-management/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Memory Management">
+	<meta property="og:description" content="Contiguous and non-contiguous memory management, demand paging, and the mechanism of memory-mapped files">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="cs">
+		<meta property="article:published_time" content="2022-10-27T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-10-27T00:00:00+08:00">
+		<meta property="article:tag" content="Operating Systems">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Memory Management">
+	<meta name="twitter:description" content="Contiguous and non-contiguous memory management, demand paging, and the mechanism of memory-mapped files">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/cs/computer-systems/operating-systems/memory-management/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/cs/computer-systems/operating-systems/memory-management/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Computer Science",
+    "name": "Memory Management",
+    "headline": "Memory Management",
+    "description": "Contiguous and non-contiguous memory management, demand paging, and the mechanism of memory-mapped files",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/cs/computer-systems/operating-systems/memory-management/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2022",
+    "dateCreated": "2022-10-27T00:00:00\u002b08:00",
+    "datePublished": "2022-10-27T00:00:00\u002b08:00",
+    
+    "dateModified": "2022-10-27T00:00:00\u002b08:00",
+    
+    "keywords": ["Operating Systems"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/cs/computer-systems/operating-systems/memory-management/",
+    "wordCount":  6035 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Operating Systems",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Computer Systems",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Computer Science",
+            "item": "https://northboat.github.io/en/cs/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Memory Management",
+        "item": "https://northboat.github.io/en/cs/computer-systems/operating-systems/memory-management/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Memory Management">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/computer-systems/operating-systems/memory-management/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Memory Management">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/computer-systems/operating-systems/memory-management/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="存储管理">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Memory Management">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/computer-systems/operating-systems/memory-management/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Memory Management">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/computer-systems/operating-systems/memory-management/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="存储管理">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/waves.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/"
+      >Computer Science</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Computer Systems</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Operating Systems</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/computer-systems/operating-systems/memory-management/"
+      >Memory Management</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Memory Management
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-27T00:00:00&#43;08:00">2022-10-27</time><span class="px-2 text-primary-500">&middot;</span><span>6035 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">13 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/operating-systems/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Operating Systems
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#memory-management">Memory Management</a>
+      <ul>
+        <li><a href="#address-space">Address Space</a>
+          <ul>
+            <li><a href="#logical-address-space-and-physical-address-space">Logical Address Space and Physical Address Space</a></li>
+            <li><a href="#address-translation-memory-sharing-and-protection">Address Translation, Memory Sharing, and Protection</a></li>
+            <li><a href="#memory-allocation-and-reclamation">Memory Allocation and Reclamation</a></li>
+          </ul>
+        </li>
+        <li><a href="#contiguous-allocation-management">Contiguous Allocation Management</a>
+          <ul>
+            <li><a href="#partition-allocation-management">Partition Allocation Management</a></li>
+            <li><a href="#dynamic-partition-allocation-algorithms">Dynamic Partition Allocation Algorithms</a></li>
+          </ul>
+        </li>
+        <li><a href="#non-contiguous-allocation-management">Non-Contiguous Allocation Management</a>
+          <ul>
+            <li><a href="#address-mapping">Address Mapping</a></li>
+            <li><a href="#paged-management">Paged Management</a></li>
+            <li><a href="#single-level-page-table">Single-Level Page Table</a></li>
+            <li><a href="#hierarchical-page-tables">Hierarchical Page Tables</a></li>
+            <li><a href="#segmented-management">Segmented Management</a></li>
+            <li><a href="#segmented-paged-management">Segmented-Paged Management</a></li>
+          </ul>
+        </li>
+        <li><a href="#virtual-memory">Virtual Memory</a></li>
+      </ul>
+    </li>
+    <li><a href="#demand-paging-management">Demand Paging Management</a>
+      <ul>
+        <li><a href="#demand-page-table">Demand Page Table</a></li>
+        <li><a href="#page-fault-interrupt-mechanism">Page Fault Interrupt Mechanism</a></li>
+        <li><a href="#address-translation-mechanism">Address Translation Mechanism</a></li>
+        <li><a href="#page-frame-allocation">Page Frame Allocation</a>
+          <ul>
+            <li><a href="#physical-block-allocation">Physical Block Allocation</a></li>
+            <li><a href="#page-allocation-policies">Page Allocation Policies</a></li>
+            <li><a href="#paging-policies">Paging Policies</a></li>
+            <li><a href="#external-storage-management">External Storage Management</a></li>
+          </ul>
+        </li>
+        <li><a href="#page-replacement-algorithms">Page Replacement Algorithms</a>
+          <ul>
+            <li><a href="#opt">OPT</a></li>
+            <li><a href="#fifo">FIFO</a></li>
+            <li><a href="#lru">LRU</a></li>
+            <li><a href="#clock">CLOCK</a></li>
+            <li><a href="#lfu">LFU</a></li>
+            <li><a href="#pba">PBA</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#memory-mapped-files">Memory-Mapped Files</a>
+      <ul>
+        <li><a href="#large-file-management">Large File Management</a></li>
+        <li><a href="#paged-management-performance">Paged Management Performance</a></li>
+        <li><a href="#performance-improvement-strategies">Performance Improvement Strategies</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#memory-management">Memory Management</a>
+      <ul>
+        <li><a href="#address-space">Address Space</a>
+          <ul>
+            <li><a href="#logical-address-space-and-physical-address-space">Logical Address Space and Physical Address Space</a></li>
+            <li><a href="#address-translation-memory-sharing-and-protection">Address Translation, Memory Sharing, and Protection</a></li>
+            <li><a href="#memory-allocation-and-reclamation">Memory Allocation and Reclamation</a></li>
+          </ul>
+        </li>
+        <li><a href="#contiguous-allocation-management">Contiguous Allocation Management</a>
+          <ul>
+            <li><a href="#partition-allocation-management">Partition Allocation Management</a></li>
+            <li><a href="#dynamic-partition-allocation-algorithms">Dynamic Partition Allocation Algorithms</a></li>
+          </ul>
+        </li>
+        <li><a href="#non-contiguous-allocation-management">Non-Contiguous Allocation Management</a>
+          <ul>
+            <li><a href="#address-mapping">Address Mapping</a></li>
+            <li><a href="#paged-management">Paged Management</a></li>
+            <li><a href="#single-level-page-table">Single-Level Page Table</a></li>
+            <li><a href="#hierarchical-page-tables">Hierarchical Page Tables</a></li>
+            <li><a href="#segmented-management">Segmented Management</a></li>
+            <li><a href="#segmented-paged-management">Segmented-Paged Management</a></li>
+          </ul>
+        </li>
+        <li><a href="#virtual-memory">Virtual Memory</a></li>
+      </ul>
+    </li>
+    <li><a href="#demand-paging-management">Demand Paging Management</a>
+      <ul>
+        <li><a href="#demand-page-table">Demand Page Table</a></li>
+        <li><a href="#page-fault-interrupt-mechanism">Page Fault Interrupt Mechanism</a></li>
+        <li><a href="#address-translation-mechanism">Address Translation Mechanism</a></li>
+        <li><a href="#page-frame-allocation">Page Frame Allocation</a>
+          <ul>
+            <li><a href="#physical-block-allocation">Physical Block Allocation</a></li>
+            <li><a href="#page-allocation-policies">Page Allocation Policies</a></li>
+            <li><a href="#paging-policies">Paging Policies</a></li>
+            <li><a href="#external-storage-management">External Storage Management</a></li>
+          </ul>
+        </li>
+        <li><a href="#page-replacement-algorithms">Page Replacement Algorithms</a>
+          <ul>
+            <li><a href="#opt">OPT</a></li>
+            <li><a href="#fifo">FIFO</a></li>
+            <li><a href="#lru">LRU</a></li>
+            <li><a href="#clock">CLOCK</a></li>
+            <li><a href="#lfu">LFU</a></li>
+            <li><a href="#pba">PBA</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#memory-mapped-files">Memory-Mapped Files</a>
+      <ul>
+        <li><a href="#large-file-management">Large File Management</a></li>
+        <li><a href="#paged-management-performance">Paged Management Performance</a></li>
+        <li><a href="#performance-improvement-strategies">Performance Improvement Strategies</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Memory Management
+    <div id="memory-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#memory-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Memory management, also known as real memory management, requires user processes to be loaded entirely into memory. Real memory management is divided into contiguous (single, fixed, variable) and non-contiguous (paged, segmented, segmented-paged) schemes.</p>
+
+<h3 class="relative group">Address Space
+    <div id="address-space" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#address-space" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Logical Address Space and Physical Address Space
+    <div id="logical-address-space-and-physical-address-space" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#logical-address-space-and-physical-address-space" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Programs and data must be stored in memory before execution. For ease of management, the program written by the user and the code actually executed reside in different address spaces (logical addresses and physical addresses).</p>
+<p>From writing a program to executing it</p>
+<ul>
+<li>Edit</li>
+<li>Compile: binary module</li>
+<li>Link: the binary module is linked with library functions, etc., becoming a load module</li>
+<li>Load: load the load module into memory</li>
+<li>Execute</li>
+</ul>
+<p>Three types of addresses commonly used in computers</p>
+<ul>
+<li>Symbolic address: stores variable names, function names, etc.; the symbolic address space or name space</li>
+<li>Logical address: addresses used by object code are numbered starting from 0; relative addresses</li>
+<li>Physical address: absolute address, real address</li>
+</ul>
+
+<h4 class="relative group">Address Translation, Memory Sharing, and Protection
+    <div id="address-translation-memory-sharing-and-protection" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#address-translation-memory-sharing-and-protection" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Relocation: converting logical addresses into physical addresses</p>
+<ul>
+<li>Static relocation: address conversion is completed all at once at load time</li>
+<li>Dynamic relocation: address translation is performed during execution; the program can move around in memory</li>
+</ul>
+<p>Memory sharing: a way for multiple processes to communicate through a shared physical memory region. Common sharing methods are as follows</p>
+<ul>
+<li>Producer–consumer</li>
+<li>Reentrant code: pure code that does not change during execution (read-only, enforced by the OS) and can be shared, such as editors, compilers, runtime libraries, window systems, database systems, etc.</li>
+</ul>
+<p>Memory protection</p>
+<ul>
+<li>Access control protection: control over read, write, and execute permissions, e.g. <code>chmod 777 nmsl.txt</code></li>
+<li>Address-bound protection: ensure that each program can only access its own memory address space, protecting the normal execution of other programs
+<ul>
+<li>Upper- and lower-bound registers: respectively store the minimum/maximum addresses of a user program&rsquo;s memory address space; during execution they are compared against these, and an out-of-range access (outside <code>[x,y]</code>) raises an error</li>
+<li>Base (relocation) register and limit register: record the minimum memory address and the program length; access is checked via <code>[x,x+len]</code></li>
+</ul>
+</li>
+</ul>
+
+<h4 class="relative group">Memory Allocation and Reclamation
+    <div id="memory-allocation-and-reclamation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#memory-allocation-and-reclamation" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Memory allocation and reclamation: memory is divided into a system area and a user area; the system area holds the OS, and the user area holds user programs</p>
+<ul>
+<li>Allocation and reclamation, as well as multiprogramming, generally operate on user programs and all work in the user area of memory</li>
+</ul>
+<p>Fragmentation: memory space that cannot be used during storage allocation (too small to be of any value)</p>
+<ul>
+<li>Internal fragmentation: space in the user area allocated to a program that is neither used nor available for use by other programs. Fixed-size storage allocation can lead to internal fragmentation, as in fixed partitioning, paged management, and segmented-paged management</li>
+<li>External fragmentation: leftover storage space in the user area that cannot be used. Non-fixed-size storage allocation can lead to external fragmentation, as in dynamic partitioning and segmented storage allocation</li>
+</ul>
+
+<h3 class="relative group">Contiguous Allocation Management
+    <div id="contiguous-allocation-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#contiguous-allocation-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Partition management schemes (single, fixed, and variable partitioning) all use <strong>boundary addresses</strong> to protect memory</p>
+</blockquote><p>Allocate a contiguous memory space to a user program, so that if the logical addresses of the program are adjacent, its physical addresses are also adjacent. Characteristics</p>
+<ul>
+<li>Integrity: the user program is loaded entirely into memory (overlay techniques can allow partial loading)</li>
+<li>Does not support virtual memory</li>
+<li>The occupied space is released only when the job finishes running</li>
+</ul>
+<p>Contiguous storage management schemes: single contiguous partition; fixed partitioning; variable partitioning</p>
+
+<h4 class="relative group">Partition Allocation Management
+    <div id="partition-allocation-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#partition-allocation-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Single contiguous partition: the user area of memory holds at most one user program; this is an early storage scheme of computers</p>
+<ul>
+<li>Static allocation, simple management</li>
+<li>Suffers from internal fragmentation; low memory utilization (single-program); cannot support multiple programs sharing memory; only suitable for single-user, single-task operating systems</li>
+</ul>
+<p>Fixed partitioning: the user area is divided in advance into several partitions, each holding at most one user program. It is the earliest and simplest partition-based storage management scheme that can run multiprograms</p>
+<ul>
+<li>Partitions may be of equal or unequal size
+<ul>
+<li>When equal in size: suitable for a computer controlling multiple identical objects</li>
+<li>When unequal in size: more flexible; typically divided into many small partitions, a moderate number of medium partitions, and a few large partitions; generally small partitions are located at the low-address end of physical memory and large partitions at the high-address end</li>
+</ul>
+</li>
+<li>A data structure, the <strong>partition usage table</strong>, is used to manage the fixed partitions, recording each partition&rsquo;s number, capacity, identifier, starting address, and status information; these are all specified in advance and cannot be changed</li>
+<li>During use, the OS first consults the partition usage table; if no usable partition is found, the process is refused execution
+<ul>
+<li>Compare the required memory with the partition size</li>
+<li>Check the partition status, whether it is already loaded</li>
+</ul>
+</li>
+<li>Characteristics: partitions are divided in advance, each holding one job; multiple partitions execute concurrently; static relocation is used for loading into memory
+<ul>
+<li>Can be used in multiprogram systems, can employ overlay techniques, and has relatively high utilization</li>
+<li>Suffers from internal fragmentation within partitions, and must consider interference between tasks, requiring memory protection</li>
+</ul>
+</li>
+</ul>
+<p>Variable partitioning: the user area is divided into several partitions whose sizes and number can vary flexibly</p>
+<ul>
+<li>
+<p>Free partition table: each free partition (idle or unallocated) occupies one entry; in the free partition table, adjacent free partitions need to be merged</p>
+</li>
+<li>
+<p>Free partition list: a doubly linked list connecting all free partitions; its node information is similar to</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="k">struct</span> <span class="n">node</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">node</span><span class="o">*</span> <span class="n">pre</span><span class="p">;</span> <span class="c1">// 前驱
+</span></span></span><span class="line"><span class="cl">    <span class="n">node</span><span class="o">*</span> <span class="n">next</span><span class="p">;</span> <span class="c1">// 下一条
+</span></span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">mem_size</span><span class="p">;</span> <span class="c1">// 分区大小
+</span></span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">status</span><span class="p">;</span> <span class="c1">// 0 为空闲，1 为已分配
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+</li>
+</ul>
+
+<h4 class="relative group">Dynamic Partition Allocation Algorithms
+    <div id="dynamic-partition-allocation-algorithms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dynamic-partition-allocation-algorithms" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>First-fit algorithm</p>
+<ul>
+<li>The free partition table is sorted in increasing order of starting address; a sequential search is performed until a free partition of sufficient size is found</li>
+<li>Once found, the free partition is allocated according to the size required by the job, and the remaining part stays in the free partition table (with the corresponding entry modified)</li>
+<li>If none is found, allocation fails</li>
+</ul>
+<p>Next-fit (circular first-fit) algorithm: start searching from the partition after the one last found, looking for a suitable memory region; once found, allocate memory equal to the size required by the job</p>
+<ul>
+<li>Reduces search overhead and avoids having many very small free partitions in the low-address region</li>
+<li>Tends to split large partitions into smaller ones, which is unfavorable for loading large jobs</li>
+</ul>
+<p>Best-fit algorithm: free partitions are sorted in increasing order of capacity; each time, the smallest partition that satisfies the job&rsquo;s size is found and memory is allocated</p>
+<ul>
+<li>An expression of the greedy approach: every step is locally optimal</li>
+<li>May produce many small free regions that are hard to use, so it is not necessarily optimal overall</li>
+</ul>
+<p>Worst-fit algorithm: free partitions are sorted in decreasing order of capacity; on each allocation, the largest partition that satisfies the job is split, reducing the leftover space</p>
+<ul>
+<li>The free region left after allocation is relatively large, convenient for next use</li>
+<li>Later on, it is unfavorable for loading large jobs</li>
+</ul>
+<p>Quick-fit algorithm: also called the classified search algorithm, it groups free partitions of the same size into one class and connects partitions of the same class with a doubly linked list; it also builds a classification table index recording the head pointer of each class. When searching for a partition, it finds the most suitable class (the smallest one larger than the request) and allocates from the first free partition in that class</p>
+<ul>
+<li>The algorithm for reclaiming space is complex; one partition per process likewise causes wasted space within partitions (a common problem of contiguous allocation management)</li>
+</ul>
+<p>Buddy system: memory is divided into blocks of size <code>2^k</code>, and <code>2^n</code> blocks are allocated to each job</p>
+<ul>
+<li>Suppose the initial state is 1024 MB. Upon first receiving a job that needs 100 MB, a 128 MB memory block is allocated to the job, and the remaining memory is split from large to small</li>
+<li>Splitting from large to small means the remaining 896 MB is divided successively into 512 MB, 256 MB, and 128 MB</li>
+<li>Such splitting is performed every time a request is received; the buddy system manages blocks of the same size in classes (in the form of a quick-fit algorithm)</li>
+</ul>
+<p>When searching for a memory block for a job, suppose n MB is required and <code>2^(k-1) &lt;= n &lt;= 2^k</code></p>
+<ul>
+<li>It should be clear that we must look for a memory block larger than n, i.e., start searching from 2^k MB</li>
+<li>If it exists, allocate the <code>2^k</code> block directly</li>
+<li>If not, continue searching toward larger sizes; once found, carve <code>2^k</code> out of the larger block for the process, and divide the remaining space into one or more blocks of size <code>2^k</code> and insert them into the list</li>
+<li>If the search reaches the largest memory record and all lists are empty, allocation fails</li>
+</ul>
+<p>Hash algorithm: memory blocks are recorded in the form <code>HashMap&lt;内存大小,内存块链表指针&gt;</code>; when searching, one can look up the map directly</p>
+<p>Dynamic Management of Partition Allocation</p>
+<ul>
+<li>To address the many tiny, unusable spaces produced by contiguous allocation, <strong>compaction</strong> is used: jobs in memory are moved so that they become adjacent, and the scattered small free spaces in memory are merged into a large free partition</li>
+<li>This process requires <strong>dynamic relocation</strong> of processes, implemented through a relocation register that stores the process&rsquo;s starting address in memory; during actual addressing, the address is obtained by summing the relative address and the starting address in the register</li>
+</ul>
+
+<h3 class="relative group">Non-Contiguous Allocation Management
+    <div id="non-contiguous-allocation-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#non-contiguous-allocation-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Address Mapping
+    <div id="address-mapping" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#address-mapping" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Non-contiguous allocation, also called discrete allocation management, divides a process&rsquo;s logical address space into several equal-sized regions called logical pages, pages, or simply pages, numbered from 0 and managed through a <strong>page table</strong></p>
+<ul>
+<li>Pages that are too large cause significant waste in the last page (only the last page of a process can have wasted space within it)</li>
+<li>Pages that are too small cause the page table to be too long</li>
+</ul>
+<p>In physical space, physical addresses are likewise divided into memory blocks equal in size to pages, corresponding one-to-one with pages and used to store the various pages of a process</p>
+<p>Under this management scheme, the logical address format is: page number bits + page offset bits (refer to computer organization knowledge)
+</p>
+$$
+页号位数 = log_2页面数量 = log_2(内存总大小/页内大小)\\
+偏移量位数 = log_2页内大小
+$$
+<h4 class="relative group">Paged Management
+    <div id="paged-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#paged-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Non-contiguous storage management: paged management; segmented management; segmented-paged management</p>
+
+<h4 class="relative group">Single-Level Page Table
+    <div id="single-level-page-table" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#single-level-page-table" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Page table: an index structure in which, from top to bottom, are the physical block numbers and access control permissions corresponding to logical pages 0, 1, &hellip;, n-1; on access, the corresponding physical block number is read according to the logical page number</p>
+<table>
+	<thead>
+			<tr>
+					<th>Block number</th>
+					<th>Access control</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1000</td>
+					<td>RWE</td>
+			</tr>
+			<tr>
+					<td>50</td>
+					<td>RWE</td>
+			</tr>
+			<tr>
+					<td>&hellip;</td>
+					<td>&hellip;</td>
+			</tr>
+			<tr>
+					<td>2000</td>
+					<td>RWE</td>
+			</tr>
+			<tr>
+					<td>&hellip;</td>
+					<td>&hellip;</td>
+			</tr>
+			<tr>
+					<td>600</td>
+					<td>RWE</td>
+			</tr>
+	</tbody>
+</table>
+<p>Address translation is implemented with the help of the page table, converting the page number in a logical address into a physical block number in memory. A page table register (PTR) is also provided, recording the starting location and length of the page table to help the <strong>basic address translation mechanism</strong> with lookups</p>
+<p>Lookup procedure</p>
+<ul>
+<li>The CPU accesses the PTR to find the process&rsquo;s corresponding page table</li>
+<li>Find the corresponding physical block number according to the logical page number</li>
+<li>The block number and the page-internal address are concatenated in binary to form the actual physical address
+<ul>
+<li>The block number is obtained by looking up the page table using the first part of the logical address</li>
+<li>The page-internal address is provided by the second part of the logical address</li>
+</ul>
+</li>
+<li>Access the actual physical address to store or retrieve data</li>
+</ul>
+<p>Two common basic address translation mechanisms</p>
+<p>Page table lookup</p>
+<img src="/cs/computer-systems/operating-systems/memory-management/20221031212703.png">
+<p>With the addition of a translation lookaside buffer (TLB), the TLB is queried first; if there is a miss, the page table is then queried</p>
+<img src="/cs/computer-systems/operating-systems/memory-management/20221031213145.png">
+<p>This involves an access-time issue: since the page table resides in memory, accessing the page table counts as one memory access, and accessing the data at the physical address also counts as one memory access</p>
+<p>Let the memory access time be T and the TLB (cache) access time be t; then the time required to store/retrieve one piece of data is</p>
+<ul>
+<li>Basic address translation mechanism: 2T</li>
+<li>Address translation mechanism with a TLB: [λt + (1-λ)(T+t)] + T = (2-λ)T + t</li>
+</ul>
+
+<h4 class="relative group">Hierarchical Page Tables
+    <div id="hierarchical-page-tables" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hierarchical-page-tables" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Most modern computer systems use 32/64-bit addresses, which means the logical address space is on the order of <code>2^32~2^64</code>; the page table is extremely large and must occupy contiguous memory space, so hierarchical page tables are used to solve the problem of oversized page tables. Common ones include: two-level page tables, three-level page tables, and inverted page tables</p>
+<ul>
+<li>For a 32-bit computer with a logical address space of <code>2^32B</code>, if a memory block size of <code>4KB(2^10)</code> is assumed and a single-level page table is used, there will be <code>2^22</code> pages, i.e., the page table has <code>2^22</code> entries (4 MB)</li>
+</ul>
+<p>Two-level page table: the entire single-level page table is divided into several independent page tables for storage; suitable for 32-bit computers — assuming a page-internal space of <code>2^12</code>, the two-level page table splits the entire 20-bit page table into two parts: the outer page number P1 and the outer page-internal address P2, each occupying 10 bits</p>
+<ul>
+<li>The outer page table is 10 bits, storing 1024 page table entries, each pointing to an outer page-internal address</li>
+<li>The outer page-internal address is 10 bits, storing 1024 page table entries, each pointing to a process block number</li>
+</ul>
+<p>The outer page-internal address is an array of pointers pointing to individual process block numbers; the outer page table is likewise an array of pointers, whose pointed-to objects are the starting positions of the pointer arrays</p>
+<ul>
+<li>Outer page table — the page table of page tables</li>
+<li>The total space occupied by pointers actually increases, but the division is finer and the contiguous space occupied is smaller (splitting an array into a linked list)</li>
+<li>The CPU first looks up the outer page table through the outer page table register</li>
+</ul>
+<p>With a two-level page table, after finally finding block number b through the outer page-internal address, it is concatenated with the logical page-internal address d to form the physical memory address; a total of <strong>three</strong> memory accesses are required (one extra page table access)</p>
+<ul>
+<li>First: access the outer page table</li>
+<li>Second: access the outer page-internal address</li>
+<li>Third: access the content</li>
+</ul>
+<p>How can memory overhead be reduced with a two-level page table?</p>
+<ul>
+<li>Do not store all outer page-internal addresses in memory; keep part of them in external storage</li>
+<li>Add a status bit to each entry of the outer page table, recording whether its corresponding outer page-internal address is in memory</li>
+<li>During actual access, if the status bit is 1, access the outer page-internal address in memory directly; if not, generate an interrupt to load it into memory</li>
+</ul>
+<p>Multi-level page tables: nesting begins, suitable for 64-bit computers; divided into 20-bit P1, 15-bit P2, and 15-bit P3, finally obtaining physical block number b through P3, which is concatenated with the 14-bit page-internal address d to form the physical address</p>
+<p>Inverted page table: unlike recording logical address pointers to corresponding physical block numbers, an inverted page table records the logical page number stored in each physical block and the identifier of the owning process</p>
+<ul>
+<li>Logical page number ——&gt; physical block number: in each process&rsquo;s table, primary key = logical page number</li>
+<li>Physical block number ——&gt; process ID + logical page number: primary key = physical block number</li>
+</ul>
+<p>When searching, what is searched is the process ID and logical page number; if found, its index is the physical block number; if not found, it means the logical page has not been loaded into memory and must be requested in (virtual memory)</p>
+
+<h4 class="relative group">Segmented Management
+    <div id="segmented-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#segmented-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Paging manages by capacity, overcoming external fragmentation between pages, though the last page may have internal fragmentation; segmented management, by contrast, allocates memory in units of the program&rsquo;s functional logic, dividing a job&rsquo;s address space into several segments</p>
+<ul>
+<li>Each segment has an identifier</li>
+<li>Each segment is necessarily contiguous internally, but segments need not be contiguous with one another</li>
+<li>The job is loaded in its entirety when loaded</li>
+</ul>
+<p>Advantages</p>
+<ul>
+<li>Convenient for programming, e.g., dividing by functions and procedures</li>
+<li>Convenient for sharing, e.g., sharing the <code>printf</code> function</li>
+<li>Convenient for segmentation</li>
+<li>Dynamic linking</li>
+<li>Dynamic growth</li>
+</ul>
+<p>The logical address format for segmented management of a process is: segment number + intra-segment address</p>
+<ul>
+<li>This indicates that the process can be divided into at most as many segments as the segment-number field allows, and each segment can be at most as large as the intra-segment address field allows</li>
+</ul>
+<p>Segmented management manages segments through a segment table (resident in memory or kept in registers); each process has a mapping segment table, and each segment occupies one row in it, <strong>indexed by the segment number</strong>; each row contains the <strong>segment length and the segment&rsquo;s starting location</strong></p>
+<ul>
+<li>The segment number must be less than the segment length (segment table length)</li>
+</ul>
+<p>Similar to a single-level page table, each data access requires two memory accesses; access can be sped up by adding a TLB</p>
+
+<h4 class="relative group">Segmented-Paged Management
+    <div id="segmented-paged-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#segmented-paged-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>If the functionality within a segment is too complex, the segment may become too large, so segmented-paged management is used: first divide into segments, then page within each segment</p>
+<p>Address format</p>
+<ul>
+<li>The logical address is divided into: segment number + page number + page-internal address</li>
+<li>Each row of the segment table records: page table length, page table starting location</li>
+<li>Each row of the page table records: indexed by page number, with the physical block number as content</li>
+</ul>
+<p>Lookup process: a total of three memory reads</p>
+<ul>
+<li>Consult the segment table, read the page table according to the segment number, and obtain the page table length and starting location</li>
+<li>Consult the page table and obtain the physical block number according to the page number</li>
+<li>Concatenate the page-internal address with the block number to obtain the physical address and access the data</li>
+</ul>
+<p>Real memory management requires a job to be loaded into memory all at once</p>
+<ul>
+<li>One-time loading: large jobs and multiprogramming are limited</li>
+<li>Residency: memory is released only when execution ends</li>
+<li>Inefficiency</li>
+</ul>
+<p>Solutions</p>
+<ul>
+<li>Physically increase memory capacity</li>
+<li>Logically expand memory capacity, solving the problem through algorithms</li>
+</ul>
+<p>Because not all program segments need to be executed, we selectively load the program into memory: first load the parts that will definitely execute, and load the rest when needed</p>
+<p>This approach is implemented through virtual storage management, provided by the operating system</p>
+
+<h3 class="relative group">Virtual Memory
+    <div id="virtual-memory" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#virtual-memory" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Built on real memory management, giving rise to applications</p>
+</blockquote><p>Virtual memory is based on the principle of locality of program access (cache is likewise based on the principle of locality)</p>
+<ul>
+<li>Temporal locality: data that has just been accessed is likely to be accessed again soon</li>
+<li>Spatial locality: data located near the data that has just been accessed is very likely to be accessed as well</li>
+</ul>
+<p>In actual execution, some pages (segments) are loaded first for execution</p>
+<ul>
+<li>Demand loading: when a page/segment fault occurs, the OS&rsquo;s demand paging/segmentation facility loads it into memory</li>
+<li>Replacement: when memory is full, the OS&rsquo;s replacement facility moves temporarily unused pages out to external storage</li>
+</ul>
+<p>Thus, the actual operating space of memory becomes very large (logically expanded by illusion, roughly the sum of memory and external storage), but note that this technique must be built on a non-contiguous memory management scheme, namely paging, segmentation, or segmented-paged management</p>
+<p>Characteristics</p>
+<ul>
+<li>Multiple loading: as opposed to one-time loading</li>
+<li>Swappability: as opposed to residency</li>
+<li>Virtuality: the expansion exists only in the user&rsquo;s perception</li>
+</ul>
+
+<h2 class="relative group">Demand Paging Management
+    <div id="demand-paging-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#demand-paging-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>A virtual storage management method formed by adding <strong>demand paging and replacement functions</strong> on top of paged storage management</p>
+<p>Hardware support: memory and external storage; page table mechanism; page fault interrupt mechanism; address translation mechanism</p>
+<p>Advantages</p>
+<ul>
+<li>Non-contiguity</li>
+<li>High utilization</li>
+<li>High degree of multiprogramming</li>
+</ul>
+<p>Disadvantages: requires more hardware support; thrashing may occur (due to a problematic replacement algorithm), reducing system efficiency; fragmentation issues still exist</p>
+
+<h3 class="relative group">Demand Page Table
+    <div id="demand-page-table" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#demand-page-table" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Page number</th>
+					<th>Block number</th>
+					<th>Status bit</th>
+					<th>Access count</th>
+					<th>Modified bit</th>
+					<th>External storage address</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>The process&rsquo;s page number</td>
+					<td>The memory block number corresponding to the page</td>
+					<td>Indicates whether it is in memory</td>
+					<td>The access count of the page</td>
+					<td>Also called the dirty bit, indicating whether the page&rsquo;s contents have been written to, i.e., whether memory and external storage contents are consistent</td>
+					<td>The external storage address corresponding to the page&rsquo;s contents</td>
+			</tr>
+	</tbody>
+</table>
+<p>During lookup, the status bit determines whether the page is in memory; if a page fault occurs, it is loaded from the corresponding external storage address, and a demand-loading or replacement algorithm is executed based on the access count and modified bit</p>
+
+<h3 class="relative group">Page Fault Interrupt Mechanism
+    <div id="page-fault-interrupt-mechanism" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#page-fault-interrupt-mechanism" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Page fault interrupt mechanism: when a page fault occurs and the requested page&rsquo;s status bit is 0, the page fault interrupt handler is triggered</p>
+<ul>
+<li>Save the context: save the contents of the PC and other registers</li>
+<li>Obtain the missing page: start external storage</li>
+<li>Replace a page frame: replacement occurs only when memory is full</li>
+<li>Read into memory: initiate I/O to load the page from external storage into memory</li>
+<li>Update the demand page table: set the valid bit to 1</li>
+<li>Return to the instruction that caused the page fault</li>
+<li>Restore the context</li>
+</ul>
+<p>A page fault interrupt is a special kind of interrupt, involving the switch between user mode and kernel mode and the translation between virtual and physical addresses; most importantly, a page fault interrupt occurs during instruction execution, and multiple page fault interrupts may occur</p>
+
+<h3 class="relative group">Address Translation Mechanism
+    <div id="address-translation-mechanism" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#address-translation-mechanism" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Address format: virtual page number + page-internal address</p>
+<img src="/cs/computer-systems/operating-systems/memory-management/20221103211005.png">
+<img src="/cs/computer-systems/operating-systems/memory-management/20221103211138.png">
+<p>When a TLB or page table lookup succeeds, the page&rsquo;s access count is incremented by 1</p>
+
+<h3 class="relative group">Page Frame Allocation
+    <div id="page-frame-allocation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#page-frame-allocation" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A process is the unit of resource allocation; when the OS allocates memory blocks/page frames to a process, it usually needs to satisfy the <strong>minimum number of physical blocks principle</strong>.</p>
+
+<h4 class="relative group">Physical Block Allocation
+    <div id="physical-block-allocation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#physical-block-allocation" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>There are three common methods for allocating physical memory blocks</p>
+<ul>
+<li>Equal allocation: capacity / number of processes, not advisable</li>
+<li>Proportional allocation: allocated proportionally according to process size</li>
+<li>Priority allocation: allocate more memory blocks to important, urgent jobs according to their priority</li>
+</ul>
+
+<h4 class="relative group">Page Allocation Policies
+    <div id="page-allocation-policies" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#page-allocation-policies" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Demand paged storage management has two memory <strong>page allocation policies</strong>, <strong>fixed and variable</strong>, and two <strong>page replacement policies</strong>, <strong>global and local</strong></p>
+<p>There are three common allocation and replacement strategies</p>
+<ul>
+<li>Fixed allocation, local replacement: once a process&rsquo;s memory blocks are allocated, they remain unchanged throughout its run; on a page fault, one of the process&rsquo;s own allocated free blocks is used</li>
+<li>Variable allocation, global replacement: physical blocks are pre-allocated; if a page fault occurs, one is taken from the global queue of free physical blocks and allocated to it</li>
+<li>Variable allocation, local replacement: physical blocks are pre-allocated; on a page fault, one of the blocks owned by the process is selected for replacement; if page faults are frequent, more blocks are allocated, otherwise some blocks are taken back</li>
+</ul>
+
+<h4 class="relative group">Paging Policies
+    <div id="paging-policies" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#paging-policies" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Operating systems commonly use the following two strategies to load missing pages</p>
+<ul>
+<li>Prepaging: under a sequential structure, several adjacent pages are loaded at once; when a branch structure is encountered, this may cause waste</li>
+<li>Demand paging: when a page fault occurs, a page fault interrupt is issued and the missing page is loaded, one page at a time, with relatively high system overhead</li>
+</ul>
+
+<h4 class="relative group">External Storage Management
+    <div id="external-storage-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#external-storage-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>File area: used to store ordinary files, stored discretely, relatively slow</p>
+<p>Swap area: the SWAP partition (Linux), storing processes swapped out from memory, stored contiguously</p>
+<p>Sources from which the operating system loads pages</p>
+<ul>
+<li>All loaded from the swap area: Linux recommends twice the memory capacity, copying processes that have finished executing in memory to the swap area</li>
+<li>Modified parts are loaded from the swap area</li>
+<li>UNIX approach: pages that have been accessed and swapped out are stored in the swap area, and all others are kept in the file area (UNIX supports page sharing)</li>
+</ul>
+
+<h3 class="relative group">Page Replacement Algorithms
+    <div id="page-replacement-algorithms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#page-replacement-algorithms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>When a page fault occurs and the process&rsquo;s memory space is full, replacement is needed: a page is selected from memory and swapped out to the swap area</p>
+<p>An inappropriate replacement algorithm may lead to <strong>thrashing</strong>; common algorithms include</p>
+
+<h4 class="relative group">OPT
+    <div id="opt" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#opt" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Optimal replacement algorithm (OPT)</p>
+<ul>
+<li>Evict the page that will never be used again or will not be accessed for the longest time in the future</li>
+<li>Too idealized and difficult to implement, often used as a baseline for comparison</li>
+</ul>
+<p>Simply put, the more a page will be used in the future, the higher its priority to be retained; this requires foresight and is very difficult</p>
+<p>Given a page reference sequence, after each access the future access counts of the pages in memory must be updated in real time and sorted accordingly</p>
+<img src="/cs/computer-systems/operating-systems/memory-management/20221104211054.png">
+
+<h4 class="relative group">FIFO
+    <div id="fifo" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#fifo" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>First-In-First-Out replacement algorithm (First In First Out, FIFO)</p>
+<ul>
+<li>Evict the page that entered memory first; intuitive, but performance may be the worst</li>
+</ul>
+<p>The page that entered memory last has the highest priority to be retained</p>
+<img src="/cs/computer-systems/operating-systems/memory-management/20221104211013.png">
+
+<h4 class="relative group">LRU
+    <div id="lru" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#lru" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Least Recently Used algorithm (Least Recently Used, LRU)</p>
+<ul>
+<li>Relatively widely used</li>
+</ul>
+<p>The most recently used page has the highest priority to be retained; in a programming implementation, only pointers need to be modified</p>
+<p>Given the access order, simulate the access/replacement process</p>
+<img src="/cs/computer-systems/operating-systems/memory-management/20221104205851.png">
+
+<h4 class="relative group">CLOCK
+    <div id="clock" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#clock" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>CLOCK replacement algorithm: Not Recently Used (NRU) algorithm: <strong>a compromise between LRU and FIFO</strong></p>
+<ul>
+<li>Maintain a circular queue of the process&rsquo;s pages in memory</li>
+<li>Set an access bit for each page, initially 1</li>
+<li>When replacement is needed, search the pages from front to back along the queue
+<ul>
+<li>When a page with access bit 0 is encountered, evict it and stop searching</li>
+<li>When a page with access bit 1 is encountered, set its access bit to 0 and continue searching forward</li>
+</ul>
+</li>
+</ul>
+<p>Given the access order, simulate the CLOCK working process, with a total of four memory blocks and seven pages running</p>
+<img src="/cs/computer-systems/operating-systems/memory-management/20221104210321.png">
+<p>The gray area indicates the position pointed to by the circular list&rsquo;s pointer</p>
+<ul>
+<li>After a hit, set the access bit to 1</li>
+<li>The pointer always remains at the result position of the previous operation</li>
+</ul>
+<p>Improved CLOCK replacement algorithm</p>
+<ul>
+<li>Add a modified bit indicating whether a page has been modified</li>
+<li>During replacement, give priority to pages that have neither been used nor modified, treating pages satisfying both conditions as the first choice for eviction</li>
+</ul>
+<p>Pages are divided into four classes according to their modified and access bits</p>
+<ul>
+<li>00B: class 1 pages, neither accessed nor modified</li>
+<li>01B: class 2 pages, not accessed but modified</li>
+<li>10B: class 3 pages, accessed but not modified</li>
+<li>11B: class 4 pages, accessed and modified</li>
+</ul>
+<p>During replacement</p>
+<ul>
+<li>First scan for class 1 pages; evict as soon as one is found</li>
+<li>If none is found, scan again for class 2 pages; evict as soon as one is found</li>
+<li>If none is found, set all pages&rsquo; access bits to 0 and repeat steps 1/2 until a class 1 or class 2 page is evicted</li>
+</ul>
+
+<h4 class="relative group">LFU
+    <div id="lfu" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#lfu" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Least Frequently Used replacement algorithm (LFU): evict the page with the fewest accesses</p>
+
+<h4 class="relative group">PBA
+    <div id="pba" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#pba" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Page Buffering Algorithm (PBA): an improvement based on FIFO, commonly used by the VAX/VMS operating system</p>
+<ul>
+<li>The page management policy uses variable allocation with local replacement</li>
+<li>A certain number of physical memory blocks is pre-allocated to each process</li>
+<li>Two linked lists
+<ul>
+<li>Free page list: stores free pages and swapped-out pages that have not been modified</li>
+<li>Modified page list: stores swapped-out pages that have been modified</li>
+</ul>
+</li>
+<li>Characteristics: reduces the number of disk I/O operations; lowers the frequency and overhead of paging in and out; uses a simple FIFO algorithm and is easy to implement</li>
+</ul>
+<p>Among the above algorithms, except for the page buffering algorithm, all use the fixed allocation local replacement strategy</p>
+
+<h2 class="relative group">Memory-Mapped Files
+    <div id="memory-mapped-files" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#memory-mapped-files" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>Memory-Mapped File</p>
+</blockquote>
+<h3 class="relative group">Large File Management
+    <div id="large-file-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#large-file-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Mapping a disk file into memory allows an application to access the external disk file through memory addresses, making it suitable for managing large files</p>
+<p>Memory mapping is implemented by the operating system&rsquo;s mmap() call, which is highly efficient</p>
+<p>Characteristic: the file does not enter memory, and no actual data copying takes place</p>
+<p>Principle and execution flow: access a disk file as if it were memory</p>
+<ul>
+<li>Calling mmap() returns the starting address sAddr of the mapped region in the process&rsquo;s logical address space</li>
+<li>Address translation: the memory management unit (MMU) converts the logical starting address sAddr into a physical address</li>
+<li>A page fault interrupt is generated, copying the file mapped at sAddr into memory
+<ul>
+<li>First look in the swap partition; if present, read the file from the swap partition into memory (indicating it was previously loaded into memory)</li>
+<li>If not in the swap partition, use the mapping established by mmap() to read the file from the hard disk into memory (the user process space)</li>
+</ul>
+</li>
+</ul>
+<p>Data is copied only once, making it efficient</p>
+<ul>
+<li>If the read() / write(） method is used, data is copied twice: first from external storage to the OS buffer, and second from the buffer to user space</li>
+</ul>
+<p>Commonalities between memory-mapped files and virtual memory: part of the content is loaded into memory; supports the dynamic nature of applications</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>Memory-mapped files</th>
+					<th>Virtual memory</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>File type</td>
+					<td>Any disk file</td>
+					<td>Page file</td>
+			</tr>
+			<tr>
+					<td>Purpose</td>
+					<td>Handle large files; interprocess communication</td>
+					<td>Run large applications</td>
+			</tr>
+			<tr>
+					<td>Architecture</td>
+					<td>User program address space</td>
+					<td>Physical memory space</td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">Paged Management Performance
+    <div id="paged-management-performance" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#paged-management-performance" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Hit/miss rate: determining whether the page requested by the CPU is in memory; if present it is a hit, if not it is a page fault
+</p>
+$$
+缺页率 = 未命中次数 / 总访问次数 = 1 - 命中率
+$$<p>Effective access time: the components of the effective memory access time under demand paging management</p>
+<ul>
+<li>Page table access time</li>
+<li>Physical unit access time</li>
+<li>Processing time</li>
+</ul>
+<p>Let the effective memory access time be EAT, the TLB lookup time be t, the physical unit access time be T, the page fault handling time be u, and the page fault rate be f; the following cases arise</p>
+<ol>
+<li>When the accessed page is in memory, EAT = t +T: access TLB - read memory</li>
+<li>The accessed page is in memory but not recorded in the TLB, EAT = 2(t+T): access TLB - access page table - read memory - write TLB</li>
+<li>The accessed page is not in memory, EAT = 2(t+T) + u: access TLB - access page table - interrupt handling - read memory - write TLB</li>
+<li>When the TLB hit rate is h and the page fault rate is f</li>
+</ol>
+$$
+EAT = (t+hT)_{命中快表}+(1-h)_{未命中快表}(T_{访问页表}+(1-f)(t+T)_{页表命中}+f(u+t+T)_{缺页})
+$$<p>Belady&rsquo;s anomaly: the strange phenomenon in which the page fault rate increases as the number of pages allocated to a process increases; FIFO may exhibit Belady&rsquo;s anomaly, while LRU and OPT do not</p>
+<p>Thrashing: a page is swapped out and then immediately swapped back in</p>
+<ul>
+<li>Causes: insufficient system resources; a problematic replacement algorithm; problems in the user program</li>
+<li>Thrashing inevitably initiates I/O, requiring system calls, kernel-mode switches, and other operations, leaving the system busy but inefficient</li>
+<li>Local and global thrashing: local thrashing refers to page thrashing within a process; global thrashing refers to thrashing across the whole system</li>
+</ul>
+<p>Working set: under normal circumstances, the number of physical blocks a process has is inversely proportional to its page fault rate (without Belady&rsquo;s anomaly); when the number of allocated memory blocks is reasonable, the page fault rate is relatively stable. Based on this, together with the process&rsquo;s previous working state, one can infer the process&rsquo;s future behavior and adjust the number of memory blocks it needs, which introduces the concept of the <strong>working set</strong></p>
+<ul>
+<li>Working set: a set of pages, the set of pages accessed by a process within a period of time</li>
+<li>Window size: the size of the working set (the number of pages accessed per unit time)</li>
+<li>Notation: <code>w(t, ▲t)</code>, representing the set of pages accessed in the ▲t time starting from time t</li>
+<li>Rule: <code>w(t, ▲t)</code> is a non-decreasing function of ▲t, i.e., as ▲t increases, w never decreases</li>
+</ul>
+
+<h3 class="relative group">Performance Improvement Strategies
+    <div id="performance-improvement-strategies" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#performance-improvement-strategies" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Factors affecting virtual memory performance and methods of improvement</p>
+</blockquote><p>Factors that cause system thrashing, frequent I/O operations, and reduced virtual memory system performance</p>
+<ul>
+<li>Page replacement algorithm: LRU; FIFO; CLOCK</li>
+<li>Page allocation policy: fixed allocation with local replacement; variable allocation with global replacement; variable allocation with local replacement</li>
+<li>Physical block allocation algorithm: equal allocation; proportional allocation; priority-based allocation</li>
+<li>Page-in timing: user-provided prepaging strategy; OS-provided demand paging strategy</li>
+<li>Disk write-back frequency: increases I/O time</li>
+<li>Frequency of loading into memory: increases I/O time</li>
+</ul>
+<p>Adopt a local replacement strategy: when a process has a page fault, only the memory blocks allocated to it may be replaced, limiting the scope of thrashing and not affecting other processes; simple and easy to implement, but relatively ineffective</p>
+<p>Integrating the working set concept into processor scheduling: monitor processor utilization; when utilization drops, try to load a new job. Before loading it, check whether the process&rsquo;s resident pages in memory are numerous enough; if so, load it; otherwise, allocate more physical blocks to the process with a high page fault rate and do not load a new job</p>
+<p>The L=S criterion for adjusting the page fault rate: L is the average time between page faults, and S is the average page fault service time</p>
+<ul>
+<li>L &lt; S: page faults are frequent; before the previous fault has been serviced, the next one occurs</li>
+<li>L &gt; S: page faults rarely occur</li>
+<li>L ≈ S: both disk and processor reach maximum utilization</li>
+</ul>
+<p>Suspend processes: when the degree of multiprogramming is large and has already affected processor utilization, forcibly reduce the number of processes</p>
+<p>Reduce disk read/write frequency: add swapped-out pages to a linked list (in memory)</p>
+<ul>
+<li>Reduce read frequency: when the CPU needs to read the page again, take it from this list</li>
+<li>Reduce write frequency: when the list becomes too large, write it back to disk all at once</li>
+</ul>
+<p>Load/store pages from SWAP as much as possible: swapped-out pages should preferably go into the SWAP partition, which can effectively reduce loading/storing in the file area
+</p>
+$$
+虚存容量 = min(逻辑地址空间大小,内外存容量之和)
+$$<p>
+The most important technique for implementing virtual memory is: (process) partial swapping
+</p>
+$$
+物理地址 = 页框号\times页大小+偏移地址
+$$<ul>
+<li>A page frame number is not the same as a page number; the page number is the index in the process&rsquo;s page table, while the <strong>page frame number is the number of the contiguous physical block allocated in user space</strong></li>
+<li>If a page enters memory, each page number corresponds to a page frame number, i.e., a mapping from logical to physical addresses</li>
+</ul>
+<p>The working set at time t refers to counting <strong>backward</strong> from the end of time t for a window-size number of pages; the set of pages so formed</p>
+<p>Relationship between the number of bits and capacity for logical/physical addresses
+</p>
+$$
+位数 = log_2\frac{总容量}{编码单位}
+$$<ul>
+<li>For example, if the total physical address capacity is 64 KB and encoding is by byte (B), then <code>位数 = log64K = 16</code></li>
+</ul>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fcs%2Fcomputer-systems%2Foperating-systems%2Fmemory-management%2F&amp;subject=Memory&#43;Management"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Introduction and File Systems"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/operating-systems/introduction-and-file-systems/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Introduction and File Systems
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-05T00:00:00&#43;08:00">2022-10-05</time><span class="px-2 text-primary-500">&middot;</span><span>4832 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">23 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/operating-systems/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Operating Systems
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Synchronization, Mutual Exclusion, and Deadlock"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/operating-systems/synchronization-mutex-and-deadlock/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Synchronization, Mutual Exclusion, and Deadlock
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-24T00:00:00&#43;08:00">2022-10-24</time><span class="px-2 text-primary-500">&middot;</span><span>6577 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/operating-systems/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Operating Systems
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Processor Scheduling"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/operating-systems/processor-scheduling/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Processor Scheduling
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-21T00:00:00&#43;08:00">2022-10-21</time><span class="px-2 text-primary-500">&middot;</span><span>3427 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/operating-systems/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Operating Systems
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Processes and Threads"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/operating-systems/processes-and-threads/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Processes and Threads
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-19T00:00:00&#43;08:00">2022-10-19</time><span class="px-2 text-primary-500">&middot;</span><span>3961 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">19 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/operating-systems/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Operating Systems
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Compiler Frontend Implementation"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/assembly-and-compilers/compiler-frontend-implementation/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Compiler Frontend Implementation
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-26T00:00:00&#43;08:00">2022-10-26</time><span class="px-2 text-primary-500">&middot;</span><span>7562 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/assembly--compilers/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Assembly &amp; Compilers
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Input/Output Systems"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/computer-organization/input-output-system/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Input/Output Systems
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-12T00:00:00&#43;08:00">2022-10-12</time><span class="px-2 text-primary-500">&middot;</span><span>3147 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">15 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-organization/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Organization
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Memory System"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/computer-organization/memory-system/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Memory System
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-09-21T00:00:00&#43;08:00">2022-09-21</time><span class="px-2 text-primary-500">&middot;</span><span>6380 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">13 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-organization/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Organization
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Bus and CPU Systems"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/computer-organization/bus-and-cpu-system/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Bus and CPU Systems
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-09-09T00:00:00&#43;08:00">2022-09-09</time><span class="px-2 text-primary-500">&middot;</span><span>5165 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">25 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-organization/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Organization
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Number and Instruction Systems"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/computer-organization/number-and-instruction-system/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Number and Instruction Systems
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-09-09T00:00:00&#43;08:00">2022-09-09</time><span class="px-2 text-primary-500">&middot;</span><span>4960 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-organization/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Organization
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/cs/computer-systems/operating-systems/synchronization-mutex-and-deadlock/">
+              <span class="leading-6">
+                Synchronization, Mutual Exclusion, and Deadlock&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-10-24T00:00:00&#43;08:00">2022-10-24</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

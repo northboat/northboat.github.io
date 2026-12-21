@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Frontend Development on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/en/tags/frontend-development/</link>
+    <description>Recent content in Frontend Development on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Wed, 29 May 2024 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/en/tags/frontend-development/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Text Styling</title>
+      <link>https://northboat.github.io/en/te/fullstack/frontend-development/text-styling/</link>
+      <pubDate>Thu, 14 Jan 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/fullstack/frontend-development/text-styling/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Markdown&#xD;&#xA;    &lt;div id=&#34;markdown&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#markdown&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;Markdown is a lightweight markup language with a concise formatting syntax, letting people focus more on the content itself than on formatting&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Blogs and Film</title>
+      <link>https://northboat.github.io/en/te/fullstack/frontend-development/blogs-and-film/</link>
+      <pubDate>Sun, 14 Feb 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/fullstack/frontend-development/blogs-and-film/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Hexo Blog&#xD;&#xA;    &lt;div id=&#34;hexo-blog&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#hexo-blog&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Download and Installation&#xD;&#xA;    &lt;div id=&#34;download-and-installation&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#download-and-installation&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;nodejs&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Vue.js Fundamentals</title>
+      <link>https://northboat.github.io/en/te/fullstack/frontend-development/vuejs-fundamentals/</link>
+      <pubDate>Mon, 17 Jan 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/fullstack/frontend-development/vuejs-fundamentals/</guid>
+      <description>&lt;p&gt;Vue&amp;rsquo;s philosophy&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;MVVM architecture: Model-View-ViewModel&lt;/li&gt;&#xA;&lt;li&gt;Event-driven programming&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Node and npm&#xD;&#xA;    &lt;div id=&#34;node-and-npm&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#node-and-npm&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Installation and Configuration&#xD;&#xA;    &lt;div id=&#34;installation-and-configuration&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#installation-and-configuration&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Install nvm&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>React Fundamentals</title>
+      <link>https://northboat.github.io/en/te/fullstack/frontend-development/react-fundamentals/</link>
+      <pubDate>Wed, 29 May 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/fullstack/frontend-development/react-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;JS Fundamentals&#xD;&#xA;    &lt;div id=&#34;js-fundamentals&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#js-fundamentals&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;JS Syntax&#xD;&#xA;    &lt;div id=&#34;js-syntax&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#js-syntax&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;What is JS&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

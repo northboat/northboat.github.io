@@ -1,0 +1,4641 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Linear Algebra Done Right &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Linear Algebra Done Right &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="The first seven chapters of Linear Algebra Done Right: vector spaces, linear maps, and eigenvalues">
+  
+  
+    <meta name="keywords" content="Linear Algebra,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-algebra-done-right/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-algebra-done-right/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-algebra-done-right/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Linear Algebra Done Right">
+	<meta property="og:description" content="The first seven chapters of Linear Algebra Done Right: vector spaces, linear maps, and eigenvalues">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="sec">
+		<meta property="article:published_time" content="2022-05-27T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-05-27T00:00:00+08:00">
+		<meta property="article:tag" content="Linear Algebra">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Linear Algebra Done Right">
+	<meta name="twitter:description" content="The first seven chapters of Linear Algebra Done Right: vector spaces, linear maps, and eigenvalues">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/sec/mathematics/linear-algebra/linear-algebra-done-right/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/sec/mathematics/linear-algebra/linear-algebra-done-right/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Cybersecurity",
+    "name": "Linear Algebra Done Right",
+    "headline": "Linear Algebra Done Right",
+    "description": "The first seven chapters of Linear Algebra Done Right: vector spaces, linear maps, and eigenvalues",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-algebra-done-right/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2022",
+    "dateCreated": "2022-05-27T00:00:00\u002b08:00",
+    "datePublished": "2022-05-27T00:00:00\u002b08:00",
+    
+    "dateModified": "2022-05-27T00:00:00\u002b08:00",
+    
+    "keywords": ["Linear Algebra"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-algebra-done-right/",
+    "wordCount":  5080 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Linear Algebra",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Mathematics",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Cybersecurity",
+            "item": "https://northboat.github.io/en/sec/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Linear Algebra Done Right",
+        "item": "https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-algebra-done-right/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Linear Algebra Done Right">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/linear-algebra/linear-algebra-done-right/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Linear Algebra Done Right">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/linear-algebra/linear-algebra-done-right/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Linear Algebra Done Right">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Linear Algebra Done Right">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/linear-algebra/linear-algebra-done-right/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Linear Algebra Done Right">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/linear-algebra/linear-algebra-done-right/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Linear Algebra Done Right">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/waves.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/sec/"
+      >Cybersecurity</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Mathematics</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Linear Algebra</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/sec/mathematics/linear-algebra/linear-algebra-done-right/"
+      >Linear Algebra Done Right</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Linear Algebra Done Right
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>5080 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/linear-algebra/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Linear Algebra
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#vector-spaces">Vector Spaces</a>
+      <ul>
+        <li><a href="#complex-numbers">Complex Numbers</a></li>
+        <li><a href="#definition-and-properties-of-vector-spaces">Definition and Properties of Vector Spaces</a></li>
+        <li><a href="#subspaces">Subspaces</a></li>
+        <li><a href="#sums-and-direct-sums">Sums and Direct Sums</a></li>
+      </ul>
+    </li>
+    <li><a href="#finite-dimensional-vector-spaces">Finite-Dimensional Vector Spaces</a>
+      <ul>
+        <li><a href="#span-and-linear-independence">Span and Linear Independence</a></li>
+        <li><a href="#bases">Bases</a></li>
+        <li><a href="#dimension">Dimension</a></li>
+      </ul>
+    </li>
+    <li><a href="#linear-maps">Linear Maps</a>
+      <ul>
+        <li><a href="#definition-and-operations">Definition and Operations</a></li>
+        <li><a href="#null-space-and-range">Null Space and Range</a></li>
+        <li><a href="#the-matrix-of-a-linear-map">The Matrix of a Linear Map</a></li>
+        <li><a href="#invertibility">Invertibility</a></li>
+      </ul>
+    </li>
+    <li><a href="#polynomials">Polynomials</a>
+      <ul>
+        <li><a href="#degree">Degree</a></li>
+        <li><a href="#complex-coefficients">Complex Coefficients</a></li>
+        <li><a href="#real-coefficients">Real Coefficients</a></li>
+      </ul>
+    </li>
+    <li><a href="#eigenvalues-and-eigenvectors">Eigenvalues and Eigenvectors</a>
+      <ul>
+        <li><a href="#invariant-subspaces">Invariant Subspaces</a></li>
+        <li><a href="#the-action-of-polynomials-on-operators">The Action of Polynomials on Operators</a></li>
+        <li><a href="#upper-triangular-matrices">Upper Triangular Matrices</a></li>
+        <li><a href="#diagonal-matrices">Diagonal Matrices</a></li>
+        <li><a href="#invariant-subspaces-of-real-vector-spaces">Invariant Subspaces of Real Vector Spaces</a></li>
+      </ul>
+    </li>
+    <li><a href="#inner-product-spaces">Inner Product Spaces</a>
+      <ul>
+        <li><a href="#inner-products">Inner Products</a></li>
+        <li><a href="#norms">Norms</a></li>
+        <li><a href="#orthonormal-bases">Orthonormal Bases</a></li>
+        <li><a href="#orthogonal-projections-and-minimization-problems">Orthogonal Projections and Minimization Problems</a></li>
+        <li><a href="#linear-functionals-and-adjoints">Linear Functionals and Adjoints</a></li>
+      </ul>
+    </li>
+    <li><a href="#operators-on-inner-product-spaces">Operators on Inner Product Spaces</a>
+      <ul>
+        <li><a href="#self-adjoint-and-normal-operators">Self-Adjoint and Normal Operators</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#vector-spaces">Vector Spaces</a>
+      <ul>
+        <li><a href="#complex-numbers">Complex Numbers</a></li>
+        <li><a href="#definition-and-properties-of-vector-spaces">Definition and Properties of Vector Spaces</a></li>
+        <li><a href="#subspaces">Subspaces</a></li>
+        <li><a href="#sums-and-direct-sums">Sums and Direct Sums</a></li>
+      </ul>
+    </li>
+    <li><a href="#finite-dimensional-vector-spaces">Finite-Dimensional Vector Spaces</a>
+      <ul>
+        <li><a href="#span-and-linear-independence">Span and Linear Independence</a></li>
+        <li><a href="#bases">Bases</a></li>
+        <li><a href="#dimension">Dimension</a></li>
+      </ul>
+    </li>
+    <li><a href="#linear-maps">Linear Maps</a>
+      <ul>
+        <li><a href="#definition-and-operations">Definition and Operations</a></li>
+        <li><a href="#null-space-and-range">Null Space and Range</a></li>
+        <li><a href="#the-matrix-of-a-linear-map">The Matrix of a Linear Map</a></li>
+        <li><a href="#invertibility">Invertibility</a></li>
+      </ul>
+    </li>
+    <li><a href="#polynomials">Polynomials</a>
+      <ul>
+        <li><a href="#degree">Degree</a></li>
+        <li><a href="#complex-coefficients">Complex Coefficients</a></li>
+        <li><a href="#real-coefficients">Real Coefficients</a></li>
+      </ul>
+    </li>
+    <li><a href="#eigenvalues-and-eigenvectors">Eigenvalues and Eigenvectors</a>
+      <ul>
+        <li><a href="#invariant-subspaces">Invariant Subspaces</a></li>
+        <li><a href="#the-action-of-polynomials-on-operators">The Action of Polynomials on Operators</a></li>
+        <li><a href="#upper-triangular-matrices">Upper Triangular Matrices</a></li>
+        <li><a href="#diagonal-matrices">Diagonal Matrices</a></li>
+        <li><a href="#invariant-subspaces-of-real-vector-spaces">Invariant Subspaces of Real Vector Spaces</a></li>
+      </ul>
+    </li>
+    <li><a href="#inner-product-spaces">Inner Product Spaces</a>
+      <ul>
+        <li><a href="#inner-products">Inner Products</a></li>
+        <li><a href="#norms">Norms</a></li>
+        <li><a href="#orthonormal-bases">Orthonormal Bases</a></li>
+        <li><a href="#orthogonal-projections-and-minimization-problems">Orthogonal Projections and Minimization Problems</a></li>
+        <li><a href="#linear-functionals-and-adjoints">Linear Functionals and Adjoints</a></li>
+      </ul>
+    </li>
+    <li><a href="#operators-on-inner-product-spaces">Operators on Inner Product Spaces</a>
+      <ul>
+        <li><a href="#self-adjoint-and-normal-operators">Self-Adjoint and Normal Operators</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          <blockquote><p>Chapters 1-7 of Linear Algebra Done Right</p>
+</blockquote><p>Linear algebra mainly studies linear maps on finite-dimensional vector spaces.</p>
+
+<h2 class="relative group">Vector Spaces
+    <div id="vector-spaces" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#vector-spaces" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Complex Numbers
+    <div id="complex-numbers" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#complex-numbers" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The set of complex numbers: <code>C = {a+bi: a,b∈R}</code></p>
+<ul>
+<li>where <code>i^2 = -1</code></li>
+</ul>
+<p>Operations on complex numbers</p>
+<ul>
+<li>
+<p>Addition: add real part to real part, imaginary part to imaginary part</p>
+</li>
+<li>
+<p>Multiplication: <code>(a+bi)*(c+di) = (ac-bd)+(ad+bc)i</code></p>
+<p>Just treat <code>i</code> as a real number for multiplication and replace <code>i^2</code> with <code>-1</code>.</p>
+</li>
+</ul>
+<p>Properties of the operations: <code>z,z1,z2∈C</code></p>
+<ul>
+<li>Commutativity: multiplication and addition are commutative</li>
+<li>Associativity: multiplication and addition are associative</li>
+<li>Identity elements: there exist unique <code>0,1</code> such that <code>z+0=z1, z*1=1</code></li>
+<li>Additive inverse: there always exists a unique <code>w∈C</code> such that <code>w+z=0</code>, denoted <code>-z</code></li>
+<li>Multiplicative inverse: there always exists a unique <code>w∈C</code> such that <code>w*z=0</code>, denoted <code>1/z</code></li>
+<li>Distributivity: <code>z(z1+z2) = zz1+zz2</code></li>
+</ul>
+
+<h3 class="relative group">Definition and Properties of Vector Spaces
+    <div id="definition-and-properties-of-vector-spaces" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#definition-and-properties-of-vector-spaces" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Two-dimensional vector space: <code>R² = {(x,y): x,y∈R}</code>, which can be viewed as a plane</p>
+<p>Two-dimensional vector space: <code>R³ = {(x,y,z): x,y,z∈R}</code>, which can be viewed as space</p>
+<p>An n-tuple of length <code>n</code>: <code>(x1,x2,...,xn)</code></p>
+<ul>
+<li><code>x1</code> is called the first coordinate, <code>x2</code> the second coordinate, and so on</li>
+<li>The length of a tuple is a finite nonnegative integer; <code>(x1,x2...)</code> is not called a tuple, while <code>()</code> is a tuple</li>
+<li>Difference from a set: the set <code>{4,4,4}</code> is equivalent to <code>{4}</code>, but tuples are not equivalent in this way</li>
+</ul>
+<p>Define <code>F=R/C</code> and a positive integer <code>n</code>; then we have the higher-dimensional vector space: <code>F(n) = {(x1,x2,...,xn): xi∈F,i=1,...,n}</code></p>
+<ul>
+<li>Beyond three dimensions, the human mind cannot form a geometric model, but algebraic operations are still possible</li>
+<li>We are not concerned with the physical meaning of higher-dimensional vectors, only with computation
+<ul>
+<li>What is a vector? It is a concrete sequence of values; for example, <code>(1,2,3,4)</code> is a vector in <code>R(4)</code></li>
+<li>Like arrows in two dimensions, a vector is still regarded as the same vector after parallel translation (length and direction are unchanged)</li>
+</ul>
+</li>
+</ul>
+<p>Operations:</p>
+<ul>
+<li>Define <code>0=(0,...,0)</code> as the higher-dimensional <code>零</code>; adding 0 to any vector gives the vector itself, and multiplying by it gives the zero vector</li>
+<li>Define <code>1=(1,...,1)</code> as the higher-dimensional identity vector; multiplying any vector by it gives the vector itself</li>
+<li>Scalar multiplication of vectors: <code>a∈F, a(x1,x2,...,xn) = (ax1,ax2,...,axn)</code></li>
+</ul>
+<p>Vector operations likewise satisfy: <code>z,z1,z2∈F(n)</code></p>
+<ul>
+<li>Commutativity: multiplication and addition are commutative</li>
+<li>Associativity: multiplication and addition are associative</li>
+<li>Additive identity: there exists a unique vector <code>0</code> such that <code>z+0=z</code></li>
+<li>Additive inverse: there always exists a unique <code>w∈C</code> such that <code>w+z=0</code>, denoted <code>-z</code></li>
+<li>Multiplicative identity: there exists a unique vector <code>1</code> such that <code>z*1=z</code></li>
+<li>Distributivity: <code>z(z1+z2) = z*z1+z*z2</code></li>
+</ul>
+<p>In a vector space:</p>
+<ul>
+<li>The additive identity is unique: the zero vector is unique</li>
+<li>Every vector <code>v</code> has a unique additive inverse <code>-v</code></li>
+<li>Multiplying any vector by the scalar 0 gives the zero vector</li>
+<li>Multiplying any scalar by the zero vector gives the zero vector</li>
+<li>Multiplying any vector by the scalar -1 gives the additive inverse of that vector</li>
+</ul>
+
+<h3 class="relative group">Subspaces
+    <div id="subspaces" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#subspaces" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A subspace is itself a vector space; for example, <code>{(x1,x2,0)}</code> is a subspace of <code>R³</code></p>
+<ul>
+<li>A subset is not necessarily a subspace</li>
+</ul>
+<p>When <code>U</code> is a subset of <code>V</code>, how do we prove that <code>U</code> is a subspace of <code>V</code>?</p>
+<ul>
+<li>It contains the additive identity, <code>0∈U</code>
+<ul>
+<li>Therefore <code>{(x1,x2,1)}</code> is not a subspace of <code>R³</code></li>
+<li>A plane through the origin is a subspace (it contains <code>(0,...,0)</code>)</li>
+</ul>
+</li>
+<li>Closed under addition: the sum of any two vectors in the subspace is still a vector in the subspace</li>
+<li>Closed under scalar multiplication, for the same reason</li>
+</ul>
+
+<h3 class="relative group">Sums and Direct Sums
+    <div id="sums-and-direct-sums" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#sums-and-direct-sums" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The <strong>sum</strong> of subspaces: let <code>U1,U2,..,Un</code> all be subspaces of the vector space <code>V</code>; then the sum of the subspaces is
+</p>
+$$
+U_1+U_2+...+U_n = {u_1+u_2+...+u_n, u_i∈U_i}
+$$<ul>
+<li>It is easy to see that the sum of subspaces is still a subspace</li>
+</ul>
+<p>When the sum of subspaces equals the entire vector space, we call this sum a direct sum of subspaces.</p>
+<ul>
+<li>For example, <code>U1+U2 = {x,y,0}+{0,0,z} = {x,y,z}</code>; <code>{x,y,0}+{0,0,z}</code> is a direct sum</li>
+<li>Written <code>R³ = U1⊕U2</code>; the symbol ⊕ denotes a direct sum</li>
+</ul>
+<p>Let <code>U1,...,Un</code> all be subspaces of <code>V</code>; then <code>V=U1⊕...⊕Un</code> if and only if</p>
+<ul>
+<li><code>V = U1+U2+...+Un</code></li>
+<li>If <code>u1+u2+...+un = 0</code>, then every <code>ui</code> is 0</li>
+</ul>
+
+<h2 class="relative group">Finite-Dimensional Vector Spaces
+    <div id="finite-dimensional-vector-spaces" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#finite-dimensional-vector-spaces" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>Linear algebra is not concerned with arbitrary vector spaces, but with finite-dimensional vector spaces. Such spaces involve important concepts such as span, linear independence, basis, and dimension.</p>
+</blockquote>
+<h3 class="relative group">Span and Linear Independence
+    <div id="span-and-linear-independence" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#span-and-linear-independence" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Define a linear combination of a set of vectors in the vector space <code>V</code>:
+</p>
+$$
+a_1v_1+a_2v_2+...+a_mv_m
+$$<ul>
+<li>where <code>ai</code> are constants</li>
+<li><code>vi</code> are the concrete values of the vector in each dimension</li>
+</ul>
+<p>The set of all linear combinations of the vectors <code>(v1,v2,...,vm)</code> is called the <strong>span</strong> of those vectors.</p>
+<ul>
+<li>That is, the <code>ai</code> may take arbitrary values, giving arbitrary linear combinations</li>
+<li>The span of the empty tuple <code>()</code> is <code>{0}</code></li>
+<li>The empty set is not a subspace of <code>V</code></li>
+</ul>
+<p><strong>Span</strong> can act on multiple vectors, for example <code>span((2,1,3),(1,0,1)) = a1(2,1,3)+a2(1,0,1)</code></p>
+<ul>
+<li>We can also say that the vector <code>(7,2,9)</code> can be spanned by <code>(2,1,3),(1,0,1)</code> (a=2, b=1)</li>
+</ul>
+<p>It is easy to prove that the <em>span</em> of any set of vectors in a vector space is a subspace of <code>V</code>.</p>
+<p>If a vector space can be <em>spanned</em> by <strong>one set</strong> of vectors, then that vector space is finite-dimensional, because:</p>
+<ul>
+<li><code>((1,0,...,0), (0,1,...,0),..., (0,...,1))</code> can always <em>span</em> <code>Fn</code></li>
+</ul>
+<p>Linear independence: a relationship among vectors</p>
+<p>A spanning set of a vector space: a set of vectors</p>
+<p>Given a set of vectors <code>(v1,v2,...,vn)</code></p>
+<p>let their linear combination be <code>a1v1+...+...anvn = 0</code></p>
+<ul>
+<li>
+<p>If the above equality holds only when <code>a1=a2=...=an=0</code>, then we call the vectors <code>(v1,...,vn)</code> linearly independent</p>
+</li>
+<li>
+<p>Otherwise, they are linearly dependent</p>
+</li>
+<li>
+<p>Another way to understand it: the value in some dimension can be expressed linearly in terms of the remaining values, namely
+</p>
+$$
+  a_iv_i = a_1v_1+...+a_{i-1}v_{i-1}+a_{i+1}v_{i+1}+...+a_nv_n
+  $$<p>
+In that case, even if the scalars are not all zero, the linear combination can still sum to 0</p>
+</li>
+</ul>
+<p>The second interpretation above is equivalent to <code>vi = span(剩余元素)</code></p>
+<p>Theorem: the length of a linearly independent set is at most the length of a spanning set.</p>
+<ul>
+<li>That is, the number of elements in a linearly independent set is at most the dimension of the vector space</li>
+</ul>
+<p>Proposition: every subspace of a finite-dimensional vector space is finite-dimensional.</p>
+
+<h3 class="relative group">Bases
+    <div id="bases" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#bases" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A basis: a set of vectors</p>
+<p>If a <strong>set of vectors</strong> in a vector space V</p>
+<ul>
+<li>spans V</li>
+<li>is linearly independent</li>
+</ul>
+<p>then that set of vectors is called a basis of V.</p>
+<p>For example
+</p>
+$$
+((1,0,...,0),(0,1,...,0),...,(0,...,0,1))\text{ is a basis of }F^n
+$$<p>And this is the <strong>standard basis</strong> of <code>Fn</code></p>
+<p>The usefulness of a basis: any vector in the vector space can be expressed uniquely as a linear combination.</p>
+<ul>
+<li>Note that a spanning set of a vector space need not be a basis, because it may be linearly dependent</li>
+</ul>
+<p>Theorem: in a vector space, every spanning set can be reduced to a basis.</p>
+<ul>
+<li>Naturally, a spanning set must span the vector space</li>
+<li>At the same time, remove linearly dependent vectors from the spanning set to obtain a linearly independent set</li>
+<li>A linearly independent spanning set = a basis</li>
+</ul>
+<p>Corollary: every finite-dimensional vector space has a basis.</p>
+<ul>
+<li>Finite-dimensional vector space —&gt; spanning set —&gt; basis</li>
+</ul>
+<p>Theorem: every linearly independent set in a vector space can be extended to a basis.</p>
+<ul>
+<li>Here &ldquo;extended&rdquo; means deliberately adding vectors to the set</li>
+<li>Throughout the extension, linear independence of the set is preserved</li>
+<li>How to extend? Take any spanning set from V, go through it, and add any vector not already in the span of the linearly independent set</li>
+</ul>
+<p>Theorem: for any subspace U of a vector space V, there always exists another subspace W such that
+</p>
+$$
+V = U\bigoplus W
+$$<p>
+The above is equivalent to
+</p>
+$$
+V=U+W,U\bigcap V=\lbrace 0\rbrace
+$$<p>
+Here the sum and intersection of the sets of vectors are computed as follows
+</p>
+$$
+U+W=\lbrace v|v=a_1u_1+a_2u_2+...+a_nu_n+b_1w_1+...+b_mw_m)
+$$$$
+U\bigcap W=\lbrace v|v= a_1u_1+...+a_mu_m = b_1w_1+...+b_nw_n\rbrace
+$$
+<h3 class="relative group">Dimension
+    <div id="dimension" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dimension" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Theorem: any two bases of a finite-dimensional vector space have the same length.</p>
+<p>We therefore define the length n of a basis of a vector space V as the dimension of the vector space, written
+</p>
+$$
+dimV = n
+$$<p>
+Proposition: the dimension of a subspace is at most the dimension of its parent space; that is, if U is a subspace of V and V is finite-dimensional, then
+</p>
+$$
+dimU \leq dimV
+$$<ul>
+<li>Any basis of U is a linearly independent set in V, which can therefore be extended to a basis of V, so naturally <code>dimU &lt;= dimV</code></li>
+</ul>
+<p>Proposition: if V is finite-dimensional, then every spanning set in V of length <code>dimV</code> is a basis of V.</p>
+<p>Proposition: if V is finite-dimensional, then every linearly independent set in V of length <code>dimV</code> is a basis of V.</p>
+<p>Theorem: if <code>U1,U2</code> are both subspaces of <code>V</code> and <code>V</code> is finite-dimensional, then
+</p>
+$$
+dim(U+W) = dimU+dimW-dim(U\bigcap W)
+$$<p>
+Well, as I understand it (way too damn abstract)
+</p>
+$$
+U+W=(u_1,u_2,...,u_n,w_1,w_2,..,w_m)\\U\bigcap W=\lbrace u_i|u_i=aw_j,a\in R\rbrace
+$$<p>
+Proposition: if V is finite-dimensional, <code>U1,U2,...,Um</code> are subspaces of V, <code>V=U1+...+Um</code>, and <code>dimV=dimU1+...+dimUm</code>, then
+</p>
+$$
+V=U_1\bigoplus U2\bigoplus......\bigoplus U_m
+$$
+<h2 class="relative group">Linear Maps
+    <div id="linear-maps" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#linear-maps" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>That is, linear transformation</p>
+<p>Half of this chapter comes from a professor&rsquo;s lecture notes, and what those notes describe is actually more like operators</p>
+</blockquote>
+<h3 class="relative group">Definition and Operations
+    <div id="definition-and-operations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#definition-and-operations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A linear map is a function <code>T: V —&gt; W</code> satisfying the following properties</p>
+<p>For <code>u,v∈V</code></p>
+<ul>
+<li>Homogeneity: <code>T(kv) = k(Tv)</code></li>
+<li>Additivity: <code>T(u+v) = Tu + Tv</code></li>
+</ul>
+<p>A linear map is a transformation rule; formally it can be regarded as a matrix acting on a set of vectors.</p>
+<p>Linear transformations have the following properties:</p>
+<ul>
+<li>A linear map composed with another linear map is still a linear map, which means
+<ul>
+<li>A linear map applied to a linear transformation still yields a linear transformation</li>
+<li>The sum of linear maps is still a linear transformation</li>
+<li>A linear map multiplied by a scalar is still a linear transformation</li>
+</ul>
+</li>
+<li>The operations on linear maps satisfy the &ldquo;multiplicative&rdquo; associative law and distributive law, but generally not the commutative law (left and right multiplication of matrices differ greatly)</li>
+</ul>
+<p>Operations on linear maps. Let there be linear transformations <code>A,B</code></p>
+<ul>
+<li>
+<p>Addition: <code>(A+B)a = Aa + Ba</code></p>
+</li>
+<li>
+<p>Scalar multiplication: multiplication by a scalar, just multiply away</p>
+</li>
+<li>
+<p>Multiplication: associative but not commutative, <code>(AB)a = A(Ba)</code></p>
+<p>The sum of row-by-column products forms the new element</p>
+</li>
+<li>
+<p>Powers: multiplying a matrix by itself</p>
+</li>
+<li>
+<p>Inversion: that is, finding the inverse of a matrix</p>
+<p>If <code>AB=BA=E</code>, then <code>B</code> is the inverse matrix of <code>A</code>, and A is an invertible matrix</p>
+<p>Methods for finding the inverse:</p>
+<ul>
+<li>Find the inverse by definition</li>
+<li>Elementary transformation method</li>
+<li>Adjugate matrix</li>
+<li>Identity transformation method</li>
+</ul>
+</li>
+</ul>
+<p>Zero: the zero transformation, a function that maps every element to the additive identity (the zero matrix)</p>
+<p>Identity transformation: the identity matrix, which maps every element to itself</p>
+<p>Powers: multiplying a thing by itself; the result always remains isomorphic</p>
+<p>Finding the inverse</p>
+
+<h3 class="relative group">Null Space and Range
+    <div id="null-space-and-range" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#null-space-and-range" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Definition of the null space: given a linear map <code>T</code>, the null space <code>nullT</code> of <code>T</code> is the space consisting of all vectors mapped by <code>T</code> to <code>0</code>.</p>
+<p>For a map <code>T∈L(V,W)</code>, if <code>Tu=Tv</code> always implies <code>u=v</code>, then the linear transformation T is said to be injective.</p>
+<ul>
+<li>
+<p>Injective, that is, a one-to-one mapping</p>
+</li>
+<li>
+<p>It suffices to prove that 0 is the only vector mapped to 0, which proves that the linear transformation is injective</p>
+<p>That is, prove <code>nullT={0}</code></p>
+</li>
+<li>
+<p>When <code>dimV &gt; dimW</code>, the map T cannot be injective</p>
+</li>
+</ul>
+<p>The range of a linear map: for <code>T: V -&gt; W</code>, its range is
+</p>
+$$
+range\quad T=\lbrace Tv: v\in T\rbrace
+$$<ul>
+<li>where <code>Tv∈W</code></li>
+</ul>
+<p>When <code>range T = W</code>, we say the linear transformation T is surjective.</p>
+<p>Note that <code>range T</code> is also a space, with the following properties</p>
+<ul>
+<li><code>dim V = dim nullT + dim rangeT</code></li>
+<li>When <code>dim W &gt; dim V</code>, the linear transformation T cannot be surjective</li>
+</ul>
+
+<h3 class="relative group">The Matrix of a Linear Map
+    <div id="the-matrix-of-a-linear-map" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-matrix-of-a-linear-map" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The matrix of a linear transformation: the linear transformation <code>T</code> is itself an <code>nxn</code> matrix. Treating it as a constant and right-multiplying a basis <code>A</code> by it yields a new basis <code>B</code>; this matrix <code>B</code> is called the matrix of the linear transformation <code>T</code> with respect to the basis <code>A</code>.</p>
+<p>The relationship between a linear map and its matrix: the linear transformation <code>T</code> and its matrix <code>B</code> remain isomorphic, that is, the matrix has equal numbers of rows and columns.</p>
+<p>We regard the k-th column of the matrix as the action on the k-th basis vector, for example
+</p>
+$$
+T(x,y) =(x+3y, 2x+5y, 7x+9y)
+$$<p>
+Then <code>T(1,0)=(1,2,7), T(0,1)=(3,5,9)</code>, so the matrix of T with respect to the standard basis is
+</p>
+$$
+\begin{bmatrix}
+1&3\\
+2&5\\
+7&9
+\end{bmatrix}
+$$<p>
+Matrices of linear transformations likewise satisfy all the rules of matrix operations</p>
+<ul>
+<li>
+<p>Matrix addition: add the corresponding elements</p>
+</li>
+<li>
+<p>Matrix scalar multiplication: multiply each element by the scalar</p>
+</li>
+<li>
+<p>Matrix multiplication
+</p>
+$$
+  \begin{bmatrix}
+  1&2\\
+  3&4\\
+  5&6
+  \end{bmatrix}
+  \begin{bmatrix}
+  6&5&4&3\\
+  2&1&0&-1
+  \end{bmatrix}
+  =\begin{bmatrix}
+  10&7&4&1\\
+  26&19&12&5\\
+  42&31&20&9
+  \end{bmatrix}
+  $$</li>
+</ul>
+
+<h3 class="relative group">Invertibility
+    <div id="invertibility" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#invertibility" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Given a linear map <code>T∈L(V,W)</code> from V to W, if there exists a linear map <code>S∈L(W,V)</code> from W to V such that <code>ST</code> is the identity map on <code>V</code> (1) and <code>TS</code> is the identity map on <code>W</code>, then <code>S</code> is called the inverse of <code>T</code>, and <code>T</code> is invertible.</p>
+<ul>
+<li>The inverse is unique</li>
+</ul>
+<p>Written
+</p>
+$$
+TT^{-1} = I
+$$<ul>
+<li>where <code>I</code> is the identity map on the vector space</li>
+</ul>
+<p>Proposition: a linear map is invertible if and only if it is both injective and surjective.</p>
+<p>Isomorphism of vector spaces: having equal dimensions</p>
+<p>Similarity transformation matrix:
+</p>
+$$
+B=T^{-1}AT
+$$<ul>
+<li>where <code>T</code> is an invertible linear transformation and <code>A,B</code> are two square matrices on the vector space</li>
+</ul>
+<p>We then say that <code>A</code> and <code>B</code> are similar, written <code>A~B</code></p>
+
+<h2 class="relative group">Polynomials
+    <div id="polynomials" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#polynomials" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Degree
+    <div id="degree" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#degree" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>For a function <code>p: F —&gt; F</code>, if for all <code>z</code> we have
+</p>
+$$
+p(z)=a_0+a_1z+a_2z^2+...+a_mz^m,ai\in F
+$$<p>
+then <code>p</code> is called a polynomial with coefficients in <code>F</code>. If <code>am!=0</code>, the degree of the polynomial is <code>m</code>; if all <code>ai</code> are 0, the degree is <code>-∞</code>, written
+</p>
+$$
+deg\quad p=n
+$$<p>
+If
+</p>
+$$
+p(\lambda) = 0,\lambda \in F
+$$<p>
+then $\lambda$ is called a root of the polynomial <code>p</code></p>
+<p>A vector space can be represented by polynomials: regard <code>(z,z^2,...,z^m)</code> as a basis of the space and <code>a</code> as the coefficients</p>
+<ul>
+<li>When z$\in F$, if the polynomial is always 0, then all coefficients are zero —&gt; linearly independent</li>
+<li><code>P(F)</code> denotes the vector space formed by all polynomials over F (with z taking arbitrary values)</li>
+</ul>
+<p>Proposition: a root of a polynomial always has the form (z-$\lambda$)
+</p>
+$$
+p(z) = (z-\lambda)q(z),z\in F,p,q\in P(F)
+$$<p>
+Corollary: if a polynomial has degree <code>m</code>, then it has at most <code>m</code> distinct roots.</p>
+<p>Division with remainder: let p,q$\in$P(F) with p!=0; then there exist polynomials s,r$\in$P(F) such that
+</p>
+$$
+q=sp+r
+$$<ul>
+<li>with <code>deg r &lt; deg p</code></li>
+</ul>
+
+<h3 class="relative group">Complex Coefficients
+    <div id="complex-coefficients" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#complex-coefficients" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>As the name suggests, a polynomial whose coefficients are complex numbers is called a polynomial with complex coefficients, but note that the variable of the polynomial belongs to <code>F={R，C}</code></p>
+<p>Fundamental Theorem of Algebra: every nonconstant polynomial with complex coefficients has a root.</p>
+<p>Corollary: if p$\in$P(C) and p is a nonconstant polynomial, then p can be uniquely factored in the following form:
+</p>
+$$
+p(z)=c(z-\lambda_1)×...×(z-\lambda_m)
+$$<p>
+Amazing.</p>
+
+<h3 class="relative group">Real Coefficients
+    <div id="real-coefficients" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#real-coefficients" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Similarly, a polynomial whose coefficients are real numbers is called a polynomial with real coefficients.</p>
+<p>Complex conjugate: reverse the sign of the imaginary part; for example, the complex conjugate of <code>2+3i</code> is <code>2-3i</code></p>
+<p>Proposition: if p is a polynomial with real coefficients and $\lambda \in C$ is a root of p, then its complex conjugate $\overline{\lambda}$ is also a root of p</p>
+<p>Proposition: if $b^2-4ac\geq 0$, then $ax^2+bx+c$ has roots</p>
+<ul>
+<li><code>= 0</code> gives one root</li>
+<li><code>&gt; 0</code> gives two roots</li>
+</ul>
+<p>Theorem: if p$\in$P(R) is a nonconstant polynomial, then p can be uniquely factored as:
+</p>
+$$
+p(x)=c(x-\lambda_1)×...×(x-\lambda_m)(x^2+\alpha_1x+\beta_1)×...×(x^2+\alpha_Mx+\beta_M)
+$$<p>
+Amazing.</p>
+
+<h2 class="relative group">Eigenvalues and Eigenvectors
+    <div id="eigenvalues-and-eigenvectors" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#eigenvalues-and-eigenvectors" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p><code>eigenvalue</code>, half German and half English; an eigenvalue is the same as a characteristic value</p>
+</blockquote>
+<h3 class="relative group">Invariant Subspaces
+    <div id="invariant-subspaces" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#invariant-subspaces" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>An operator: a mapping whose domain and codomain are the same vector space, that is, a map from a space to itself. For example, the set of operators on a vector space <code>V</code> is denoted <code>L(V)</code>, equivalent to <code>L(V,V)</code></p>
+<p>For a subspace <code>U</code> of <code>V</code> and a linear map <code>T</code>, if for any vector <code>u</code>
+</p>
+$$
+Tu\in U,u\in U
+$$<p>
+then <code>U</code> is called an invariant subspace of <code>V</code> under <code>T</code>.</p>
+<ul>
+<li><code>V</code> itself is an invariant subspace</li>
+<li><code>{0}</code> is an invariant subspace</li>
+<li><code>nullT</code> is an invariant subspace: the null space is the set of vectors mapped by <code>T</code> to <code>0</code></li>
+</ul>
+<p>How to prove a one-dimensional invariant subspace:</p>
+<p>To prove that a one-dimensional (note: one-dimensional) subspace <code>U</code> is an invariant subspace of a linear transformation <code>T</code>, one can show that on <code>U</code> there is always a <code>u∈U</code> and a scalar <code>λ</code> such that the following holds
+</p>
+$$
+Tu=\lambda u
+$$<p>
+The above is also equivalent to
+</p>
+$$
+(T-\lambda I)u=0
+$$<ul>
+<li>where <code>I</code> is the standard basis</li>
+</ul>
+<p>This vector <code>u</code> is an eigenvector of the linear map <code>T</code>.</p>
+<p>This <code>λ</code> is an eigenvalue of the linear map <code>T</code>.</p>
+<ul>
+<li>Note that <code>u</code> here must be a nonzero vector; otherwise the equation holds no matter how <code>λ</code> is chosen</li>
+</ul>
+<p>Theorem: eigenvectors corresponding to distinct eigenvalues are linearly independent.</p>
+<p>Corollary: every operator (linear map) on a vector space <code>V</code> has at most <code>dimV</code> eigenvalues.</p>
+
+<h3 class="relative group">The Action of Polynomials on Operators
+    <div id="the-action-of-polynomials-on-operators" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-action-of-polynomials-on-operators" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>For an operator <code>T∈L(V)</code></p>
+<p>Define powers of <code>T</code>
+</p>
+$$
+T^m=\underbrace{T……T}_{m\text{ terms}}
+$$<p>
+Furthermore
+</p>
+$$
+T^nT^m =T^{n+m},(T^m)^n=T^{mn}
+$$<p>
+When <code>T</code> is invertible, <code>m,n</code> can be arbitrary integers; when it is not invertible, they are nonnegative integers.</p>
+<p>Given a polynomial <code>p∈P(F)</code> with
+</p>
+$$
+p(z)=a_0+a_1z+a_2z^2+...+a_nz^n,z\in F
+$$<p>
+then for an operator <code>T</code>, <code>p(T)</code> is the operator defined as follows
+</p>
+$$
+p(T)=a_0I+a_1T+a_2T^2+...+a_nT^n
+$$<p>
+For example, if <code>p(z)=z^2</code>, then <code>p(T)=T^2</code>. This is a new use of polynomials, namely acting on operators rather than on elements of the domain.</p>
+<p>If <code>p,q</code> are both polynomials with coefficients in <code>F</code>, then <code>pq</code> is a new polynomial satisfying
+</p>
+$$
+pq(z)=p(z)q(z),z\in F
+$$<p>
+Likewise
+</p>
+$$
+pq(T)=p(T)q(T)
+$$<p>
+And here the compositions on both sides of the equation can be interchanged, that is: <code>pq(T)=qp(T),p(T)q(T)=q(T)p(T)</code></p>
+
+<h3 class="relative group">Upper Triangular Matrices
+    <div id="upper-triangular-matrices" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#upper-triangular-matrices" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>One of the central results for operators on complex vector spaces</p>
+</blockquote><p>The definition of the matrix of an operator with respect to a basis is consistent with that of the matrix of a linear map with respect to a basis
+</p>
+$$
+M(T,(v_1,...,v_n))=T(v_1,...,v_n)=
+\begin{bmatrix}
+a_{11}&...&a_{1n}\\
+.&&.\\
+.&&.\\
+a_{n1}&...&a_{nn}
+\end{bmatrix}
+$$<p>
+where each <code>vi</code> is a vector of length <code>n</code>, and the transformation <code>T</code> itself is an <code>nxn</code> matrix</p>
+<p>A central goal of linear algebra is to prove that, given an operator <code>T∈L(V)</code>, there exists a basis of <code>V</code> with respect to which <code>T</code> has a relatively simple matrix.</p>
+<ul>
+<li>&ldquo;Relatively simple&rdquo; means we want as many <code>0</code>s in the matrix as possible</li>
+</ul>
+<p>Diagonal: from the upper left of the matrix to the lower right</p>
+<p>Upper triangular matrix: a matrix whose entries below the diagonal are all <code>0</code></p>
+<p>Theorem: for any operator <code>T∈L(V)</code>, there always exists a basis with respect to which the matrix of <code>T</code> is upper triangular.</p>
+<p>Proposition: when none of the diagonal entries of the upper triangular matrix of <code>T</code> are <code>0</code>, the operator <code>T</code> itself is invertible; this is a necessary and sufficient condition.</p>
+<p>Proposition: if the matrix of <code>T</code> with respect to some basis is upper triangular, then the entries on the diagonal of that upper triangular matrix are exactly all the eigenvalues of <code>T</code>.</p>
+<p>Recall: an eigenvalue refers to the value of <code>λ</code> in <code>Tu=λu</code>. This equation is equivalent to <code>(T-λI)u=0</code>, and naturally <code>u</code> is not <code>0</code> matrix.</p>
+
+<h3 class="relative group">Diagonal Matrices
+    <div id="diagonal-matrices" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#diagonal-matrices" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A diagonal matrix is a matrix whose entries are all <code>0</code> except on the diagonal</p>
+<ul>
+<li>A diagonal matrix is always upper triangular, but the converse is not true</li>
+</ul>
+<p>A diagonal matrix is denoted <code>diag</code>; for example, <code>diag(1,1,1,8)</code> is
+</p>
+$$
+\begin{bmatrix}
+1&0&0&0\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&8
+\end{bmatrix}
+$$<p>
+Not every operator has a corresponding diagonal matrix; diagonal matrices are rarer than upper triangular matrices.</p>
+<p>Proposition: an operator has a corresponding diagonal matrix only when the number of its distinct eigenvalues equals the dimension of the vector space, and the diagonal entries correspond to the eigenvalues of the operator.</p>
+
+<h3 class="relative group">Invariant Subspaces of Real Vector Spaces
+    <div id="invariant-subspaces-of-real-vector-spaces" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#invariant-subspaces-of-real-vector-spaces" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>In a complex vector space, every operator has eigenvalues — that is, a complex vector space always has a one-dimensional subspace — but this conclusion does not hold for real vector spaces.</p>
+<p>Theorem: in a real vector space, an operator may have no eigenvalues, but a real vector space always has <code>1维或2维</code> invariant subspaces.</p>
+<p>Theorem: in an odd-dimensional real vector space, every operator has an eigenvalue, that is, an odd-dimensional real vector space always has a one-dimensional invariant subspace.</p>
+
+<h2 class="relative group">Inner Product Spaces
+    <div id="inner-product-spaces" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#inner-product-spaces" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Inner Products
+    <div id="inner-products" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#inner-products" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Norm: the length of a vector. For example, the length (norm) of the vector <code>x=(1,2,3)</code> is
+</p>
+$$
+||x||=\sqrt{1^2+2^2+3^2}=\sqrt{13}
+$$<p>
+The dot product of vectors: the sum of the products of corresponding components. For example, for <code>x=(1,2,3),y=(4,5,6)</code>, the dot product is
+</p>
+$$
+xy=1×4+2×5+3×6=32
+$$<p>
+Clearly the dot product satisfies the commutative law, that is, <code>xy=yx</code></p>
+<ul>
+<li>Both the norm and the dot product are numbers, not vectors</li>
+<li>The dot product is a mapping from a higher-dimensional vector space to a one-dimensional vector space</li>
+</ul>
+<p>It is easy to obtain
+</p>
+$$
+xx=||x||^2
+$$<p>
+The inner product is a generalization of the dot product to complex vector spaces. For a vector <code>z</code> in a complex vector space (whose components are all of the form <code>a+bi</code> of complex numbers), we have
+</p>
+$$
+||z||=\sqrt{z_1\overline{z_1}+...+\sqrt{z_n\overline{z_n}}}\\
+wz=w_1\overline{z_1}+...+w_n\overline{z_n}\\
+zw=z_1\overline{w_1}+...+z_n\overline{w_n}
+$$<p>
+An inner product on <code>V</code> is a function that maps each ordered pair <code>(u,v)</code> of elements of <code>V</code> to a number <code>&lt;u,v&gt;</code> (angle brackets are used to denote the result of the inner product)
+</p>
+$$
+<(w_1,...,w_n),(z_1,...,z_n)>=w_1\overline{z_1}+...+w_n\overline{z_n}
+$$<p>
+The above is also called the Euclidean inner product on <code>Fn</code></p>
+<p>Inner product space: a vector space <code>V</code> equipped with an inner product</p>
+
+<h3 class="relative group">Norms
+    <div id="norms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#norms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>For a vector <code>v</code>, its norm is written <code>||v||</code> and defined as
+</p>
+$$
+||v||=\sqrt{\langle v,v\rangle }
+$$<p>In fact, it is simply the square root of the sum of the squares of the components</p>
+<p>Orthogonality: for two vectors <code>v,w</code>, if their inner product <code>&lt;v,w&gt;=0</code>, then the two vectors are said to be orthogonal</p>
+<p>The Pythagorean theorem: if <code>u,v</code> are orthogonal vectors in <code>V</code>, then
+</p>
+$$
+||u+v||^2=||u||^2+||v||^2
+$$<p>
+The Cauchy inequality: if <code>u,v</code> are in the vector space <code>V</code>, then
+</p>
+$$
+|\langle u,v\rangle |\leq ||u||*||v||
+$$<ul>
+<li>The absolute value of the inner product of two vectors is at most the product of their norms</li>
+<li>Equality holds when the two vectors are linearly dependent</li>
+</ul>
+<p>The triangle inequality: if <code>u,v</code> are in the vector space <code>V</code>, then
+</p>
+$$
+||u+v||\leq ||u||+||v||
+$$<p>The norm of the sum of two vectors is at most the sum of their norms</p>
+<p>The parallelogram identity: if <code>u,v</code> are in the vector space <code>V</code>, then
+</p>
+$$
+||u+v||^2+||u-v||^2=2(||u||^2+||v||^2)
+$$<p>The perfect-square formula</p>
+
+<h3 class="relative group">Orthonormal Bases
+    <div id="orthonormal-bases" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#orthonormal-bases" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>If the vectors in a set are pairwise orthogonal and each vector has norm 1, then the set is called orthonormal; for example, the set <code>((1,0,0),(0,1,0),(0,0,1))</code> is an orthonormal set of vectors</p>
+<ul>
+<li>The standard bases of vector spaces are orthonormal</li>
+</ul>
+<p>For an orthonormal set of vectors <code>(e1,e2,...,em)</code>, we have
+</p>
+$$
+||a_1e_1+...+a_me_m||^2=|a_1|^2+...+|a_m|^2
+$$<p>
+It is easy to prove that every orthonormal set of vectors is linearly independent.</p>
+<p>Orthonormal basis: a basis of a vector space <code>V</code> formed from an orthonormal set of vectors, such as the standard basis</p>
+<p>Normally, to express a vector in terms of a basis
+</p>
+$$
+v=a_1e_1+...+a_ne_n
+$$<p>
+one needs to find the scalar on each component, namely <code>(a1,...,an)</code>, which is difficult. But for an orthonormal basis this is simple, and this is precisely where the importance of orthonormal bases lies (see the theorem below)</p>
+<p>For an orthonormal basis in <code>V</code>, for every vector <code>v</code> in <code>V</code>, we have
+</p>
+$$
+v=\langle v,e_1\rangle e_1+...+\langle v,e_n\rangle e_n
+$$<p>
+and
+</p>
+$$
+||v||^2=|\langle v,e_1\rangle|^2+...+|\langle v,e_n\rangle|^2
+$$<p>
+How do we find an orthonormal basis?</p>
+<p>The Gram-Schmidt process: let <code>(a1,a2,...,an)</code> be a basis of the vector space <code>V</code>, and <code>(b1,...,bn)</code> the intermediate vectors used for the conversion</p>
+$$
+\begin{aligned}
+b_1&=a_1\quad e_1=\frac{b_1}{||b_1||}\\
+b_2&=a_2-\langle a_2,e_1\rangle e_1\quad e2=\frac{b_2}{||b_2||}\\
+b_3&=a_3-\langle a_3,e_2\rangle e_2-\langle a_3,e_1\rangle e_1\quad e_3=\frac{b_3}{||b_3||}\\
+&...\\
+b_n&=a_n-\langle a_n,e_{n-1}\rangle e_{n-1}-...-\langle a_n,e_1\rangle e_1\quad e_n=\frac{b_n}{||b_n||}
+\end{aligned}
+$$<p>
+<code>(e1,e2,...,en)</code> is then a set of pairwise orthogonal unit vectors obtained from <code>(a1,a2,...,an)</code>, and it is a basis of <code>V</code>, namely an orthonormal basis of <code>V</code></p>
+
+<h3 class="relative group">Orthogonal Projections and Minimization Problems
+    <div id="orthogonal-projections-and-minimization-problems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#orthogonal-projections-and-minimization-problems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Orthogonal complement: <code>U</code> is a subspace of <code>V</code>; the orthogonal complement of <code>U</code> is
+</p>
+$$
+U^{\perp}=\lbrace v\in V:\langle v,u\rangle =0,u\in U\rbrace
+$$<p>
+the set (space) of vectors perpendicular to all vectors in the space itself</p>
+<p>One can prove:
+</p>
+$$
+V=U\oplus U^{\perp}\\\\
+U=(U^{\perp})^{\perp}\\\\
+U\bigcap U^{\perp}=\lbrace 0\rbrace\\\\
+{\lbrace 0\rbrace}^{\perp}=V\\\\
+$$<p>
+Orthogonal projection: since $V=U\oplus U^{\perp}$, in principle any $v\in V$ can be expressed as
+</p>
+$$
+v=u+w,\quad u\in U,w\in U^{\perp}
+$$<p>
+Using this decomposition to define the operator <code>P(U)</code> on <code>V</code> gives what is called the orthogonal projection of <code>V</code> onto <code>U</code> (an operator: a transformation rule)</p>
+<p>As mentioned in the previous section, if the basis used for the decomposition is orthonormal, then this orthogonal decomposition can be written as
+</p>
+$$
+v=\langle v,e_1\rangle e_1+...+\langle v,e_m\rangle e_m
+$$<p>
+We skip minimization problems for now.</p>
+
+<h3 class="relative group">Linear Functionals and Adjoints
+    <div id="linear-functionals-and-adjoints" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#linear-functionals-and-adjoints" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>The adjoint here and the adjugate matrix are two unrelated concepts</p>
+</blockquote><p>A linear functional is simply a function (mapping), for example
+</p>
+$$
+\varphi (z_1,z_2,z_3)=2z_1-5z_2+z_3\\
+\varphi (z_1,z_2,z_3)=(2z_1-5z_2,z_3)
+$$<p>
+the matrices corresponding to the standard basis are respectively
+</p>
+$$
+\begin{bmatrix}
+2&-5&1
+\end{bmatrix}\quad
+\begin{bmatrix}
+2&0\\
+-5&0\\
+0&1
+\end{bmatrix}
+$$<p>
+The first function is a linear functional on <code>F3</code>, mapping from three dimensions to one; the second function maps from three dimensions to two.</p>
+<p>Define the adjoint <code>T*</code> of a linear functional <code>T</code> as
+</p>
+$$
+\langle T(v),w\rangle=\langle v,T^*(w)\rangle
+$$<p>
+For example: T is a linear functional mapping from three dimensions to two
+</p>
+$$
+T(x_1,x_2,x_3)=(x_2+3x_3,2x_1)
+$$<p>
+Let
+</p>
+$$
+v=(x_1,x_2,x_3),w=(y_1,y_2)
+$$<p>
+then
+</p>
+$$
+\begin{align}
+\langle (x_1,x_2,x_3),T^*(y_1,y_2)\rangle &=\langle T(x_1,x_2,x_3),(y_1,y_2)\rangle\\\\
+&=\langle (x_2+3x_3,2x_1),(y_1,y_2)\rangle\\\\
+&=2x_1y_2+x_2y_1+3x_3y_1\\\\
+&=\langle (x_1,x_2,x_3),(2y_2,y_1,3y_1)
+\end{align}
+$$<p>
+Hence
+</p>
+$$
+T^*(y_1,y_2)=(2y_2,y_1,3y_1)
+$$<ul>
+<li>Note that if the original functional maps from <code>n</code> dimensions to <code>m</code> dimensions, then its adjoint maps from <code>m</code> dimensions to <code>n</code> dimensions</li>
+</ul>
+<p>Conjugate transpose of a matrix: interchange rows and columns, and take the complex conjugate of each element</p>
+<p>How do we find the adjoint of a functional?</p>
+<p>First, review the matrix of a linear map: the linear transformation <code>T</code> is itself an <code>nxn</code> matrix. Treating it as a constant and right-multiplying a basis <code>A</code> by it yields a new basis <code>B</code>; the matrix of this basis <code>B</code> is called the matrix of the linear transformation <code>T</code> with respect to the basis <code>A</code>.</p>
+<p>We regard the k-th column of the matrix as the action on the k-th basis vector, for example
+</p>
+$$
+T(x,y) =(x+3y, 2x+5y, 7x+9y)
+$$<p>
+Then <code>T(1,0)=(1,2,7), T(0,1)=(3,5,9)</code>, so the matrix of T with respect to the standard basis is
+</p>
+$$
+\begin{bmatrix}
+1&3\\
+2&5\\
+7&9
+\end{bmatrix}
+$$<p>
+Theorem: when working with orthonormal bases — that is, when the bases <code>u,w</code> acted upon are both orthonormal — the conjugate transpose of the matrix of the functional <code>T</code> with respect to <code>u</code> is the matrix of its adjoint <code>T*</code> with respect to the basis <code>w</code></p>
+<ul>
+<li>Generally, the standard basis is used</li>
+<li>Another thing to note is that the adjoint is actually independent of the choice of basis: no matter how the basis is chosen, the adjoint remains the same adjoint; it is just that when the basis is orthonormal, the matrices of the map and its adjoint are exactly conjugate transposes of each other</li>
+</ul>
+
+<h2 class="relative group">Operators on Inner Product Spaces
+    <div id="operators-on-inner-product-spaces" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#operators-on-inner-product-spaces" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>Operators: linear maps, functions, linear functionals</p>
+</blockquote>
+<h3 class="relative group">Self-Adjoint and Normal Operators
+    <div id="self-adjoint-and-normal-operators" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#self-adjoint-and-normal-operators" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The matrix of an operator: the matrix of <code>f(z1,z2,z3) = ((2z1-5z2),(z2+z3),(-z1-z3))</code> with respect to the standard basis <code>((1,0,0),(0,1,0),(0,0,1))</code> is
+</p>
+$$
+\begin{bmatrix}
+2&-5&0\\
+0&1&3\\
+-1&0&-1
+\end{bmatrix}
+$$<p>We regard the <code>k</code>-th column of the matrix as the action on the <code>k</code>-th basis vector</p>
+<p>Self-adjoint operator: an operator whose own matrix is the same as the matrix of its adjoint</p>
+<p>For example, the matrix of <code>T</code> with respect to the standard (orthonormal) basis is
+</p>
+$$
+\begin{bmatrix}
+2&b\\
+3&7
+\end{bmatrix}
+$$<p>
+Because it acts on an orthonormal basis, the conjugate transpose of the matrix of the map is the matrix of its adjoint with respect to this basis, namely
+</p>
+$$
+\begin{bmatrix}
+2&3\\
+b&7
+\end{bmatrix}
+$$<p>
+If <code>T</code> is self-adjoint, this holds if and only if <code>b=3</code>; in that case the two matrices above are identical and <code>T=T*</code></p>
+<hr>
+<p>Remaining content</p>
+<ul>
+<li>Spectral theorem</li>
+<li>Normal operators on real inner product spaces</li>
+<li>Positive operators</li>
+<li>Isometries</li>
+<li>Polar decomposition and singular value decomposition</li>
+</ul>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fsec%2Fmathematics%2Flinear-algebra%2Flinear-algebra-done-right%2F&amp;subject=Linear&#43;Algebra&#43;Done&#43;Right"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Assembly Language Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/assembly-and-compilers/assembly-language-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Assembly Language Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>3070 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/assembly--compilers/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Assembly &amp; Compilers
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Overview of Database Systems"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/databases/database-systems-overview/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Overview of Database Systems
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>5770 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">12 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/databases/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Databases
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Flip-Flops and Semiconductor Memory Circuits"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Flip-Flops and Semiconductor Memory Circuits
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-17T00:00:00&#43;08:00">2022-05-17</time><span class="px-2 text-primary-500">&middot;</span><span>3654 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">18 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/digital-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Digital Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Combinational Logic Circuits"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/digital-circuits/combinational-logic-circuits/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Combinational Logic Circuits
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-12T00:00:00&#43;08:00">2022-05-12</time><span class="px-2 text-primary-500">&middot;</span><span>3220 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/digital-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Digital Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Hidden Markov Models and Machine Learning"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/hmm-and-machine-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Hidden Markov Models and Machine Learning
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-09T00:00:00&#43;08:00">2022-05-09</time><span class="px-2 text-primary-500">&middot;</span><span>3186 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Uncertain Knowledge and Probabilistic Reasoning"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Uncertain Knowledge and Probabilistic Reasoning
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-27T00:00:00&#43;08:00">2022-04-27</time><span class="px-2 text-primary-500">&middot;</span><span>5653 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">12 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Markov Decision Processes and Reinforcement Learning"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/mdp-and-reinforcement-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Markov Decision Processes and Reinforcement Learning
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-24T00:00:00&#43;08:00">2022-04-24</time><span class="px-2 text-primary-500">&middot;</span><span>2932 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Fundamentals of Boolean Algebra and Logic Gates"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Fundamentals of Boolean Algebra and Logic Gates
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-15T00:00:00&#43;08:00">2022-04-15</time><span class="px-2 text-primary-500">&middot;</span><span>4297 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/digital-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Digital Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Search, Constraint Satisfaction, and Games"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/search-constraint-satisfaction-and-games/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Search, Constraint Satisfaction, and Games
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-12T00:00:00&#43;08:00">2022-04-12</time><span class="px-2 text-primary-500">&middot;</span><span>4494 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">22 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/sec/mathematics/linear-algebra/determinants-and-matrices/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Determinants and Matrices
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-03-22T00:00:00&#43;08:00">2023-03-22</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

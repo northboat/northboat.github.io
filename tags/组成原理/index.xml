@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>组成原理 on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/tags/%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86/</link>
+    <description>Recent content in 组成原理 on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Wed, 12 Oct 2022 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/tags/%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>总线与 CPU 系统</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/computer-organization/bus-and-cpu-system/</link>
+      <pubDate>Fri, 09 Sep 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/computer-organization/bus-and-cpu-system/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;计算机系统组成&#xD;&#xA;    &lt;div id=&#34;计算机系统组成&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%ae%a1%e7%ae%97%e6%9c%ba%e7%b3%bb%e7%bb%9f%e7%bb%84%e6%88%90&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;硬件、软件系统&#xD;&#xA;    &lt;div id=&#34;硬件软件系统&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%a1%ac%e4%bb%b6%e8%bd%af%e4%bb%b6%e7%b3%bb%e7%bb%9f&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;硬件系统和软件系统共同构成计算机系统，硬件是基础，软件是发挥硬件的条件&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>内存系统</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/computer-organization/memory-system/</link>
+      <pubDate>Wed, 21 Sep 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/computer-organization/memory-system/</guid>
+      <description>&lt;ul&gt;&#xA;&lt;li&gt;主存储器基本概念&lt;/li&gt;&#xA;&lt;li&gt;主存储器构成和工作原理&lt;/li&gt;&#xA;&lt;li&gt;改善存储器性能的途径&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;存储器硬件分类&#xD;&#xA;    &lt;div id=&#34;存储器硬件分类&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%ad%98%e5%82%a8%e5%99%a8%e7%a1%ac%e4%bb%b6%e5%88%86%e7%b1%bb&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;存储器概述&#xD;&#xA;    &lt;div id=&#34;存储器概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%ad%98%e5%82%a8%e5%99%a8%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;分为主存储器（内存）和辅存储器（磁盘外存）&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>输入输出系统</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/computer-organization/input-output-system/</link>
+      <pubDate>Wed, 12 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/computer-organization/input-output-system/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;注意 I/O 方式：给 I/O 时间和 CPU 时间计算比例；计算整个 I/O 时间&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;输入输出接口&#xD;&#xA;    &lt;div id=&#34;输入输出接口&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%be%93%e5%85%a5%e8%be%93%e5%87%ba%e6%8e%a5%e5%8f%a3&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;也就是 I/O 控制器&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>数值与指令系统</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/computer-organization/number-and-instruction-system/</link>
+      <pubDate>Fri, 09 Sep 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/computer-organization/number-and-instruction-system/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;进制系统与转换&#xD;&#xA;    &lt;div id=&#34;进制系统与转换&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%bf%9b%e5%88%b6%e7%b3%bb%e7%bb%9f%e4%b8%8e%e8%bd%ac%e6%8d%a2&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;十进制转换&#xD;&#xA;    &lt;div id=&#34;十进制转换&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%8d%81%e8%bf%9b%e5%88%b6%e8%bd%ac%e6%8d%a2&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&#xD;&#xA;&lt;h4 class=&#34;relative group&#34;&gt;转十进制&#xD;&#xA;    &lt;div id=&#34;转十进制&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%bd%ac%e5%8d%81%e8%bf%9b%e5%88%b6&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h4&gt;&#xD;&#xA;&lt;p&gt;基数和权的概念：如&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

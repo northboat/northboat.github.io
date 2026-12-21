@@ -1,0 +1,4579 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Flip-Flops and Semiconductor Memory Circuits &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Flip-Flops and Semiconductor Memory Circuits &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Characteristic equations and waveforms of various flip-flops, and the structure of semiconductor memory circuits such as SRAM and DRAM">
+  
+  
+    <meta name="keywords" content="Digital Circuits,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Flip-Flops and Semiconductor Memory Circuits">
+	<meta property="og:description" content="Characteristic equations and waveforms of various flip-flops, and the structure of semiconductor memory circuits such as SRAM and DRAM">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="cs">
+		<meta property="article:published_time" content="2022-05-17T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-05-17T00:00:00+08:00">
+		<meta property="article:tag" content="Digital Circuits">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Flip-Flops and Semiconductor Memory Circuits">
+	<meta name="twitter:description" content="Characteristic equations and waveforms of various flip-flops, and the structure of semiconductor memory circuits such as SRAM and DRAM">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Computer Science",
+    "name": "Flip-Flops and Semiconductor Memory Circuits",
+    "headline": "Flip-Flops and Semiconductor Memory Circuits",
+    "description": "Characteristic equations and waveforms of various flip-flops, and the structure of semiconductor memory circuits such as SRAM and DRAM",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2022",
+    "dateCreated": "2022-05-17T00:00:00\u002b08:00",
+    "datePublished": "2022-05-17T00:00:00\u002b08:00",
+    
+    "dateModified": "2022-05-17T00:00:00\u002b08:00",
+    
+    "keywords": ["Digital Circuits"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/",
+    "wordCount":  3654 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Digital Circuits",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Hardware \u0026 Architecture",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Computer Science",
+            "item": "https://northboat.github.io/en/cs/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Flip-Flops and Semiconductor Memory Circuits",
+        "item": "https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Flip-Flops and Semiconductor Memory Circuits">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Flip-Flops and Semiconductor Memory Circuits">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="触发器和半导体存储电路">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Flip-Flops and Semiconductor Memory Circuits">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Flip-Flops and Semiconductor Memory Circuits">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="触发器和半导体存储电路">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/lavalamp.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/"
+      >Computer Science</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Hardware &amp; Architecture</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Digital Circuits</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/"
+      >Flip-Flops and Semiconductor Memory Circuits</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Flip-Flops and Semiconductor Memory Circuits
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-17T00:00:00&#43;08:00">2022-05-17</time><span class="px-2 text-primary-500">&middot;</span><span>3654 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">18 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/digital-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Digital Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#flip-flops">Flip-Flops</a>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#sr-latches">SR Latches</a>
+          <ul>
+            <li><a href="#circuit-structure-and-operating-principle">Circuit Structure and Operating Principle</a></li>
+            <li><a href="#action-characteristics">Action Characteristics</a></li>
+          </ul>
+        </li>
+        <li><a href="#flip-flops-1">Flip-Flops</a>
+          <ul>
+            <li><a href="#level-triggered-flip-flops">Level-Triggered Flip-Flops</a></li>
+            <li><a href="#edge-triggered-flip-flops">Edge-Triggered Flip-Flops</a></li>
+            <li><a href="#pulse-triggered-flip-flops">Pulse-Triggered Flip-Flops</a></li>
+            <li><a href="#classification-of-flip-flops-by-logic-function">Classification of Flip-Flops by Logic Function</a></li>
+            <li><a href="#dynamic-characteristics-of-flip-flops">Dynamic Characteristics of Flip-Flops</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#semiconductor-memory-circuits">Semiconductor Memory Circuits</a>
+      <ul>
+        <li><a href="#registers">Registers</a></li>
+        <li><a href="#memory">Memory</a>
+          <ul>
+            <li><a href="#random-access-memory">Random-Access Memory</a></li>
+            <li><a href="#read-only-memory">Read-Only Memory</a></li>
+            <li><a href="#memory-capacity-expansion">Memory Capacity Expansion</a></li>
+            <li><a href="#implementing-combinational-logic-functions-with-memory">Implementing Combinational Logic Functions with Memory</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#flip-flops">Flip-Flops</a>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#sr-latches">SR Latches</a>
+          <ul>
+            <li><a href="#circuit-structure-and-operating-principle">Circuit Structure and Operating Principle</a></li>
+            <li><a href="#action-characteristics">Action Characteristics</a></li>
+          </ul>
+        </li>
+        <li><a href="#flip-flops-1">Flip-Flops</a>
+          <ul>
+            <li><a href="#level-triggered-flip-flops">Level-Triggered Flip-Flops</a></li>
+            <li><a href="#edge-triggered-flip-flops">Edge-Triggered Flip-Flops</a></li>
+            <li><a href="#pulse-triggered-flip-flops">Pulse-Triggered Flip-Flops</a></li>
+            <li><a href="#classification-of-flip-flops-by-logic-function">Classification of Flip-Flops by Logic Function</a></li>
+            <li><a href="#dynamic-characteristics-of-flip-flops">Dynamic Characteristics of Flip-Flops</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#semiconductor-memory-circuits">Semiconductor Memory Circuits</a>
+      <ul>
+        <li><a href="#registers">Registers</a></li>
+        <li><a href="#memory">Memory</a>
+          <ul>
+            <li><a href="#random-access-memory">Random-Access Memory</a></li>
+            <li><a href="#read-only-memory">Read-Only Memory</a></li>
+            <li><a href="#memory-capacity-expansion">Memory Capacity Expansion</a></li>
+            <li><a href="#implementing-combinational-logic-functions-with-memory">Implementing Combinational Logic Functions with Memory</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Flip-Flops
+    <div id="flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Overview
+    <div id="overview" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#overview" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>All software algorithms are implemented on top of hardware.</p>
+<p>How is data stored in memory?</p>
+</blockquote><p>How can an electrical signal be remembered?</p>
+<p>A flip-flop is the basic circuit unit capable of storing one bit of value information.</p>
+<p>Basic characteristics</p>
+<ul>
+<li>Has two stable states that maintain themselves, representing 0/1.</li>
+<li>Can be set to 1/0 according to different input signals.</li>
+</ul>
+<p>The role of flip-flops: record numeric signals. For example, eight flip-flops can record an 8-bit binary number storing the ASCII code for a character.</p>
+<p>The result depends not only on the inputs at that moment but also on the circuit&rsquo;s original state.</p>
+<p>Semiconductor memory: a semiconductor device that can store a large amount of binary information (hard disks, memory modules).</p>
+<p>Performance metrics: storage capacity and access speed.</p>
+<p>Circuit structure: there are many memory cells but a limited number of device pins ——&gt; each memory cell is assigned an address and can transfer data only after being connected to a bus.</p>
+<p>Types of flip-flops:</p>
+<p>By function</p>
+<ul>
+<li>RS flip-flop</li>
+<li>JK flip-flop</li>
+<li>T flip-flop, T&rsquo; flip-flop</li>
+<li>D flip-flop</li>
+</ul>
+<p>By operating principle</p>
+<ul>
+<li>Dynamic flip-flop (stores data as charge on the input capacitance of a MOSFET gate)</li>
+<li>Static flip-flop (stores data by self-locking the circuit state)</li>
+</ul>
+
+<h3 class="relative group">SR Latches
+    <div id="sr-latches" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#sr-latches" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Also called the basic RS flip-flop</p>
+</blockquote>
+<h4 class="relative group">Circuit Structure and Operating Principle
+    <div id="circuit-structure-and-operating-principle" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#circuit-structure-and-operating-principle" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>For a NOR gate: <code>Vo1 = (VI1 + A)'</code></p>
+<p>When A=1, input VI1 has no relation to the output, which is always low.</p>
+<p>When A=1, changes at the input cause changes at the output (input high, output low; input low, output high).</p>
+<p>Combine two NOR gates, with the output of each NOR gate serving as one input of the other.</p>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220517200346849.png">
+<p>VI1 initially is 1, making VO1 0 and VO2 1.</p>
+<p>When VI1 changes to 0, because VO2 is 1, the previous state is still maintained and does not change with VI1; the output remains unchanged.</p>
+<p>Only when VI2 also changes is this state broken.</p>
+<ul>
+<li>This is what is meant by the memory function.</li>
+</ul>
+
+<h5 class="relative group">RS Flip-Flop Made from NOR Gates
+    <div id="rs-flip-flop-made-from-nor-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rs-flip-flop-made-from-nor-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Two inputs and two outputs; a parallel line is led from each output to form an input of the other NOR gate.</p>
+<p>Q is the output of the first NOR gate and Q&rsquo; is the output of the second NOR gate:</p>
+<p>When Q=1 and Q&rsquo;=0, this is called the 1 state of the flip-flop, written Q=1.</p>
+<p>When Q=0 and Q&rsquo;=1, this is called the 0 state of the flip-flop, written Q=0.</p>
+<p>Initial state (Qn): the state of the flip-flop before it receives a trigger signal, also called the original state.</p>
+<p>Next state: the new stable state established after the flip-flop receives the signal, also called the future state.</p>
+<p>The characteristic table (function table) of a flip-flop: a truth table containing state variables.</p>
+<ul>
+<li>The previous state Qn may be a logical input to the next state.</li>
+<li>That is, a row of the truth table depends on the current state of the circuit.</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>S(D)</th>
+					<th>R(D)</th>
+					<th>Q(n)</th>
+					<th>Q(n+1)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>0</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>1</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>1</td>
+					<td>1</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>0</td>
+					<td>0* (indeterminate)</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>1</td>
+					<td>0* (indeterminate)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Hold function: when both inputs are zero, the next state retains the previous state&rsquo;s value.</p>
+<p>Set-to-1 function: when S is 1 and R=0, regardless of the previous state, the current state is 1.</p>
+<ul>
+<li>R=0 means the set-to-1 signal is active.</li>
+</ul>
+<p>Set-to-0 function: when S is 0 and R=1, regardless of the previous state, the current state is 0.</p>
+<ul>
+<li>R=1 means the set-to-zero signal is active.</li>
+</ul>
+<p>When S=1, R=1, and Q(n)=0, the result is indeterminate and depends on whether S or R becomes 1 first at the microscopic level. To avoid this indeterminate result, the input combination of both being 1 is prohibited.</p>
+
+<h5 class="relative group">RS Flip-Flop Made from NAND Gates
+    <div id="rs-flip-flop-made-from-nand-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rs-flip-flop-made-from-nand-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>A basic RS flip-flop made from NAND gates is more commonly used.</p>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220517203842874.png">
+<p>Active-low; otherwise it is basically no different from the NOR-gate version.</p>
+<table>
+	<thead>
+			<tr>
+					<th>R(D)'</th>
+					<th>S(D)'</th>
+					<th>Q(n+1)</th>
+					<th>Q(n+1)'</th>
+					<th>Function</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>Indeterminate</td>
+					<td>Indeterminate</td>
+					<td>Both active is not allowed</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+					<td>Flip-flop set to 0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+					<td>0</td>
+					<td>Flip-flop set to 1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>Q(n) (hold)</td>
+					<td>Q(n)</td>
+					<td>No change</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>R(D)'</th>
+					<th>S(D)'</th>
+					<th>Q(n+1)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>Indeterminate</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>1</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>Q(n)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Note the active-low inputs and prohibit <code>R(D)' = S(D)' = 0</code>.</p>
+
+<h4 class="relative group">Action Characteristics
+    <div id="action-characteristics" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#action-characteristics" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>In an RS flip-flop, the input signals are applied directly to the output gates, so throughout the entire time the input signals are active they can effectively change the state of Q.</p>
+<ul>
+<li>Direct-set flip-flop</li>
+<li>Direct-reset flip-flop</li>
+</ul>
+<p>When both inputs are active, we set Q to 1 and Q&rsquo; likewise to 1; in all other cases the behavior matches the truth table above.</p>
+<ul>
+<li>Note that the active level must be determined from whether NOR or NAND gates are used.</li>
+</ul>
+
+<h3 class="relative group">Flip-Flops
+    <div id="flip-flops-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#flip-flops-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Level-Triggered Flip-Flops
+    <div id="level-triggered-flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#level-triggered-flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>The high level of a timing signal affects the input function, thereby controlling the output</p>
+</blockquote>
+<h5 class="relative group">Circuit Structure and Operating Principle
+    <div id="circuit-structure-and-operating-principle-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#circuit-structure-and-operating-principle-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>The difference between a flip-flop and a latch is the addition of a trigger signal input; only when the trigger signal arrives is the latch&rsquo;s function enabled.</p>
+<p>Trigger signal: the clock signal (CLOCK).</p>
+<p>It is not enough merely to trigger the input signal; the circuit must also work according to a certain rhythm. For this, a clock control terminal CP is added.</p>
+<ul>
+<li>A train of rectangular pulses with a fixed period and pulse width.</li>
+<li>The simplest clock-pulse-controlled flip-flop: the synchronous flip-flop.</li>
+</ul>
+<p>Synchronous RS flip-flop: R/S take effect only when CP=1. If CP=0, R/S are blocked to 0 and have no effect on the storage elements behind them (which always hold their state).</p>
+<ul>
+<li>CP is sometimes also called CLK (CLOCK).</li>
+<li>Synchronous RS flip-flop</li>
+</ul>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220520142408967.png">
+<p>Level-triggered flip-flop characteristic table</p>
+<table>
+	<thead>
+			<tr>
+					<th>CP</th>
+					<th>S</th>
+					<th>R</th>
+					<th>Q(n)</th>
+					<th>Q(n+1)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>x</td>
+					<td>x</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>x</td>
+					<td>x</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>0</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>0</td>
+					<td>0</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+					<td>1</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>1</td>
+					<td>0</td>
+					<td>1*</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>1</td>
+					<td>1</td>
+					<td>1*</td>
+			</tr>
+	</tbody>
+</table>
+<p>It is simply an RS flip-flop with a CP controller added. When CP is 1, the RS flip-flop takes effect and follows the above table; otherwise R/S are both locked at 0 and the output holds.</p>
+<p>Here the indeterminate case is more likely to occur. For example, R/S are both 1 while CP is 0, so they do not take effect; if CP suddenly becomes 1 while R/S are both 1, indeterminacy is inevitable.</p>
+<ul>
+<li>The values of S/R must be strictly constrained.</li>
+<li>Here CP is the clock signal, periodically set to 1 and reset to 0.</li>
+</ul>
+
+<h5 class="relative group">Action Characteristics
+    <div id="action-characteristics-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#action-characteristics-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Basic RS flip-flop and synchronous RS flip-flop:</p>
+<p>During the entire time CP=1, changes in S/R directly cause changes in the flip-flop&rsquo;s output state.</p>
+<p>When CP=0, the flip-flop&rsquo;s output retains its original state.</p>
+
+<h5 class="relative group">D Flip-Flops
+    <div id="d-flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#d-flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>The S/R inputs are replaced by a single D input, with S=D and R=D'.</p>
+<ul>
+<li>Unless otherwise specified, a D flip-flop refers to a D-type edge-triggered flip-flop.</li>
+<li>To distinguish it, the circuit here is called a D-type latch.</li>
+</ul>
+<p>This naturally eliminates the indeterminate case: R/S are complementary and cannot both be 1. It simply represents the set-to-0 and set-to-1 functions of the truth table, while CP=0 gives the hold function, that is, the latch function.</p>
+
+<h4 class="relative group">Edge-Triggered Flip-Flops
+    <div id="edge-triggered-flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#edge-triggered-flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>We want the flip-flop&rsquo;s state to change at the rising or falling edge of the clock signal, rather than being effective throughout the entire high level.</p>
+<p>This improves reliability and enhances noise immunity.</p>
+</blockquote>
+<h5 class="relative group">Edge-Triggered Flip-Flops Made from D Latches
+    <div id="edge-triggered-flip-flops-made-from-d-latches" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#edge-triggered-flip-flops-made-from-d-latches" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p><strong>Using two D latches to form an edge-triggered flip-flop</strong></p>
+<p>They share one <code>CLK（CP）</code> controller, but in opposite phases: when the first D latch has CLK=1, the second must have CLK=0.</p>
+<ul>
+<li><code>CLK1 = CLK'</code></li>
+<li><code>CLK2 = CLK</code></li>
+</ul>
+<p>The output G1 of the first D latch is the input D of the second latch, and the output G2 of the second latch is the output Q of the edge-triggered flip-flop.</p>
+<ul>
+<li>When CP is 0, the slave flip-flop is blocked, and the input S acts only on the master flip-flop; the overall output remains unchanged.</li>
+<li>When CP changes from 0 to 1—at the rising edge—the value of G1 is certain (determined by S and R).</li>
+<li>When CP=1, the master flip-flop is blocked, the input S has no effect, and G1 remains unchanged; the slave flip-flop operates normally, and output Q is determined by the value of G1 (G1 is the output of the first latch and also the input to the slave).</li>
+<li>When CP changes from 1 to 0, at this moment G2 outputs normally, and then immediately switches to the CP=1 state, completing one cycle.</li>
+</ul>
+<p>Throughout the cycle, the output Q of the whole edge-triggered flip-flop changes only at the rising edge of CP. This is what is meant by an edge-triggered flip-flop: triggering occurs at an edge.</p>
+
+<h5 class="relative group">Edge-Triggered Flip-Flops Using CMOS Transmission Gates
+    <div id="edge-triggered-flip-flops-using-cmos-transmission-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#edge-triggered-flip-flops-using-cmos-transmission-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p><strong>Edge-triggered flip-flop composed of CMOS transmission gates</strong></p>
+<p>The same CLK is used as the control terminal, with the CMOS control circuit <code>C1=CLK', C2=CLK</code>.</p>
+<p>Two CMOS transistors are connected in series, with the output of the first serving as the input of the second.</p>
+<ul>
+<li>When C1 = 1, that is, CLK=0, TG1 forms a conducting channel and turns on, while TG2 is off; TG3 is off and TG4 is on. The feedback path is connected, the state is self-locked, and output Q is held.</li>
+<li>When CLK rises, TG1 turns off and TG2 turns on; TG3 turns on and TG4 turns off. The feedback path is now open, and output Q=G1 (the output of the first CMOS transistor).</li>
+<li>When CLK falls, TG1 turns on and TG2 turns off; TG3 turns off and TG4 turns on. The feedback path is now connected, and output Q is held.</li>
+</ul>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220520154817887.png">
+<p>Truth table</p>
+<table>
+	<thead>
+			<tr>
+					<th>CLK</th>
+					<th>D (input)</th>
+					<th>Q (first output)</th>
+					<th>Q* (overall output)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>X</td>
+					<td>X</td>
+					<td>X</td>
+					<td>Q</td>
+			</tr>
+			<tr>
+					<td>Rising</td>
+					<td>0</td>
+					<td>X</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>Rising</td>
+					<td>1</td>
+					<td>X</td>
+					<td>1</td>
+			</tr>
+	</tbody>
+</table>
+<p>Q* changes only on the rising edge; it does not conduct on the falling edge.</p>
+<p><strong>Action characteristics</strong></p>
+<p>Q* changes only at the rising or falling edge.</p>
+<p>Q* depends only on the state of the input when the edge arrives and is independent of the D state before or after it.</p>
+<ul>
+<li>It is like how scores before and after the gaokao are irrelevant.</li>
+</ul>
+
+<h4 class="relative group">Pulse-Triggered Flip-Flops
+    <div id="pulse-triggered-flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#pulse-triggered-flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Master–slave flip-flops</p>
+</blockquote>
+<h5 class="relative group">RS Master–Slave Flip-Flops
+    <div id="rs-masterslave-flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rs-masterslave-flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<blockquote><p>Basic RS flip-flop ——&gt; synchronous RS flip-flop ——&gt; master–slave RS flip-flop</p>
+</blockquote><p>A master–slave RS flip-flop consists of two synchronous RS flip-flops connected together.</p>
+<p>The first is the master flip-flop and the second is the slave flip-flop (the two have identical structures), using the same clock signal (the master uses <code>CLK</code>, the slave uses <code>CLK‘</code>).</p>
+<ul>
+<li>It basically has the function of an edge-triggered flip-flop.</li>
+</ul>
+<p>The output Qm of the first flip-flop is the input of the second latch, and the output Q of the second flip-flop is the output of the edge-triggered flip-flop.</p>
+<p>With <code>CLK1=CP, CLK2=CP'</code>, the input levels of the master flip-flop are <code>S,R</code>, and the inputs of the slave flip-flop are the master&rsquo;s outputs <code>Qm</code> and <code>CLK2</code>.</p>
+<ul>
+<li>When CP is 1, the slave flip-flop is blocked, and the input S acts only on the master flip-flop; the output remains unchanged.</li>
+<li>When CP changes from 1 to 0—at the falling edge—the value of <code>Qm</code> is certain (determined by S and R).</li>
+<li>When CP=0, the master flip-flop is blocked, the input S has no effect, and <code>Qm</code> remains unchanged; the slave flip-flop operates normally, and output Q is determined by the value of Qm (<code>Qm</code> is the output of the first latch and also the input to the slave).</li>
+<li>When CP changes from 0 to 1, at this moment Q outputs normally, and then immediately switches to the CP=1 state, completing one cycle.</li>
+</ul>
+<p>Throughout the cycle, the output Q of the whole edge-triggered flip-flop changes only at the falling edge of CP. This is what is meant by an edge-triggered flip-flop: triggering occurs at an edge.</p>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220525151801481.png">
+<p>Truth table</p>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220525152525229.png">
+<p>Except at the falling edge, the overall output level remains unchanged at all other times.</p>
+<p>At the rising edge, the input (<code>R/S</code>) and output (<code>Qm</code>) of the master flip-flop remain consistent with the synchronous flip-flop: set to 0, set to 1, or hold.</p>
+<p>At the falling edge, the input (<code>Qm/Qm'</code>) and output (<code>Q</code>) remain consistent with the synchronous flip-flop, where input <code>Qm-&gt;S, Qm'-&gt;R</code>.</p>
+<ul>
+<li>Here, in effect, <code>Qm=1</code> sets <code>Q</code> to 1, and <code>Qm=0</code> sets <code>Q</code> to 0.</li>
+</ul>
+<p>Advantage: it overcomes the problem that the flip-flop&rsquo;s output state may change multiple times while CP=1.</p>
+<p>Disadvantages:</p>
+<ul>
+<li>It is itself a synchronous RS flip-flop, so during CP=1 the state of <code>Qm</code> may change multiple times as S/R change.</li>
+<li>When S/R are both 1, the flip-flop state is indeterminate.</li>
+</ul>
+
+<h5 class="relative group">Master–Slave JK Flip-Flops
+    <div id="masterslave-jk-flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#masterslave-jk-flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>A typical edge-triggered flip-flop</p>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220525154919487.png">
+<p>The inputs change from R/S to J/K:</p>
+<ul>
+<li>Input J has one more input than S: the output Q of the slave flip-flop.</li>
+<li>Input K has one more input than R: the output Q&rsquo; of the slave flip-flop.</li>
+<li>Input CP is unchanged.</li>
+</ul>
+<p>Characteristic table: basically consistent with the master–slave flip-flop above.</p>
+<p>The key point is what happens when inputs J/K are both 1:</p>
+<ul>
+<li>The result is not indeterminate, but the inverse of the previous state, that is, <code>1-&gt;0, 0-&gt;1</code>.</li>
+<li>This operation is called toggling.</li>
+</ul>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220525181501454.png">
+<p>Master–slave <code>JK</code> flip-flop with multiple input terminals</p>
+<ul>
+<li>J becomes <code>J1 J2</code> (the result of ANDing them).</li>
+<li>K becomes <code>K1 K2</code>.</li>
+</ul>
+<p><strong>Action characteristics</strong></p>
+<p>During the <code>CP=1</code> phase, the input terminals (<code>J/K, S/R</code>) operate normally and receive inputs, while the slave flip-flop does not move.</p>
+<p>When the falling edge of CP arrives, the slave flip-flop changes according to the toggle of the master flip-flop.</p>
+<p>For a master–slave RS flip-flop, during the entire <code>CP=1</code> phase, changes in S/R can cause changes in the master flip-flop&rsquo;s output.</p>
+<p>For a JK flip-flop, during the entire <code>CP=1</code> phase, the master flip-flop&rsquo;s output can change at most once; once it has toggled it will not toggle back, so J/K cause only one change in the master output.</p>
+<ul>
+<li>For a JK flip-flop, once <code>Qm</code> has toggled, the <code>Q</code> output state for this cycle is already determined.</li>
+</ul>
+
+<h4 class="relative group">Classification of Flip-Flops by Logic Function
+    <div id="classification-of-flip-flops-by-logic-function" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#classification-of-flip-flops-by-logic-function" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The logic function of a flip-flop refers to the stable-state logical relationship among its next state, present state, and input signals.</p>
+<p>The logical relationship can be given by a characteristic table, characteristic equation, or state transition diagram.</p>
+<p>According to different logic-function characteristics, clock-controlled flip-flops are usually divided into:</p>
+<ul>
+<li>RS flip-flops</li>
+<li>JK flip-flops</li>
+<li>T flip-flops</li>
+<li>D flip-flops</li>
+</ul>
+<p>A diagram describing the state transition relationships and transition conditions of a flip-flop is called a state diagram, also called a state (a bit like a finite automaton).</p>
+<p>Different circuit structures bring different logic functions.</p>
+<ul>
+<li>These are two different concepts.</li>
+<li>A flip-flop with the same logic function can be implemented with different circuit structures (NAND gates, NOR gates, CMOS transmission gates).</li>
+<li>The same circuit structure can also form flip-flops with different logic functions.</li>
+</ul>
+
+<h5 class="relative group">RS Flip-Flops
+    <div id="rs-flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rs-flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220525185945030.png">
+<p>Simplifying under the constraint gives:</p>
+<ul>
+<li>Characteristic equation: <code>Q(n+1) = S + R'Q(n)</code></li>
+<li>Constraint: <code>SR=0</code> (only RS has a constraint)</li>
+</ul>
+<p>State diagram of an RS flip-flop</p>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220525190359474.png">
+
+<h5 class="relative group">JK Flip-Flops
+    <div id="jk-flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#jk-flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Characteristic equation: <code>Q(n+1) = JQ(n)' + K'Q(n)</code></p>
+<p>Drive table: input drive that makes the output change</p>
+<table>
+	<thead>
+			<tr>
+					<th>Q(n)</th>
+					<th>Q(n+1)</th>
+					<th>J</th>
+					<th>K</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0 ——&gt;</td>
+					<td>0</td>
+					<td>0</td>
+					<td>x</td>
+			</tr>
+			<tr>
+					<td>0 ——&gt;</td>
+					<td>1</td>
+					<td>1</td>
+					<td>x</td>
+			</tr>
+			<tr>
+					<td>1 ——&gt;</td>
+					<td>0</td>
+					<td>x</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1 ——&gt;</td>
+					<td>1</td>
+					<td>x</td>
+					<td>0</td>
+			</tr>
+	</tbody>
+</table>
+<p>State diagram: there are only two states, <code>1, 0</code>, driven by the table above.</p>
+
+<h5 class="relative group">T Flip-Flops
+    <div id="t-flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#t-flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<blockquote><p>T: toggle</p>
+</blockquote><p>A circuit with hold and toggle functions: it holds when T=0 and toggles when T=1.</p>
+<p>Two cases of a J/K flip-flop: <code>J+K=0, JK=1</code></p>
+<p>Characteristic table:</p>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220525191855563.png">
+<p>Characteristic equation: <code>Q(n+1) = TQ(n)' + T'Q(n)</code></p>
+
+<h5 class="relative group">D Flip-Flops
+    <div id="d-flip-flops-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#d-flip-flops-1" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Characteristic equation: <code>Q(n+1) = D</code></p>
+<p>The current output depends only on the current input and is independent of the previous state.</p>
+
+<h5 class="relative group">Comparison
+    <div id="comparison" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#comparison" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>RS and JK flip-flops differ only when both input terminals are 1.</p>
+<p>T flip-flops have only hold and toggle functions and are a subset of JK/RS flip-flops.</p>
+<p>The output of a D flip-flop is always equal to its input.</p>
+<ul>
+<li>JK has the strongest logic function and includes all the logic functions of RS and T flip-flops.</li>
+<li>A JK flip-flop can be used as an RS or T flip-flop.</li>
+</ul>
+
+<h4 class="relative group">Dynamic Characteristics of Flip-Flops
+    <div id="dynamic-characteristics-of-flip-flops" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dynamic-characteristics-of-flip-flops" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Setup time</p>
+<p>Hold time</p>
+<p>Propagation delay time</p>
+<p>Maximum clock frequency</p>
+<ul>
+<li>
+<p>Circuit structure and action characteristics of flip-flops</p>
+</li>
+<li>
+<p>Waveform diagrams and characteristic equations of flip-flops</p>
+</li>
+</ul>
+
+<h2 class="relative group">Semiconductor Memory Circuits
+    <div id="semiconductor-memory-circuits" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#semiconductor-memory-circuits" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Registers
+    <div id="registers" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#registers" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Temporary storage; essentially a multi-bit flip-flop</p>
+<p>Built from flip-flops: 4-, 6-, 16-, and 32-bit (bit) flip-flops</p>
+</blockquote><p>Used to register a group of binary codes. An N-bit register is composed of N flip-flops and can store a group of N-bit binary codes.</p>
+<p>It requires only that each flip-flop can be set to 1 and set to 0 (a T flip-flop lacks this function and can only hold and toggle).</p>
+
+<h3 class="relative group">Memory
+    <div id="memory" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#memory" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Memory modules, solid-state drives, USB drives, etc.</p>
+</blockquote><p>Semiconductor memory: a semiconductor device that can store a large amount of binary information.</p>
+<p>Performance metrics: storage capacity and access speed.</p>
+<p>Circuit structure: there are many memory cells (one cell can store 1 bit), while the device has a limited number of pins ——&gt; each memory cell in the memory is assigned an address. Only the address specified by the input code can be connected to the shared input/output pins for data reads and writes.</p>
+<p>Types, classified by access function:</p>
+<p>Read-only memory: ROM (<code>Read Only Memory</code>): under normal operating conditions it can only be read from, not written to or modified, and information is not lost when power is removed.</p>
+<ul>
+<li><code>ROM</code>: the original read-only memory</li>
+<li><code>PROM</code>: can be written once and cannot be changed</li>
+<li><code>EPROM</code>: erasable, but using ultraviolet light</li>
+<li><code>EEPROM</code>: electrically erasable</li>
+<li><code>Flash Memory</code>: flash memory; today&rsquo;s USB drives are of this type</li>
+</ul>
+<p>Random-access memory: RAM (<code>Random Access Memory</code>): initially storage was sequential, so files could only be read sequentially, at best fast-forwarded or rewound, with no skipping tracks; it can be read from and written to at any time, and information is lost when power is removed.</p>
+<p>PS: Most current memory modules are largely RAM, with a small portion being ROM that stores information such as the brand.</p>
+<p>Classified by manufacturing process:</p>
+<ul>
+<li>Bipolar</li>
+<li>MOS</li>
+</ul>
+
+<h4 class="relative group">Random-Access Memory
+    <div id="random-access-memory" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#random-access-memory" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Advantages: easy to read and write, flexible to use</p>
+<p>Disadvantage: data volatility</p>
+
+<h5 class="relative group">Static Random-Access Memory
+    <div id="static-random-access-memory" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#static-random-access-memory" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<blockquote><p><code>SRAM</code></p>
+<p>Mainly composed of static flip-flops, storing data through the flip-flops&rsquo; self-holding function</p>
+</blockquote><p><code>SRAM</code> is faster and more expensive than <code>DRAM</code>, and is mostly used in computer caches, while <code>DRAM</code> is commonly used in main memory.</p>
+<ul>
+<li>Caches are typically a few MB.</li>
+<li>Memory modules are typically a few GB.</li>
+</ul>
+<p>One <code>SRAM</code> memory cell composed of six N-channel enhancement-mode MOSFETs</p>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220525202008843.png">
+
+<h5 class="relative group">Dynamic Random-Access Memory
+    <div id="dynamic-random-access-memory" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dynamic-random-access-memory" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<blockquote><p><code>DRAM</code></p>
+<p>The memory cell is made using the principle that the gate capacitance of a MOSFET can store charge.</p>
+<p>Charge cannot be stored for a long time and can easily damage the device, so periodic refreshing is required.</p>
+</blockquote><p>Based on the principle that the gate capacitance of a MOSFET can store charge, it is more commonly used in memory modules.</p>
+
+<h4 class="relative group">Read-Only Memory
+    <div id="read-only-memory" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#read-only-memory" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p><code>ROM</code></p>
+</blockquote><p>Mask <code>ROM</code>: data is determined during fabrication and cannot be changed.</p>
+<ul>
+<li>For example, the one-time writing (burning in) of the Haier brand and production date of a refrigerator</li>
+</ul>
+<p>Programmable ROM (<code>PROM</code>): the data inside can be written according to one&rsquo;s own needs, but once written it cannot be modified.</p>
+<ul>
+<li>You can write the data yourself rather than sending it to the manufacturer to be burned in.</li>
+</ul>
+<p>Erasable programmable ROM (<code>RPROM</code>): the data inside can not only be written by the user as needed, but also erased and rewritten, providing greater flexibility.</p>
+<ul>
+<li>Initially erased with ultraviolet light, requiring several hours of exposure in a UV environment; later, electrical erasure was used.</li>
+</ul>
+
+<h5 class="relative group">Mask ROM
+    <div id="mask-rom" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#mask-rom" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Data is “fixed” into the chip during fabrication and cannot be changed.</p>
+<p>Diode gate arrays, tri-state gates, MOSFETs</p>
+<p>Example: a ROM cell composed of a diode gate array</p>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220525202856398.png">
+<p>Fixed at the factory and cannot be changed. Suitable for mass production; simple, inexpensive, and nonvolatile.</p>
+
+<h5 class="relative group">Programmable ROM
+    <div id="programmable-rom" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#programmable-rom" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>The overall structure is the same as a mask ROM, but the memory cells differ: an extra fuse is added. To make a change, the fuse is blown (changing 1 to 0). One-time programming, cannot be rewritten.</p>
+
+<h5 class="relative group">Erasable Programmable ROM
+    <div id="erasable-programmable-rom" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#erasable-programmable-rom" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>UV-erasable <code>EPROM</code> ——&gt; electrically erasable <code>EEPROM</code> ——&gt; <code>Flash Memory</code></p>
+
+<h4 class="relative group">Memory Capacity Expansion
+    <div id="memory-capacity-expansion" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#memory-capacity-expansion" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Bit expansion and word expansion</p>
+<p>When the number of words (the number of memory cells) is sufficient but the number of bits (the binary bits each cell can record) is insufficient, use bit expansion.</p>
+<ul>
+<li>Example: connect eight <code>1024x1</code>-bit chips in parallel ——&gt; a <code>1024x8</code>-bit RAM</li>
+</ul>
+<p>When the number of bits is sufficient but the number of words is insufficient, use word expansion.</p>
+<ul>
+<li>Example: use four <code>256x8</code>-bit chips ——&gt; a <code>1024x8</code>-bit RAM</li>
+</ul>
+<p>The default expansion method is word expansion, meaning there are not enough memory cells.</p>
+<p>Question: How many chips are needed to convert <code>256x4</code> bits to <code>2048x8</code> bits?</p>
+
+<h4 class="relative group">Implementing Combinational Logic Functions with Memory
+    <div id="implementing-combinational-logic-functions-with-memory" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#implementing-combinational-logic-functions-with-memory" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Combinational logic function ——&gt; logic combination circuit</p>
+<p>Components of combinational logic functions:</p>
+<ul>
+<li>3-to-8 decoder</li>
+<li>Data selector</li>
+<li>Memory</li>
+</ul>
+<p>For a ROM with two address lines <code>A1,A0</code> and four outputs <code>D0,D1,D2,D3</code></p>
+<table>
+	<thead>
+			<tr>
+					<th>A1</th>
+					<th>A0</th>
+					<th>D0</th>
+					<th>D1</th>
+					<th>D2</th>
+					<th>D3</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>1</td>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>0</td>
+					<td>1</td>
+					<td>1</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>1</td>
+					<td>1</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+	</tbody>
+</table>
+<p>A ROM with n address bits and m data bits can produce a set of <code>Y&lt;m</code> arbitrary n-variable combinational logic functions.</p>
+<p>A decoding circuit can be implemented with a ROM that has 4-bit input addresses and 8-bit output data.</p>
+<img src="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/image-20220526205611768.png">
+<p>The implementation process is basically the same as for a 3-to-8 decoder or a data selector. Given a set of multi-output logic functions, convert them to sum-of-minterms form, and then write the output truth table from the minterms.</p>
+<p><strong>Summary</strong></p>
+<p>Circuit structure of semiconductor memory:</p>
+<ul>
+<li>Address decoder</li>
+<li>Memory array</li>
+<li>Input/output circuits</li>
+</ul>
+<p>Classification of semiconductor memory</p>
+<ul>
+<li>Read-only
+<ul>
+<li>Mask</li>
+<li>Programmable</li>
+<li>Erasable programmable</li>
+<li>Flash</li>
+</ul>
+</li>
+<li>Random
+<ul>
+<li>Static</li>
+<li>Dynamic</li>
+</ul>
+</li>
+</ul>
+<p>Expansion</p>
+<ul>
+<li>Word expansion</li>
+<li>Bit expansion</li>
+</ul>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fcs%2Fhardware-architecture%2Fdigital-circuits%2Fflip-flops-and-semiconductor-memory%2F&amp;subject=Flip-Flops&#43;and&#43;Semiconductor&#43;Memory&#43;Circuits"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Combinational Logic Circuits"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/digital-circuits/combinational-logic-circuits/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Combinational Logic Circuits
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-12T00:00:00&#43;08:00">2022-05-12</time><span class="px-2 text-primary-500">&middot;</span><span>3220 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/digital-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Digital Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Fundamentals of Boolean Algebra and Logic Gates"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Fundamentals of Boolean Algebra and Logic Gates
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-15T00:00:00&#43;08:00">2022-04-15</time><span class="px-2 text-primary-500">&middot;</span><span>4297 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/digital-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Digital Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Hidden Markov Models and Machine Learning"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/hmm-and-machine-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Hidden Markov Models and Machine Learning
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-09T00:00:00&#43;08:00">2022-05-09</time><span class="px-2 text-primary-500">&middot;</span><span>3186 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Uncertain Knowledge and Probabilistic Reasoning"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Uncertain Knowledge and Probabilistic Reasoning
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-27T00:00:00&#43;08:00">2022-04-27</time><span class="px-2 text-primary-500">&middot;</span><span>5653 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">12 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Markov Decision Processes and Reinforcement Learning"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/mdp-and-reinforcement-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Markov Decision Processes and Reinforcement Learning
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-24T00:00:00&#43;08:00">2022-04-24</time><span class="px-2 text-primary-500">&middot;</span><span>2932 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Search, Constraint Satisfaction, and Games"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/search-constraint-satisfaction-and-games/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Search, Constraint Satisfaction, and Games
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-12T00:00:00&#43;08:00">2022-04-12</time><span class="px-2 text-primary-500">&middot;</span><span>4494 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">22 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Assembly Program Design"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/assembly-and-compilers/assembly-programming/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Assembly Program Design
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-09T00:00:00&#43;08:00">2022-04-09</time><span class="px-2 text-primary-500">&middot;</span><span>7590 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/assembly--compilers/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Assembly &amp; Compilers
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Vue.js Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/frontend-development/vuejs-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Vue.js Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-01-17T00:00:00&#43;08:00">2022-01-17</time><span class="px-2 text-primary-500">&middot;</span><span>4706 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/frontend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Frontend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Compiler Principles Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/assembly-and-compilers/compiler-principles-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Compiler Principles Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-09-12T00:00:00&#43;08:00">2021-09-12</time><span class="px-2 text-primary-500">&middot;</span><span>3080 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/assembly--compilers/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Assembly &amp; Compilers
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/cs/hardware-architecture/digital-circuits/sequential-logic-circuits/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Sequential Logic Circuits
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-06-07T00:00:00&#43;08:00">2022-06-07</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/cs/hardware-architecture/digital-circuits/combinational-logic-circuits/">
+              <span class="leading-6">
+                Combinational Logic Circuits&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-05-12T00:00:00&#43;08:00">2022-05-12</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

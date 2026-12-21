@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Integrated Circuits on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/en/tags/integrated-circuits/</link>
+    <description>Recent content in Integrated Circuits on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Sun, 02 Jul 2023 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/en/tags/integrated-circuits/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Computer Architecture Fundamentals</title>
+      <link>https://northboat.github.io/en/cs/hardware-architecture/integrated-circuits/computer-architecture-fundamentals/</link>
+      <pubDate>Sun, 02 Jul 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/hardware-architecture/integrated-circuits/computer-architecture-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Computer Architecture Basics&#xD;&#xA;    &lt;div id=&#34;computer-architecture-basics&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#computer-architecture-basics&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Levels, Definition, and Classification of Computer Architecture&#xD;&#xA;    &lt;div id=&#34;levels-definition-and-classification-of-computer-architecture&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#levels-definition-and-classification-of-computer-architecture&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;The multi-level hierarchy of a computer system, from bottom to top (P2)&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Integrated Circuit Design Fundamentals</title>
+      <link>https://northboat.github.io/en/cs/hardware-architecture/integrated-circuits/ic-design-fundamentals/</link>
+      <pubDate>Thu, 29 Dec 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/hardware-architecture/integrated-circuits/ic-design-fundamentals/</guid>
+      <description>&lt;p&gt;IC (Integrated Circuit), an integrated circuit, a chip&lt;/p&gt;&#xA;&lt;p&gt;Common tools and languages&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Programming languages: C/C++ (for microcontrollers), Verilog / VHDL (for FPGAs)&lt;/li&gt;&#xA;&lt;li&gt;Toolchains: Keil, IAR, Vivado, Quartus, ST-Link, JTAG debuggers, etc.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Vivado Basics&#xD;&#xA;    &lt;div id=&#34;vivado-basics&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#vivado-basics&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;1️⃣ Installation&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Five-Stage Pipelined CPU Design and Implementation</title>
+      <link>https://northboat.github.io/en/cs/hardware-architecture/integrated-circuits/five-stage-pipeline-cpu-design/</link>
+      <pubDate>Mon, 02 Jan 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/hardware-architecture/integrated-circuits/five-stage-pipeline-cpu-design/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Pipelined CPU&#xD;&#xA;    &lt;div id=&#34;pipelined-cpu&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#pipelined-cpu&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Pipelined CPU Overview&#xD;&#xA;    &lt;div id=&#34;pipelined-cpu-overview&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#pipelined-cpu-overview&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;In a single-cycle CPU, one rising edge of clk completes the following: fetch - decode - execute - write-back&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Microcomputer Principles and Interfacing Technology</title>
+      <link>https://northboat.github.io/en/cs/hardware-architecture/integrated-circuits/microcomputer-principles-and-interfacing/</link>
+      <pubDate>Wed, 29 Mar 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/hardware-architecture/integrated-circuits/microcomputer-principles-and-interfacing/</guid>
+      <description>&lt;p&gt;This article records four experiments from the Microcomputer Principles and Interfacing Technology course, all completed in the &lt;code&gt;Tpc-zk-II&lt;/code&gt; integrated development environment and on the Microcomputer Principles and Interfacing Technology experiment box. Assembly programs are compiled, downloaded, and run in the &lt;code&gt;IDE&lt;/code&gt;. The experiments cover four parts: 8259 interrupts, 8253 timing/counting, 8255 parallel interfaces, and ADC0809 analog-to-digital conversion. Before the experiment, check that all wires are firmly connected (for the &lt;code&gt;USB&lt;/code&gt; interface and circuit board, an indicator light comes on when they are properly connected), and complete the hardware detection step in the &lt;code&gt;IDE&lt;/code&gt;. The &lt;code&gt;IDE&lt;/code&gt; reports assembly errors down to the line, so just check line by line&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

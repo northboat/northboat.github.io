@@ -1,0 +1,4439 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Penetration Testing and Code Audit &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Penetration Testing and Code Audit &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Penetration testing mindset and common techniques, shift-left security, and static code analysis">
+  
+  
+    <meta name="keywords" content="Network Engineering,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/sec/network-security/network-engineering/penetration-and-code-audit/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/sec/network-security/network-engineering/penetration-and-code-audit/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/sec/network-security/network-engineering/penetration-and-code-audit/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/sec/network-security/network-engineering/penetration-and-code-audit/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Penetration Testing and Code Audit">
+	<meta property="og:description" content="Penetration testing mindset and common techniques, shift-left security, and static code analysis">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="sec">
+		<meta property="article:published_time" content="2023-06-21T00:00:00+08:00">
+		<meta property="article:modified_time" content="2023-06-21T00:00:00+08:00">
+		<meta property="article:tag" content="Network Engineering">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Penetration Testing and Code Audit">
+	<meta name="twitter:description" content="Penetration testing mindset and common techniques, shift-left security, and static code analysis">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/sec/network-security/network-engineering/penetration-and-code-audit/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/sec/network-security/network-engineering/penetration-and-code-audit/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Cybersecurity",
+    "name": "Penetration Testing and Code Audit",
+    "headline": "Penetration Testing and Code Audit",
+    "description": "Penetration testing mindset and common techniques, shift-left security, and static code analysis",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/sec/network-security/network-engineering/penetration-and-code-audit/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2023",
+    "dateCreated": "2023-06-21T00:00:00\u002b08:00",
+    "datePublished": "2023-06-21T00:00:00\u002b08:00",
+    
+    "dateModified": "2023-06-21T00:00:00\u002b08:00",
+    
+    "keywords": ["Network Engineering"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/sec/network-security/network-engineering/penetration-and-code-audit/",
+    "wordCount":  4566 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Network Engineering",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Network Security",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Cybersecurity",
+            "item": "https://northboat.github.io/en/sec/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Penetration Testing and Code Audit",
+        "item": "https://northboat.github.io/en/sec/network-security/network-engineering/penetration-and-code-audit/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Penetration Testing and Code Audit">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/network-security/network-engineering/penetration-and-code-audit/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Penetration Testing and Code Audit">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/network-security/network-engineering/penetration-and-code-audit/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="渗透与代码审计">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Penetration Testing and Code Audit">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/network-security/network-engineering/penetration-and-code-audit/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Penetration Testing and Code Audit">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/network-security/network-engineering/penetration-and-code-audit/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="渗透与代码审计">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/ripples.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/sec/"
+      >Cybersecurity</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Network Security</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Network Engineering</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/sec/network-security/network-engineering/penetration-and-code-audit/"
+      >Penetration Testing and Code Audit</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Penetration Testing and Code Audit
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-21T00:00:00&#43;08:00">2023-06-21</time><span class="px-2 text-primary-500">&middot;</span><span>4566 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/network-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Network Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#fundamentals-of-penetration-testing">Fundamentals of Penetration Testing</a>
+      <ul>
+        <li><a href="#standards-and-methodology">Standards and Methodology</a></li>
+        <li><a href="#common-vulnerabilities">Common Vulnerabilities</a></li>
+        <li><a href="#ctf--range-penetration-fundamentals">CTF / Range Penetration Fundamentals</a>
+          <ul>
+            <li><a href="#micro-cms-v1">Micro-CMS v1</a></li>
+            <li><a href="#training-get-sourced">Training: Get Sourced</a></li>
+            <li><a href="#training-stegano-">Training: Stegano Ⅰ</a></li>
+            <li><a href="#training-mysql-">Training: MySQL Ⅰ</a></li>
+            <li><a href="#training-crypto-caesar-">Training: Crypto-Caesar Ⅰ</a></li>
+            <li><a href="#encodings-url">Encodings: URL</a></li>
+            <li><a href="#training-ascii">Training: ASCII</a></li>
+          </ul>
+        </li>
+        <li><a href="#burpsuite-packet-capture-and-replay">BurpSuite Packet Capture and Replay</a></li>
+      </ul>
+    </li>
+    <li><a href="#scripting-and-protocols">Scripting and Protocols</a>
+      <ul>
+        <li><a href="#php-basics">PHP Basics</a></li>
+        <li><a href="#common-linux-commands">Common Linux Commands</a></li>
+        <li><a href="#https-and-the-tls-protocol">HTTPS and the TLS Protocol</a></li>
+        <li><a href="#tcp-connections">TCP Connections</a></li>
+        <li><a href="#syn-flood-attack">SYN Flood Attack</a></li>
+      </ul>
+    </li>
+    <li><a href="#static-code-analysis">Static Code Analysis</a>
+      <ul>
+        <li><a href="#sca-basics">SCA Basics</a>
+          <ul>
+            <li><a href="#what-to-analyze-and-with-which-tools">What to analyze, and with which tools</a></li>
+            <li><a href="#principle-like-a-compiler-frontend">Principle: Like a Compiler Frontend</a></li>
+          </ul>
+        </li>
+        <li><a href="#lsp-and-jdt-ls">LSP and JDT-LS</a>
+          <ul>
+            <li><a href="#overall-architecture">Overall Architecture</a></li>
+            <li><a href="#lock-mechanism-for-asynchronously-opening-files">Lock Mechanism for Asynchronously Opening Files</a></li>
+            <li><a href="#analysis-capabilities-provided-externally">Analysis Capabilities Provided Externally</a></li>
+          </ul>
+        </li>
+        <li><a href="#javaparser-analysis">JavaParser Analysis</a></li>
+        <li><a href="#secure-coding">Secure Coding</a>
+          <ul>
+            <li><a href="#non-invasive-coding">Non-invasive Coding</a></li>
+            <li><a href="#defensive-programming">Defensive Programming</a></li>
+            <li><a href="#bug-hunting">Bug Hunting</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#fundamentals-of-penetration-testing">Fundamentals of Penetration Testing</a>
+      <ul>
+        <li><a href="#standards-and-methodology">Standards and Methodology</a></li>
+        <li><a href="#common-vulnerabilities">Common Vulnerabilities</a></li>
+        <li><a href="#ctf--range-penetration-fundamentals">CTF / Range Penetration Fundamentals</a>
+          <ul>
+            <li><a href="#micro-cms-v1">Micro-CMS v1</a></li>
+            <li><a href="#training-get-sourced">Training: Get Sourced</a></li>
+            <li><a href="#training-stegano-">Training: Stegano Ⅰ</a></li>
+            <li><a href="#training-mysql-">Training: MySQL Ⅰ</a></li>
+            <li><a href="#training-crypto-caesar-">Training: Crypto-Caesar Ⅰ</a></li>
+            <li><a href="#encodings-url">Encodings: URL</a></li>
+            <li><a href="#training-ascii">Training: ASCII</a></li>
+          </ul>
+        </li>
+        <li><a href="#burpsuite-packet-capture-and-replay">BurpSuite Packet Capture and Replay</a></li>
+      </ul>
+    </li>
+    <li><a href="#scripting-and-protocols">Scripting and Protocols</a>
+      <ul>
+        <li><a href="#php-basics">PHP Basics</a></li>
+        <li><a href="#common-linux-commands">Common Linux Commands</a></li>
+        <li><a href="#https-and-the-tls-protocol">HTTPS and the TLS Protocol</a></li>
+        <li><a href="#tcp-connections">TCP Connections</a></li>
+        <li><a href="#syn-flood-attack">SYN Flood Attack</a></li>
+      </ul>
+    </li>
+    <li><a href="#static-code-analysis">Static Code Analysis</a>
+      <ul>
+        <li><a href="#sca-basics">SCA Basics</a>
+          <ul>
+            <li><a href="#what-to-analyze-and-with-which-tools">What to analyze, and with which tools</a></li>
+            <li><a href="#principle-like-a-compiler-frontend">Principle: Like a Compiler Frontend</a></li>
+          </ul>
+        </li>
+        <li><a href="#lsp-and-jdt-ls">LSP and JDT-LS</a>
+          <ul>
+            <li><a href="#overall-architecture">Overall Architecture</a></li>
+            <li><a href="#lock-mechanism-for-asynchronously-opening-files">Lock Mechanism for Asynchronously Opening Files</a></li>
+            <li><a href="#analysis-capabilities-provided-externally">Analysis Capabilities Provided Externally</a></li>
+          </ul>
+        </li>
+        <li><a href="#javaparser-analysis">JavaParser Analysis</a></li>
+        <li><a href="#secure-coding">Secure Coding</a>
+          <ul>
+            <li><a href="#non-invasive-coding">Non-invasive Coding</a></li>
+            <li><a href="#defensive-programming">Defensive Programming</a></li>
+            <li><a href="#bug-hunting">Bug Hunting</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          <p>The most important things in penetration testing are mindset and experience.</p>
+
+<h2 class="relative group">Fundamentals of Penetration Testing
+    <div id="fundamentals-of-penetration-testing" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#fundamentals-of-penetration-testing" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>ICSL exam</p>
+
+<h3 class="relative group">Standards and Methodology
+    <div id="standards-and-methodology" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#standards-and-methodology" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Direction \ Content</th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Java &amp; Web</td>
+					<td>1. Spring Boot<br>2. Java&rsquo;s Three Great Components: Listener, Filter, Intercepter<br>3. Java Security Model<br>4. Java Class Loading Mechanism<br/>5. Java Multithreading<br>6. Java Network Programming<br/>7. IOC, DI, and AOP<br/>8. Java Reflection Mechanism</td>
+			</tr>
+			<tr>
+					<td>Database DB</td>
+					<td>1. MySQL<br>2. ORM<br/>3. Redis<br>4. MongoDB</td>
+			</tr>
+			<tr>
+					<td>Scripting Language Script</td>
+					<td>1. Python HTTP<br>2. Python Socket<br>3. Python Burpsuite Plugin Development<br>4. Python Local Password Cracking</td>
+			</tr>
+			<tr>
+					<td>Backend Security Web Back Security</td>
+					<td>1. Authentication and Access Control<br />2. SQL Injection<br />3. Code Injection<br />4. OS Command Injection<br />5. XML Injection<br />6. SSRF Vulnerabilities<br />7. Java Deserialization Vulnerabilities</td>
+			</tr>
+			<tr>
+					<td>Frontend Security Web Front Security</td>
+					<td>1. Reflected XSS Vulnerabilities</td>
+			</tr>
+			<tr>
+					<td>Framework Security Web Framework Security</td>
+					<td>1. Apache<br />2. Nginx<br />3. Tomcat<br />4. Jetty<br />5. Flask<br />6. Beego<br />7. BME</td>
+			</tr>
+	</tbody>
+</table>
+<p>Five major design specifications:</p>
+<ol>
+<li>Session management security design specification</li>
+<li>Cryptographic algorithm application specification</li>
+<li>Cryptographic management security specification</li>
+<li>Identity and access management security specification</li>
+<li>Privacy protection design specification</li>
+</ol>
+<p>White-box verification testing (Verification Testing Department) general audit process:</p>
+<ol>
+<li>Use tools to scan for dangerous points, usually dangerous functions and dangerous statements</li>
+<li>Analyze parameter propagation to see whether input can reach a dangerous point from upper layers and be executed</li>
+<li>Eliminate them one by one</li>
+</ol>
+<p>Methodology:</p>
+<ul>
+<li>Gather product information</li>
+<li>Formulate a testing strategy</li>
+<li>Master testing methods</li>
+<li>Output a test report</li>
+</ul>
+<p>Compliance issue verification:</p>
+<ul>
+<li>Sensitive information disclosure</li>
+<li>Cryptographic algorithm compliance</li>
+<li>Insecure protocols and cipher suites</li>
+<li>No public URLs in source code</li>
+</ul>
+<p>Typical vulnerability verification:</p>
+<ul>
+<li>SQL injection</li>
+<li>Remote command execution</li>
+<li>XML injection</li>
+<li>XSS vulnerabilities</li>
+<li>File upload / download</li>
+</ul>
+<p>Business logic issue verification:</p>
+<ul>
+<li>Access control</li>
+<li>Bypassing security filters</li>
+<li>Race conditions</li>
+</ul>
+<p>Some debugging habits:</p>
+<ul>
+<li>Breakpoint debugging
+<ul>
+<li>Running with breakpoints is perhaps the fastest way to understand source code</li>
+<li>Set breakpoint → debug run → set breakpoint → inspect variable / evaluate expression → step into → next hop → next breakpoint → ignore breakpoint</li>
+</ul>
+</li>
+<li>IDEA shortcuts
+<ul>
+<li>Ctrl + Alt + Left/Right arrow: find the previous/next highlight</li>
+<li>Alt + F8: evaluate expression</li>
+<li>Ctrl + Alt + H: view the full call chain</li>
+<li>Caret settings: &ldquo;Always select open file&rdquo;</li>
+</ul>
+</li>
+</ul>
+<p>The focus is on tracking how vulnerabilities propagate — that is, whether a taint can reach a dangerous function. Dangerous functions are not scary in themselves; add a defense mechanism and they are not a vulnerability.</p>
+
+<h3 class="relative group">Common Vulnerabilities
+    <div id="common-vulnerabilities" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#common-vulnerabilities" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p><a href="https://github.com/whgojp/JavaSecLab"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">whgojp/JavaSecLab: JavaSecLab is a comprehensive Java vulnerability platform</a></p>
+<p>SQL Injection: an attacker inserts malicious SQL statements into input fields of a web application, causing the server to execute unintended database operations, resulting in:</p>
+<ul>
+<li>Data leakage (such as usernames and passwords)</li>
+<li>Data tampering or deletion</li>
+<li>Login bypass</li>
+<li>Privilege escalation (such as using <code>xp_cmdshell</code>)</li>
+</ul>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="err">输入用户名</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39; OR &#39;</span><span class="mi">1</span><span class="s1">&#39;=&#39;</span><span class="mi">1</span></span></span></code></pre></div></div>
+<p>File Manipulation: exploiting a user&rsquo;s control over file paths or content to perform illegal file operations, such as reading arbitrary files or overwriting system files.</p>
+<ul>
+<li>Arbitrary file read (LFI / Path Traversal)</li>
+<li>Arbitrary file upload</li>
+<li>File inclusion (RFI / LFI)</li>
+</ul>
+<p>For example:</p>
+<ul>
+<li>Read sensitive files (such as <code>/etc/passwd</code>)</li>
+<li>Upload a Webshell to remotely control the server</li>
+</ul>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-http" data-lang="http"><span class="line"><span class="cl"><span class="err">GET /?file=../../../../etc/passwd</span></span></span></code></pre></div></div>
+<p>SSRF (Server-Side Request Forgery): the attacker induces the server to issue requests to the internal network or other protected resources, enabling information gathering or attacks on the internal network.</p>
+<ul>
+<li>Scan internal network services</li>
+<li>Retrieve internal interface data</li>
+<li>Use cloud service metadata to obtain access credentials (such as AWS)</li>
+</ul>
+<p>Example:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">http://localhost:8080/fetch?url<span class="o">=</span>http://169.254.169.254/latest/meta-data/</span></span></code></pre></div></div>
+<p>Command Injection: a web application concatenates user input into a system command, allowing the attacker to inject and execute malicious commands.</p>
+<ul>
+<li>Remotely execute arbitrary system commands</li>
+<li>Upload, delete, modify files</li>
+<li>Establish a reverse shell</li>
+</ul>
+<p>XML Injection: including XXE; the attacker constructs malicious XML data and uses external entity injection (XXE) to achieve file reading, request forgery, and more.</p>
+<ul>
+<li>Arbitrary file read</li>
+<li>SSRF</li>
+<li>Denial of Service (DoS)</li>
+<li>Leaking memory information</li>
+</ul>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="cp">&lt;!DOCTYPE foo [
+</span></span></span><span class="line"><span class="cl"><span class="cp">  &lt;!ELEMENT foo ANY &gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="cp">&lt;!ENTITY xxe SYSTEM &#34;file:///etc/passwd&#34; &gt;</span>
+</span></span><span class="line"><span class="cl">]&gt;
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;foo&gt;</span><span class="ni">&amp;xxe;</span><span class="nt">&lt;/foo&gt;</span></span></span></code></pre></div></div>
+<p>Local Privilege Escalation: the attacker has already obtained a low-privilege account on the system and escalates to administrator privileges by exploiting system vulnerabilities, misconfigurations, and so on.</p>
+<ul>
+<li>Exploiting SUID program vulnerabilities</li>
+<li>Abusing scheduled tasks (cron)</li>
+<li>Vulnerable kernels (such as Dirty COW)</li>
+</ul>
+<p>For example:</p>
+<ul>
+<li>Obtain root privileges</li>
+<li>Control the entire host</li>
+<li>Establish a persistent attack foothold</li>
+</ul>
+
+<h3 class="relative group">CTF / Range Penetration Fundamentals
+    <div id="ctf--range-penetration-fundamentals" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ctf--range-penetration-fundamentals" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Practice ranges:</p>
+<ul>
+<li><a href="https://www.wechall.net/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">WeChall</a></li>
+<li><a href="https://ctf.hacker101.com/ctf"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Hacker101 CTF</a></li>
+<li><a href="https://github.com/whgojp/JavaSecLab"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">JavaSecLab</a></li>
+</ul>
+<p>Common tools:</p>
+<ul>
+<li>Kali Linux</li>
+<li>Windows: UTools, Listary, BurpSuite</li>
+</ul>
+
+<h4 class="relative group">Micro-CMS v1
+    <div id="micro-cms-v1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#micro-cms-v1" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>CMS (Content Management System): website content management system.</p>
+<p>Inject HTML directly via a JS script — this is the simplest and most commonly used POC (Proof of Concept, vulnerability verification).</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span><span class="nx">alert</span><span class="p">(</span><span class="err">\</span><span class="nx">xss</span><span class="p">)&lt;/</span><span class="nt">script</span><span class="p">&gt;</span></span></span></code></pre></div></div>
+<p>Inject a JS event via the img tag&rsquo;s error event (requesting any image):</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">x</span> <span class="na">onerror</span><span class="o">=</span><span class="s">alert(xss)</span><span class="p">&gt;</span> </span></span></code></pre></div></div>
+
+<h4 class="relative group">Training: Get Sourced
+    <div id="training-get-sourced" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#training-get-sourced" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Use <code>F12</code> to view the <code>HTML</code> source; the answer is written in a comment, hidden at the bottom right of the <code>body</code>.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="c">&lt;!-- Now this is a comment! --&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="c">&lt;!-- You are looking for this password: html_sourcecode --&gt;</span>       
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;&lt;/</span><span class="nt">html</span><span class="p">&gt;</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">Training: Stegano Ⅰ
+    <div id="training-stegano-" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#training-stegano-" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Find the image source in the <code>html</code> code and download it to get <code>btegano1.bmp</code>, then open it directly with Notepad or <code>notepad++</code>, or change the extension to <code>.txt</code> and open it, to obtain the answer.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">BMf       6   (               0                   Look what the hex-edit revealed: passwd:steganoI</span></span></code></pre></div></div>
+<p>You can use an editor such as <code>notepad++</code> to open the <code>bmp</code> file and append text information at the end (modifying it directly with Notepad will corrupt the file).</p>
+
+<h4 class="relative group">Training: MySQL Ⅰ
+    <div id="training-mysql-" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#training-mysql-" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Inspecting the backend source code, we find the login <code>SQL</code> statement is written like this, and also discover the administrator username <code>admin</code>.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nv">$query</span> <span class="o">=</span> <span class="s2">&#34;SELECT * FROM users WHERE username=&#39;</span><span class="si">$username</span><span class="s2">&#39; AND password=&#39;</span><span class="si">$password</span><span class="s2">&#39;&#34;</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>We can tamper with the username passed in:</p>
+<ol>
+<li>Pass <code>admin'#</code>, so the <code>sql</code> statement&rsquo;s string becomes</li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&#34;select * from users where username=&#39;admin&#39;&#39;#...&#34;</span></span></code></pre></div></div>
+<p>Thus the password-checking part is replaced by an <code>sql</code> comment, and since <code>admin</code> exists, the return is guaranteed to be true.</p>
+<ol start="2">
+<li>Pass <code>admin' or '1</code></li>
+</ol>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">username</span><span class="o">=</span><span class="s1">&#39;admin&#39;</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="s1">&#39;1&#39;</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">password</span><span class="o">=</span><span class="s1">&#39;$password&#39;</span></span></span></code></pre></div></div>
+<p>Again, because <code>1</code> is mixed in, the return is always true.</p>
+
+<h4 class="relative group">Training: Crypto-Caesar Ⅰ
+    <div id="training-crypto-caesar-" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#training-crypto-caesar-" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>A simple classical cipher decryption; given a string of ciphertext:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">PDA MQEYG XNKSJ BKT FQILO KRAN PDA HWVU ZKC KB YWAOWN WJZ UKQN QJEMQA OKHQPEKJ EO BWCYZILHHNKW</span></span></code></pre></div></div>
+<p>It&rsquo;s reasonable to guess that each letter is shifted by the same amount to produce the current text, e.g. <code>A+2=C, Z+1=A</code>.</p>
+<p>So write a program to list all 26 possibilities, converting uppercase to lowercase for readability.</p>
+<p>Python code:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">code</span> <span class="o">=</span> <span class="s2">&#34;LZW IMAUC TJGOF XGP BMEHK GNWJ LZW DSRQ VGY GX USWKSJ SFV QGMJ MFAIMW KGDMLAGF AK YZJJKAKWUUKH&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl"><span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">26</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">code</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="s1">&#39; &#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="k">continue</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">print</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="mi">97</span><span class="o">+</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">-</span><span class="mi">65</span><span class="o">+</span><span class="n">i</span><span class="p">)</span><span class="o">%</span><span class="mi">26</span><span class="p">),</span><span class="n">end</span><span class="o">=</span><span class="s2">&#34;&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span></span></span></code></pre></div></div>
+<p>Find the meaningful line among the 26 sentences:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">the quick brown fox jumps over the lazy dog of caesar and your unique solution is ghrrsiseccsp</span></span></code></pre></div></div>
+<p>The password is:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ghrrsiseccsp</span></span></code></pre></div></div>
+
+<h4 class="relative group">Encodings: URL
+    <div id="encodings-url" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#encodings-url" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Given a string of <code>URL</code> encoding:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">%59%69%70%70%65%68%21%20%59%6F%75%72%20%55%52%4C%20%69%73%20%63%68%61%6C%6C%65%6E%67%65%2F%74%72%61%69%6E%69%6E%67%2F%65%6E%63%6F%64%69%6E%67%73%2F%75%72%6C%2F%73%61%77%5F%6C%6F%74%69%6F%6E%2E%70%68%70%3F%70%3D%64%64%6F%65%70%61%6C%68%65%61%73%68%26%63%69%64%3D%35%32%23%70%61%73%73%77%6F%72%64%3D%66%69%62%72%65%5F%6F%70%74%69%63%73%20%56%65%72%79%20%77%65%6C%6C%20%64%6F%6E%65%21</span></span></code></pre></div></div>
+<p>A URL is actually hexadecimal ASCII code, with each character separated by %.</p>
+<p>Of course you can also do it directly in the console with JS, calling the <code>decodeURL()</code> function:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">url</span> <span class="o">=</span> <span class="s1">&#39;%59%69%70%70%65%68%21%20%59%6F%75%72%20%55%52%4C%20%69%73%20%63%68%61%6C%6C%65%6E%67%65%2F%74%72%61%69%6E%69%6E%67%2F%65%6E%63%6F%64%69%6E%67%73%2F%75%72%6C%2F%73%61%77%5F%6C%6F%74%69%6F%6E%2E%70%68%70%3F%70%3D%64%64%6F%65%70%61%6C%68%65%61%73%68%26%63%69%64%3D%35%32%23%70%61%73%73%77%6F%72%64%3D%66%69%62%72%65%5F%6F%70%74%69%63%73%20%56%65%72%79%20%77%65%6C%6C%20%64%6F%6E%65%21&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="s1">&#39;%59%69%70%70%65%68%21%20%59%6F%75%72%20%55%52%4C%20%69%73%20%63%68%61%6C%6C%65%6E%67%65%2F%74%72%61%69%6E%69%6E%67%2F%65%6E%63%6F%64%69%6E%67%73%2F%75%72%6C%2F%73%61%77%5F%6C%6F%74%69%6F%6E%2E%70%68%70%3F%70%3D%64%64%6F%65%70%61%6C%68%65%61%73%68%26%63%69%64%3D%35%32%23%70%61%73%73%77%6F%72%64%3D%66%69%62%72%65%5F%6F%70%74%69%63%73%20%56%65%72%79%20%77%65%6C%6C%20%64%6F%6E%65%21&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">answer</span> <span class="o">=</span> <span class="nb">decodeURI</span><span class="p">(</span><span class="nx">url</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="s1">&#39;Yippeh! Your URL is challenge%2Ftraining%2Fencodings%2Furl%2Fsaw_lotion.php%3Fp%3Dddoepalheash%26cid%3D52%23password%3Dfibre_optics Very well done!&#39;</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">Training: ASCII
+    <div id="training-ascii" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#training-ascii" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Given a string of ASCII codes:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">84, 104, 101, 32, 115, 111, 108, 117, 116, 105, 111, 110, 32, 105, 115, 58, 32, 98, 109, 97, 108, 114, 110, 114, 97, 103, 103, 115, 114</span></span></code></pre></div></div>
+<p>Decode with JS:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">ascii</span> <span class="o">=</span> <span class="p">[</span><span class="mi">84</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">115</span><span class="p">,</span> <span class="mi">111</span><span class="p">,</span> <span class="mi">108</span><span class="p">,</span> <span class="mi">117</span><span class="p">,</span> <span class="mi">116</span><span class="p">,</span> <span class="mi">105</span><span class="p">,</span> <span class="mi">111</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">105</span><span class="p">,</span> <span class="mi">115</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">98</span><span class="p">,</span> <span class="mi">109</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">108</span><span class="p">,</span> <span class="mi">114</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">114</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">103</span><span class="p">,</span> <span class="mi">103</span><span class="p">,</span> <span class="mi">115</span><span class="p">,</span> <span class="mi">114</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">res</span> <span class="o">=</span> <span class="s2">&#34;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="k">in</span> <span class="nx">ascii</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">res</span> <span class="o">+=</span> <span class="nb">String</span><span class="p">.</span><span class="nx">fromCodePoint</span><span class="p">(</span><span class="nx">ascii</span><span class="p">[</span><span class="nx">i</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">res</span><span class="p">);</span></span></span></code></pre></div></div>
+<p>Result:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">The solution is:bmalrnraggsr</span></span></code></pre></div></div>
+<p>So the password is:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">bmalrnraggsr</span></span></code></pre></div></div>
+
+<h3 class="relative group">BurpSuite Packet Capture and Replay
+    <div id="burpsuite-packet-capture-and-replay" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#burpsuite-packet-capture-and-replay" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Capture network requests with BurpSuite.</p>
+</blockquote><p>Burp Suite Professional is an advanced toolset from PortSwigger for testing web security, ranging from a basic intercepting proxy to a cutting-edge Burp Scanner.</p>
+<ul>
+<li><a href="https://sysin.org/blog/burp-suite-pro-win/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Burp Suite Professional 2025.12 for Windows x64 - 领先的 Web 渗透测试软件</a></li>
+<li><a href="https://portswigger.net/burp/communitydownload"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Download Burp Suite Community Edition - PortSwigger</a></li>
+</ul>
+<p>Getting started: <a href="https://www.cnblogs.com/xingzhifeng/p/18702715"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BurpSuite 安装及使用实操 - 刑之风 - 博客园</a></p>
+<p>BurpSuite testing flow:</p>
+<ol>
+<li>Set the port proxy</li>
+<li>Capture packets</li>
+<li>Replay</li>
+</ol>
+<p>Basic idea: set up a Proxy intercept in Burp, then configure the browser / program / application with a proxy pointing to Burp&rsquo;s Proxy. Burp acts as an intermediary for network communication, so it can capture data for every HTTP request.</p>
+<p>First set the proxy in Burp&rsquo;s Settings → Tools → Proxy to <code>127.0.0.1:8080</code>.</p>
+<p>If it&rsquo;s a Spring program, you can set the proxy before the startup class:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setProxy</span><span class="p">(){</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">setProperty</span><span class="p">(</span><span class="s">&#34;http.proxyHost&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;127.0.0.1&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">setProperty</span><span class="p">(</span><span class="s">&#34;http.proxyPort&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;8080&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">setProperty</span><span class="p">(</span><span class="s">&#34;https.proxyHost&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;127.0.0.1&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">setProperty</span><span class="p">(</span><span class="s">&#34;https.proxyPort&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;8080&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">){</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">ProxyUtil</span><span class="p">.</span><span class="na">setProxy</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">SpringApplication</span><span class="p">.</span><span class="na">run</span><span class="p">(</span><span class="n">AuditAiAgentApplication</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>Thus all network requests sent out from Spring go through <code>127.0.0.1:8080</code> and are captured by Burp.</p>
+<p>Other proxy settings:</p>
+<ul>
+<li>In the browser, you can likewise set up such a proxy via Zero Omega: Options → Scenario → New Scenario (set to <code>127.0.0.1:8080</code>) like the default, then enable it; this way Burp captures all HTTP requests issued by the current browser.</li>
+<li>Local application proxy setting: Proxifier.</li>
+</ul>
+<p>Some handy tips:</p>
+<ul>
+<li>Ctrl + R: replay request in Repeater</li>
+<li>Intercept on: turn on network interception</li>
+<li>HTTP history: view every request packet</li>
+</ul>
+
+<h2 class="relative group">Scripting and Protocols
+    <div id="scripting-and-protocols" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#scripting-and-protocols" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Scripting languages such as PHP, Bash, Lua, and so on.</p>
+
+<h3 class="relative group">PHP Basics
+    <div id="php-basics" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#php-basics" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>PHP (Hypertext Preprocessor), originally Personal Home Page, has sustained the Chinese internet&rsquo;s penetration scene for 10 years; its core is written in C.</p>
+<ul>
+<li>A PHP file can contain text, HTML, JavaScript code, and PHP code.</li>
+<li>PHP code executes on the server, and the result is returned to the browser as plain HTML.</li>
+</ul>
+<p>LAMP (Linux + Apache + MySQL + PHP) environment: <a href="http://www.wampserver.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">WampServer</a></p>
+<p>After downloading, start wampmanager.exe, which starts a series of services:</p>
+<ul>
+<li>PHP compilation and execution environment</li>
+<li>MySQL: running on port 3306</li>
+<li>Apache server: via <code>localhost/index.php</code> you can access dynamic HTML files in the www root directory of wamp</li>
+</ul>
+<p>A simple PHP example — in short, embedding PHP code inside an HTML page:</p>
+<p><strong>test_mysql.php</strong></p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="k">echo</span> <span class="s1">&#39;&lt;h1&gt;&lt;center&gt;NMSL&lt;center&gt;&lt;/h1&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">$user</span> <span class="o">=</span> <span class="s1">&#39;root&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$password</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$database</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$port</span> <span class="o">=</span> <span class="k">NULL</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$mysqli</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">mysqli</span><span class="p">(</span><span class="s1">&#39;127.0.0.1&#39;</span><span class="p">,</span> <span class="nv">$user</span><span class="p">,</span> <span class="nv">$password</span><span class="p">,</span> <span class="nv">$database</span><span class="p">,</span> <span class="nv">$port</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nv">$mysqli</span><span class="o">-&gt;</span><span class="na">connect_error</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">die</span><span class="p">(</span><span class="s1">&#39;Connect Error (&#39;</span> <span class="o">.</span> <span class="nv">$mysqli</span><span class="o">-&gt;</span><span class="na">connect_errno</span> <span class="o">.</span> <span class="s1">&#39;) &#39;</span>
+</span></span><span class="line"><span class="cl">            <span class="o">.</span> <span class="nv">$mysqli</span><span class="o">-&gt;</span><span class="na">connect_error</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">echo</span> <span class="s1">&#39;&lt;p&gt;Connection OK &#39;</span><span class="o">.</span> <span class="nv">$mysqli</span><span class="o">-&gt;</span><span class="na">host_info</span><span class="o">.</span><span class="s1">&#39;&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">echo</span> <span class="s1">&#39;&lt;p&gt;Server &#39;</span><span class="o">.</span><span class="nv">$mysqli</span><span class="o">-&gt;</span><span class="na">server_info</span><span class="o">.</span><span class="s1">&#39;&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">echo</span> <span class="s1">&#39;&lt;p&gt;Initial charset: &#39;</span><span class="o">.</span><span class="nv">$mysqli</span><span class="o">-&gt;</span><span class="na">character_set_name</span><span class="p">()</span><span class="o">.</span><span class="s1">&#39;&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">$mysqli</span><span class="o">-&gt;</span><span class="na">close</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></div></div>
+<p><a href="/sec/network-security/network-engineering/penetration-and-code-audit/webshell.txt" >PHP Web Shell</a>: a simple PHP WebShell. Generally, uploading a webshell to a WEB directory on the server with execute permissions lets you remotely access the webshell to control the server.</p>
+
+<h3 class="relative group">Common Linux Commands
+    <div id="common-linux-commands" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#common-linux-commands" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Check processes: ps + grep</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ps -ef <span class="p">|</span> grep <span class="k">function</span>
+</span></span><span class="line"><span class="cl"><span class="nb">kill</span> -0 pid</span></span></code></pre></div></div>
+<p>Check logs: cat + grep</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cat service.log.* <span class="p">|</span> grep <span class="s1">&#39;313126566710330&#39;</span> <span class="p">|</span> grep <span class="s1">&#39;makepptoutline&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">pdo2 -bns group.gdp-ghome-online.pandora.all -y -q -r <span class="m">5</span> -show row <span class="s2">&#34; cat /home/work/odp/log/service/service.log.wf | grep &#39;2947948859&#39; &#34;</span>  <span class="p">|</span> grep -v <span class="s2">&#34;need jump&#34;</span> <span class="p">|</span> grep -v <span class="s2">&#34;sshMatrix&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">pdo2 -bns group.gdp-ghome-online.pandora.all -y -q -r <span class="m">5</span> -show row <span class="s2">&#34; cat /home/work/odp/log/service/service.log | grep &#39;1809944544&#39; &#34;</span>  <span class="p">|</span> grep -v <span class="s2">&#34;need jump&#34;</span> <span class="p">|</span> grep -v <span class="s2">&#34;sshMatrix&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">pdo2 -bns group.gdp-ghome-online.pandora.all -y -q -r <span class="m">5</span> -show row <span class="s2">&#34; cat /home/work/odp/log/access_log | grep &#39;1809944544&#39; &#34;</span>  <span class="p">|</span> grep -v <span class="s2">&#34;need jump&#34;</span> <span class="p">|</span> grep -v <span class="s2">&#34;sshMatrix&#34;</span></span></span></code></pre></div></div>
+<p>Check processes (when ps is unavailable): top</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">top</span></span></code></pre></div></div>
+<ul>
+<li>Refreshes every 3 seconds by default.</li>
+<li>Sort by memory: press <code>M</code> (uppercase); the process using the most memory moves to the top</li>
+<li>Quit: press <code>q</code></li>
+<li>Key fields: <code>RES</code> resident physical memory, the actual physical memory size (in KB); <code>%MEM</code> is the percentage of total physical memory that RES represents; <code>VIRT</code> total virtual memory</li>
+</ul>
+<p>How to locate an OOM? OOM is a kernel behavior, and its logs are recorded in the kernel buffer or system log, so the core approach is:</p>
+<ol>
+<li>Use the <code>top</code> command for real-time monitoring</li>
+<li>Use <code>cat grep</code> to read <code>/proc</code> log files</li>
+<li>Use <code>dmesg</code> to view kernel logs</li>
+</ol>
+<p>View process info through the kernel: all process information is under <code>/proc/[PID]</code>.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 列出所有进程 PID (替代 ps -ef)</span>
+</span></span><span class="line"><span class="cl">ls /proc <span class="p">|</span> grep -E <span class="s1">&#39;^[0-9]+$&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看进程详细状态 (包含内存)</span>
+</span></span><span class="line"><span class="cl">cat /proc/1234/status
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 过滤出关键内存指标</span>
+</span></span><span class="line"><span class="cl">cat /proc/1234/status <span class="p">|</span> grep -E <span class="s2">&#34;^VmRSS|^VmSize|^VmData&#34;</span></span></span></code></pre></div></div>
+<ul>
+<li><code>VmRSS</code>: physical memory usage (KB), corresponding to RES in top</li>
+<li><code>VmSize</code>: total virtual memory size (KB), corresponding to VIRT in top</li>
+</ul>
+<p>View OOM logs:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 过滤 OOM 相关日志</span>
+</span></span><span class="line"><span class="cl">dmesg <span class="p">|</span> grep -i <span class="s2">&#34;out of memory\|killed process&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 显示更友好的时间格式 (-T)，并查看上下文 (-B 前5行, -A 后30行)</span>
+</span></span><span class="line"><span class="cl">dmesg -T <span class="p">|</span> grep -A <span class="m">30</span> -B <span class="m">5</span> <span class="s2">&#34;Out of memory&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看 OOM 计数</span>
+</span></span><span class="line"><span class="cl">cat /proc/meminfo <span class="p">|</span> grep OomKillCount</span></span></code></pre></div></div>
+
+<h3 class="relative group">HTTPS and the TLS Protocol
+    <div id="https-and-the-tls-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#https-and-the-tls-protocol" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>HTTPS = HTTP + SSL / TLS</p>
+</blockquote><p>As we all know, HTTP is an application-layer protocol built on TCP. TPC establishes a long-lived connection between server and client via the three-way handshake (after HTTP 1.0), and guarantees reliable transmission through timeout retransmission and acknowledgment frames.</p>
+<p>The three-way handshake, however, has no identity authentication; it relies only on accumulated ACK numbers to confirm the responses of both parties, which leads to:</p>
+<ul>
+<li>The client cannot authenticate the server&rsquo;s identity; any server can forge a response to deceive the client. For example, an attacker can set up a fake website (say, imitating an official banking site) and point the user&rsquo;s HTTP requests to that fake site to obtain sensitive information.</li>
+<li>HTTP has no mechanism to confirm whether the transmitted data is intact; an attacker can modify packet contents at will during transmission, and the receiver cannot detect tampering, so it cannot resist man-in-the-middle attacks.</li>
+</ul>
+<p>HTTPS emerged against the backdrop of the rise of e-commerce and payments. It is essentially a composite protocol: HTTP implements reliable data transmission, while SSL / TLS implements identity security authentication. The order in which an HTTPS connection is established is:</p>
+<ol>
+<li>TCP three-way handshake</li>
+<li>TLS handshake</li>
+<li>HTTP encrypted transmission</li>
+</ol>
+<p>In practice, HTTPS introduces techniques such as key negotiation, symmetric encryption, digital certificates, and hash digests to guarantee data privacy, trustworthy identity, and message integrity. Specifically:</p>
+<ol>
+<li>Use a hybrid encryption mechanism of asymmetric + symmetric encryption, e.g. RSA/ECC for key negotiation and AES for encrypted transmission.</li>
+<li>Use digital certificates to prove the server is trustworthy: the server must apply to an authoritative Certificate Authority (CA) for a digital certificate containing its identity information; when establishing a connection, the client (browser) verifies the validity of the server&rsquo;s certificate: if the certificate is invalid (forged, expired, etc.), the browser pops up a security warning reminding the user &ldquo;This site is not secure.&rdquo;</li>
+<li>A message authentication mechanism guarantees message integrity: the server generates a hash digest of the transmitted data and signs it with a key; after decrypting the data, the receiver recomputes the hash value and compares it with the signature: if they don&rsquo;t match, the data has been tampered with and the packet is discarded.</li>
+</ol>
+<p>SSL / TLS handshake process:</p>
+<img src="/sec/network-security/network-engineering/penetration-and-code-audit/https.png">
+<p>How does a digital certificate guarantee its trustworthiness → the certificate chain.</p>
+
+<h3 class="relative group">TCP Connections
+    <div id="tcp-connections" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tcp-connections" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>TCP packet header fields:</p>
+<img src="/sec/network-security/network-engineering/penetration-and-code-audit/image-20260612003349465.png">
+<p>Three-way handshake:</p>
+<img src="/sec/network-security/network-engineering/penetration-and-code-audit/image-20260612002953457.png">
+<p>Four-way wave (connection teardown):</p>
+<img src="/sec/network-security/network-engineering/penetration-and-code-audit/image-20260612003052305.png">
+<ul>
+<li>Client: FIN-WAIT-1/2 + TIME-WAIT + CLOSED</li>
+<li>Server: CLOSE-WAIT + LAST-ACK + CLOSED</li>
+</ul>
+<p>Why is every request followed by one acknowledgment, yet teardown takes four waves while the handshake needs only three?</p>
+<ol>
+<li>In the handshake, the server actually combines the acknowledgment and the request into a single send, so one round is saved.</li>
+<li>In teardown you cannot do this, because you must wait for data transmission to finish, which introduces waiting time. For example, after the server receives the FIN request, it may still have 50KB of data being transmitted, so it must wait until transmission completes before sending its own FIN to say it will not send any more; at that point, although the client has sent FIN, it is only stopping its own transmission and still receiving.</li>
+</ol>
+
+<h3 class="relative group">SYN Flood Attack
+    <div id="syn-flood-attack" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#syn-flood-attack" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>TCP handshake SYN Flood attack (SYN Flood): in the three-way handshake that establishes a TCP connection, the server (the passive side) must strictly follow this procedure, i.e. always respond to the client. So what happens if a client sends a SYN packet attempting to establish a connection with the server, then ignores it after sending?</p>
+<img src="/sec/network-security/network-engineering/penetration-and-code-audit/image-20260612003757340.png">
+<ul>
+<li>The client sends a SYN packet to the server and then exits. Upon receiving the SYN, the server replies with a SYN+ACK packet and waits for the client to reply with an ACK packet.</li>
+<li>But the client never replies with ACK, so the server can only keep waiting until timeout. After timeout, the server resends the SYN+ACK packet to the client — 5 retries by default, with the wait time increasing each time (see the TCP protocol&rsquo;s timeout retransmission implementation).</li>
+<li>In addition, when the server receives a SYN packet, it creates a half-open Socket. So if the client keeps sending SYN packets without replying with ACK, the server&rsquo;s resources will be exhausted. This is the SYN Flood attack.</li>
+</ul>
+
+<h2 class="relative group">Static Code Analysis
+    <div id="static-code-analysis" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#static-code-analysis" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Business is the skin, security is the hair; the hair grows on the skin.</p>
+<p>Static Code Analysis (SCA) analyzes source / bytecode without running the program to discover defects and vulnerabilities. There are broadly two paths: <strong>SCA toolchains</strong> (ready-to-use off-the-shelf tools) and <strong>LSP + semantic analysis</strong> (precision analysis built in-house).</p>
+
+<h3 class="relative group">SCA Basics
+    <div id="sca-basics" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#sca-basics" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">What to analyze, and with which tools
+    <div id="what-to-analyze-and-with-which-tools" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#what-to-analyze-and-with-which-tools" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Inspection scope: syntax errors, coding standards, potential bugs (null pointer / out-of-bounds / unclosed resources), security vulnerabilities (injection / XSS / path traversal), performance and maintainability issues, design smells.</p>
+<p>Common tools, by language:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Language</th>
+					<th>Tools</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Java</td>
+					<td>SonarQube, SpotBugs (bytecode analysis), PMD, Checkstyle</td>
+			</tr>
+			<tr>
+					<td>Python</td>
+					<td>pylint / flake8 / mypy</td>
+			</tr>
+			<tr>
+					<td>JS</td>
+					<td>ESLint</td>
+			</tr>
+			<tr>
+					<td>C/C++</td>
+					<td>cppcheck / clang-tidy / Coverity</td>
+			</tr>
+			<tr>
+					<td>Multi-language</td>
+					<td>Semgrep (pattern-matching rules), CodeQL (SQL-like code queries)</td>
+			</tr>
+	</tbody>
+</table>
+<p>How to put it into practice: integrate into CI/CD (the PR workflow of GitHub / GitLab / Jenkins), or use IDE plugins for real-time checks. SonarQube works by deploying a Server + <code>sonar-scanner</code> to upload results, then viewing bugs / smells / vulnerabilities / duplicated code in the browser.</p>
+
+<h4 class="relative group">Principle: Like a Compiler Frontend
+    <div id="principle-like-a-compiler-frontend" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#principle-like-a-compiler-frontend" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<div class="highlight-wrapper"><pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart TD
+    A[源代码] --&gt; B[词法分析 Lexer]
+    B --&gt; C[语法分析 Parser → AST]
+    C --&gt; D[语义分析: 类型推断/符号绑定]
+    D --&gt; E[控制流 CFA + 数据流 DFA]
+    E --&gt; F[规则/模式匹配: Lint / Semgrep / CodeQL]
+    F --&gt; G[警告 / 错误 / 报告]</code></pre></div>
+<ul>
+<li><strong>CFA</strong>: builds a Control Flow Graph (CFG), analyzes conditions / loops / branches, and determines reachability and branch coverage.</li>
+<li><strong>DFA</strong>: analyzes variable definition-use chains and whether variables are initialized / null, typically null pointers and unclosed resources.</li>
+<li><strong>Pattern matching</strong>: uses rule sets to match code structures, e.g. Checkstyle checking capitalized class names, Semgrep matching <code>password = &quot;...&quot;</code>.</li>
+<li>Advanced methods: symbolic execution (path coverage), abstract interpretation (approximate modeling), model checking (state machine verification), AI-assisted repair.</li>
+</ul>
+
+<h3 class="relative group">LSP and JDT-LS
+    <div id="lsp-and-jdt-ls" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#lsp-and-jdt-ls" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>LSP (Language Server Protocol) is the communication protocol between an IDE and a language server, defining requests / responses such as &ldquo;go to definition&rdquo; and &ldquo;find references&rdquo;. On the Java side, <strong>Eclipse JDT-LS</strong> is commonly used.</p>
+
+<h4 class="relative group">Overall Architecture
+    <div id="overall-architecture" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#overall-architecture" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>A Java language analysis service is divided into four layers, each with its own responsibility:</p>
+<div class="highlight-wrapper"><pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
+    CFG[LanguageServerConfig&lt;br/&gt;读配置] --&gt; PROC[LanguageServerProcess&lt;br/&gt;启动 jdt-ls 子进程]
+    PROC --&gt; CONN[LanguageServerConnection&lt;br/&gt;建立双向通信]
+    CONN --&gt; CLI[LanguageServerClient&lt;br/&gt;接收服务端推送]
+    CONN --&gt; SVC[LanguageServerService&lt;br/&gt;对外提供分析能力]
+    CLI -- publishDiagnostics 回调解锁 --&gt; SVC
+    SVC -- 通过 launcher 发请求 --&gt; CONN</code></pre></div>
+<ol>
+<li><strong>Config</strong>: <code>application.yml</code> configures <code>host/port/jar-path/config-path/workspace</code>, injected into <code>LanguageServerConfig</code>.</li>
+<li><strong>Process</strong>: <code>ProcessBuilder(command).start()</code> launches jdt-ls and holds the process&rsquo;s input / output streams. The key startup command is <code>-jar launcher.jar -configuration config_dir -data workspace</code>.</li>
+<li><strong>Connection</strong>: use lsp4j&rsquo;s <code>LSPLauncher.createClientLauncher(client, in, out)</code> to build a <code>Launcher&lt;LanguageServer&gt;</code>, and after <code>startListening()</code> obtain the remote proxy <code>server</code>.</li>
+<li><strong>Client</strong>: implement the <code>LanguageClient</code> interface to receive server pushes.</li>
+<li><strong>Service</strong>: implement the main analysis capabilities (see below).</li>
+</ol>
+
+<h4 class="relative group">Lock Mechanism for Asynchronously Opening Files
+    <div id="lock-mechanism-for-asynchronously-opening-files" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#lock-mechanism-for-asynchronously-opening-files" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>LSP&rsquo;s didOpen is asynchronous: after opening, you must wait for the server&rsquo;s <code>publishDiagnostics</code> callback to consider the file truly ready. Use a <code>Map&lt;uri, CompletableFuture&lt;Void&gt;&gt; lock</code> to coordinate:</p>
+<div class="highlight-wrapper"><pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">sequenceDiagram
+    participant S as Service
+    participant LS as Language Server
+    participant C as Client
+    S-&gt;&gt;LS: didOpen(file) + lock.put(uri, future)
+    S-&gt;&gt;S: waitUntilFileReady (future.get 超时 2s)
+    LS--&gt;&gt;C: publishDiagnostics(uri)
+    C-&gt;&gt;S: completeFuture(uri) → future.complete → 解锁
+    S-&gt;&gt;S: 继续执行分析请求</code></pre></div>
+<ul>
+<li>When opening a directory, iterate over all <code>.java</code> files calling didOpen and wait for each unlock in turn; files that time out are recorded in failedFiles.</li>
+<li><code>completeFuture</code> is invoked by the Client callback and is the key rendezvous point of the asynchronous workflow.</li>
+<li>The Client&rsquo;s other push methods (<code>logMessage</code>/<code>showMessage</code>/<code>applyEdit</code>/<code>configuration</code>/<code>registerCapability</code>, etc.) only need to log or return empty values in a headless scenario; full logic is unnecessary.</li>
+</ul>
+
+<h4 class="relative group">Analysis Capabilities Provided Externally
+    <div id="analysis-capabilities-provided-externally" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#analysis-capabilities-provided-externally" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<table>
+	<thead>
+			<tr>
+					<th>Capability</th>
+					<th>Approach</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Get function body</td>
+					<td><code>documentSymbol</code> to get the AST → recursively find <code>DocumentSymbol</code> by name → take source lines by Range</td>
+			</tr>
+			<tr>
+					<td>Find references</td>
+					<td><code>references</code> to get a list of Locations → reverse-lookup the enclosing function for each location → assemble callers</td>
+			</tr>
+			<tr>
+					<td>Call chain</td>
+					<td>BFS traverse the reference tree rooted at the target function, <code>dfs()</code> outputs chains like <code>A -&gt; B -&gt; C</code></td>
+			</tr>
+			<tr>
+					<td>Go to definition</td>
+					<td>Locate the Position of the call string in the method body → <code>definition</code> request → take the source at the definition</td>
+			</tr>
+			<tr>
+					<td>Symbol search</td>
+					<td><code>workspaceService.symbol</code> to search symbols across the whole workspace</td>
+			</tr>
+	</tbody>
+</table>
+<p>Cross-file references are sometimes incomplete, usually because the relevant files were not didOpen. A call chain of length 1 means there is only the definition itself and no real caller.</p>
+<p>For the full implementation see: <a href="/sec/network-security/network-engineering/penetration-and-code-audit/LanguageClient.java" >LanguageClient.java</a> (Client-side push callbacks), <a href="/sec/network-security/network-engineering/penetration-and-code-audit/LanguageServer.java" >LanguageServer.java</a> (Service-side analysis capabilities).</p>
+
+<h3 class="relative group">JavaParser Analysis
+    <div id="javaparser-analysis" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#javaparser-analysis" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>LSP + JP approach to obtaining call chains</p>
+</blockquote><p>LSP is based on symbol resolution, but is not accurate enough for questions like &ldquo;which implementation actually gets called after an interface is instantiated&rdquo;. JavaParser can do semantic analysis and identify the truly instantiated object; combining the two yields accurate call chains.</p>
+<p>Core classes:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Class</th>
+					<th>Function</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>JavaParser</code></td>
+					<td>Parses source code to build the AST</td>
+			</tr>
+			<tr>
+					<td><code>JavaSymbolSolver</code></td>
+					<td>Static symbol resolution (references to variables / methods / classes)</td>
+			</tr>
+			<tr>
+					<td><code>CombinedTypeSolver</code></td>
+					<td>Provides classpath type information (JRE / source / dependency jars)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Processing flow:</p>
+<div class="highlight-wrapper"><pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
+    A[ProjectAnalyzer&lt;br/&gt;遍历目录建 AST] --&gt; B[JsonGenerator&lt;br/&gt;遍历 AST 提取类/方法/调用]
+    B --&gt; C[输出 JSON 信息]
+    C --&gt; D[存入 H2DB 调用链表]
+    D --&gt; E[LLM Select 查表拿代码信息]</code></pre></div>
+<ul>
+<li><code>ProjectAnalyzer</code>: walks <code>.java</code> files under a directory, uses <code>StaticJavaParser.parse</code> to produce <code>CompilationUnit</code>s, and stores two Maps: <code>path→source</code> and <code>path→AST</code>.</li>
+<li><code>JsonGenerator</code>: walks the AST, extracting methodName, returnType, and parameters for each class / method, uses <code>findAll(MethodCallExpr)</code> to grab call names, and serializes with Gson.</li>
+<li>Records are of the form <code>{id, uri, reference_uri, reference_name}</code>, persisted to H2DB and queried by the LLM when needed.</li>
+</ul>
+<p>For the full implementation see: <a href="/sec/network-security/network-engineering/penetration-and-code-audit/ProjectAnalyzer.java" >ProjectAnalyzer.java</a>, <a href="/sec/network-security/network-engineering/penetration-and-code-audit/MethodInfo.java" >MethodInfo.java</a>, <a href="/sec/network-security/network-engineering/penetration-and-code-audit/JsonGenerator.java" >JsonGenerator.java</a>.</p>
+
+<h3 class="relative group">Secure Coding
+    <div id="secure-coding" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#secure-coding" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The previous section covered &ldquo;how to find problems in code&rdquo;; here we cover &ldquo;how to write code that doesn&rsquo;t easily have problems&rdquo;. The core principle: <strong>non-invasive</strong> — try not to modify existing logic when adding new requirements.</p>
+
+<h4 class="relative group">Non-invasive Coding
+    <div id="non-invasive-coding" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#non-invasive-coding" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Four techniques:</p>
+<p><strong>1. Variadic option parameters</strong>: use <code>opt ...AllocOperateOpt</code> in place of <code>args ...string</code>, defining strongly typed option functions (e.g. <code>WithCollaboratorAuth(envID, role)</code>). Existing call sites stay untouched as a single line, and new parameters have names and good readability.</p>
+<p><strong>2. Externalizing / internalizing parameters</strong>:</p>
+<ul>
+<li>Externalize: leave the existing function unchanged, wrap an <code>XXXByEnvId</code> layer outside it that looks up the username internally and then calls the original function.</li>
+<li>Internalize: abstract out an underlying <code>QueryThirdPartyTokenByUsername(ctx, origin, deleted, username)</code>, letting the original function degenerate into a one-line delegation <code>return its.QueryThirdPartyTokenByUsername(..., ctx.UserName())</code>, and have the new requirement call the underlying function directly.</li>
+</ul>
+<p><strong>3. Configuration-driven coding</strong>: the simpler the configuration content, the less can go wrong. Evolution of the dropdown version: JSON object → string array → semicolon-separated string <code>&quot;19.03;26.1&quot;</code>, which the frontend splits itself, avoiding the risks of <code>json.parse</code>.</p>
+<p><strong>4. Hook-based coding</strong>: implement business logic with hooks; the criterion is &ldquo;the requirement can be fulfilled without releasing the main project itself&rdquo;, such as gateway hooks for logging and statistics, or Java Agent instrumentation for tracing (note that Spring AOP is only less invasive, not truly non-invasive).</p>
+
+<h4 class="relative group">Defensive Programming
+    <div id="defensive-programming" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#defensive-programming" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Three &ldquo;don&rsquo;ts&rdquo;:</p>
+<ol>
+<li>Don&rsquo;t trust input from upper layers / parameters passed from upstream.</li>
+<li>Don&rsquo;t expose low-level information to upper layers.</li>
+<li>Don&rsquo;t trust downstream dependencies; reserve a feature flag / canary switch as a fallback.</li>
+</ol>
+<p>How to put item 3 into practice: <strong>pull configuration from the config center + hardcode an if check in the backend, and only return the new field when matched</strong>; the frontend decides whether to display it based on the switch, so rollback only changes configuration without a release. Example: when adding <code>sshDomain</code>, use a separate <code>EnableSshAppId</code> whitelist that does not interfere with the canary of existing features — first validate with a single appId, then expand by changing the configuration.</p>
+
+<h4 class="relative group">Bug Hunting
+    <div id="bug-hunting" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#bug-hunting" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Three steps for troubleshooting across multiple services:</p>
+<ol>
+<li>First pin down the cause of the error, down to the pod level; do not accept vague descriptions like &ldquo;admin to web-server&rdquo;.</li>
+<li>Locate by stage — compare logs segment by segment (whichever segment is missing a field identifies the layer at fault), combined with looking up configuration by pod id.</li>
+<li>Treat code and configuration with equal importance — fixing only the code without fixing the configuration still won&rsquo;t work.</li>
+</ol>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fsec%2Fnetwork-security%2Fnetwork-engineering%2Fpenetration-and-code-audit%2F&amp;subject=Penetration&#43;Testing&#43;and&#43;Code&#43;Audit"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Socket Programming"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/network-engineering/socket-programming/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Socket Programming
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-07-21T00:00:00&#43;08:00">2022-07-21</time><span class="px-2 text-primary-500">&middot;</span><span>5122 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/network-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Network Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Numerical Characteristics, the Law of Large Numbers, and the Central Limit Theorem"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/probability-theory/numerical-characteristics-lln-and-clt/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Numerical Characteristics, the Law of Large Numbers, and the Central Limit Theorem
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-19T00:00:00&#43;08:00">2023-06-19</time><span class="px-2 text-primary-500">&middot;</span><span>3185 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/probability-theory/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Probability Theory
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Discrete Logarithms and Elliptic Curves"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/number-theory/discrete-logarithms-and-elliptic-curves/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Discrete Logarithms and Elliptic Curves
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-15T00:00:00&#43;08:00">2023-06-15</time><span class="px-2 text-primary-500">&middot;</span><span>2257 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">5 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/number-theory/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Number Theory
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Divisibility and Congruence"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/number-theory/divisibility-and-congruence/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Divisibility and Congruence
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-15T00:00:00&#43;08:00">2023-06-15</time><span class="px-2 text-primary-500">&middot;</span><span>2560 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">6 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/number-theory/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Number Theory
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Linear Congruence Equations and Quadratic Residues"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/number-theory/linear-congruence-and-quadratic-residues/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Linear Congruence Equations and Quadratic Residues
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-15T00:00:00&#43;08:00">2023-06-15</time><span class="px-2 text-primary-500">&middot;</span><span>1945 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">4 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/number-theory/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Number Theory
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="LANs and Network Routing"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/computer-networks/lan-and-routing/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          LANs and Network Routing
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-12T00:00:00&#43;08:00">2023-06-12</time><span class="px-2 text-primary-500">&middot;</span><span>3252 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-networks/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Networks
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Machine Learning"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/engineering-practice/data-analysis/machine-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Machine Learning
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-07T00:00:00&#43;08:00">2023-06-07</time><span class="px-2 text-primary-500">&middot;</span><span>5728 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">12 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-analysis/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Analysis
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Physical and Data Link Layers"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/computer-networks/physical-and-data-link-layer/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Physical and Data Link Layers
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-07T00:00:00&#43;08:00">2023-06-07</time><span class="px-2 text-primary-500">&middot;</span><span>3730 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">18 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-networks/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Networks
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Searching and Sorting"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/data-structure/searching-and-sorting/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Searching and Sorting
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-05-30T00:00:00&#43;08:00">2023-05-30</time><span class="px-2 text-primary-500">&middot;</span><span>5024 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-structures/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Structures
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/sec/network-security/network-engineering/login-and-authentication/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Login and Authentication
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2025-06-22T00:00:00&#43;08:00">2025-06-22</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/sec/network-security/network-engineering/socket-programming/">
+              <span class="leading-6">
+                Socket Programming&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-07-21T00:00:00&#43;08:00">2022-07-21</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

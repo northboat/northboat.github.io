@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>运行机制 on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/tags/%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6/</link>
+    <description>Recent content in 运行机制 on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Sun, 16 Nov 2025 22:17:19 +0800</lastBuildDate><atom:link href="https://northboat.github.io/tags/%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>JVM 基础（一）</title>
+      <link>https://northboat.github.io/te/fullstack/runtime-mechanisms/jvm-fundamentals-1/</link>
+      <pubDate>Thu, 09 Oct 2025 03:58:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/runtime-mechanisms/jvm-fundamentals-1/</guid>
+      <description>&lt;p&gt;参考文献&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://juejin.cn/post/6844904048013869064&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;大白话带你认识 JVM - 掘金&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://javaguide.cn/java/jvm/class-loading-process.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;类加载过程详解 | JavaGuide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://javaguide.cn/java/jvm/classloader.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;类加载器详解 | JavaGuide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://www.bilibili.com/video/BV1he4y1e7nW/&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;【JVM 极简教程】2 小时快速学会 JVM，史上用时最短，效率最高！bilibili&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;JVM 和 JMM&#xD;&#xA;    &lt;div id=&#34;jvm-和-jmm&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#jvm-%e5%92%8c-jmm&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Java 虚拟机&#xD;&#xA;    &lt;div id=&#34;java-虚拟机&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#java-%e8%99%9a%e6%8b%9f%e6%9c%ba&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;JVM 即 Java Virtual Machine，Java 虚拟机，是软件层面的对各类计算机功能的虚拟仿真模拟&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>JVM 基础（二）</title>
+      <link>https://northboat.github.io/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/</link>
+      <pubDate>Wed, 29 Oct 2025 20:02:21 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/</guid>
+      <description>&lt;p&gt;参考文献&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://juejin.cn/post/6844904048013869064&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;大白话带你认识JVM - 掘金&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://www.bilibili.com/video/BV1he4y1e7nW/&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;【JVM 极简教程】2 小时快速学会 JVM，史上用时最短，效率最高！bilibili&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://javaguide.cn/java/jvm/jvm-parameters-intro.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;最重要的JVM参数总结 | JavaGuide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://javaguide.cn/java/jvm/jdk-monitoring-and-troubleshooting-tools.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;JDK监控和故障处理工具总结 | JavaGuide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://javaguide.cn/java/jvm/jvm-in-action.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;JVM 线上问题排查和性能调优案例 | JavaGuide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;GC 垃圾回收&#xD;&#xA;    &lt;div id=&#34;gc-垃圾回收&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#gc-%e5%9e%83%e5%9c%be%e5%9b%9e%e6%94%b6&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;之前也提到，整个 JVM 包括类加载子系统、运行时数据区和执行引擎，其中执行引擎包括&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>IoC 容器</title>
+      <link>https://northboat.github.io/te/fullstack/runtime-mechanisms/ioc-container/</link>
+      <pubDate>Mon, 10 Nov 2025 22:17:19 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/runtime-mechanisms/ioc-container/</guid>
+      <description>&lt;p&gt;先学会使用再研究源码，切勿本末倒置，Spring 的控制反转无非是 BeanFactory 和 Context Application&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>AOP 与容器机制</title>
+      <link>https://northboat.github.io/te/fullstack/runtime-mechanisms/aop-and-container-mechanisms/</link>
+      <pubDate>Sun, 16 Nov 2025 22:17:19 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/runtime-mechanisms/aop-and-container-mechanisms/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;字节码编程概述&#xD;&#xA;    &lt;div id=&#34;字节码编程概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%ad%97%e8%8a%82%e7%a0%81%e7%bc%96%e7%a8%8b%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;参考文献&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

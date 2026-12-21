@@ -1,0 +1,4631 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Multivariable Calculus and Differential Equations &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Multivariable Calculus and Differential Equations &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Differentiation of multivariable functions, multiple integrals, line and surface integrals, and first- and second-order differential equations">
+  
+  
+    <meta name="keywords" content="Advanced Mathematics,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Multivariable Calculus and Differential Equations">
+	<meta property="og:description" content="Differentiation of multivariable functions, multiple integrals, line and surface integrals, and first- and second-order differential equations">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="sec">
+		<meta property="article:published_time" content="2023-03-09T00:00:00+08:00">
+		<meta property="article:modified_time" content="2023-03-09T00:00:00+08:00">
+		<meta property="article:tag" content="Advanced Mathematics">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Multivariable Calculus and Differential Equations">
+	<meta name="twitter:description" content="Differentiation of multivariable functions, multiple integrals, line and surface integrals, and first- and second-order differential equations">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Cybersecurity",
+    "name": "Multivariable Calculus and Differential Equations",
+    "headline": "Multivariable Calculus and Differential Equations",
+    "description": "Differentiation of multivariable functions, multiple integrals, line and surface integrals, and first- and second-order differential equations",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2023",
+    "dateCreated": "2023-03-09T00:00:00\u002b08:00",
+    "datePublished": "2023-03-09T00:00:00\u002b08:00",
+    
+    "dateModified": "2023-03-09T00:00:00\u002b08:00",
+    
+    "keywords": ["Advanced Mathematics"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/",
+    "wordCount":  4274 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Advanced Mathematics",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Mathematics",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Cybersecurity",
+            "item": "https://northboat.github.io/en/sec/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Multivariable Calculus and Differential Equations",
+        "item": "https://northboat.github.io/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Multivariable Calculus and Differential Equations">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Multivariable Calculus and Differential Equations">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="多元函数微积分与微分方程">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Multivariable Calculus and Differential Equations">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Multivariable Calculus and Differential Equations">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="多元函数微积分与微分方程">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/lavalamp.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/sec/"
+      >Cybersecurity</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Mathematics</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Advanced Mathematics</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/"
+      >Multivariable Calculus and Differential Equations</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Multivariable Calculus and Differential Equations
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-03-09T00:00:00&#43;08:00">2023-03-09</time><span class="px-2 text-primary-500">&middot;</span><span>4274 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">21 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/advanced-mathematics/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Advanced Mathematics
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#limits-and-continuity-of-multivariable-functions">Limits and Continuity of Multivariable Functions</a>
+      <ul>
+        <li><a href="#definition-of-a-function-of-two-variables">Definition of a Function of Two Variables</a></li>
+        <li><a href="#limits-and-continuity-of-functions-of-two-variables">Limits and Continuity of Functions of Two Variables</a></li>
+      </ul>
+    </li>
+    <li><a href="#differentiation-of-multivariable-functions">Differentiation of Multivariable Functions</a>
+      <ul>
+        <li><a href="#partial-derivatives-and-total-differentials-of-functions-of-two-variables">Partial Derivatives and Total Differentials of Functions of Two Variables</a></li>
+        <li><a href="#partial-derivatives-and-total-differentials-of-composite-functions">Partial Derivatives and Total Differentials of Composite Functions</a></li>
+        <li><a href="#partial-derivatives-and-total-differentials-of-implicit-functions">Partial Derivatives and Total Differentials of Implicit Functions</a></li>
+      </ul>
+    </li>
+    <li><a href="#extrema-and-absolute-extrema">Extrema and Absolute Extrema</a>
+      <ul>
+        <li><a href="#unconstrained-extrema">Unconstrained Extrema</a></li>
+        <li><a href="#constrained-extrema">Constrained Extrema</a></li>
+        <li><a href="#absolute-extrema-problems">Absolute Extrema Problems</a></li>
+      </ul>
+    </li>
+    <li><a href="#directional-derivatives-gradients-and-geometric-applications">Directional Derivatives, Gradients, and Geometric Applications</a>
+      <ul>
+        <li><a href="#directional-derivatives-and-gradients">Directional Derivatives and Gradients</a></li>
+        <li><a href="#geometric-applications">Geometric Applications</a></li>
+      </ul>
+    </li>
+    <li><a href="#multiple-integrals">Multiple Integrals</a>
+      <ul>
+        <li><a href="#double-integrals">Double Integrals</a>
+          <ul>
+            <li><a href="#definition-and-properties">Definition and Properties</a></li>
+            <li><a href="#computation">Computation</a></li>
+          </ul>
+        </li>
+        <li><a href="#triple-integrals">Triple Integrals</a></li>
+      </ul>
+    </li>
+    <li><a href="#line-and-surface-integrals">Line and Surface Integrals</a>
+      <ul>
+        <li><a href="#line-integrals-with-respect-to-arc-length">Line Integrals with Respect to Arc Length</a></li>
+        <li><a href="#line-integrals-with-respect-to-coordinates">Line Integrals with Respect to Coordinates</a></li>
+        <li><a href="#surface-integrals-with-respect-to-area">Surface Integrals with Respect to Area</a></li>
+        <li><a href="#surface-integrals-with-respect-to-coordinates">Surface Integrals with Respect to Coordinates</a></li>
+        <li><a href="#applications-of-multiple-integrals">Applications of Multiple Integrals</a></li>
+      </ul>
+    </li>
+    <li><a href="#first-order-differential-equations">First-Order Differential Equations</a>
+      <ul>
+        <li><a href="#what-is-a-differential-equation">What Is a Differential Equation</a></li>
+        <li><a href="#first-order-equations-with-separable-variables">First-Order Equations with Separable Variables</a></li>
+        <li><a href="#homogeneous-differential-equations">Homogeneous Differential Equations</a></li>
+        <li><a href="#first-order-linear-differential-equations">First-Order Linear Differential Equations</a></li>
+        <li><a href="#bernoullis-equation">Bernoulli&rsquo;s Equation</a></li>
+        <li><a href="#exact-differential-equations">Exact Differential Equations</a></li>
+      </ul>
+    </li>
+    <li><a href="#second-order-and-higher-order-differential-equations">Second-Order and Higher-Order Differential Equations</a>
+      <ul>
+        <li><a href="#linear-differential-equations-and-linear-independence">Linear Differential Equations and Linear Independence</a></li>
+        <li><a href="#homogeneous-linear-differential-equations">Homogeneous Linear Differential Equations</a></li>
+        <li><a href="#nonhomogeneous-linear-differential-equations">Nonhomogeneous Linear Differential Equations</a></li>
+        <li><a href="#second-order-equations-with-special-free-terms">Second-Order Equations with Special Free Terms</a></li>
+        <li><a href="#reducible-order-equations">Reducible-Order Equations</a></li>
+        <li><a href="#eulers-equation">Euler&rsquo;s Equation</a></li>
+      </ul>
+    </li>
+    <li><a href="#applications-of-differential-equations">Applications of Differential Equations</a>
+      <ul>
+        <li><a href="#geometric-problems">Geometric Problems</a></li>
+        <li><a href="#rate-of-change-problems">Rate-of-Change Problems</a></li>
+        <li><a href="#difference-equations">Difference Equations</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#limits-and-continuity-of-multivariable-functions">Limits and Continuity of Multivariable Functions</a>
+      <ul>
+        <li><a href="#definition-of-a-function-of-two-variables">Definition of a Function of Two Variables</a></li>
+        <li><a href="#limits-and-continuity-of-functions-of-two-variables">Limits and Continuity of Functions of Two Variables</a></li>
+      </ul>
+    </li>
+    <li><a href="#differentiation-of-multivariable-functions">Differentiation of Multivariable Functions</a>
+      <ul>
+        <li><a href="#partial-derivatives-and-total-differentials-of-functions-of-two-variables">Partial Derivatives and Total Differentials of Functions of Two Variables</a></li>
+        <li><a href="#partial-derivatives-and-total-differentials-of-composite-functions">Partial Derivatives and Total Differentials of Composite Functions</a></li>
+        <li><a href="#partial-derivatives-and-total-differentials-of-implicit-functions">Partial Derivatives and Total Differentials of Implicit Functions</a></li>
+      </ul>
+    </li>
+    <li><a href="#extrema-and-absolute-extrema">Extrema and Absolute Extrema</a>
+      <ul>
+        <li><a href="#unconstrained-extrema">Unconstrained Extrema</a></li>
+        <li><a href="#constrained-extrema">Constrained Extrema</a></li>
+        <li><a href="#absolute-extrema-problems">Absolute Extrema Problems</a></li>
+      </ul>
+    </li>
+    <li><a href="#directional-derivatives-gradients-and-geometric-applications">Directional Derivatives, Gradients, and Geometric Applications</a>
+      <ul>
+        <li><a href="#directional-derivatives-and-gradients">Directional Derivatives and Gradients</a></li>
+        <li><a href="#geometric-applications">Geometric Applications</a></li>
+      </ul>
+    </li>
+    <li><a href="#multiple-integrals">Multiple Integrals</a>
+      <ul>
+        <li><a href="#double-integrals">Double Integrals</a>
+          <ul>
+            <li><a href="#definition-and-properties">Definition and Properties</a></li>
+            <li><a href="#computation">Computation</a></li>
+          </ul>
+        </li>
+        <li><a href="#triple-integrals">Triple Integrals</a></li>
+      </ul>
+    </li>
+    <li><a href="#line-and-surface-integrals">Line and Surface Integrals</a>
+      <ul>
+        <li><a href="#line-integrals-with-respect-to-arc-length">Line Integrals with Respect to Arc Length</a></li>
+        <li><a href="#line-integrals-with-respect-to-coordinates">Line Integrals with Respect to Coordinates</a></li>
+        <li><a href="#surface-integrals-with-respect-to-area">Surface Integrals with Respect to Area</a></li>
+        <li><a href="#surface-integrals-with-respect-to-coordinates">Surface Integrals with Respect to Coordinates</a></li>
+        <li><a href="#applications-of-multiple-integrals">Applications of Multiple Integrals</a></li>
+      </ul>
+    </li>
+    <li><a href="#first-order-differential-equations">First-Order Differential Equations</a>
+      <ul>
+        <li><a href="#what-is-a-differential-equation">What Is a Differential Equation</a></li>
+        <li><a href="#first-order-equations-with-separable-variables">First-Order Equations with Separable Variables</a></li>
+        <li><a href="#homogeneous-differential-equations">Homogeneous Differential Equations</a></li>
+        <li><a href="#first-order-linear-differential-equations">First-Order Linear Differential Equations</a></li>
+        <li><a href="#bernoullis-equation">Bernoulli&rsquo;s Equation</a></li>
+        <li><a href="#exact-differential-equations">Exact Differential Equations</a></li>
+      </ul>
+    </li>
+    <li><a href="#second-order-and-higher-order-differential-equations">Second-Order and Higher-Order Differential Equations</a>
+      <ul>
+        <li><a href="#linear-differential-equations-and-linear-independence">Linear Differential Equations and Linear Independence</a></li>
+        <li><a href="#homogeneous-linear-differential-equations">Homogeneous Linear Differential Equations</a></li>
+        <li><a href="#nonhomogeneous-linear-differential-equations">Nonhomogeneous Linear Differential Equations</a></li>
+        <li><a href="#second-order-equations-with-special-free-terms">Second-Order Equations with Special Free Terms</a></li>
+        <li><a href="#reducible-order-equations">Reducible-Order Equations</a></li>
+        <li><a href="#eulers-equation">Euler&rsquo;s Equation</a></li>
+      </ul>
+    </li>
+    <li><a href="#applications-of-differential-equations">Applications of Differential Equations</a>
+      <ul>
+        <li><a href="#geometric-problems">Geometric Problems</a></li>
+        <li><a href="#rate-of-change-problems">Rate-of-Change Problems</a></li>
+        <li><a href="#difference-equations">Difference Equations</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Limits and Continuity of Multivariable Functions
+    <div id="limits-and-continuity-of-multivariable-functions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#limits-and-continuity-of-multivariable-functions" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Definition of a Function of Two Variables
+    <div id="definition-of-a-function-of-two-variables" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#definition-of-a-function-of-two-variables" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p><code>z</code> is a function of two variables with <code>(x,y)</code> as the independent variables; <code>(x,y)</code> denotes a point in the plane, <code>D</code> is a set of points (which can be viewed as a region of area), and the value of <code>f(x,y)</code> is the height at the point <code>(x,y)</code>.
+</p>
+$$
+z = f(x,y)\quad(x, y)\in D
+$$<p>
+Usually <code>z</code> represents a surface in three-dimensional space, and the projection of this surface onto the two-dimensional <code>x-y</code> Cartesian coordinate system is the point set <code>D</code></p>
+
+<h3 class="relative group">Limits and Continuity of Functions of Two Variables
+    <div id="limits-and-continuity-of-functions-of-two-variables" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#limits-and-continuity-of-functions-of-two-variables" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>When the following holds
+</p>
+$$
+|\lim_{x\rightarrow x_0,\,y\rightarrow y_0}f(x,y) - A| < \epsilon
+$$<p>
+then we say the limit of the function of two variables <code>f(x,y)</code> at <code>(x0,y0)</code> is <code>A</code></p>
+<p>In single-variable functions, the limit at a point has a left limit and a right limit, i.e., the limit values approached from the left and from the right; only when the two are equal do we say the limit at that point exists</p>
+<p>Likewise, for functions of two variables we have a similar requirement, but because the independent variable goes from one dimension to two, the direction of approach changes from &ldquo;left and right&rdquo; to &ldquo;all directions&rdquo; in the plane — that is, we can approach from any angle of the Cartesian coordinate system, for example
+</p>
+$$
+\lim_{x\rightarrow 0,\,y=x^2}\quad
+\lim_{y\rightarrow 0,\,x=y^3}\quad
+\lim_{x\rightarrow 0,\,y=ln(x+1)}
+$$<p>
+Only when the limits of approach to <code>(x0,y0)</code> from all directions are equal can we say the double limit exists</p>
+<p>In practice, if you cannot find a general method to prove they are all equal, find two different paths to prove the double limit does not exist 😋</p>
+<p>Continuity of a function of two variables means its limit equals the function value at that point; of course, the major prerequisite is that the double limit exists (if the limit does not exist, continuity is impossible)
+</p>
+$$
+\lim_{x\rightarrow x_0\,y\rightarrow y_0}f(x,y) = f(x_0, y_0)
+$$<p>
+In short</p>
+<ul>
+<li>If the double limit does not exist, the function is definitely not continuous</li>
+<li>If the limits at the same point along two paths differ, the double limit does not exist</li>
+</ul>
+
+<h2 class="relative group">Differentiation of Multivariable Functions
+    <div id="differentiation-of-multivariable-functions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#differentiation-of-multivariable-functions" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Partial Derivatives and Total Differentials of Functions of Two Variables
+    <div id="partial-derivatives-and-total-differentials-of-functions-of-two-variables" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#partial-derivatives-and-total-differentials-of-functions-of-two-variables" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The relationship among continuity, partial derivatives, and differentiability</p>
+<p>A function of two variables is continuous when its limit at the point <code>(x0,y0)</code> equals the function value</p>
+<p>A partial derivative of a function of two variables exists when its limit at <code>lim x-&gt;x0</code> exists (regardless of the value of y); the same applies to the partial derivative with respect to y</p>
+<p>The total differential of a function of two variables refers to the existence of the following limit
+</p>
+$$
+\lim_{△x->0,\,△y->0} \frac{f(x_0+△x, y_0+△y)-f(x_0,y_0)-A△x-B△y}{\sqrt{x^2+y^2}}
+$$<p>
+That is, the numerator and denominator are of the same order, where <code>A,B</code> are the partial derivatives of the function of two variables <code>f</code>
+</p>
+$$
+A = \frac{∂f}{∂x}\quad B = \frac{∂f}{∂y}
+$$<p>
+From the condition for the total differential we know that only when both partial derivatives exist, the original function of two variables is continuous at that point, and the limit of the above fraction exists, can we say the function of two variables is differentiable</p>
+<p>In other words, continuity of a function of two variables, or the existence of both partial derivatives, is a necessary but not sufficient condition for its differentiability</p>
+<p>Note that the existence of this limit is equivalent to the second-order differentiability of the partial derivatives of the function of two variables, i.e., the existence of the following two partial derivatives
+</p>
+$$
+\frac{∂^2f}{∂x^2}\quad \frac{∂^2f}{∂y^2}
+$$
+<h3 class="relative group">Partial Derivatives and Total Differentials of Composite Functions
+    <div id="partial-derivatives-and-total-differentials-of-composite-functions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#partial-derivatives-and-total-differentials-of-composite-functions" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>For a function of two variables composed with a function of one variable
+</p>
+$$
+\frac{dz}{dt} = \frac{∂z}{∂u}\frac{du}{dt} + \frac{∂z}{∂v}\frac{dv}{dt}
+$$<p>
+For a function of two variables composed with another function of two variables
+</p>
+$$
+\frac{∂z}{∂x} = \frac{∂z}{∂u}\frac{∂u}{∂x} + \frac{∂z}{∂v}\frac{∂v}{∂x}
+$$<p>
+</p>
+$$
+\frac{∂z}{∂y} = \frac{∂z}{∂u}\frac{∂u}{∂y} + \frac{∂z}{∂v}\frac{∂v}{∂y}
+$$<p>Invariance of the form of the total differential
+</p>
+$$
+dz = \frac{∂z}{∂u}du + \frac{∂z}{∂v}dv = \frac{∂z}{∂x}dx + \frac{∂z}{∂y}dy
+$$<p>
+Higher-order partial derivatives: when the second-order mixed partial derivatives are both continuous, they exist
+</p>
+$$
+\frac{∂^2z}{∂x∂y} = \frac{∂^2z}{∂x∂y}
+$$
+<h3 class="relative group">Partial Derivatives and Total Differentials of Implicit Functions
+    <div id="partial-derivatives-and-total-differentials-of-implicit-functions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#partial-derivatives-and-total-differentials-of-implicit-functions" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A function of two variables is determined by an equation; by taking partial derivatives of both sides of the equation and setting them simultaneously to 0, we obtain its stationary points</p>
+
+<h2 class="relative group">Extrema and Absolute Extrema
+    <div id="extrema-and-absolute-extrema" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#extrema-and-absolute-extrema" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Unconstrained Extrema
+    <div id="unconstrained-extrema" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#unconstrained-extrema" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>This is just finding the stationary points of a multivariable function and comparing
+</p>
+$$
+AC-B^2 > 0
+$$<ul>
+<li>If the above holds, an extremum exists; if it is less than zero, no extremum exists; otherwise, further discussion is needed</li>
+<li>In addition, when an extremum exists, if A &gt; 0 it is a local minimum; otherwise, it is a local maximum</li>
+</ul>
+<p>By comparing the extrema and the boundary values, we can determine the absolute extrema of a function of two variables on the interval</p>
+
+<h3 class="relative group">Constrained Extrema
+    <div id="constrained-extrema" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#constrained-extrema" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>For example, to find the extrema of
+</p>
+$$
+D = x^2+y^2+z^2
+$$<p>
+subject to the given condition
+</p>
+$$
+z^2 = x^2+y^2+xy+x-y+4
+$$<p>
+the extremum <code>D</code> required in this way is a constrained extremum</p>
+<ul>
+<li>For simple constraints, you can make an equivalent substitution for the variable z in D, replacing it with a polynomial in x and y, then set its partial derivatives to zero to find the stationary points</li>
+<li>For complex constraints, set up the Lagrange equation, introduce the variable λ, take partial derivatives with respect to all variables and set them to 0, and solve for the stationary points</li>
+</ul>
+<p>This is just adding a constraint equation to the original extremum problem, restricting the values of the independent variables</p>
+
+<h3 class="relative group">Absolute Extrema Problems
+    <div id="absolute-extrema-problems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#absolute-extrema-problems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>To find the absolute extrema of a function, as with single-variable functions, consider the local extrema and boundary values; it is just that for multivariable functions there is an additional constrained extremum on the boundary</p>
+<ul>
+<li>First consider the unconstrained extrema of the function of two variables within the domain (excluding the boundary)</li>
+<li>Then consider the constrained extrema on the boundary</li>
+<li>Finally consider the boundary values</li>
+</ul>
+<p>Honestly solve the extrema using the Lagrange equation</p>
+
+<h2 class="relative group">Directional Derivatives, Gradients, and Geometric Applications
+    <div id="directional-derivatives-gradients-and-geometric-applications" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#directional-derivatives-gradients-and-geometric-applications" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>Required only in Mathematics I</p>
+</blockquote>
+<h3 class="relative group">Directional Derivatives and Gradients
+    <div id="directional-derivatives-and-gradients" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#directional-derivatives-and-gradients" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The gradient is actually the matrix formed by the values of the various partial derivatives at a point. For example, for the function <code>z = xy+x+y</code>, its gradient at <code>(1,1)</code> is
+</p>
+$$
+grad\,f(1,1) = [\frac{∂z}{∂x}|_{(1,1)}\,,\,\frac{∂z}{∂y}|_{(1,1)}] = [2,2]
+$$<p>
+The directional derivative of a multivariable function: given a multivariable function <code>z</code> and a direction <code>l</code>, this direction is a matrix; for example, <code>[1,1,1]</code> is a direction from <code>(0,0,0)</code> pointing to the point <code>(1,1,1)</code>. Then <code>z</code> has a directional derivative with respect to this direction <code>l</code>
+</p>
+$$
+\frac{∂z}{∂l} = grad\,f(x_0,y_0)\,l^T
+$$<p>
+For example, the directional derivative of the function <code>z=xy+x+y</code> with respect to <code>l=[1,1]</code> is
+</p>
+$$
+\frac{∂z}{∂l} = grad\,f(1,1)\,l^T = [2,2]\times
+\begin{bmatrix}
+1\\1
+\end{bmatrix}
+= 2\times1+2\times1 = 4
+$$<p>
+At the same time, this gradient (also a direction vector) is actually the normal vector of the surface at that point. In the formula above, the direction <code>[2,2]</code> is the normal vector of the function <code>z</code> at the point <code>(1,1)</code>, and from the direction and the point it passes through you can write the corresponding perpendicular equation (point-slope form)</p>
+
+<h3 class="relative group">Geometric Applications
+    <div id="geometric-applications" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#geometric-applications" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Tangent plane equation: point-slope form
+</p>
+$$
+\frac{∂f(x_0, y_0)}{∂x}(x-x_0) + \frac{∂f(x_0, y_0)}{∂y}(y-y_0) + (z-z_0) = 0
+$$<p>
+Tangent line of a space curve: parametric form
+</p>
+$$
+parametric\,form
+\begin{cases}
+x = x(t)\\
+y = y(t)\\
+z = z(t)
+\end{cases}
+\Rightarrow
+tangent\,lines\,in\,three\,directions\begin{cases}
+x = x_0 + x'(t_0)(t-t_0)\\
+y = y_0 + y'(t_0)(t-t_0)\\
+z = z_0 + z'(t_0)(t-t_0)
+\end{cases}
+$$
+<h2 class="relative group">Multiple Integrals
+    <div id="multiple-integrals" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#multiple-integrals" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Double Integrals
+    <div id="double-integrals" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#double-integrals" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Definition and Properties
+    <div id="definition-and-properties" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#definition-and-properties" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Definition of the double integral: the volume of a solid with a curved top whose base is the domain of the function of two variables and whose top is the surface formed by the function value <code>z</code>. No matter what coordinate system you use, you must thoroughly understand this principle when integrating</p>
+<p>Comparison Theorem
+</p>
+$$
+if\,(x,y)\in D,\,f(x,y)\leq g(x,y),\,then\,\iint_Df(x,y)d\sigma\leq \iint_Dg(x,y)d\sigma
+$$<p>
+Estimation Theorem: where <code>S</code> is the area of the domain <code>D</code>, and <code>m,M</code> are the minimum / maximum function values of <code>f</code> on <code>D</code>, respectively
+</p>
+$$
+mS\leq \iint_Df(x,y)d\sigma \leq MS
+$$<p>
+Mean Value Theorem
+</p>
+$$
+∃(\xi,\eta)\in D\,,\,such\,that\,f(\xi,\eta)\,S = \iint_Df(x,y)d\sigma
+$$
+<h4 class="relative group">Computation
+    <div id="computation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#computation" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Cartesian coordinates</p>
+</blockquote><p>Computing double integrals: my understanding is that it is an improper integral plus a definite integral — first integrate the slice (i.e., the area), then integrate the slices along some direction to obtain the volume</p>
+<ul>
+<li>
+<p>For double integrals in Cartesian coordinates, there are only two ways to integrate: horizontally or vertically</p>
+</li>
+<li>
+<p>First is the improper integral, whose limits are determined by the curves it passes through; these curves are expressed solely in terms of the other integration variable</p>
+<p>For example, integrating from bottom to top, you successively pass through the curves <code>y=0</code> and <code>y+2x=3</code>, so the limits of the improper integral are <code>0</code> and <code>3-2x</code>; other complex curves work the same way</p>
+</li>
+<li>
+<p>In specific cases, the order of integration determines how easy or hard the integration is; be attentive to this distinction, though it mostly comes down to experience</p>
+</li>
+<li>
+<p>For complex integration domains, you can use the method of splitting, integrating one piece at a time and then adding the results</p>
+</li>
+</ul>
+<p>When the integrand is continuous, the order of iterated integration does not change the result</p>
+<blockquote><p>Integration in Polar Coordinates</p>
+</blockquote><p>Integration in polar coordinates
+</p>
+$$
+\iint_Df(x,y)dxdy = \iint_Df(rcos\theta, rsin\theta)rdrd\theta
+$$<p>
+Clearly, this transformation involves many things. First is the transformation of the limits of integration: for the same region of area <code>D</code>, it must be expressed in terms of <strong>angle</strong> and <strong>line-segment length</strong></p>
+<p>Next is the transformation of the object of integration</p>
+<ul>
+<li>
+<p>In Cartesian coordinates, you first integrate the height over a slice in some direction, then integrate perpendicular to that direction to obtain the volume</p>
+</li>
+<li>
+<p>In polar coordinates you also integrate over slices; the base of a slice is the line-segment length <code>r</code> and its height is the function value <code>f</code>, so the object of the first improper integral is <code>rf(x,y)</code>, integrated with respect to the line-segment length <code>r</code></p>
+<p>Then you &ldquo;sweep&rdquo; this slice across the range of angles to obtain the volume</p>
+</li>
+</ul>
+<p>This kind of integration is often applicable to
+</p>
+$$
+x^2+y^2\quad \frac{x^2}{a^2}+\frac{y^2}{b^2}
+$$<p>
+and similar cases, effectively simplifying the integration</p>
+<blockquote><p>Integration Using the Parity of the Integrand</p>
+</blockquote><p>Parity for double integrals is more complex than for single integrals: first there is the symmetry of the integration domain, then the symmetry of the function values. Why do we say symmetry? Because you must consider parity with respect to both the <code>x</code>-axis and the <code>y</code>-axis</p>
+<p>Use your spatial imagination: symmetric mountains and basins</p>
+
+<h3 class="relative group">Triple Integrals
+    <div id="triple-integrals" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#triple-integrals" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>In Cartesian coordinates</p>
+<p>One first, then two: first differentiate along a vertical <strong>line</strong>, then integrate over the x-y area to obtain the volume</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824232144914.png">
+<p>Two first, then one: first take the <strong>area element</strong> on the x-y plane, then integrate in the vertical direction to obtain the volume</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824232213745.png">
+<p>Cylindrical coordinates (polar coordinates in space), spherical coordinates, and solving using parity</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824232541571.png">
+
+<h2 class="relative group">Line and Surface Integrals
+    <div id="line-and-surface-integrals" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#line-and-surface-integrals" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Line Integrals with Respect to Arc Length
+    <div id="line-integrals-with-respect-to-arc-length" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#line-integrals-with-respect-to-arc-length" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>First-kind line integral: integrate the integrand along a curve (the interval of integration is a curve)</p>
+<p>Use the direct method to directly compute curve integrals in parametric, Cartesian, and polar forms</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824232630970.png">
+<p>Simplify curve integrals using parity</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824232750191.png">
+<p>Simplify curve integrals using symmetry</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824232834090.png">
+
+<h3 class="relative group">Line Integrals with Respect to Coordinates
+    <div id="line-integrals-with-respect-to-coordinates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#line-integrals-with-respect-to-coordinates" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Second-kind line integral: integrate the integrand with respect to the x and y coordinates of the curve respectively. First, note that the interval of integration is a curve; the approach here is actually to divide the curve vertically onto x and y, integrate, and then add the results (this usually involves two closed curves)</p>
+<p>Use the direct method to directly solve line integrals in parametric coordinates</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824232916644.png">
+<p>Green&rsquo;s Formula</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824233604668.png">
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824233631214.png">
+<p>Integration along space curves: Stokes&rsquo; Formula (the &ldquo;Yatoks&rdquo; formula)</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824233737493.png">
+
+<h3 class="relative group">Surface Integrals with Respect to Area
+    <div id="surface-integrals-with-respect-to-area" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#surface-integrals-with-respect-to-area" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>First-kind surface integral: integrate the spatial integrand over a closed surface</p>
+<p>Direct method: express z in terms of x and y, write the integrand as a function of two variables, and it becomes a double integral; the way you eliminate z here matters a great deal</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824233815033.png">
+<p>Simplify integrals using parity and symmetry</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824234042142.png">
+
+<h3 class="relative group">Surface Integrals with Respect to Coordinates
+    <div id="surface-integrals-with-respect-to-coordinates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#surface-integrals-with-respect-to-coordinates" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Second-kind surface integral: it has a direction; take a positive sign for the upper side of the surface and a negative sign for the lower side; consider the angle between the surface and the positive z-axis, with an acute angle being positive</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824234113798.png">
+<p>Gauss&rsquo;s Formula</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824234352094.png">
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230824234406984.png">
+
+<h3 class="relative group">Applications of Multiple Integrals
+    <div id="applications-of-multiple-integrals" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#applications-of-multiple-integrals" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Physics Problems</p>
+</blockquote><img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230503010143328.png">
+
+<h2 class="relative group">First-Order Differential Equations
+    <div id="first-order-differential-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#first-order-differential-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">What Is a Differential Equation
+    <div id="what-is-a-differential-equation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#what-is-a-differential-equation" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A differential equation: as the name suggests, it is an equation containing differentials; its independent variable is <code>x</code>. Of course, for higher-order differential equations the independent variable is a matrix. What we need to solve for is the primitive function of the differential, i.e., <strong>find a function whose differential satisfies the equation</strong></p>
+<p>Inevitably, integration is involved here (because we need the primitive function). The primitive function obtained without conditions is called the <strong>general solution</strong> of the differential equation (it can be understood as the result of an indefinite integral, containing an arbitrary constant C); under given initial conditions, the arbitrary constant C can be determined, yielding a definite primitive function (a definite integral), called the <strong>particular solution</strong> of the differential equation under those initial conditions</p>
+
+<h3 class="relative group">First-Order Equations with Separable Variables
+    <div id="first-order-equations-with-separable-variables" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#first-order-equations-with-separable-variables" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Equations of the form
+</p>
+$$
+y' = f(x)g(y)
+$$<p>
+of a differential equation (here y is a function of one variable in x) can be decomposed into an equality of two integrals
+</p>
+$$
+\frac{dy}{g(y)} = f(x)dx
+$$<p>
+Then we can integrate both sides of the equation simultaneously, thereby solving for the primitive function <code>y(x)</code></p>
+
+<h3 class="relative group">Homogeneous Differential Equations
+    <div id="homogeneous-differential-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#homogeneous-differential-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Homogeneous means the exponents of the dependent variable <code>y</code> and the independent variable <code>x</code> are homogeneous, as in <code>y/x, y^2/x^2</code></p>
+</blockquote><p>Set <code>y = ux</code>, changing the variables of the original differential equation from <code>x,y</code> to <code>x,u</code>, thereby transforming the homogeneous differential equation into a separable-variable differential equation, then integrate to solve</p>
+<p>Here, <code>u</code> is also a function of <code>x</code>, so
+</p>
+$$
+y' = (ux)'= u'x + u
+$$<p>
+For example, for the homogeneous equation
+</p>
+$$
+y' = \frac{y}{x} + tan\frac{y}{x}
+$$<p>
+Clearly, y and x are coupled together and cannot be separated, so we set <code>y = ux</code>, and the original equation becomes
+</p>
+$$
+u'x + u = u + tanu \Rightarrow u'x = tanu
+$$<p>
+At this point, something magical happens: y and x are successfully decoupled, and separating gives
+</p>
+$$
+\frac{du}{tanu} = \frac{dx}{x}
+$$<p>
+Integrating to solve gives (one over <code>tanu</code> is <code>cosu/sinu</code>)
+</p>
+$$
+\int \frac{cosu}{sinu}du = \int \frac{1}{x}dx\Rightarrow ln|sinu| = ln|x| + C_1
+$$<p>
+which gives
+</p>
+$$
+sinu = e^{ln|x|+C_1} = e^{ln|x|} e^{C_1} = xe^{C_1}\Rightarrow u = arcsin\,xe^{C_1}
+$$<p>
+Finally, substitute back <code>y</code> (what we want is the function <code>y</code> after all); <code>u</code> is just a tool, and <code>y = ux</code>
+</p>
+$$
+y = xarcsin\,xe^{C}
+$$<p>
+This gives the general solution of the original homogeneous equation. If initial conditions are given, a particular solution can be found, for example
+</p>
+$$
+y(1) = arcsin\,e^C = \frac{\pi}{2} \Rightarrow C = 0
+$$<p>
+Therefore, the particular solution under the initial condition <code>y(1) = π/2</code> is
+</p>
+$$
+y = xarcsinx
+$$
+<h3 class="relative group">First-Order Linear Differential Equations
+    <div id="first-order-linear-differential-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#first-order-linear-differential-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Equations of the form
+</p>
+$$
+y' + p(x)y = q(x)
+$$<p>
+are called first-order linear differential equations, and have the formula
+</p>
+$$
+y = e^{-\int p(x)dx}[\int q(x)e^{\int p(x)dx}dx + C]
+$$<p>
+where C is an arbitrary constant. Use this to solve for the general solution of the original differential equation, then use the initial conditions to find the particular solution. I have no idea how this damn formula is derived — maybe look at it when there&rsquo;s time</p>
+
+<h3 class="relative group">Bernoulli&rsquo;s Equation
+    <div id="bernoullis-equation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#bernoullis-equation" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Equations of the form
+</p>
+$$
+y' + p(x)y = q(x)y^n
+$$<p>
+can be transformed into
+</p>
+$$
+y^{-n}\frac{dy}{dx} + p(x)y^{1-n} = q(x)
+$$<p>
+It is a special case of the first-order linear differential equation. In the differential equation, two powers of <code>y</code> appear whose exponents differ by only <code>1</code>; in this case, the differential of the higher power of <code>y</code> can be used to replace the lower power of <code>y</code>
+</p>
+$$
+d{y^{n}} = ny^{n-1}\frac{dy}{dx}dx = ny^{n-1}dy\Rightarrow y^{n-1} = \frac{dy^n}{ndy}
+$$<p>
+Substitute into Bernoulli&rsquo;s equation
+</p>
+$$
+\frac{dy^{1-n}}{(1-n)dy}\frac{dy}{dx} + p(x)y^{1-n} = q(x)
+$$<p>
+Simplify to
+</p>
+$$
+\frac{dy^{1-n}}{(1-n)dx} + p(x)y^{1-n} = q(x)
+$$<p>
+Set <code>y^{1-n} = z</code>, then <code>dz/dx = z'</code>, and the original equation becomes
+</p>
+$$
+\frac{z'}{(1-n)} + p(x)z = q(x)
+$$<p>
+Doesn&rsquo;t this look familiar? It is just a first-order linear differential equation, so you can plug into the formula
+</p>
+$$
+y = e^{-\int p(x)dx}[\int q(x)e^{\int p(x)dx}dx + C]
+$$<p>
+Note that in the original formula there is no extra coefficient in front of <code>y'</code>; you have to multiply by that <code>1-n</code> to make the coefficient <code>1</code>, and only then can you mindlessly plug into the formula</p>
+
+<h3 class="relative group">Exact Differential Equations
+    <div id="exact-differential-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#exact-differential-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Equations of the form
+</p>
+$$
+du(x,y) = P(x,y)dx + Q(x,y)dy = 0
+$$<p>
+a differential equation in two variables of this form is called an exact differential equation; the solution required is the primitive function <code>u(x,y)</code>, where
+</p>
+$$
+P(x,y) = \frac{∂u}{∂x}\quad Q(x,y) = \frac{∂u}{∂y}
+$$<p>
+The necessary and sufficient condition for this equation to hold is
+</p>
+$$
+\frac{∂P}{∂y} = \frac{∂Q}{∂x}
+$$<p>
+that is, the second-order partial derivatives are equal
+</p>
+$$
+\frac{∂^2u}{∂x∂y} = \frac{∂^2u}{∂y∂x}
+$$<p>
+Using this, certain variables can be eliminated, and then through
+</p>
+$$
+\frac{∂u}{∂x} = P(x,y)
+$$<p>
+take the indefinite integral of both sides with respect to <code>x</code> to obtain a variant of <code>u</code>, denoted <code>u0</code>, then for this <code>u0</code>
+</p>
+$$
+\frac{∂u_0}{∂y} = Q(x,y)
+$$<p>
+eliminate all variables to obtain the final general solution <code>u(x,y)</code></p>
+
+<h2 class="relative group">Second-Order and Higher-Order Differential Equations
+    <div id="second-order-and-higher-order-differential-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#second-order-and-higher-order-differential-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>From this we discover that indefinite integration is actually a subset of differential equations — in fact, it is a differential equation with the intermediate-order derivatives omitted — while definite integration is obtained by applying the Newton–Leibniz formula on the basis of indefinite integration.</p>
+<p>The emphasis of the problems differs: one focuses on the integration process, the other on solving.</p>
+</blockquote>
+<h3 class="relative group">Linear Differential Equations and Linear Independence
+    <div id="linear-differential-equations-and-linear-independence" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#linear-differential-equations-and-linear-independence" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>An n-th order linear differential equation
+</p>
+$$
+y^{(n)}+a_1y^{(n-1)}+...+a_{n-1}y'+a_ny = f(x)
+$$<p>
+where <code>f(x)</code> is the free term</p>
+<ul>
+<li>If the free term is 0, the linear differential equation is homogeneous</li>
+<li>Otherwise, the linear differential equation is nonhomogeneous</li>
+</ul>
+<p>Linear dependence and independence
+</p>
+$$
+k_1y_1(x)+k_2y_2(x)+...+k_ny_n(x)=0
+$$<p>
+If there exists a combination of coefficients <code>ki</code> not all zero that makes the equation hold, then <code>yi(x)</code> are linearly independent; otherwise we say <code>yi(x)</code> are linearly dependent</p>
+<p>Linear independence also means <strong>the quotient of any two terms is not a constant</strong>, i.e.
+</p>
+$$
+\frac{k_iy_i(x)}{k_jy_j(x)} \neq C\in R\,\,\,,i\neq j
+$$
+<h3 class="relative group">Homogeneous Linear Differential Equations
+    <div id="homogeneous-linear-differential-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#homogeneous-linear-differential-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Properties of solutions of homogeneous linear differential equations: a solution and its linearly dependent combinations are still solutions. For example, if <code>y1,y2</code> are solutions of a homogeneous linear equation, then
+</p>
+$$
+y_3 = y_1+y_2\quad y_4 = y_3-4y_1+y_2
+$$<p>
+<code>y3,y4</code> are still solutions of the original equation; of course, <code>y3,y4</code> are linearly dependent</p>
+<p>General solution of a homogeneous linear differential equation: where the <code>yi</code> are all linearly independent
+</p>
+$$
+Y(x) = \sum_{i=1}^{m}C_iy_i
+$$<p>
+To find the general solution of a second-order homogeneous linear differential equation, for the equation
+</p>
+$$
+y'' + py' + q = 0
+$$<p>
+there is its characteristic equation
+</p>
+$$
+r^2 + pr + q = 0
+$$<p>
+This is a quadratic equation in one variable; solving by formula gives the solution <code>r</code>. Depending on <code>r</code>, the general solution of the original equation can be divided into
+</p>
+$$
+y = 
+\begin{cases}
+C_1e^{r_1x}+C_2e^{r_2x}\quad r = r_1/r_2(distinct\,roots)\\
+(C1+C2x)e^{r_0x}\quad r = r_0(repeated\,root)\\
+e^{ax}(C_1cosbx + C_2sinbx)\quad r = a\pm bi(complex\,roots)
+\end{cases}
+$$<p>
+The homogeneous linear differential equation corresponding to a so-called nonhomogeneous linear differential equation is the homogeneous equation obtained by manually setting the free term of the nonhomogeneous equation to 0</p>
+
+<h3 class="relative group">Nonhomogeneous Linear Differential Equations
+    <div id="nonhomogeneous-linear-differential-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#nonhomogeneous-linear-differential-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Solution of a nonhomogeneous linear differential equation = general solution of the corresponding homogeneous equation + one particular solution of the nonhomogeneous equation
+</p>
+$$
+y = Y(x) + y^*(x)
+$$<p>
+Naturally, it can also be viewed as n linearly independent solutions of the homogeneous equation plus one particular solution of the nonhomogeneous equation
+</p>
+$$
+y = \sum_{i=1}^{m}C_iy_i + y^*(x)
+$$<p>
+The method for finding a particular solution uses the <strong>guessing method</strong>: guess the form of the particular solution with undetermined constant coefficients, substitute into the original equation to solve for the constants, and finally obtain the particular solution. For example, for the nonhomogeneous differential equation
+</p>
+$$
+y'' + y' +4y = 3x
+$$<p>
+then assume its particular solution has the form
+</p>
+$$
+y^* =ax + b
+$$<p>
+Superposition principle for solutions: for the nonhomogeneous linear equation
+</p>
+$$
+y^{(n)}+a_1y^{(n-1)}+...+a_{n-1}y'+a_ny = f(x)
+$$<p>
+</p>
+$$
+y^{(n)}+a_1y^{(n-1)}+...+a_{n-1}y'+a_ny = g(x)
+$$<p>If their particular solutions are known to be <code>y1*</code> and <code>y2*</code></p>
+<p>then for the nonhomogeneous linear differential equation whose free term is the sum of the free terms of the two equations
+</p>
+$$
+y^{(n)}+a_1y^{(n-1)}+...+a_{n-1}y'+a_ny = f(x) + g(x)
+$$<p>
+there is a particular solution
+</p>
+$$
+y^* = y_1^* + y_2^*
+$$<p>
+Now things start to get abstract</p>
+
+<h3 class="relative group">Second-Order Equations with Special Free Terms
+    <div id="second-order-equations-with-special-free-terms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#second-order-equations-with-special-free-terms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>This is really just making a reasonable guess for the particular solution when the free term contains <code>e^x</code>
+</p>
+$$
+y'' + py' + qy = P_m(x)e^{ax}
+$$<p>
+guess that its particular solution has the form
+</p>
+$$
+x^kQ_m(x)e^{ax}
+$$<p>
+How is this polynomial <code>Q(x)</code> determined here? It is based on the order of the differential equation. For example, for a differential equation in which the highest order of P(x) in the free term is two, Q(x) is written as
+</p>
+$$
+ax^2 + bx + c
+$$<p>
+The highest degree is kept consistent with the degree of the polynomial in the free term of the differential equation</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230321005419195.png">
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230321005440748.png">
+
+<h3 class="relative group">Reducible-Order Equations
+    <div id="reducible-order-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#reducible-order-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Basic idea: set <code>p = y' = dy/dx</code>, substitute into the original equation and solve, then substitute back and integrate to obtain <code>y(x)</code></p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230322003935349.png">
+<p>A few examples</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230321005222941.png">
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230321005313415.png">
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230321005332707.png">
+
+<h3 class="relative group">Euler&rsquo;s Equation
+    <div id="eulers-equation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#eulers-equation" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Set <code>x = e^t</code>, then <code>t = ln|x|</code> and <code>dt/dx = 1/x</code>; substitute into the original equation, eliminate x, solve the differential equation in <code>y</code> and <code>t</code>, and finally substitute <code>t = ln|x|</code> back into the general solution to obtain the answer</p>
+<p>Where we have
+</p>
+$$
+y' = \frac{dy}{dx} = \frac{dy}{dt}\frac{dt}{dx} = \frac{1}{x}\frac{dy}{dt}
+$$<p>
+and
+</p>
+$$
+y'' = \frac{d^2y}{dx^2} = \frac{d}{dx}(\frac{1}{x}\frac{dy}{dt}) = -\frac{1}{x^2}\frac{dy}{dt} + \frac{1}{x}\frac{d}{dx}(\frac{dy}{dt}) = -\frac{1}{x^2}\frac{dy}{dt} + \frac{1}{x^2}\frac{d^2y}{dt^2}
+$$<p>
+Substitute all of the above into the original differential equation to eliminate x, for example</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/image-20230321004333224.png">
+
+<h2 class="relative group">Applications of Differential Equations
+    <div id="applications-of-differential-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#applications-of-differential-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Geometric Problems
+    <div id="geometric-problems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#geometric-problems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Set up the relevant differential equations from the geometric relations; many geometric relations are connected in the form of differentials, such as slope, length, area, volume, and so on</p>
+<p>By solving the corresponding differential equation, you can obtain the desired &ldquo;primitive function&rdquo;; for the solution here, combine it with the methods for first-order differential equations</p>
+<ul>
+<li>Separable variables</li>
+<li>Homogeneous first-order differential equations</li>
+<li>First-order linear differential equations</li>
+<li>Bernoulli&rsquo;s equation</li>
+</ul>
+<p>as well as methods for second-order linear differential equations</p>
+<ul>
+<li>Second-order differential equations with special free terms</li>
+<li>Reducible-order equations</li>
+<li>Euler&rsquo;s equation</li>
+</ul>
+<p>Solve the corresponding geometric differential equations</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/2023-03-21_23-35-59.png">
+
+<h3 class="relative group">Rate-of-Change Problems
+    <div id="rate-of-change-problems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rate-of-change-problems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Given an equation involving the rate of change, solve for the growth function — for example, finding velocity from known acceleration. Here the rate of change <strong>is a trend; if it is decreasing, you must manually add a negative sign</strong>; otherwise it is positive</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/2023-03-21_23-40-08.png">
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/2023-03-21_23-40-18.png">
+
+<h3 class="relative group">Difference Equations
+    <div id="difference-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#difference-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>What is a difference? For the sequence <code>an</code>
+</p>
+$$
+a_{n+1}-a_n\quad a_{n-1}-a_{n-3}
+$$<p>
+are two differences concerning <code>an</code></p>
+<p>The same applies to functions, e.g., the function <code>f(x)</code>
+</p>
+$$
+f(x+1)-f(x)
+$$<p>
+is one of its differences</p>
+<p>A difference equation is an equation whose terms are differences of a function, for example
+</p>
+$$
+f(x+1) + af(x) = g(x)
+$$<p>
+where <code>g(x)</code> is a known function; the solution of a difference equation is the function <code>f(x)</code> that makes the equation hold</p>
+<p>Similar to differential equations</p>
+<ul>
+<li>When <code>g(x) = 0</code>, the difference equation is homogeneous</li>
+<li>Otherwise, it is nonhomogeneous</li>
+</ul>
+<p>Solving difference equations: for the second-order nonhomogeneous difference equation
+</p>
+$$
+f(x+1) + af(x) = g(x)
+$$<p>
+its general solution has the structure
+</p>
+$$
+y = y^*(x) + Y(x)
+$$<p>
+where <code>y*</code> is a particular solution of the nonhomogeneous equation and <code>Y</code> is the general solution of the corresponding homogeneous equation</p>
+<ol>
+<li>First find the general solution of the corresponding homogeneous equation: set the free term to 0 to obtain the corresponding homogeneous difference equation, which has the characteristic equation</li>
+</ol>
+$$
+r^2 + ar = 0
+$$<p>Easily solved to give <code>r = -a</code>, so the general solution of the homogeneous difference equation is
+</p>
+$$
+Y(x) = C(r)^x = C(-a)^r
+$$<p>
+2. Then find a particular solution of the nonhomogeneous equation</p>
+<p>Observe the form of <code>g(x)</code> and view it in this way
+</p>
+$$
+g(x) = u^xP_m(x)
+$$<p>
+where <code>u</code> is a constant and <code>Pm(x)</code> is a polynomial in x of degree at most m. As with differential equations, the degree m here is consistent with the order of the difference equation; here it is second order, so m is 2 and the highest degree is <code>x^2</code></p>
+<p>Based on comparing <code>u</code> with the characteristic solution <code>r</code>, assume the particular solution has the form
+</p>
+$$
+y^*=
+\begin{cases}
+u^xQ_m(x)\quad u\neq r\\
+xu^xQ_m(x)\quad u = r
+\end{cases}
+$$<p>
+Then substitute into the original difference equation, determine the unknown coefficients of the polynomial <code>Qm(x)</code> by comparing the coefficients in front of <code>x</code>, and obtain the complete particular solution <code>y*</code> with no unknowns
+</p>
+$$
+y^*(x+1) + ay^*(x) = g(x)
+$$<p>
+3. Finally, add the homogeneous general solution and the nonhomogeneous particular solution to obtain the nonhomogeneous general solution
+</p>
+$$
+y = y^* + Y
+$$<p>
+Here&rsquo;s an example</p>
+<img src="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/2023-03-21_23-58-36.png">
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fsec%2Fmathematics%2Fadvanced-mathematics%2Fmultivariable-calculus-and-odes%2F&amp;subject=Multivariable&#43;Calculus&#43;and&#43;Differential&#43;Equations"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Single-Variable Calculus"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/advanced-mathematics/single-variable-calculus/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Single-Variable Calculus
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-19T00:00:00&#43;08:00">2023-01-19</time><span class="px-2 text-primary-500">&middot;</span><span>4069 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/advanced-mathematics/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Advanced Mathematics
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Functions, Limits, and Continuity"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/advanced-mathematics/functions-limits-and-continuity/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Functions, Limits, and Continuity
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-14T00:00:00&#43;08:00">2023-01-14</time><span class="px-2 text-primary-500">&middot;</span><span>3034 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/advanced-mathematics/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Advanced Mathematics
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Dynamic Programming"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/data-structure/dynamic-programming/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Dynamic Programming
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-12T00:00:00&#43;08:00">2023-01-12</time><span class="px-2 text-primary-500">&middot;</span><span>3832 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">8 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-structures/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Structures
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Recursion, Divide and Conquer, and Greedy Algorithms"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/data-structure/recursion-divide-and-conquer-greedy/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Recursion, Divide and Conquer, and Greedy Algorithms
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-12T00:00:00&#43;08:00">2023-01-12</time><span class="px-2 text-primary-500">&middot;</span><span>5087 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-structures/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Structures
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Five-Stage Pipelined CPU Design and Implementation"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/integrated-circuits/five-stage-pipeline-cpu-design/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Five-Stage Pipelined CPU Design and Implementation
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-02T00:00:00&#43;08:00">2023-01-02</time><span class="px-2 text-primary-500">&middot;</span><span>6540 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/integrated-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Integrated Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Integrated Circuit Design Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/integrated-circuits/ic-design-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Integrated Circuit Design Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-12-29T00:00:00&#43;08:00">2022-12-29</time><span class="px-2 text-primary-500">&middot;</span><span>3829 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">8 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/integrated-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Integrated Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Memory Management"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/operating-systems/memory-management/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Memory Management
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-27T00:00:00&#43;08:00">2022-10-27</time><span class="px-2 text-primary-500">&middot;</span><span>6035 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">13 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/operating-systems/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Operating Systems
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Compiler Frontend Implementation"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/assembly-and-compilers/compiler-frontend-implementation/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Compiler Frontend Implementation
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-26T00:00:00&#43;08:00">2022-10-26</time><span class="px-2 text-primary-500">&middot;</span><span>7562 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/assembly--compilers/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Assembly &amp; Compilers
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Synchronization, Mutual Exclusion, and Deadlock"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/operating-systems/synchronization-mutex-and-deadlock/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Synchronization, Mutual Exclusion, and Deadlock
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-24T00:00:00&#43;08:00">2022-10-24</time><span class="px-2 text-primary-500">&middot;</span><span>6577 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/operating-systems/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Operating Systems
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/sec/mathematics/advanced-mathematics/vector-algebra-geometry-and-series/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Vector Algebra, Solid Geometry, and Infinite Series
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-05-03T00:00:00&#43;08:00">2023-05-03</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/sec/mathematics/advanced-mathematics/single-variable-calculus/">
+              <span class="leading-6">
+                Single-Variable Calculus&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-01-19T00:00:00&#43;08:00">2023-01-19</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

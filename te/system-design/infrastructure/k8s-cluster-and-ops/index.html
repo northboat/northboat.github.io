@@ -1,0 +1,4280 @@
+<!doctype html>
+<html
+  lang="zh-cn"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="zh-cn">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>K8s 集群与运维 &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="K8s 集群与运维 &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Kubernetes 的编排模型与运维实践，以及 Agent 在 K8s 中的部署方式">
+  
+  
+    <meta name="keywords" content="基础设施,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/te/system-design/infrastructure/k8s-cluster-and-ops/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/te/system-design/infrastructure/k8s-cluster-and-ops/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/te/system-design/infrastructure/k8s-cluster-and-ops/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/te/system-design/infrastructure/k8s-cluster-and-ops/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="K8s 集群与运维">
+	<meta property="og:description" content="Kubernetes 的编排模型与运维实践，以及 Agent 在 K8s 中的部署方式">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="te">
+		<meta property="article:published_time" content="2026-07-07T22:15:03+08:00">
+		<meta property="article:modified_time" content="2026-07-07T22:15:03+08:00">
+		<meta property="article:tag" content="基础设施">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="K8s 集群与运维">
+	<meta name="twitter:description" content="Kubernetes 的编排模型与运维实践，以及 Agent 在 K8s 中的部署方式">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"zh-cn","currentLanguageCode":"zh-cn","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/te/system-design/infrastructure/k8s-cluster-and-ops/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/te/system-design/infrastructure/k8s-cluster-and-ops/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="复制"
+      data-copied="已复制"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "技术工程",
+    "name": "K8s 集群与运维",
+    "headline": "K8s 集群与运维",
+    "description": "Kubernetes 的编排模型与运维实践，以及 Agent 在 K8s 中的部署方式",
+    "inLanguage": "zh-cn",
+    "url" : "https://northboat.github.io/te/system-design/infrastructure/k8s-cluster-and-ops/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2026",
+    "dateCreated": "2026-07-07T22:15:03\u002b08:00",
+    "datePublished": "2026-07-07T22:15:03\u002b08:00",
+    
+    "dateModified": "2026-07-07T22:15:03\u002b08:00",
+    
+    "keywords": ["基础设施"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/te/system-design/infrastructure/k8s-cluster-and-ops/",
+    "wordCount":  7070 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "基础设施",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "系统设计",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "技术工程",
+            "item": "https://northboat.github.io/te/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "K8s 集群与运维",
+        "item": "https://northboat.github.io/te/system-design/infrastructure/k8s-cluster-and-ops/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        跳过正文
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="计算机科学"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          计算机科学
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="技术工程"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          技术工程
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="网络空间安全"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          网络空间安全
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="随笔"
+      title="随笔">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          随笔
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="标签"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          标签
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="文章"
+      title="文章">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          文章
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (在新标签页中打开)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="K8s 集群与运维">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/te/system-design/infrastructure/k8s-cluster-and-ops/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="K8s Clusters and Operations">
+              English
+            </span>
+          </a>
+        
+          <a href="/te/system-design/infrastructure/k8s-cluster-and-ops/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="K8s 集群与运维">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="切换为深色模式"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="切换为深色模式">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="搜索 (/)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="K8s 集群与运维">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/te/system-design/infrastructure/k8s-cluster-and-ops/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="K8s Clusters and Operations">
+              English
+            </span>
+          </a>
+        
+          <a href="/te/system-design/infrastructure/k8s-cluster-and-ops/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="K8s 集群与运维">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="切换为深色模式"
+      title="切换为深色模式"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="搜索 (/)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label=""
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label=""
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only"></span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label=""
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/cs/"
+          aria-label="计算机科学"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            计算机科学
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/te/"
+          aria-label="技术工程"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            技术工程
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/sec/"
+          aria-label="网络空间安全"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            网络空间安全
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/blog/"
+          aria-label="随笔"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="随笔" class="text-2xl font-bold tracking-tight">
+            随笔
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/tags/"
+          aria-label="标签"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            标签
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/archives/"
+          aria-label="文章"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="文章" class="text-2xl font-bold tracking-tight">
+            文章
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (在新标签页中打开)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/rain.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/te/"
+      >技术工程</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >系统设计</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >基础设施</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/te/system-design/infrastructure/k8s-cluster-and-ops/"
+      >K8s 集群与运维</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        K8s 集群与运维
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2026-07-07T22:15:03&#43;08:00">2026-07-07</time><span class="px-2 text-primary-500">&middot;</span><span>7070 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">15 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="啟用阅读模式"
+    data-title-i18n-disable="啟用阅读模式"
+    data-title-i18n-enable="停用阅读模式">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    基础设施
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="目录">
+  <ul>
+    <li><a href="#kubernetes-基础">Kubernetes 基础</a>
+      <ul>
+        <li><a href="#pod-相关概念">Pod 相关概念</a></li>
+        <li><a href="#node-和-master">Node 和 Master</a></li>
+        <li><a href="#hpa-自动伸缩">HPA 自动伸缩</a></li>
+        <li><a href="#k8s-controller">K8s Controller</a></li>
+        <li><a href="#隔离与虚拟技术">隔离与虚拟技术</a></li>
+      </ul>
+    </li>
+    <li><a href="#k8s-运维">K8s 运维</a>
+      <ul>
+        <li><a href="#pod-接口测试">Pod 接口测试</a></li>
+        <li><a href="#pod-日志查询">Pod 日志查询</a></li>
+        <li><a href="#cronjob-部署">CronJob 部署</a></li>
+        <li><a href="#prometheus-基础">Prometheus 基础</a></li>
+        <li><a href="#dind-方案">DinD 方案</a></li>
+      </ul>
+    </li>
+    <li><a href="#agent-in-k8s">Agent in K8s</a>
+      <ul>
+        <li><a href="#kagent">KAgent</a></li>
+        <li><a href="#cube-sandbox">Cube Sandbox</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="目录">
+  <ul>
+    <li><a href="#kubernetes-基础">Kubernetes 基础</a>
+      <ul>
+        <li><a href="#pod-相关概念">Pod 相关概念</a></li>
+        <li><a href="#node-和-master">Node 和 Master</a></li>
+        <li><a href="#hpa-自动伸缩">HPA 自动伸缩</a></li>
+        <li><a href="#k8s-controller">K8s Controller</a></li>
+        <li><a href="#隔离与虚拟技术">隔离与虚拟技术</a></li>
+      </ul>
+    </li>
+    <li><a href="#k8s-运维">K8s 运维</a>
+      <ul>
+        <li><a href="#pod-接口测试">Pod 接口测试</a></li>
+        <li><a href="#pod-日志查询">Pod 日志查询</a></li>
+        <li><a href="#cronjob-部署">CronJob 部署</a></li>
+        <li><a href="#prometheus-基础">Prometheus 基础</a></li>
+        <li><a href="#dind-方案">DinD 方案</a></li>
+      </ul>
+    </li>
+    <li><a href="#agent-in-k8s">Agent in K8s</a>
+      <ul>
+        <li><a href="#kagent">KAgent</a></li>
+        <li><a href="#cube-sandbox">Cube Sandbox</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          <p>“编排”永远都是容器云项目的灵魂所在，Linux 的进程模型对于容器本身的重要意义</p>
+<ul>
+<li>为什么容器里只能跑“一个进程”？</li>
+<li>为什么我原先一直在用的某个 JVM 参数，在容器里就不好使了？</li>
+<li>为什么 Kubernetes 就不能固定 IP 地址？容器网络连不通又该如何去 Debug？</li>
+<li>Kubernetes 中 StatefulSet 和 Operator 到底什么区别？</li>
+<li>PV 和 PVC 这些概念又该怎么用？</li>
+</ul>
+
+<h2 class="relative group">Kubernetes 基础
+    <div id="kubernetes-基础" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#kubernetes-%e5%9f%ba%e7%a1%80" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<ul>
+<li><a href="https://github.com/kubernetes/kubernetes"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">GitHub - kubernetes/kubernetes: Production-Grade Container Scheduling and Management · GitHub</a></li>
+<li><a href="https://k8s.sunnysfamily.hk/"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">K8S 教学实训平台</a></li>
+</ul>
+
+<h3 class="relative group">Pod 相关概念
+    <div id="pod-相关概念" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#pod-%e7%9b%b8%e5%85%b3%e6%a6%82%e5%bf%b5" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>pod 的几个核心概念</p>
+<ul>
+<li>pod 本身是真正跑服务，执行业务逻辑的单元</li>
+<li>deployment 是 pod 的配置（一份 yaml 文件），定义 pod 副本数量、使用什么镜像、更新策略等</li>
+<li>service 是 pod 的网络配置，描述 pod 怎么访问，通过 iptable 和 label 对接其网络入口</li>
+</ul>
+<p>查看 codev-web-server 节点的 deploy</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get deploy codev-web-server -o yaml <span class="p">|</span> head -60</span></span></code></pre></div></div>
+<p>查看 service（svc）</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get svc codev-web-server -o yaml <span class="p">|</span> head -40</span></span></code></pre></div></div>
+<p>deployment 和 service 都是存在 etcd 里可复用的远端 yaml 配置，etcd 充当 k8s 的配置中心（七彩石）；当配置文件更新后，通过 Master API Server 向相关的 Node 进行广播，Node 上的 kubelet 代理接收到通知后，在 Node 本地实施配置变更</p>
+<div class="highlight-wrapper"><pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">graph TD
+    H[&#34;👤 运维更新配置&lt;br/&gt;kubectl apply -f xx.yaml&#34;]
+
+    subgraph MASTER[&#34;Master 控制面&#34;]
+        ETCD[&#34;📦 etcd 配置中心&lt;br/&gt;Deployment + Service&#34;]
+    end
+
+    ETCD --&gt;|&#34;通知 Node 变更&#34;| AGENT
+
+    subgraph NODE[&#34;Node 工作节点&#34;]
+        AGENT[&#34;kubelet + kube-proxy&#34;]
+        POD[&#34;Pod 代码容器&#34;]
+        AGENT --&gt;|&#34;管理/转发&#34;| POD
+    end
+
+    H --&gt;|&#34;API 提交配置&#34;| ETCD</code></pre></div>
+<p>一个 Service 示例</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">k get svc codev-app-open -o yaml 2&gt;<span class="p">&amp;</span><span class="m">1</span></span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">v1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Service</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">annotations</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">service.cloud.tencent.com/status.conditions</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">creationTimestamp</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;2024-03-08T03:49:52Z&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">labels</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">app.kubernetes.io/instance</span><span class="p">:</span><span class="w"> </span><span class="l">codev-app-open</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">codev-app-open</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l">devcloud-ci</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">resourceVersion</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;10466126729&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">selfLink</span><span class="p">:</span><span class="w"> </span><span class="l">/api/v1/namespaces/devcloud-ci/services/codev-app-open</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">uid</span><span class="p">:</span><span class="w"> </span><span class="l">f7e77e2d-18fa-416c-b562-82d4d9e8b1bf</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">clusterIP</span><span class="p">:</span><span class="w"> </span><span class="m">11.166.119.84</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">ports</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">web80</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="m">80</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l">TCP</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">targetPort</span><span class="p">:</span><span class="w"> </span><span class="m">8080</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">selector</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l">codev-app-open</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">sessionAffinity</span><span class="p">:</span><span class="w"> </span><span class="l">None</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">ClusterIP</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">status</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">loadBalancer</span><span class="p">:</span><span class="w"> </span>{}</span></span></code></pre></div></div>
+<p>pod 和我们开发的项目，通过远端的镜像仓库和 Deployment 配置进行关联，CI 负责将我们提交的代码跟进项目的 Dockerfile 构建镜像并推送至镜像仓库，pod 根据 Deployment 拉取镜像并执行由 kubelet 调 containerd 跑</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">┌── Dockerfile ───────────────────────────────────────┐
+</span></span><span class="line"><span class="cl">│                                   ← 多阶段构建        │
+</span></span><span class="line"><span class="cl">│  阶段1: golang:1.20.2                                │
+</span></span><span class="line"><span class="cl">│          go build → 编译出 main 二进制                │
+</span></span><span class="line"><span class="cl">│                                                     │
+</span></span><span class="line"><span class="cl">│  阶段2: alpine:3.17                                  │
+</span></span><span class="line"><span class="cl">│          COPY main .                                │
+</span></span><span class="line"><span class="cl">│          CMD <span class="o">[</span><span class="s2">&#34;./main&#34;</span><span class="o">]</span>                             │
+</span></span><span class="line"><span class="cl">└────────────────┬────────────────────────────────────┘
+</span></span><span class="line"><span class="cl">                 │ docker build <span class="p">&amp;</span> push
+</span></span><span class="line"><span class="cl">                 ▼
+</span></span><span class="line"><span class="cl">┌── 镜像仓库 ────────────────────────────────────────────┐
+</span></span><span class="line"><span class="cl">│  mirrors.tencent.com/codevpro/codev-web-server:3.4.2  │
+</span></span><span class="line"><span class="cl">└────────────────┬──────────────────────────────────────┘
+</span></span><span class="line"><span class="cl">                 │ Deployment YAML 引用镜像
+</span></span><span class="line"><span class="cl">                 ▼
+</span></span><span class="line"><span class="cl">┌── Deployment YAML ─────────────────────────────────────┐
+</span></span><span class="line"><span class="cl">│  spec:                                                 │
+</span></span><span class="line"><span class="cl">│    containers:                                         │
+</span></span><span class="line"><span class="cl">│    - name: codev-web-server                            │
+</span></span><span class="line"><span class="cl">│      image: mirrors...com/.../codev-web-server:3.4.2   │
+</span></span><span class="line"><span class="cl">└────────────────┬───────────────────────────────────────┘
+</span></span><span class="line"><span class="cl">                 │ Master 分配 → kubelet 执行
+</span></span><span class="line"><span class="cl">                 ▼
+</span></span><span class="line"><span class="cl">┌── Pod（在 Node 上）─────────────────────────────────────┐
+</span></span><span class="line"><span class="cl">│  containerd 拉镜像 → 启动容器 → 运行 ./main              │
+</span></span><span class="line"><span class="cl">│  你的 Go 代码就在这个容器里跑                             │
+</span></span><span class="line"><span class="cl">└────────────────────────────────────────────────────────┘</span></span></code></pre></div></div>
+
+<h3 class="relative group">Node 和 Master
+    <div id="node-和-master" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#node-%e5%92%8c-master" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>pod 是 k8s 最小的工作单元，拥有独立的运行环境，是真正跑业务、处理请求逻辑的单元，其本质上是一个个 Docker 容器的组合，类似于一个 Docker Compose，这意味着，一个 pod 里可以跑多个 container 服务</p>
+<ul>
+<li>例如，在一个 pod 中，额外跑一个 zhiyan-agent 容器监听当前 pod 里的 web-server 容器，用于日志采集和监控上报</li>
+</ul>
+<p>同一个 pod 里的 container 共享 pod 的网络和存储，可以把 pod 理解为 os 中的进程，而 container 为同一进程中的不同线程</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">┌──── Pod: codev-web-app ──────────────┐
+</span></span><span class="line"><span class="cl">│                                      │
+</span></span><span class="line"><span class="cl">│  ┌─ codev-web-app <span class="o">(</span>main container<span class="o">)</span>─┐ │
+</span></span><span class="line"><span class="cl">│  │  Go 业务代码                     │ │
+</span></span><span class="line"><span class="cl">│  └─────────────────────────────────┘ │
+</span></span><span class="line"><span class="cl">│                                      │
+</span></span><span class="line"><span class="cl">│  ┌─ zhiyan-agent <span class="o">(</span>Sidecar<span class="o">)</span>─────────┐ │
+</span></span><span class="line"><span class="cl">│  │  Log Collection / Reporting     │ │
+</span></span><span class="line"><span class="cl">│  └─────────────────────────────────┘ │
+</span></span><span class="line"><span class="cl">│                                      │
+</span></span><span class="line"><span class="cl">│  共享：网络（同 IP）、存储卷            │
+</span></span><span class="line"><span class="cl">└──────────────────────────────────────┘</span></span></code></pre></div></div>
+<p>每个 pod 都是一个纯粹的“服务”，他是我们业务逻辑实现的程序，pod 的管理分为两部分</p>
+<ul>
+<li>Master（Scheduler）→ 决定 Pod 分到哪台 Node  ← 决策</li>
+<li>Master（Controller Mgr）→ 保证 Pod 数量对 ← 决策</li>
+<li>Node（kubelet）→ 在本机启动/停止容器 ← 执行</li>
+</ul>
+<p>k8s 中只有两种节点，一种 Master 一种 Node，Master 是管理者，Node 是执行者</p>
+<p>Node 本质上是一台安装了 Kubernetes 代理（kubelet）+ Kubernates 网络代理（kube-proxy） + 容器运行时（Docker/containerd）的服务器</p>
+<ol>
+<li>Kubelet 代理，用于管理本机 pod</li>
+<li>Kube Proxy 网络代理，负责服务访问</li>
+<li>Container Runtime 容器运行时（Docker/containerd），负责起 pod</li>
+</ol>
+<p>kubelet 是 Kubernetes（K8s）集群中运行在每个工作节点（Node）上的核心“节点代理”，是 k8s 的下层管理者</p>
+<ul>
+<li>向外与 Master 通信实施 k8s 管理：通过 API Server 注册当前节点，并持续通报节点的主机名、CPU/内存等可用资源及健康状态；监听 Master 通知，接收并执行分配给该节点的任务，确保节点上的 Pod 和容器完全按照集群期望的状态正常运行</li>
+<li>向内管理容器生命周期：通过容器运行时（如 Docker、containerd）创建、启动、停止和删除 Pod 及容器；定期执行容器的探针（Probe，如 liveness 和 readiness），一旦发现容器异常，会自动重启或将其剔除出流量转发列表；管理节点本地的硬件资源分配，在 Pod 启动前挂载所需的存储卷（Volume）以及拉取镜像</li>
+</ul>
+<p>一个 Node 可以跑上千个 Pod，二者相当于服务器与进程的关系（Pod 和 container 是进程和线程的关系）</p>
+<p>而 Master 节点相当于 k8s 的自动化运维，去统筹所有的 Node 服务器资源，他包括</p>
+<ol>
+<li>API Server：所有请求入口，写入 etcd 对外暴露 REST API</li>
+<li>Etcd NoSQL 存储：存集群所有 YAML 数据（Deployment、Service、ConfigMap）以及集群状态（Pod 与 Node 的映射表、IP 多少）</li>
+<li>Scheduler 调度器：决定 Pod 分配到哪台 Node，看哪台机器 CPU/内存够用</li>
+<li>Controller Manager 控制器：控制 pod 状态，监听 etcd 变化，维持期望状态 Pod 挂了自动补、副本数不对自动扩缩</li>
+</ol>
+<p>一个 k8s 集群可以运行多个 Master，但针对不同组件，尤其对于“写”的场景，同时只能有一个 Master 工作</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: center">Master 组件</th>
+					<th style="text-align: center">工作模式</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: center"><strong>API Server</strong></td>
+					<td style="text-align: center">多实例<strong>同时工作</strong>，无状态</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>etcd</strong></td>
+					<td style="text-align: center">Raft 协议，1 个 Leader 写，所有节点可读</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>Scheduler</strong></td>
+					<td style="text-align: center"><strong>选主</strong>，只有 1 个活跃</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>Controller Manager</strong></td>
+					<td style="text-align: center"><strong>选主</strong>，只有 1 个活跃</td>
+			</tr>
+	</tbody>
+</table>
+<p>针对 etcd 的 Raft 共识要求，节点数必须是奇数个，并且同时只有一个“写”节点，否则会发生“脑裂”</p>
+<p>在运维过程中，人实际上只和 Master 打交道，准确的说是 API Server，剩余的工作均由 Master 和 kubelet 通信和实施，大致的请求分两种</p>
+<ul>
+<li>配置的读写：例如查写 pod 的 Service、Deployment、ConfigMap，这一类操作基本上就是在读写 etcd，而后由 k8s 来<strong>实施</strong>这些改动</li>
+<li>pod 的交互：例如进入 pod，停止 pod，回滚 pod</li>
+</ul>
+<p>例如执行一句 <code>kubectl exec -it pod --bash</code> 后，会经过以下过程</p>
+<div class="highlight-wrapper"><pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
+    subgraph LOCAL[&#34;你的终端&#34;]
+        KUBECTL[&#34;kubectl exec -it pod -- bash&#34;]
+    end
+
+    subgraph MASTER[&#34;Master&#34;]
+        API[&#34;API Server&lt;br/&gt;鉴权 + 找到 Pod 所在 Node&#34;]
+        ETCD[&#34;etcd&lt;br/&gt;查 Pod 跑在哪个 Node&#34;]
+    end
+
+    subgraph NODE[&#34;Node: 9.135.144.31&#34;]
+        KL[&#34;kubelet&lt;br/&gt;收到请求，调 CRI&#34;]
+        CR[&#34;Container Runtime&lt;br/&gt;containerd&#34;]
+        CONT[&#34;Container&lt;br/&gt;bash 进程&#34;]
+    end
+
+    KUBECTL --&gt;|&#34;1. HTTPS POST /exec&#34;| API
+    API --&gt;|&#34;2. 查 Pod 位置&#34;| ETCD
+    API -.-&gt;|&#34;3. SPDY/WebSocket&lt;br/&gt;协议升级，双向流&#34;| KL
+    KL --&gt;|&#34;4. CRI exec 调用&#34;| CR
+    CR --&gt;|&#34;5. nsenter 进入&lt;br/&gt;容器 namespace&#34;| CONT</code></pre></div>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: center">步骤</th>
+					<th style="text-align: center">组件</th>
+					<th style="text-align: center">步骤详解</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: center">1</td>
+					<td style="text-align: center"><strong>kubectl</strong></td>
+					<td style="text-align: center">发 HTTPS 请求到 API Server：<code>POST /api/v1/namespaces/devcloud-ci/pods/codev-app-open-xxx/exec?command=bash&amp;stdin=true&amp;stdout=true&amp;tty=true</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: center">2</td>
+					<td style="text-align: center"><strong>API Server → etcd</strong></td>
+					<td style="text-align: center">查 <code>codev-app-open-xxx</code> 跑在 <code>Node 9.135.144.31</code> 上</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">3</td>
+					<td style="text-align: center"><strong>API Server → kubelet</strong></td>
+					<td style="text-align: center">把请求<strong>代理转发</strong>到 Node 上的 kubelet，协议从 HTTPS 升级为 <strong>SPDY/WebSocket</strong>（支持双向流）</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">4</td>
+					<td style="text-align: center"><strong>kubelet → containerd</strong></td>
+					<td style="text-align: center">通过 CRI（容器运行时接口）调用 <code>ExecSync</code>，在容器里启动 bash</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">5</td>
+					<td style="text-align: center"><strong>containerd → 容器</strong></td>
+					<td style="text-align: center">用 <code>nsenter</code> 进入容器的 namespace，启动 bash 进程，stdin/stdout/stderr 通过 SPDY/WebSocket 双向流转回你的终端</td>
+			</tr>
+	</tbody>
+</table>
+<p>简单来说，就是建立一条 SPDY/WebSocket 双工通道，用户通过通道的 标准输入输出与 pod 中的 bash 进行交互，当然，这里由 API Server 作为通道的转发跳板，连通集群内外的我和你</p>
+<ul>
+<li>SPDY 是老版本 k8s 的 <code>exec / log/ port-forward</code> 通信协议，这是 Google 09 年提出的实验协议，HTTP/2 的前身，在 k8s 1.30+ 中默认使用 WebSocket</li>
+</ul>
+
+<h3 class="relative group">HPA 自动伸缩
+    <div id="hpa-自动伸缩" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hpa-%e8%87%aa%e5%8a%a8%e4%bc%b8%e7%bc%a9" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p><a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">Horizontal Pod Autoscaling</a></p>
+</blockquote><p>Scale 伸缩是 K8s 一个很重要的概念，K8s 控制器将根据 deployment yaml 动态的保证 pod 数量始终为 replicas 副本字段的值，这里用到 HPA 机制，当然也可以通过 kubectl 命令手动 scale，在 k8s 运行时中，防止 scale 抖动是一个值得讨论的命题</p>
+<p>可以使用 kubectl scale 更改 Kubernetes 的 <code>deployment, replica set, replication controller, statefulset</code> 等对象的副本数量（扩容缩容）</p>
+<ul>
+<li>当我们增加副本数时，Kubernetes 将启动新的 Pod 来扩我们的服务</li>
+<li>降低副本数将导致 Kubernetes 优雅地终止一些 pod，从而释放集群资源</li>
+</ul>
+<p>kubectl scale 命令，执行该命令将调整名为demo-deployment 的部署，使其拥有三个正在运行的副本</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl scale --replicas<span class="o">=</span><span class="m">3</span> deployment/demo-deployment</span></span></code></pre></div></div>
+<p>等价的方式是修改 Deployment yaml 文件，将 spec.replicas 字段修改为 3，然后重新应用 yaml 文件</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f demo-deployment.yaml</span></span></code></pre></div></div>
+<p>利用 K8S 自动伸缩的特性，可以通过杀死一个容器去重启这个容器</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 通过 k8s 删除后自动拉起</span>
+</span></span><span class="line"><span class="cl">kubectl delete -n devnet-admin pod cc-daemon-xxx
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 通过 docker 删除后自动拉起</span>
+</span></span><span class="line"><span class="cl">docker ps <span class="p">|</span> grep cc-daemon
+</span></span><span class="line"><span class="cl">docker stop cc-daemon-container-id</span></span></code></pre></div></div>
+
+<h3 class="relative group">K8s Controller
+    <div id="k8s-controller" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#k8s-controller" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>“控制器”模式对整个 Kubernetes 项目提纲挈领的作用</p>
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/663605675"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">一文读懂K8s controller-runtime - 知乎</a></li>
+<li><a href="https://cloud.tencent.com/developer/article/1989055"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">Controller Runtime 的四种使用姿势-腾讯云开发者社区-腾讯云</a></li>
+<li><a href="https://www.xiexianbin.cn/kubernetes/dev/controller-runtime/"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">k8s controller-runtime 介绍 | 谢先斌的博客</a></li>
+</ul>
+<p>在所有的 K8s yaml 文件里，都有一个 Kind 的字段，用于定义资源类型，除了真正的干活的 Pod 容器，K8s 里有很多很多种资源，例如我们说过的 service、deployment，还例如 CronJob，这里的每一种资源，都对应了一个下层 Controller 来实现该种资源的业务逻辑控制</p>
+<ul>
+<li>Service：定义网络访问控制</li>
+<li>Deployment：定义 Pod 伸缩规则</li>
+<li>CronJob：定义定时任务</li>
+</ul>
+<p>我将其理解为 Spring 中的自定义 Bean（MyBatis），通过打包底层逻辑，让 K8s 可以直接通过 yaml 识别这种 Bean，而后通过用户提供的 Controller 对这 Bean 进行业务逻辑处理</p>
+
+<h3 class="relative group">隔离与虚拟技术
+    <div id="隔离与虚拟技术" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%9a%94%e7%a6%bb%e4%b8%8e%e8%99%9a%e6%8b%9f%e6%8a%80%e6%9c%af" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>KMM</p>
+<p>Kata Container</p>
+
+<h2 class="relative group">K8s 运维
+    <div id="k8s-运维" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#k8s-%e8%bf%90%e7%bb%b4" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>kubectl 是 Kubernetes 集群的官方命令行工具 —— 与 Kubernetes API 交互的客户端</p>
+
+<h3 class="relative group">Pod 接口测试
+    <div id="pod-接口测试" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#pod-%e6%8e%a5%e5%8f%a3%e6%b5%8b%e8%af%95" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>Mac Brew 安装 kubectl</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 下载并验证版本</span>
+</span></span><span class="line"><span class="cl">brew install kubectl
+</span></span><span class="line"><span class="cl">kubectl version
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Client Version: v1.29.3
+</span></span><span class="line"><span class="cl">Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+</span></span><span class="line"><span class="cl">Server Version: v1.18.4-tke.25
+</span></span><span class="line"><span class="cl">WARNING: version difference between client <span class="o">(</span>1.29<span class="o">)</span> and server <span class="o">(</span>1.18<span class="o">)</span> exceeds the supported minor version skew of +/-1</span></span></code></pre></div></div>
+<p>将集群的 kubeconfig 写入 ~/.kube/config，包含</p>
+<ul>
+<li>集群地址</li>
+<li>命名空间</li>
+<li>账号（受限于命名空间）</li>
+<li>token 凭证</li>
+</ul>
+<p>测试连通性</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 设置别名，省事</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">k</span><span class="o">=</span><span class="s1">&#39;/codev/bin/kubectl&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># mac 本地</span>
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s1">&#39;alias k=&#34;kubectl&#34;&#39;</span> &gt;&gt; ~/.zshrc
+</span></span><span class="line"><span class="cl"><span class="nb">source</span> ~/.zshrc
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看当前上下文</span>
+</span></span><span class="line"><span class="cl">k config get-contexts
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">CURRENT   NAME          CLUSTER   AUTHINFO   NAMESPACE
+</span></span><span class="line"><span class="cl">*         cur-context   cluster   sa         devcloud-ci</span></span></code></pre></div></div>
+<p>直接命令连接操作集群，常用的 kubectl 命令</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 查看命名空间下的 Pod</span>
+</span></span><span class="line"><span class="cl">k get pods
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看所有资源</span>
+</span></span><span class="line"><span class="cl">k get all
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看 Service</span>
+</span></span><span class="line"><span class="cl">k get svc
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看 Deployment</span>
+</span></span><span class="line"><span class="cl">k get deploy
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看 Pod 日志</span>
+</span></span><span class="line"><span class="cl">k logs &lt;pod-name&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 实时查看日志</span>
+</span></span><span class="line"><span class="cl">k logs -f &lt;pod-name&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 进入容器交互</span>
+</span></span><span class="line"><span class="cl">k <span class="nb">exec</span> -it &lt;pod-name&gt; -- /bin/bash
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看 Pod 详细信息</span>
+</span></span><span class="line"><span class="cl">k describe pod &lt;pod-name&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看资源使用</span>
+</span></span><span class="line"><span class="cl">k top pods</span></span></code></pre></div></div>
+<p>如何通过运维通道进到用户 pod 排查问题？</p>
+<ul>
+<li>如何去 k8s 底层看 pod 的运行情况？</li>
+<li>怎么判断 pod 是否运行正常？</li>
+<li>如何追 pod 异常原因？</li>
+</ul>
+<p>接口测试，我现在想在测试集群里测试 app-open 的某个接口，首先先把 app-open 的 pod 和配置查出来，这一堆 grep 得熟悉</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 查 pod</span>
+</span></span><span class="line"><span class="cl">k get pods <span class="p">|</span> grep app-open
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查 svc</span>
+</span></span><span class="line"><span class="cl">k get svc <span class="p">|</span> grep app-open
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查 Deployment</span>
+</span></span><span class="line"><span class="cl">k get deploy <span class="p">|</span> grep app-open
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查 pod 的 Node 信息</span>
+</span></span><span class="line"><span class="cl">k get pods -o wide <span class="p">|</span> grep app-open</span></span></code></pre></div></div>
+<p>找到了 pod 名</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">codev-app-open-7fd76f7885-xm5px </span></span></code></pre></div></div>
+<p>查询 pod 上服务端口，通过 svc 配置文件得知</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">k get svc codev-app-open -o yaml 2&gt;<span class="p">&amp;</span><span class="m">1</span> <span class="p">|</span> grep -A5 <span class="s2">&#34;ports:&#34;</span></span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">ports</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">web80</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="m">80</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l">TCP</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">targetPort</span><span class="p">:</span><span class="w"> </span><span class="m">8080</span></span></span></code></pre></div></div>
+<p>port forward 把 pod 映射到我本地的 8081，本质上是建立了一条 tcp 通道，这样不会影响到 pod</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 把 Pod 的 8080 映射到本地 8081</span>
+</span></span><span class="line"><span class="cl">kubectl port-forward pod/codev-app-open-7fd76f7885-xm5px 8081:8080</span></span></code></pre></div></div>
+<p>也可以进 pod 之后在 pod 内部进行 curl</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl <span class="nb">exec</span> -it codev-app-open-7fd76f7885-xm5px -- /bin/sh</span></span></code></pre></div></div>
+<p>然后直接 curl，如果是 port-forward 就是 8081，如果是 exec 后就是 8080</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">curl -i -X POST <span class="s1">&#39;http://127.0.0.1:8081/env/extra/info&#39;</span> -H <span class="s1">&#39;Content-Type: application/json&#39;</span> -H <span class="s1">&#39;APPID: anydev_all&#39;</span> -d <span class="s1">&#39;{&#34;username&#34;:&#34;saulxiong&#34;,&#34;envId&#34;:&#34;evnIns-72zylw7h9bcq&#34;,&#34;columns&#34;:&#34;passEnvId&#34;}&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">curl -i -X POST <span class="s1">&#39;http://127.0.0.1:8081/env/info/update&#39;</span> -H <span class="s1">&#39;Content-Type: application/json&#39;</span> -H <span class="s1">&#39;APPID: anydev_all&#39;</span> -d <span class="s1">&#39;{&#34;username&#34;:&#34;saulxiong&#34;,&#34;envId&#34;:&#34;evnIns-72zylw7h9bcq&#34;,&#34;teamEnv&#34;:true,&#34;envName&#34;:&#34;https://git.woa.com/wenchain/genflow&#34;,&#34;idePath&#34;:&#34;/data/workspace&#34;,&#34;ideName&#34;:&#34;Comate&#34;,&#34;ideVersion&#34;:&#34;2.0&#34;}&#39;</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">Pod 日志查询
+    <div id="pod-日志查询" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#pod-%e6%97%a5%e5%bf%97%e6%9f%a5%e8%af%a2" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>进 web-server 服务 pod 查日志</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">mkdir -p ~/.kube
+</span></span><span class="line"><span class="cl">cp kubeconfig.yaml ~/.kube/config
+</span></span><span class="line"><span class="cl">chmod <span class="m">600</span> ~/.kube/config
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 测试配置连接</span>
+</span></span><span class="line"><span class="cl">kubectl config view --minify
+</span></span><span class="line"><span class="cl">kubectl get pods -n
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 显式指定 namespace 查询，等价于 --namespace devcloud-ci</span>
+</span></span><span class="line"><span class="cl">kubectl get pods -n devcloud-ci
+</span></span><span class="line"><span class="cl"><span class="c1"># grep 想要的 pod name</span>
+</span></span><span class="line"><span class="cl">kubectl get pods <span class="p">|</span> grep web-server
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">codev-web-server-69df6bd4b5-tzqp2                                 1/1     Running              <span class="m">0</span>          21h
+</span></span><span class="line"><span class="cl">codev-web-server-portal-5dd5d89c7-l69qx                           1/1     Running              <span class="m">0</span>          26h
+</span></span><span class="line"><span class="cl">codev-web-server-portal-v2-7fc4db6887-g8jjv                       1/1     Running              <span class="m">0</span>          14d
+</span></span><span class="line"><span class="cl">codev-web-server-v2-6b8fd87bd9-bzdqf                              1/1     Running              <span class="m">0</span>          14d</span></span></code></pre></div></div>
+<p>拿到主服务 pod 名 <code>codev-web-server-69df6bd4b5-tzqp2</code></p>
+<ul>
+<li><code>codev-web-server-*</code>：当前主服务</li>
+<li><code>codev-web-server-portal-*</code>：门户服务</li>
+<li><code>codev-web-server-v2-*</code>：V2 服务</li>
+</ul>
+<p>交互登陆 pod</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl <span class="nb">exec</span> -it codev-web-server-69df6bd4b5-tzqp2 -- sh</span></span></code></pre></div></div>
+<p>此时已经进入 pod 了，查看日志目录</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 查看日志目录</span>
+</span></span><span class="line"><span class="cl">ls -lh /data/solution/logs/environment/
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看日志最近内容</span>
+</span></span><span class="line"><span class="cl">tail -20 /data/solution/logs/environment/trpc.log
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 根据环境 uid 查日志</span>
+</span></span><span class="line"><span class="cl">grep <span class="s1">&#39;evnIns-7bzd7xuuorqo&#39;</span> /data/solution/logs/environment/trpc.log
+</span></span><span class="line"><span class="cl"><span class="c1"># 看最近 100 条</span>
+</span></span><span class="line"><span class="cl">grep <span class="s1">&#39;evnIns-7bzd7xuuorqo&#39;</span> /data/solution/logs/environment/trpc.log <span class="p">|</span> tail -100
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 实时追踪该环境的日志</span>
+</span></span><span class="line"><span class="cl">tail -f /data/solution/logs/environment/trpc.log <span class="p">|</span> grep --line-buffered <span class="s1">&#39;evnIns-7bzd7xuuorqo&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 追踪仅打标归档的日志</span>
+</span></span><span class="line"><span class="cl">tail -f /data/solution/logs/environment/trpc.log <span class="p">|</span> grep --line-buffered -E <span class="s1">&#39;evnIns-7bzd7xuuorqo | archive mark-only|archiveMarkOnly&#39;</span></span></span></code></pre></div></div>
+<p>退出 pod</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">exit</span></span></code></pre></div></div>
+<p>不进入 pod 的等价命令</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl <span class="nb">exec</span> codev-web-server-69df6bd4b5-tzqp2 -- grep <span class="s1">&#39;evnIns-7bzd7xuuorqo&#39;</span> /data/solution/logs/environment/trpc.log
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">kubectl logs -f codev-web-server-69df6bd4b5-tzqp2 <span class="p">|</span> grep --line-buffered <span class="s1">&#39;evnIns-7bzd7xuuorqo&#39;</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">CronJob 部署
+    <div id="cronjob-部署" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#cronjob-%e9%83%a8%e7%bd%b2" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>如何在集群内部署一个定时任务服务</p>
+</blockquote><p>偷师剑哥根据 ip 查 pod</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get pod -n devnet-admin -o wide <span class="p">|</span> grep 127.0.0.1</span></span></code></pre></div></div>
+<p>更新已有集群内的一个 cronjob，查 cronjob（<code>-o wide = --output wide</code>）</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get cronjob -o wide <span class="p">|</span> grep operate-archive-env-collector</span></span></code></pre></div></div>
+<p>查 yaml 配置</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">get cronjob operate-archive-env-collector -o yaml</span></span></code></pre></div></div>
+<p>直接打 patch，执行 replace 操作修改已有 cronjob 的镜像</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl patch cronjob operate-archive-env-collector -n devcloud-ci <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --type<span class="o">=</span><span class="s1">&#39;json&#39;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/jobTemplate/spec/template/spec/containers/0/image&#34;,&#34;value&#34;:&#34;mirrors.tencent.com/codevpro/codev-collector:3.6.2_413b99e9&#34;}]&#39;</span></span></span></code></pre></div></div>
+<p>其实查 pod 也能查到对应的 cronjob pod，因为每次 cronjob 执行都会拉起一个 pod 来执行任务</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get pods <span class="p">|</span> grep operate-archive-env-collector</span></span></code></pre></div></div>
+<p>如果要新注册一个 cronjob，实际上就是 apply 一份 kind 为 CronJob 的 yaml 文件，这里 k8s 判断是否新建的唯一凭据是 metadata.name 是否已有，若有则覆盖若无则新建</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="l">kubectl apply -f operate-archive-env-collector.yaml</span></span></span></code></pre></div></div>
+<p>这里的 collector 实际上是一个命令行程序，通过命令行参数执行 handle 相应的任务，例如执行一个环境归档任务</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">config</span><span class="o">=</span>cfg <span class="nv">local_config</span><span class="o">=</span><span class="nb">true</span> ./main operate-archive-env-collector</span></span></code></pre></div></div>
+<p>在 CronJob 的 spec 配置中写好 args 和 command 就好</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">concurrencyPolicy</span><span class="p">:</span><span class="w"> </span><span class="l">Forbid</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">failedJobsHistoryLimit</span><span class="p">:</span><span class="w"> </span><span class="m">1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">jobTemplate</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">creationTimestamp</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">completions</span><span class="p">:</span><span class="w"> </span><span class="m">1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">parallelism</span><span class="p">:</span><span class="w"> </span><span class="m">1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">template</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">creationTimestamp</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">labels</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">k8s-app</span><span class="p">:</span><span class="w"> </span><span class="l">operate-archive-env-collector</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">qcloud-app</span><span class="p">:</span><span class="w"> </span><span class="l">operate-archive-env-collector</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">containers</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span>- <span class="nt">args</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span>- <span class="l">operate_archive_env</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span>- <span class="l">collector</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">command</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span>- <span class="l">./main</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="c"># ...</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">Prometheus 基础
+    <div id="prometheus-基础" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#prometheus-%e5%9f%ba%e7%a1%80" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>Prometheus（普罗米修斯）是一款开源系统监控与警报工具包，是 Kubernetes 的标准运维方案</p>
+<p>PromQL（Prometheus Query Language），Prometheus 监控系统的查询语言（类似于 SQL 之于 MySQL）</p>
+<table>
+	<thead>
+			<tr>
+					<th>概念</th>
+					<th>说明</th>
+					<th>示例</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>即时向量</td>
+					<td>同一时刻的一组时间序列</td>
+					<td><code>http_requests_total</code></td>
+			</tr>
+			<tr>
+					<td>范围向量</td>
+					<td>时间范围内的数据</td>
+					<td><code>http_requests_total[5m]</code></td>
+			</tr>
+			<tr>
+					<td>聚合运算</td>
+					<td>sum、avg、max 等</td>
+					<td><code>sum(rate(x[1m]))</code></td>
+			</tr>
+			<tr>
+					<td>函数</td>
+					<td>内置函数处理数据</td>
+					<td><code>rate(), increase(), histogram_quantile()</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>查询示例</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># CPU 使用率</span>
+</span></span><span class="line"><span class="cl">rate<span class="o">(</span>node_cpu_seconds_total<span class="o">{</span>mode!<span class="o">=</span><span class="s2">&#34;idle&#34;</span><span class="o">}[</span>5m<span class="o">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># HTTP 错误率</span>
+</span></span><span class="line"><span class="cl">sum<span class="o">(</span>rate<span class="o">(</span>http_requests_total<span class="o">{</span><span class="nv">status</span><span class="o">=</span>~<span class="s2">&#34;5..&#34;</span><span class="o">}[</span>5m<span class="o">]))</span> / sum<span class="o">(</span>rate<span class="o">(</span>http_requests_total<span class="o">[</span>5m<span class="o">]))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># P99 延迟</span>
+</span></span><span class="line"><span class="cl">histogram_quantile<span class="o">(</span>0.99, sum<span class="o">(</span>rate<span class="o">(</span>http_request_duration_seconds_bucket<span class="o">[</span>5m<span class="o">]))</span> by <span class="o">(</span>le<span class="o">))</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">DinD 方案
+    <div id="dind-方案" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dind-%e6%96%b9%e6%a1%88" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Docker-in-Docker</p>
+</blockquote><p>在 Docker 容器中启用 Docker，套如娃</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker run --privileged --name dind-container -d docker:dind</span></span></code></pre></div></div>
+<ul>
+<li><code>--privileged</code>：授予容器额外权限，允许其运行 Docker 守护进程</li>
+<li><code>docker:dind</code>：官方 DinD 镜像，包含 Docker 守护进程和客户端</li>
+<li><code>-d</code>：以后台模式运行容器</li>
+</ul>
+<p>进入容器并运行 Docker 命令</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker <span class="nb">exec</span> -it dind-container sh</span></span></code></pre></div></div>
+<p>进入容器后，可以像在主机上一样运行 Docker 命令，例如</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker info
+</span></span><span class="line"><span class="cl">docker run -it --rm alpine</span></span></code></pre></div></div>
+<p>注意事项</p>
+<ol>
+<li>安全性：<code>--privileged</code> 模式可能带来安全风险，不建议在生产环境中使用</li>
+<li>性能开销：DinD 会增加资源消耗，尤其是在嵌套运行多个容器时</li>
+<li>替代方案：如果不需要完全隔离的 Docker 环境，可以通过挂载宿主机的 Docker 套接字实现类似功能</li>
+</ol>
+
+<h2 class="relative group">Agent in K8s
+    <div id="agent-in-k8s" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#agent-in-k8s" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">KAgent
+    <div id="kagent" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#kagent" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>将 Agent 融入 K8s 的生命周期，以期解决 Agent 的工程化问题，包括但不限于网络通信、工作区管理、生命周期管理</p>
+<ul>
+<li>赌 Agent 最后的生命形态会是 K8s 的一个个 Pod，这符合云原生的直觉</li>
+</ul>
+</blockquote><p>kagent 是一个 k8s 原生 Agent 框架，将 agent 作为 k8s 的一种自定义资源 CRD 融入 k8s pod 的生命周期，使其成为一种原生的 K8s 配置（与普通的 Pod 同级），解决 agent 的编排、调度、通信、存储等生产级问题</p>
+<p>通常而言，我们要实现一种自定义资源，首先是定义其 CRD，而后是实现其控制器 controller</p>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/94MvsVHEUY9zEOKwA7a3DA"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">kagent：CNCF 首个 Kubernetes 原生 AI Agent 框架，Go Operator 如何管理 Agent 生命周期</a></li>
+<li><a href="https://github.com/kagent-dev/kagent"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">GitHub - kagent-dev/kagent: Cloud Native Agentic AI | Discord: https://bit.ly/kagentdiscord · GitHub</a></li>
+<li><a href="https://mp.weixin.qq.com/s/CeEqFEAbGW9yZC_sbUPFlw"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">从 Harness 到 Environment：Agent 工程范式的六阶跃迁</a></li>
+</ul>
+<p>正常来说，我们做 Harness Agent，就是创建一个 Pod，然后拉仓库启动项目，Agent 作为代码库的形式耦合到 K8s Pod 里</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone my-agent
+</span></span><span class="line"><span class="cl">pip install -r requirements.txt
+</span></span><span class="line"><span class="cl">python agent.py  <span class="c1"># 手动管理生命周期</span></span></span></code></pre></div></div>
+<p>但 kagent 的思路是，把 Agent 是做 K8s 的资源，通过 yaml 文件启动</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="l">kubectl apply -f agent.yaml</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="l">kubectl get agents</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># NAME               STATUS   AGE</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># gateway-debugger   Ready    2m</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># log-analyzer       Ready    1m</span></span></span></code></pre></div></div>
+<p>显然前者不如后者“原生”，kagent 将 Infrastructure as Repo 演进为 Infrastructure as Agents</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">传统资源</th>
+					<th style="text-align: left">kagent Agent</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>kubectl apply -f deployment.yaml</code></td>
+					<td style="text-align: left"><code>kubectl apply -f agent.yaml</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>kubectl get pods</code></td>
+					<td style="text-align: left"><code>kubectl get agents</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">HPA 自动伸缩</td>
+					<td style="text-align: left">K8s 原生弹性伸缩</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">RBAC 权限控制</td>
+					<td style="text-align: left">K8s RBAC 控制 Agent 工具权限</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>kubectl delete</code> 触发垃圾回收</td>
+					<td style="text-align: left">Agent 删除自动清理所有关联资源</td>
+			</tr>
+	</tbody>
+</table>
+<p>简单来说，就是自定义化一整套的 Agent CRD，使之成为与 Pod 同级别的容器环境</p>
+<ul>
+<li>CRD = Custom Resource Definition，它允许用户向 Kubernetes API 添加自定义资源，而无需修改 K8s 源码（类似于 Spring 中自定义 Bean 的注入）</li>
+</ul>
+<p>Agent CRD 是 Agent 环境的核心定义</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">kagent.dev/v1alpha2</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Agent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">gateway-debugger</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l">kagent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;Debug Istio Gateway and HTTPRoute configuration issues&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">modelConfig</span><span class="p">:</span><span class="w"> </span><span class="l">claude-sonnet-4-model   </span><span class="w"> </span><span class="c"># 引用 ModelConfig</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">systemMessage</span><span class="p">:</span><span class="w"> </span><span class="p">|</span><span class="sd">
+</span></span></span><span class="line"><span class="cl"><span class="sd">    You are an expert Istio Gateway troubleshooting agent.
+</span></span></span><span class="line"><span class="cl"><span class="sd">    Analyze Gateway and HTTPRoute configurations to find issues.</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">tools</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">McpServer</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">mcpServer</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">prometheus-tools          </span><span class="w"> </span><span class="c"># 引用 MCP 服务器</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">toolNames</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&#34;query_metrics&#34;</span><span class="p">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">Agent                       </span><span class="w"> </span><span class="c"># 引用另一个 Agent 作为工具</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">agent</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">diagnostics-agent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">memory</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">modelConfig</span><span class="p">:</span><span class="w"> </span><span class="l">embedding-model</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">ttlDays</span><span class="p">:</span><span class="w"> </span><span class="m">15</span><span class="w">                          </span><span class="c"># 记忆保留 15 天</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">deployment</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="m">2</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">resources</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">requests</span><span class="p">:</span><span class="w"> </span>{<span class="w"> </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;100m&#34;</span><span class="nt">, memory</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;256Mi&#34;</span><span class="w"> </span>}</span></span></code></pre></div></div>
+<p>其核心特性包括</p>
+<ol>
+<li>
+<p><strong>CEL 验证规则</strong> —— Kubernetes 原生的准入控制</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="c">// api/v1alpha2/agent_types.go</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c">// +kubebuilder:validation:XValidation:rule=&#34;has(self.type) &amp;&amp; self.type == &#39;Declarative&#39; ? has(self.declarative) : true&#34;</span></span></span></code></pre></div></div>
+</li>
+<li>
+<p><strong>Owner Reference 链</strong> —— Agent → Deployment + ConfigMap + Service，删除 Agent 自动清理</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="c">// 控制器创建资源时设置 OwnerReference</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="l">deployment.OwnerReferences = []metav1.OwnerReference{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>{<span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">APIVersion</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;kagent.dev/v1alpha2&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">Kind</span><span class="p">:</span><span class="w">       </span><span class="s2">&#34;Agent&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">Name</span><span class="p">:</span><span class="w">       </span><span class="l">agent.Name,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">UID</span><span class="p">:</span><span class="w">        </span><span class="l">agent.UID,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>}<span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl">}</span></span></code></pre></div></div>
+</li>
+<li>
+<p><strong>跨命名空间访问控制</strong>——类似 Gateway API 模式</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">allowedNamespaces</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="s2">&#34;production&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="s2">&#34;staging&#34;</span></span></span></code></pre></div></div>
+</li>
+</ol>
+<p>另外两个 CRD 是 <strong>ModelConfig</strong> 和 <strong>RemoteMCPServer</strong>，和普通 Pod 的 Deployment 和 Service 类似，分别定义了 Agent 的部署方式和通信方式</p>
+<ul>
+<li>前者支持 8 个 Provider：OpenAI、Anthropic、Azure OpenAI、Google Gemini、Gemini Vertex AI、Anthropic Vertex AI、AWS Bedrock、Ollama</li>
+<li>后者通过控制器自动连接 MCP 服务器发现工具，并填充到 <code>status.tools</code></li>
+</ul>
+<p>其 Controller 基于 controller-runtime 实现</p>
+<blockquote><p>Peter 哥关于 EaaS（Environment-as-a-Service）的判断</p>
+<ul>
+<li>大模型最终如果要自我进化，需要一个可以给出确定结果的环境，比如修复一个 bug，需要有一个环境可以自动真实反馈给 agent，是不是真的修复了（现在还靠程序员来给他反馈），然后 agent 就可以积累经验了。类似把代码发布到某个环境，然后环境可以真实运行系统并反馈给 agent 结果 ，这里最好不需要人参与</li>
+<li>这里的环境有点像更真实更自动的测试用例，我也没有想通可以怎么样构建出一个这样的环境，如果能通过真实的生产环境构造人工智能的可信世界，实现 AI 自进化的最后一块拼图，或许能达到 agent 的某种终极形态</li>
+</ul>
+</blockquote><p>但我始终认为 LLM 的记忆（具体而言是上下文长度），仍是这种“终极形态”的不可逾越的阻碍，如果过了这一关，或许 LLM 只缺生存和繁衍的本能&hellip;&hellip;</p>
+
+<h3 class="relative group">Cube Sandbox
+    <div id="cube-sandbox" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#cube-sandbox" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>腾讯云开源的 Agent 沙箱解决方案，支持 E2B 协议</p>
+<ul>
+<li><a href="https://github.com/TencentCloud/CubeSandbox"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">TencentCloud/CubeSandbox: Instant, Concurrent, Secure &amp; Lightweight Sandbox for AI Agents.</a></li>
+<li><a href="https://cloud.tencent.com/developer/article/2560294"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">E2B (The Enterprise AI Agent Cloud) 全面解析与实战：专为 AI Agent 设计的安全代码执行平台</a></li>
+<li><a href="https://mp.weixin.qq.com/s/ea6tBzDlLnVTzhk-C0WqCw?version=5.0.9.99905&amp;platform=mac&amp;mpshare=1&amp;scene=1&amp;srcid=&amp;sharer_shareinfo=58ac5d89edd446e8500f3fc870959c75&amp;sharer_shareinfo_first=58ac5d89edd446e8500f3fc870959c75"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">从亚百毫秒级启动到生产级部署，腾讯云为何重构 Agent 沙箱</a></li>
+</ul>
+<p>Agetn 的调用似乎在往轻量化发展 <code>Environment → Sandbox → Function</code></p>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fte%2Fsystem-design%2Finfrastructure%2Fk8s-cluster-and-ops%2F&amp;subject=K8s&#43;%E9%9B%86%E7%BE%A4%E4%B8%8E%E8%BF%90%E7%BB%B4"
+          title="通过电子邮件发送"
+          aria-label="通过电子邮件发送">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">相关文章</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Redis 缓存与分布式"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/system-design/infrastructure/redis-cache-and-distributed/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Redis 缓存与分布式
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-09-09T00:00:00&#43;08:00">2025-09-09</time><span class="px-2 text-primary-500">&middot;</span><span>9085 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    基础设施
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Docker 与镜像构建"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/system-design/infrastructure/docker-and-image-building/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Docker 与镜像构建
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-08T00:00:00&#43;08:00">2021-05-08</time><span class="px-2 text-primary-500">&middot;</span><span>9345 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    基础设施
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Linux 系统与运维"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/system-design/infrastructure/linux-system-and-ops/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Linux 系统与运维
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-04T00:00:00&#43;08:00">2021-05-04</time><span class="px-2 text-primary-500">&middot;</span><span>8764 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">18 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    基础设施
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="MySQL 与索引"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/system-design/infrastructure/mysql-and-indexes/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          MySQL 与索引
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-01T00:00:00&#43;08:00">2021-05-01</time><span class="px-2 text-primary-500">&middot;</span><span>8767 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">18 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    基础设施
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="团队开发与上线"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/engineering-practice/software-engineering/team-development-and-release/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          团队开发与上线
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2026-06-11T21:39:09&#43;08:00">2026-06-11</time><span class="px-2 text-primary-500">&middot;</span><span>8355 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">17 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    软件工程
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="网关与代理"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/sec/network-security/network-engineering/gateway-and-proxy/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          网关与代理
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2026-05-28T00:08:58&#43;08:00">2026-05-28</time><span class="px-2 text-primary-500">&middot;</span><span>8738 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">18 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E7%BD%91%E7%BB%9C%E5%B7%A5%E7%A8%8B/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    网络工程
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="设计模式与领域驱动"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/system-design/architecture-design/design-patterns-and-ddd/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          设计模式与领域驱动
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2026-05-18T22:17:19&#43;08:00">2026-05-18</time><span class="px-2 text-primary-500">&middot;</span><span>7882 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">16 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    架构设计
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="GenFlow 智能体架构"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/system-design/architecture-design/genflow-agent-architecture/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          GenFlow 智能体架构
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2026-04-17T00:00:00&#43;08:00">2026-04-17</time><span class="px-2 text-primary-500">&middot;</span><span>17785 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">36 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    架构设计
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="业务场景"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/system-design/backend-design/business-scenarios/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          业务场景
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2026-03-18T00:00:00&#43;08:00">2026-03-18</time><span class="px-2 text-primary-500">&middot;</span><span>5631 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%90%8E%E7%AB%AF%E8%AE%BE%E8%AE%A1/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    后端设计
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/te/system-design/infrastructure/redis-cache-and-distributed/">
+              <span class="leading-6">
+                Redis 缓存与分布式&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2025-09-09T00:00:00&#43;08:00">2025-09-09</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="返回顶部"
+    title="返回顶部">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/cs/"
+                title="">
+                
+                计算机科学
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/te/"
+                title="">
+                
+                技术工程
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/sec/"
+                title="">
+                
+                网络空间安全
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/blog/"
+                title="随笔">
+                
+                随笔
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/tags/"
+                title="Tags">
+                
+                标签
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/archives/"
+                title="文章">
+                
+                文章
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        由 <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Blowfish</a> 强力驱动
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="搜索"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="搜索"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="搜索"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="关闭 (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

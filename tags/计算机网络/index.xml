@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>计算机网络 on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/</link>
+    <description>Recent content in 计算机网络 on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Sun, 25 Jun 2023 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>物理和数据链路</title>
+      <link>https://northboat.github.io/cs/computer-systems/computer-networks/physical-and-data-link-layer/</link>
+      <pubDate>Wed, 07 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/computer-networks/physical-and-data-link-layer/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;计算机网络概述&#xD;&#xA;    &lt;div id=&#34;计算机网络概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%ae%a1%e7%ae%97%e6%9c%ba%e7%bd%91%e7%bb%9c%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;基本概念&#xD;&#xA;    &lt;div id=&#34;基本概念&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%9f%ba%e6%9c%ac%e6%a6%82%e5%bf%b5&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;三大基本概念：协议、端口和服务&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>局域网与网络路由</title>
+      <link>https://northboat.github.io/cs/computer-systems/computer-networks/lan-and-routing/</link>
+      <pubDate>Mon, 12 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/computer-networks/lan-and-routing/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;局域网和广域网&#xD;&#xA;    &lt;div id=&#34;局域网和广域网&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%b1%80%e5%9f%9f%e7%bd%91%e5%92%8c%e5%b9%bf%e5%9f%9f%e7%bd%91&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;IEEE（美国电气电子工程师协会）的经典贡献：有关局域网的 802 系列协议&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>IP 与传输应用</title>
+      <link>https://northboat.github.io/cs/computer-systems/computer-networks/ip-and-transport-applications/</link>
+      <pubDate>Sun, 25 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/computer-networks/ip-and-transport-applications/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;IPv4 和 NAT&#xD;&#xA;    &lt;div id=&#34;ipv4-和-nat&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#ipv4-%e5%92%8c-nat&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;为什么说网络层统一了下三层的数据传输？数据通过 IP 地址在异构网络中进行定位，但注意实际传输的仍然是比特流（或者说，是帧），帧和分组在每个转发的站点进行拆封和封装，由内部的 IP 地址，通过 ARP 等协议获取下一跳的 MAC 地址（这里实际上是把 MAC 地址映射到 IP 地址上），帧在物理链路上传输的定位一定还是靠的 MAC 地址&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

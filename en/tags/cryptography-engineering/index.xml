@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Cryptography Engineering on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/en/tags/cryptography-engineering/</link>
+    <description>Recent content in Cryptography Engineering on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Thu, 01 May 2025 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/en/tags/cryptography-engineering/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Symmetric Encryption</title>
+      <link>https://northboat.github.io/en/sec/network-security/cryptography-engineering/symmetric-encryption/</link>
+      <pubDate>Wed, 26 Apr 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/sec/network-security/cryptography-engineering/symmetric-encryption/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Classical Ciphers&#xD;&#xA;    &lt;div id=&#34;classical-ciphers&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#classical-ciphers&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Cryptography and Cryptanalysis&#xD;&#xA;    &lt;div id=&#34;cryptography-and-cryptanalysis&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#cryptography-and-cryptanalysis&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Cryptology is the science that studies cryptosystems or communication security; it actually contains two branches, which are independent of each other yet promote each other:&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Asymmetric Encryption</title>
+      <link>https://northboat.github.io/en/sec/network-security/cryptography-engineering/asymmetric-encryption/</link>
+      <pubDate>Mon, 21 Aug 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/sec/network-security/cryptography-engineering/asymmetric-encryption/</guid>
+      <description>&lt;p&gt;Asymmetric encryption: encryption uses the public key, decryption uses the private key.&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Public-Key Cryptosystems&#xD;&#xA;    &lt;div id=&#34;public-key-cryptosystems&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#public-key-cryptosystems&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;Asymmetric encryption.&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;The RSA Cryptosystem&#xD;&#xA;    &lt;div id=&#34;the-rsa-cryptosystem&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#the-rsa-cryptosystem&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;blockquote&gt;&lt;p&gt;Based on the difficulty of factoring large integers into primes.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Searchable Encryption</title>
+      <link>https://northboat.github.io/en/sec/network-security/cryptography-engineering/searchable-encryption/</link>
+      <pubDate>Tue, 23 Jul 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/sec/network-security/cryptography-engineering/searchable-encryption/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Java PBC Basics&#xD;&#xA;    &lt;div id=&#34;java-pbc-basics&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#java-pbc-basics&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Importing and Exporting Dependencies&#xD;&#xA;    &lt;div id=&#34;importing-and-exporting-dependencies&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#importing-and-exporting-dependencies&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Import the external jar packages &lt;code&gt;jpbc-api-2.0.0.jar&lt;/code&gt; and &lt;code&gt;jpbc-plaf-2.0.0.jar&lt;/code&gt;.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Signature Algorithms</title>
+      <link>https://northboat.github.io/en/sec/network-security/cryptography-engineering/signature-algorithms/</link>
+      <pubDate>Thu, 01 May 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/sec/network-security/cryptography-engineering/signature-algorithms/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Overview of the Cryptography Module&#xD;&#xA;    &lt;div id=&#34;overview-of-the-cryptography-module&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#overview-of-the-cryptography-module&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Systems and Algorithms&#xD;&#xA;    &lt;div id=&#34;systems-and-algorithms&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#systems-and-algorithms&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Asymmetric cryptosystems:&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>A Survey of Lightweight Cryptography</title>
+      <link>https://northboat.github.io/en/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/</link>
+      <pubDate>Mon, 09 Sep 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Overview of RFID&#xD;&#xA;    &lt;div id=&#34;overview-of-rfid&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#overview-of-rfid&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;RFID authentication uses interactive protocols, generally following a challenge-response working mode.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;CIA: &lt;code&gt;Confidentiality, Integrity, Availability&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;Three top conferences in cryptography: &lt;code&gt;Crypto, EUROCRYPT, ASIACRYPT&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;Four top conferences in information security: &lt;code&gt;ACM CCS, NDSS, IEEE S&amp;amp;P, USENIX Security&lt;/code&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Radio Frequency Identification (RFID). An RFID system consists of three parts: the tag, the reader, and the back-end application system.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Frontier Cryptography Seminar</title>
+      <link>https://northboat.github.io/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/</link>
+      <pubDate>Mon, 16 Dec 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Blockchain and Bitcoin&#xD;&#xA;    &lt;div id=&#34;blockchain-and-bitcoin&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#blockchain-and-bitcoin&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;blockquote&gt;&lt;p&gt;Blockchain&lt;/p&gt;&#xA;&lt;/blockquote&gt;&lt;p&gt;Blockchain is a &lt;strong&gt;decentralized distributed ledger technology&lt;/strong&gt;. It was first used for Bitcoin and is now widely applied in finance, supply chains, identity authentication, healthcare, and other fields.&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

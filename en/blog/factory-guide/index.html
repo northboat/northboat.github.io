@@ -1,0 +1,3458 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Guide to Entering the Factory &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Guide to Entering the Factory &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="LeetCode problem lists, computer science fundamentals, and a Java learning path, plus a directory of useful website resources">
+  
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/blog/factory-guide/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/blog/factory-guide/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/blog/factory-guide/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/blog/factory-guide/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Guide to Entering the Factory">
+	<meta property="og:description" content="LeetCode problem lists, computer science fundamentals, and a Java learning path, plus a directory of useful website resources">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="blog">
+		<meta property="article:published_time" content="2021-03-15T14:27:01+08:00">
+		<meta property="article:modified_time" content="2021-03-15T14:27:01+08:00">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Guide to Entering the Factory">
+	<meta name="twitter:description" content="LeetCode problem lists, computer science fundamentals, and a Java learning path, plus a directory of useful website resources">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/blog/factory-guide/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/blog/factory-guide/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Essays",
+    "name": "Guide to Entering the Factory",
+    "headline": "Guide to Entering the Factory",
+    "description": "LeetCode problem lists, computer science fundamentals, and a Java learning path, plus a directory of useful website resources",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/blog/factory-guide/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2021",
+    "dateCreated": "2021-03-15T14:27:01\u002b08:00",
+    "datePublished": "2021-03-15T14:27:01\u002b08:00",
+    
+    "dateModified": "2021-03-15T14:27:01\u002b08:00",
+    
+    
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/blog/factory-guide/",
+    "wordCount":  2915 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Essays",
+            "item": "https://northboat.github.io/en/blog/"
+          },{
+        "@type": "ListItem",
+        "position":  2 ,
+        "name": "Guide to Entering the Factory",
+        "item": "https://northboat.github.io/en/blog/factory-guide/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Guide to Entering the Factory">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/blog/factory-guide/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Guide to Entering the Factory">
+              English
+            </span>
+          </a>
+        
+          <a href="/blog/factory-guide/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="进厂指南">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Guide to Entering the Factory">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/blog/factory-guide/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Guide to Entering the Factory">
+              English
+            </span>
+          </a>
+        
+          <a href="/blog/factory-guide/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="进厂指南">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/featured.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/blog/"
+      >Essays</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/blog/factory-guide/"
+      >Guide to Entering the Factory</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Guide to Entering the Factory
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-03-15T14:27:01&#43;08:00">2021-03-15</time><span class="px-2 text-primary-500">&middot;</span><span>2915 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#before-we-begin">Before We Begin</a></li>
+    <li><a href="#i-problem-lists">I. Problem Lists</a>
+      <ul>
+        <li><a href="#arrays">Arrays</a></li>
+        <li><a href="#strings">Strings</a></li>
+        <li><a href="#numbers-and-bits">Numbers and Bits</a></li>
+        <li><a href="#stacks-and-recursion">Stacks and Recursion</a></li>
+        <li><a href="#linked-lists">Linked Lists</a></li>
+        <li><a href="#hash-tables">Hash Tables</a></li>
+        <li><a href="#greedy-algorithms">Greedy Algorithms</a></li>
+        <li><a href="#two-pointers">Two Pointers</a></li>
+        <li><a href="#trees">Trees</a></li>
+        <li><a href="#graphs-and-search">Graphs and Search</a></li>
+        <li><a href="#binary-search">Binary Search</a></li>
+        <li><a href="#applications-of-binary-operations">Applications of Binary Operations</a></li>
+        <li><a href="#dynamic-programming">Dynamic Programming</a></li>
+        <li><a href="#data-structures">Data Structures</a></li>
+        <li><a href="#sampling">Sampling</a></li>
+        <li><a href="#computational-geometry">Computational Geometry</a></li>
+        <li><a href="#common-techniques-and-algorithms">Common Techniques and Algorithms</a></li>
+      </ul>
+    </li>
+    <li><a href="#ii-computer-science-fundamentals">II. Computer Science Fundamentals</a>
+      <ul>
+        <li><a href="#data-structures-and-algorithms">Data Structures and Algorithms</a></li>
+        <li><a href="#computer-networks">Computer Networks</a></li>
+        <li><a href="#operating-systems">Operating Systems</a></li>
+        <li><a href="#computer-organization">Computer Organization</a></li>
+        <li><a href="#compiler-principles">Compiler Principles</a></li>
+      </ul>
+    </li>
+    <li><a href="#iii-java-learning-path">III. Java Learning Path</a>
+      <ul>
+        <li><a href="#language-basics">Language Basics</a></li>
+        <li><a href="#tools-and-databases">Tools and Databases</a></li>
+        <li><a href="#frameworks">Frameworks</a></li>
+        <li><a href="#jvm-and-source-code">JVM and Source Code</a></li>
+        <li><a href="#design-patterns-and-practice">Design Patterns and Practice</a></li>
+      </ul>
+    </li>
+    <li><a href="#iv-technical-blogs">IV. Technical Blogs</a>
+      <ul>
+        <li><a href="#teams-and-directories">Teams and Directories</a></li>
+        <li><a href="#personal-blogs">Personal Blogs</a></li>
+      </ul>
+    </li>
+    <li><a href="#v-website-resources">V. Website Resources</a>
+      <ul>
+        <li><a href="#learning-and-documentation">Learning and Documentation</a></li>
+        <li><a href="#communities-and-news">Communities and News</a></li>
+        <li><a href="#development-tools">Development Tools</a></li>
+        <li><a href="#design-assets">Design Assets</a></li>
+        <li><a href="#media-and-life">Media and Life</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#before-we-begin">Before We Begin</a></li>
+    <li><a href="#i-problem-lists">I. Problem Lists</a>
+      <ul>
+        <li><a href="#arrays">Arrays</a></li>
+        <li><a href="#strings">Strings</a></li>
+        <li><a href="#numbers-and-bits">Numbers and Bits</a></li>
+        <li><a href="#stacks-and-recursion">Stacks and Recursion</a></li>
+        <li><a href="#linked-lists">Linked Lists</a></li>
+        <li><a href="#hash-tables">Hash Tables</a></li>
+        <li><a href="#greedy-algorithms">Greedy Algorithms</a></li>
+        <li><a href="#two-pointers">Two Pointers</a></li>
+        <li><a href="#trees">Trees</a></li>
+        <li><a href="#graphs-and-search">Graphs and Search</a></li>
+        <li><a href="#binary-search">Binary Search</a></li>
+        <li><a href="#applications-of-binary-operations">Applications of Binary Operations</a></li>
+        <li><a href="#dynamic-programming">Dynamic Programming</a></li>
+        <li><a href="#data-structures">Data Structures</a></li>
+        <li><a href="#sampling">Sampling</a></li>
+        <li><a href="#computational-geometry">Computational Geometry</a></li>
+        <li><a href="#common-techniques-and-algorithms">Common Techniques and Algorithms</a></li>
+      </ul>
+    </li>
+    <li><a href="#ii-computer-science-fundamentals">II. Computer Science Fundamentals</a>
+      <ul>
+        <li><a href="#data-structures-and-algorithms">Data Structures and Algorithms</a></li>
+        <li><a href="#computer-networks">Computer Networks</a></li>
+        <li><a href="#operating-systems">Operating Systems</a></li>
+        <li><a href="#computer-organization">Computer Organization</a></li>
+        <li><a href="#compiler-principles">Compiler Principles</a></li>
+      </ul>
+    </li>
+    <li><a href="#iii-java-learning-path">III. Java Learning Path</a>
+      <ul>
+        <li><a href="#language-basics">Language Basics</a></li>
+        <li><a href="#tools-and-databases">Tools and Databases</a></li>
+        <li><a href="#frameworks">Frameworks</a></li>
+        <li><a href="#jvm-and-source-code">JVM and Source Code</a></li>
+        <li><a href="#design-patterns-and-practice">Design Patterns and Practice</a></li>
+      </ul>
+    </li>
+    <li><a href="#iv-technical-blogs">IV. Technical Blogs</a>
+      <ul>
+        <li><a href="#teams-and-directories">Teams and Directories</a></li>
+        <li><a href="#personal-blogs">Personal Blogs</a></li>
+      </ul>
+    </li>
+    <li><a href="#v-website-resources">V. Website Resources</a>
+      <ul>
+        <li><a href="#learning-and-documentation">Learning and Documentation</a></li>
+        <li><a href="#communities-and-news">Communities and News</a></li>
+        <li><a href="#development-tools">Development Tools</a></li>
+        <li><a href="#design-assets">Design Assets</a></li>
+        <li><a href="#media-and-life">Media and Life</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Before We Begin
+    <div id="before-we-begin" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#before-we-begin" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>If you hold yourself to high standards, you can grind ACM OJ problems; for students with average foundations who want to land a job or prepare for the machine test of graduate admission, LeetCode is enough.</p>
+<p>Consistency is recommended—keep solving and keep your feel for it. Work through problems by topic rather than in numerical order: structured, category-based practice is not only faster, but after finishing a category it is easier to summarize. For beginners, first master one solution per problem, then seek multiple solutions per problem; otherwise you will remember nothing.</p>
+
+<h2 class="relative group">I. Problem Lists
+    <div id="i-problem-lists" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#i-problem-lists" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Arrays
+    <div id="arrays" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#arrays" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Traversing arrays: 485, 495, 414, 628</li>
+<li>Counting elements in arrays: 645, 697, 448, 442, 41, 274</li>
+<li>Modifying and moving arrays: 453, 665, 283</li>
+<li>2D arrays and rolling arrays: 118, 119, 661, 598, 419</li>
+<li>Rotating arrays: 189, 396</li>
+<li>Traversing 2D arrays in a specific order: 54, 59, 498</li>
+<li>Transforming 2D arrays: 566, 48, 73, 289</li>
+<li>Prefix sum arrays: 303, 304, 238</li>
+</ul>
+
+<h3 class="relative group">Strings
+    <div id="strings" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#strings" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Characters: 520</li>
+<li>Definition of palindromic strings: 125</li>
+<li>Common prefix: 14</li>
+<li>Words: 434, 58</li>
+<li>Reversing strings: 344, 541, 557, 151</li>
+<li>Character counting: 387, 389, 383, 242, 49, 451, 423, 657, 551, 696, 467, 535</li>
+<li>Conversion between numbers and strings: 299, 412, 506, 539, 553, 537, 592, 640, 38, 443, 8, 13, 12, 273, 165, 481</li>
+<li>Subsequences: 392, 524, 521, 522</li>
+<li>High-precision arithmetic: 66, 67, 415, 43, 306</li>
+<li>String transformation: 482, 6, 68</li>
+<li>String matching: 28, 686, 459, 214</li>
+<li>Center expansion: 5, 647</li>
+</ul>
+
+<h3 class="relative group">Numbers and Bits
+    <div id="numbers-and-bits" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#numbers-and-bits" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Bit manipulation of numbers: 7, 9, 479, 564, 231, 342, 326, 504, 263, 190, 191, 476, 461, 477, 693, 393, 172, 458, 258, 319, 405, 171, 168, 670, 233, 357, 400</li>
+<li>Simple math problems: 492, 29, 507</li>
+<li>Fast exponentiation: 50, 372</li>
+</ul>
+
+<h3 class="relative group">Stacks and Recursion
+    <div id="stacks-and-recursion" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#stacks-and-recursion" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Accessing the last few elements with a stack: 682, 71, 388</li>
+<li>Stacks and calculators: 150, 227, 224</li>
+<li>Stacks and bracket matching: 20, 636, 591, 32</li>
+<li>Recursion: 385, 341, 394</li>
+</ul>
+
+<h3 class="relative group">Linked Lists
+    <div id="linked-lists" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#linked-lists" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Deleting from linked lists: 203, 237, 19</li>
+<li>Traversing linked lists: 430</li>
+<li>Rotating and reversing linked lists: 61, 24, 206, 92, 25</li>
+<li>High-precision addition with linked lists: 2, 445</li>
+<li>Merging linked lists: 21, 23</li>
+</ul>
+
+<h3 class="relative group">Hash Tables
+    <div id="hash-tables" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hash-tables" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Lookup, insertion, and deletion in hash tables: 217, 633, 349, 128, 202, 500, 290, 532, 205, 166, 466, 138</li>
+<li>Hash tables and indices: 1, 167, 599, 219, 220</li>
+<li>Hash tables and statistics: 594, 350, 554, 609, 454, 18</li>
+<li>Hash tables and prefix sums: 560, 523, 525</li>
+</ul>
+
+<h3 class="relative group">Greedy Algorithms
+    <div id="greedy-algorithms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#greedy-algorithms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Arrays and greedy algorithms: 605, 121, 122, 561, 455, 575, 135, 409, 621, 179, 56, 57, 228, 452, 435, 646, 406, 48, 169, 215, 75, 324, 517, 649, 678, 420</li>
+<li>Subarrays and greedy algorithms: 53, 134, 581, 152</li>
+<li>Subsequences and greedy algorithms: 334, 376, 659</li>
+<li>Numbers and greedy algorithms: 343</li>
+<li>Monotonic stack: 496, 503, 456, 316, 402, 321, 84, 85</li>
+</ul>
+
+<h3 class="relative group">Two Pointers
+    <div id="two-pointers" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#two-pointers" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Head-tail pointers: 345, 680, 167, 15, 16, 18, 11, 42</li>
+<li>Same-direction two pointers, sliding window: 27, 26, 80, 83, 82, 611, 187, 643, 674, 209, 3, 438, 567, 424, 76, 30</li>
+<li>Segmented two pointers: 86, 328, 160, 88, 475</li>
+<li>Fast and slow pointers: 141, 142, 143, 234, 457, 287</li>
+</ul>
+
+<h3 class="relative group">Trees
+    <div id="trees" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#trees" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Trees and recursion: 100, 222, 101, 226, 437, 563, 617, 508, 572, 543, 654, 687, 87</li>
+<li>Level-order traversal of trees: 102, 429, 690, 559, 662, 671, 513, 515, 637, 103, 107, 257, 623, 653, 104, 111, 112, 113, 129, 404, 199, 655, 116, 117</li>
+<li>Pre-order traversal of trees: 144, 589</li>
+<li>Pre-order serialization of trees: 606, 331, 652, 297, 449</li>
+<li>Post-order traversal of trees: 145, 590</li>
+<li>In-order traversal and binary search trees: 94, 700, 530, 538, 230, 98, 173, 669, 450, 110, 95, 108, 109</li>
+<li>Reconstructing binary trees: 105, 106</li>
+<li>Flattening binary trees: 114</li>
+<li>Lowest common ancestor: 235, 236</li>
+<li>Morris in-order traversal: 501, 99</li>
+<li>Quadtrees: 558, 427</li>
+</ul>
+
+<h3 class="relative group">Graphs and Search
+    <div id="graphs-and-search" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#graphs-and-search" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Building and applying graphs: 565</li>
+<li>Depth-first search: 17, 397</li>
+<li>Backtracking: 526, 401, 36, 37, 51, 52, 77, 39, 216, 40, 46, 47, 31, 556, 60, 491, 78, 90, 79, 93, 332</li>
+<li>Backtracking and expressions: 241, 282, 679</li>
+<li>Backtracking and brackets: 22, 301</li>
+<li>Backtracking and greedy: 488</li>
+<li>Breadth-first search: 133, 200, 695, 463, 542, 130, 417, 529, 127, 126, 433, 675</li>
+<li>Union-Find: 547, 684, 685</li>
+<li>Topological sort: 399, 207, 210</li>
+<li>Finite state automata: 65, 468</li>
+</ul>
+
+<h3 class="relative group">Binary Search
+    <div id="binary-search" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#binary-search" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Binary search applications (easy): 374, 35, 278, 367, 69, 441</li>
+<li>Binary search applications (medium): 34, 540, 275, 436, 300, 354, 658, 162, 4</li>
+<li>Binary search and rotated arrays: 153, 154, 33, 81</li>
+<li>Binary search and matrices: 74, 240</li>
+<li>Binary search on the answer: 378, 668, 410, 483</li>
+</ul>
+
+<h3 class="relative group">Applications of Binary Operations
+    <div id="applications-of-binary-operations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#applications-of-binary-operations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Applications of XOR: 89, 136, 137, 260, 268</li>
+<li>Applications of AND, OR, and NOT: 371, 318, 201</li>
+</ul>
+
+<h3 class="relative group">Dynamic Programming
+    <div id="dynamic-programming" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dynamic-programming" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>DP on arrays: 509, 70, 338, 45, 55, 198, 213, 650, 91, 639, 552, 123, 188, 309, 32, 264, 313, 403</li>
+<li>DP on subarrays and subsequences: 689, 413, 446, 368, 416, 279</li>
+<li>Knapsack problems: 322, 518, 474, 494, 377</li>
+<li>DP on matrices: 62, 63, 64, 120, 576, 688, 221, 629, 174, 96, 329</li>
+<li>DP and string matching: 583, 72, 97, 115, 516, 132, 131, 139, 140, 514, 10, 44</li>
+<li>Bitmask DP: 464, 691, 698, 638, 473</li>
+<li>Interval DP: 486, 664, 375, 312, 546</li>
+<li>Tree DP: 337, 124</li>
+<li>Digit DP: 233, 600, 902, 1015</li>
+<li>Memoized search: 329, 576</li>
+<li>Probability type: 808, 837</li>
+<li>Game theory type: 293, 294, 292, 877, 1140, 348, 794, 1275</li>
+</ul>
+
+<h3 class="relative group">Data Structures
+    <div id="data-structures" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#data-structures" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Data structure design — stacks and queues: 225, 232, 284, 622, 641, 155</li>
+<li>Data structure design — hash tables: 676, 355, 380, 381</li>
+<li>Data structure design — hashing and doubly linked lists: 432, 146, 460</li>
+<li>Trie: 208, 211, 648, 386, 677, 472, 421, 212, 336, 440</li>
+<li>Heap: 23, 373, 378, 632, 347, 692, 502, 630, 407, 295, 480</li>
+<li>Fenwick tree: 307, 315, 493, 327, 673</li>
+<li>Segment tree: 699</li>
+<li>Balanced tree (set / map): 352, 218, 363</li>
+</ul>
+
+<h3 class="relative group">Sampling
+    <div id="sampling" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#sampling" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Weighted sampling: 528, 497</li>
+<li>Reservoir sampling: 382, 398</li>
+<li>Rejection sampling: 470, 478, 519</li>
+</ul>
+
+<h3 class="relative group">Computational Geometry
+    <div id="computational-geometry" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#computational-geometry" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Computational geometry basics: 593, 447, 223, 149</li>
+<li>Case analysis: 335</li>
+<li>Convex hull: 587</li>
+<li>Covering problems: 391</li>
+</ul>
+
+<h3 class="relative group">Common Techniques and Algorithms
+    <div id="common-techniques-and-algorithms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#common-techniques-and-algorithms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>Game theory: 292</li>
+<li>Square-root decomposition: 239, 164</li>
+<li>Binary lifting: 330</li>
+<li>Extended Euclidean algorithm: 365</li>
+<li>Shuffle algorithms: 384</li>
+<li>Finding patterns: 390, 672</li>
+<li>Divide and conquer: 395, 667</li>
+<li>Sorting algorithms: 147, 148</li>
+<li>Linear sieve: 204</li>
+<li>Boyer-Moore voting: 229</li>
+</ul>
+
+<h2 class="relative group">II. Computer Science Fundamentals
+    <div id="ii-computer-science-fundamentals" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ii-computer-science-fundamentals" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Data Structures and Algorithms
+    <div id="data-structures-and-algorithms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#data-structures-and-algorithms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><strong>Hao Bin · Introduction to Data Structures</strong>: <a href="https://www.bilibili.com/video/BV11s41167h6?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV11s41167h6</a> — Explained from a beginner&rsquo;s perspective, suitable for novices. The course&rsquo;s companion text, Yan Weimin&rsquo;s Data Structures, is rather abstruse; you can read it alongside &ldquo;Dahua Data Structure&rdquo; or &ldquo;Aha! Algorithms&rdquo;.</li>
+<li><strong>Data Structures · Zhejiang University</strong>: <a href="https://www.bilibili.com/video/BV1JW411i731?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1JW411i731</a> — Teacher Chen Yue&rsquo;s lectures are simple and easy to follow; binary trees and linked lists get plenty of coverage while graphs get less, and the second half is taught by Teacher He.</li>
+<li><strong>Fundamentals of Data Structures and Algorithms · Wang Zhuo, Qingdao University</strong>: <a href="https://www.bilibili.com/video/BV1nJ411V7bd?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1nJ411V7bd</a> — Covers the key points for university data structures finals and aligns closely with the 408 exam; good for graduate entrance exam prep.</li>
+<li><strong>Shang Silicon Valley Java Data Structures and Algorithms</strong>: <a href="https://www.bilibili.com/video/BV1E4411H73v?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1E4411H73v</a> — Teacher Han Shunping; comprehensive content, with code written along in every lesson.</li>
+<li><strong>Da Xue Cai (Yan Xuecan)</strong>: <a href="https://space.bilibili.com/7836741"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Bilibili space</a> — Walkthroughs of LeetCode daily problems and weekly contest problems.</li>
+</ul>
+
+<h3 class="relative group">Computer Networks
+    <div id="computer-networks" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#computer-networks" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><strong>Computer Networks Micro-Class</strong>: <a href="https://www.bilibili.com/video/BV1c4411d7jb?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1c4411d7jb</a> — By the uploader &ldquo;Hu Ke Da Jiao Shu Jiang&rdquo;; plain and easy to understand, with labs and explanations of the hard 408 problems.</li>
+<li><strong>2019 Wangdao Graduate Exam Prep</strong>: <a href="https://www.bilibili.com/video/BV19E411D78Q?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV19E411D78Q</a> — Wangdao&rsquo;s computer networks course, high quality; its operating systems and data structures courses are good too.</li>
+<li><strong>Han Ligang · Computer Networks</strong>: <a href="https://www.bilibili.com/video/BV1gV411h7r7?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1gV411h7r7</a> — Lots of content and detailed explanations, keyed to Teacher Xie Xiren&rsquo;s textbook.</li>
+<li><strong>Computer Networks · Xie Xiren 7th Edition (Teacher Fang)</strong>: <a href="https://www.bilibili.com/video/BV1yE411G7Ma?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1yE411G7Ma</a> — Also keyed to Xie Xiren&rsquo;s textbook.</li>
+</ul>
+
+<h3 class="relative group">Operating Systems
+    <div id="operating-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#operating-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><strong>Nanjing University · Operating Systems: Design and Implementation (Jiang Yanyan)</strong>: <a href="https://www.bilibili.com/video/BV1N741177F5?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1N741177F5</a> — Based on OSTEP; makes abstruse material plain and easy to understand, and the course quality is rock solid.</li>
+<li><strong>Tsinghua University · Operating Systems (Xiang Yong, Chen Yu)</strong>: <a href="https://www.bilibili.com/video/BV1js411b7vg?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1js411b7vg</a> — Comes with a set of labs that implement ucore from scratch; highly recommended.</li>
+<li><strong>Harbin Institute of Technology · Operating Systems (Li Zhijun)</strong>: <a href="https://www.bilibili.com/video/BV1d4411v7u7?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1d4411v7u7</a> — Multiprocessing, semaphores, and memory management are taught well; the first few lectures cover OS booting and require a little assembly background.</li>
+</ul>
+
+<h3 class="relative group">Computer Organization
+    <div id="computer-organization" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#computer-organization" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><strong>Harbin Institute of Technology · Computer Organization (Liu Hongwei)</strong>: <a href="https://www.bilibili.com/video/BV1t4411e7LH?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1t4411e7LH</a> — Suitable for graduate exam candidates and beginners alike; 1.5x speed recommended.</li>
+<li><strong>Tsinghua University · Computer Organization (Liu Weidong)</strong>: <a href="https://www.bilibili.com/video/BV1c4411w7nd?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1c4411w7nd</a> — A 2013 course of very high quality, with clear, logical lecturing.</li>
+</ul>
+
+<h3 class="relative group">Compiler Principles
+    <div id="compiler-principles" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#compiler-principles" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><strong>Harbin Institute of Technology · Compiler Principles (Chen Yin)</strong>: <a href="https://www.bilibili.com/video/BV1zW411t7YE?p=1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1zW411t7YE</a> — Careful slides, clear reasoning, intuitive and concise lectures with no filler at all.</li>
+</ul>
+
+<h2 class="relative group">III. Java Learning Path
+    <div id="iii-java-learning-path" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#iii-java-learning-path" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Language Basics
+    <div id="language-basics" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#language-basics" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><strong>Shang Silicon Valley Java from Scratch</strong>: <a href="https://www.bilibili.com/video/BV1Kb411W75N"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1Kb411W75N</a></li>
+<li><strong>Weng Kai&rsquo;s Java</strong>: <a href="https://www.bilibili.com/video/BV1DJ411B7cG"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1DJ411B7cG</a></li>
+<li><strong>&ldquo;Java Core Technology: Fundamentals&rdquo; Volume I</strong> — No need to go too deep into the multithreading section; if you want to understand it thoroughly, learn operating systems first.</li>
+</ul>
+
+<h3 class="relative group">Tools and Databases
+    <div id="tools-and-databases" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tools-and-databases" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><strong>IDEA</strong>: <a href="https://www.bilibili.com/video/BV1PW411X75p"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1PW411X75p</a></li>
+<li><strong>Maven</strong>: <a href="https://www.bilibili.com/video/BV1TW411g7hP"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1TW411g7hP</a></li>
+<li><strong>Git</strong>: <a href="https://www.bilibili.com/video/BV1FE411P7B3"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1FE411P7B3</a></li>
+<li><strong>SQL</strong>: <a href="https://www.bilibili.com/video/BV1UE41147KC"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1UE41147KC</a></li>
+<li><strong>MySQL</strong>: <a href="https://www.bilibili.com/video/BV12b411K7Zu"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV12b411K7Zu</a></li>
+<li><strong>Redis</strong>: <a href="https://www.bilibili.com/video/BV1S54y1R7SB"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1S54y1R7SB</a></li>
+</ul>
+
+<h3 class="relative group">Frameworks
+    <div id="frameworks" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#frameworks" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><strong>SSM (Spring + SpringMVC + MyBatis)</strong>: <a href="https://www.bilibili.com/video/BV1WE411d7Dv"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1WE411d7Dv</a></li>
+<li><strong>Spring</strong>: <a href="https://www.bilibili.com/video/av47952931"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Heima SSM tutorial</a>, <a href="https://www.bilibili.com/video/BV1Vf4y127N5"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1Vf4y127N5</a>, <a href="https://www.bilibili.com/video/av36315482"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Shang Silicon Valley annotation-driven development</a></li>
+<li><strong>SpringMVC</strong>: <a href="https://www.bilibili.com/video/BV1qp4y1n7D1"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1qp4y1n7D1</a>, <a href="https://www.bilibili.com/video/BV1aE41167Tu"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1aE41167Tu</a>, <a href="https://www.bilibili.com/video/av47953244"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Heima SSM tutorial</a></li>
+<li><strong>MyBatis</strong>: <a href="https://www.bilibili.com/video/BV1NE411Q7Nx"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1NE411Q7Nx</a>, <a href="https://www.bilibili.com/video/BV1c54y1a7GE"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1c54y1a7GE</a>, <a href="https://www.bilibili.com/video/av47952553"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Heima SSM tutorial</a></li>
+<li><strong>Spring Boot</strong>: <a href="https://www.bilibili.com/video/BV1PE411i7CV"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1PE411i7CV</a>, <a href="https://www.bilibili.com/video/av38657363"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">2018 IDEA edition</a></li>
+<li><strong>Spring Cloud</strong>: <a href="https://www.bilibili.com/video/BV1jJ411S7xr"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1jJ411S7xr</a></li>
+</ul>
+
+<h3 class="relative group">JVM and Source Code
+    <div id="jvm-and-source-code" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#jvm-and-source-code" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><strong>JVM</strong>: <a href="https://www.bilibili.com/video/av83622425"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">av83622425</a></li>
+<li><strong>Source code walkthroughs</strong>: <a href="https://www.bilibili.com/video/BV1V7411U78L"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">BV1V7411U78L</a>, <a href="https://space.bilibili.com/457326371/video"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Bilibili space</a></li>
+<li><strong>Design Patterns</strong>: <a href="https://www.bilibili.com/video/av57936239"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">av57936239</a></li>
+</ul>
+
+<h3 class="relative group">Design Patterns and Practice
+    <div id="design-patterns-and-practice" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#design-patterns-and-practice" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><strong>how2j</strong>: <a href="https://how2j.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">how2j.cn</a></li>
+<li><strong>JavaBoy Cool Meeting</strong>: <a href="http://www.javaboy.org/2020/0716/coolmeeting.html#more"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">javaboy.org</a></li>
+</ul>
+
+<h2 class="relative group">IV. Technical Blogs
+    <div id="iv-technical-blogs" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#iv-technical-blogs" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Teams and Directories
+    <div id="teams-and-directories" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#teams-and-directories" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><a href="https://tech.meituan.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Meituan Tech Team</a> — Technical practices from a frontline internet team</li>
+<li><a href="http://springboot.fun/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Spring Boot Chinese Directory</a> — A collection of excellent Spring Boot blogs and open-source projects</li>
+<li><a href="http://springcloud.fun/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Spring Cloud Chinese Directory</a></li>
+<li><a href="http://www.spring4all.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Spring For All</a> — Spring Chinese community</li>
+<li><a href="http://www.alloyteam.com/nav/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Web Front-end Directory</a></li>
+<li><a href="http://techblog.pub/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Original Technology Alliance</a> — Links to over a hundred excellent bloggers&rsquo; sites</li>
+</ul>
+
+<h3 class="relative group">Personal Blogs
+    <div id="personal-blogs" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#personal-blogs" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li><a href="http://www.ruanyifeng.com/blog/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Ruan Yifeng&rsquo;s Blog</a></li>
+<li><a href="https://www.liaoxuefeng.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Liao Xuefeng&rsquo;s Official Website</a> — Good introductory tutorials</li>
+<li><a href="https://coolshell.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">CoolShell</a> — Mostly writes about Go</li>
+<li><a href="https://bugstack.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">bugstack</a> — JD architect; prolific on frameworks, source code, and design patterns</li>
+<li><a href="http://cmsblogs.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Java Technology Station</a> — Java series articles</li>
+<li><a href="http://www.javaboy.org/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Jiangnan Yidian Yu</a> — Java tech stack</li>
+<li><a href="https://www.exception.site/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Quanxiaoha Tutorial Site</a></li>
+<li><a href="https://www.samanthaming.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">samanthaming</a> — Bite-sized front-end knowledge cards</li>
+</ul>
+
+<h2 class="relative group">V. Website Resources
+    <div id="v-website-resources" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#v-website-resources" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Learning and Documentation
+    <div id="learning-and-documentation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#learning-and-documentation" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p><strong>Programming for Beginners</strong></p>
+<ul>
+<li><a href="https://panjiachen.github.io/awesome-bookmarks/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">panjiachen&rsquo;s awesome-bookmarks</a> — Huakuichai</li>
+<li><a href="https://www.code-nav.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Programming Navigation</a> — Chengxuyuan Yupi</li>
+<li><a href="https://r2coding.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">The Road to Self-Taught Programming</a> — Chengxuyuan Yang</li>
+<li><a href="https://gitee.com/jishupang/web_atlas"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Front-end Knowledge Graph + Bilibili Resource Collection</a> — Jishupang</li>
+<li><a href="https://shengxinjing.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Dasheng Programming Self-Study Site</a></li>
+<li><a href="https://devtool.tech/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Developer Arsenal</a></li>
+<li><a href="https://www.fly63.com/tool/home.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Tool Collection</a></li>
+</ul>
+<p><strong>Documentation</strong></p>
+<ul>
+<li><a href="https://developer.mozilla.org/zh-CN/docs/Web"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">MDN</a> / <a href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">JavaScript Standard Built-in Objects</a> — Authoritative Web technology documentation</li>
+<li><a href="https://devdocs.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">DevDocs</a> — Collection of Web development documentation</li>
+<li><a href="https://zh.javascript.info"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Modern JavaScript Tutorial</a> — Based on the latest standards</li>
+<li><a href="https://wangdoc.com/javascript/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">ES5 Tutorial</a>, <a href="http://es6.ruanyifeng.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">ES6 Tutorial</a>, <a href="https://wangdoc.com/bash/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Bash Scripting Tutorial</a> — Ruan Yifeng</li>
+<li><a href="https://www.ecma-international.org/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">ECMA</a> — Official ECMA website</li>
+<li><a href="https://www.runoob.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Runoob</a> — Beginner tutorials covering many languages</li>
+<li><a href="https://cloud.tencent.com/developer/devdocs"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Tencent Cloud Developer Handbook</a></li>
+</ul>
+<p><strong>E-books</strong></p>
+<ul>
+<li><a href="https://ebook.hep.com.cn/ebooks/h5/index.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Gaodeng Book Hub</a> — Books from Higher Education Press</li>
+<li><a href="https://sobooks.cc/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">SoBooks</a> — Free e-book resource site</li>
+<li><a href="https://www.shidianguji.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Shidian Ancient Books</a> — Digitization platform for ancient books</li>
+</ul>
+<p><strong>Excellent Articles</strong></p>
+<ul>
+<li><a href="https://coolshell.cn/articles/21672.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Some Principles from My Work in System Architecture</a> — A summary of system architecture methodology</li>
+<li><a href="https://juejin.im/post/5d4d0ec651882549594e7293"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Flexible CSS Development Techniques</a></li>
+<li><a href="https://ishadeed.com/article/defensive-css/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Defensive CSS</a></li>
+</ul>
+<p><strong>Tutorials</strong></p>
+<ul>
+<li><a href="https://egghead.io/courses/execute-npm-package-binaries-with-the-npx-package-runner"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">npx Tutorial</a> — How to use npx sensibly</li>
+<li><a href="https://www.hacksplaining.com/lessons"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">hacksplaining</a> — Website security learning site</li>
+<li><a href="https://github.com/mcuking/mobile-web-best-practice"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">mobile-web-best-practice</a> — Mobile Web best practices</li>
+</ul>
+
+<h3 class="relative group">Communities and News
+    <div id="communities-and-news" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#communities-and-news" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p><strong>Communities</strong></p>
+<ul>
+<li><a href="https://github.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">GitHub</a></li>
+<li><a href="https://juejin.im/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Juejin</a> — A community that helps developers grow</li>
+<li><a href="https://www.jianshu.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Jianshu</a></li>
+<li><a href="https://segmentfault.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">SegmentFault</a> — A community for solving technical problems</li>
+<li><a href="https://stackoverflow.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Stack Overflow</a> — The international technical Q&amp;A community</li>
+<li><a href="https://www.infoq.cn/topic/Front-end"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">InfoQ</a> — Knowledge sharing in software development and related fields</li>
+<li><a href="https://www.v2ex.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">V2EX</a> — A community of creative workers</li>
+<li><a href="https://mo.fish"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Yu Tang Hot List</a> — Aggregated popular articles of the day</li>
+<li><a href="https://maliquankai.com/designnav/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Mali Quankai Resource Library</a> — Resources for indie developers, design, and tools</li>
+</ul>
+<p><strong>Community Interaction</strong></p>
+<ul>
+<li><a href="https://gitter.im/home/explore"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">gitter</a></li>
+<li><a href="https://txc.qq.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Tuxiaochao</a></li>
+</ul>
+<p><strong>Trends</strong></p>
+<ul>
+<li><a href="https://trends.google.com/trends"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Google Trends</a> — Check the popularity trend of technologies or keywords</li>
+<li><a href="https://index.baidu.com/v2/index.html#/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Baidu Index</a> — Domestic data</li>
+</ul>
+<p><strong>Podcasts and Talks</strong></p>
+<ul>
+<li><a href="https://github.com/peerigon/talks"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">peerigon-talks</a> — Some interesting talks</li>
+</ul>
+
+<h3 class="relative group">Development Tools
+    <div id="development-tools" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#development-tools" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p><strong>Front-end Gadgets</strong></p>
+<ul>
+<li><a href="https://caniuse.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Can I use</a> — Check compatibility of properties and methods</li>
+<li><a href="https://30secondsofcode.org/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">30 seconds of code</a> — Handy code snippets</li>
+</ul>
+<p><strong>Online Editors</strong></p>
+<ul>
+<li><a href="https://codepen.io"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">codepen</a> — Online code editing and demos</li>
+<li><a href="https://codesandbox.io"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">codesandbox</a> — Online IDE with embedded VS Code</li>
+<li><a href="https://webden.dev/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">webden</a> — Lightweight, fast online web editor</li>
+</ul>
+<p><strong>GitHub</strong></p>
+<ul>
+<li><a href="https://repobeats.axiom.co/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Repobeats</a> — Generate animated statistics charts for repositories</li>
+<li><a href="https://git.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">GitHub Short Domain Service</a></li>
+<li><a href="https://shields.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">shields</a> — Badge icons</li>
+<li><a href="https://wangchujiang.com/github-rank/index.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">followers Global Ranking</a></li>
+<li><a href="https://star-history.t9t.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">star-history</a> — Show a project&rsquo;s Stars growth curve</li>
+</ul>
+<p><strong>CSS</strong></p>
+<ul>
+<li><a href="https://css-tricks.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">CSS Tricks</a> — CSS technique articles</li>
+<li><a href="http://css-tricks.neatbang.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">CSS Tricks Chinese Collection</a> — Collected CSS tricks and demos</li>
+<li><a href="https://lhammer.cn/You-need-to-know-css/#/zh-cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">You-need-to-know-css</a> — Various CSS demos</li>
+<li><a href="https://juejin.cn/post/7030572979868139551"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Various CSS Generators and JS Snippets</a></li>
+<li><a href="https://neumorphism.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">CSS Generator</a></li>
+<li><a href="https://www.colorzilla.com/gradient-editor/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">CSS Gradient Generator</a></li>
+<li><a href="https://www.html.cn/tool/css3Preview/Box-Shadow.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">CSS3 Box Shadow</a></li>
+<li><a href="https://cubic-bezier.com"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Bezier Curve Generator</a></li>
+<li><a href="http://www.heropatterns.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Pattern Background Generator</a></li>
+<li><a href="https://github.com/bansal-io/pattern.css"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">pattern.css</a> — Patterned backgrounds</li>
+<li><a href="https://bennettfeely.com/ztext/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">3D Text</a></li>
+<li><a href="https://animista.net/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">animista</a> — Visual CSS animation tool</li>
+<li><a href="http://navnav.co/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">navnav</a> — Cool CSS animation components</li>
+</ul>
+<p><strong>CDN and Hosting</strong></p>
+<ul>
+<li><a href="http://www.jsdelivr.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">jsDelivr</a> — Excellent public CDN</li>
+<li><a href="https://unpkg.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">unpkg</a> — CDN service</li>
+<li><a href="https://vercel.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Vercel</a> — Website hosting</li>
+</ul>
+<p><strong>Regex</strong></p>
+<ul>
+<li><a href="https://regex101.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Regex Visualization</a></li>
+<li><a href="https://ihateregex.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">iHateRegex</a> — Regex search</li>
+<li><a href="https://github.com/qdlaoyao/js-regex-mini-book"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Regex Mini Book</a></li>
+</ul>
+<p><strong>Emoji</strong></p>
+<ul>
+<li><a href="https://emojipedia.org/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Emojipedia</a></li>
+<li><a href="https://www.webfx.com/tools/emoji-cheat-sheet"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Emoji Cheat Sheet</a></li>
+<li><a href="https://translate.yandex.com/?lang=zh-emj"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Match Emoji from Text</a></li>
+<li><a href="https://github.com/carloscuesta/gitmoji"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">gitmoji</a> — Express git operations with emoji</li>
+</ul>
+<blockquote><p>To quickly open emoji in any input box: on Windows press <kbd>Win</kbd> + <kbd>.</kbd>, on Mac press <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd>.</p>
+</blockquote><p><strong>Image Processing</strong></p>
+<ul>
+<li><a href="https://tinypng.com"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">tinypng</a> — Compress PNGs</li>
+<li><a href="https://devtool.tech/tiny-image"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Tiny Image</a> — Browser-side image compression; nothing is uploaded to a server</li>
+<li><a href="https://squoosh.app/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Squoosh</a> — Google&rsquo;s online image compressor, slightly better than tinypng</li>
+<li><a href="http://waifu2x.udp.jp/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">waifu2x</a> — Upscale images with convolutional networks</li>
+<li><a href="https://vectormagic.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">vectormagic</a> — Convert to vector graphics</li>
+<li><a href="https://www.vectorizer.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">vectorizer</a> — PNG to SVG</li>
+<li><a href="https://photo.opencool.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Online AI Image Processing</a> — Black-and-white restoration, lossless upscaling, anime conversion, pencil drawing</li>
+<li><a href="https://www.remove.bg/zh"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">remove.bg</a> — AI background removal</li>
+<li><a href="https://www.magiceraser.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">magic eraser</a> — AI foreground removal</li>
+<li><a href="https://github.com/nadermx/backgroundremover"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">backgroundremover</a> — Yet another cutout tool</li>
+</ul>
+<p><strong>SVG</strong></p>
+<ul>
+<li><a href="https://e2.cool/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">E2.Cool</a> — SVG editor</li>
+<li><a href="https://x.ipaiban.com/login"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">i Paiban</a> — SVG editor</li>
+</ul>
+<p><strong>Audio and Video</strong></p>
+<ul>
+<li><a href="https://app.xunjieshipin.com/video-converter/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Xunji Video / Audio Converter</a> — Convert audio and video formats online</li>
+<li><a href="https://mp3cut.net/cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">mp3cut</a> — Trim audio online</li>
+</ul>
+<p><strong>Mind Maps</strong></p>
+<ul>
+<li><a href="https://www.processon.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">ProcessOn</a> — Flowcharts, mind maps, prototypes</li>
+<li><a href="https://naotu.baidu.com"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Baidu Naotu</a> — Mind maps</li>
+<li><a href="https://plectica.com"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">plectica</a> — Draw knowledge graphs</li>
+</ul>
+<p><strong>3D</strong></p>
+<ul>
+<li><a href="https://sketchfab.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">sketchfab</a> — 3D models</li>
+</ul>
+<p><strong>Other</strong></p>
+<ul>
+<li><a href="https://ipcmen.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Linux Command Manual</a></li>
+<li><a href="https://carbon.now.sh/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">carbon</a> — Generate attractive code images</li>
+<li><a href="https://www.digitalocean.com/community/tools/nginx?global.app.lang=zhCN"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">nginx Visual Configuration Tool</a></li>
+<li><a href="https://github.com/azl397985856/leetcode"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">LeetCode Solution Repository</a></li>
+</ul>
+
+<h3 class="relative group">Design Assets
+    <div id="design-assets" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#design-assets" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p><strong>Directories and Inspiration</strong></p>
+<ul>
+<li><a href="http://chuangzaoshi.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Chuangzaoshi Directory</a></li>
+<li><a href="http://hao.uisdc.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Designer Website Directory</a></li>
+<li><a href="https://dribbble.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">dribbble</a> — Creative and beautiful gifs or images</li>
+<li><a href="https://www.behance.net/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Behance</a> — Designers&rsquo; portfolios</li>
+<li><a href="https://www.awwwards.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">awwwards</a> — Award site for beautifully designed websites</li>
+<li><a href="https://uimovement.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">uimovement</a> — Animated interaction inspiration</li>
+<li><a href="https://collectui.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">collectui</a> — Design shots categorized by UI component</li>
+<li><a href="https://www.zcool.com.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Zcool</a> — Outstanding domestic design work</li>
+<li><a href="https://www.ui.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">UI China</a></li>
+<li><a href="http://design.youzan.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Youzan Design Principles</a></li>
+</ul>
+<p><strong>Logo</strong></p>
+<ul>
+<li><a href="https://logojoy.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Logojoy</a> — Make logos with AI</li>
+<li><a href="http://brandmark.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">brandmark</a></li>
+<li><a href="https://instantlogodesign.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">instant logo design</a></li>
+<li><a href="https://www.namecheap.com/logo-maker/app/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">namecheap logo maker</a></li>
+<li><a href="https://www.designevo.com/logo-maker/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">designevo logo maker</a> — Pick a template, then fine-tune it</li>
+</ul>
+<p><strong>Color Schemes</strong></p>
+<ul>
+<li><a href="https://coolors.co/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">coolors</a> — Online color inspiration</li>
+<li><a href="http://colorhunt.co/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">colorhunt</a></li>
+<li><a href="https://uigradients.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">uigradients</a> — Gradient colors</li>
+<li><a href="https://flatuicolors.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Flat UI Color Chart</a></li>
+<li><a href="https://www.0to255.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">0to255</a> — Color gradients</li>
+<li><a href="https://github.com/arcticicestudio/nord"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">nord</a> — Nordic minimalist theme palette</li>
+<li><a href="https://colorkitty.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">colorkitty</a> — Extract color schemes from images</li>
+</ul>
+<p><strong>Icons</strong></p>
+<ul>
+<li><a href="https://github.com/mikolajdobrucki/ikonate"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Ikonate</a> — Free icons</li>
+<li><a href="https://remixicon.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">remixicon</a> — Free icons</li>
+<li><a href="https://github.com/feathericons/feather"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">feather</a> — Free icons</li>
+<li><a href="https://www.iconfont.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">iconfont</a> — Alibaba vector icon library</li>
+<li><a href="https://icomoon.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">icomoon</a> — Vector icon library</li>
+<li><a href="http://cssicon.space/#/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">cssicon</a> — Icons drawn in pure CSS</li>
+</ul>
+<p><strong>Illustrations and Stock Images</strong></p>
+<ul>
+<li><a href="https://www.manypixels.co/gallery/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Manypixels</a> — Illustrations</li>
+<li><a href="https://undraw.co/illustrations"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Undraw</a> — Free vector illustrations</li>
+<li><a href="https://storytale.io/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">storytale</a> — Illustrations, including 3D illustrations</li>
+<li><a href="https://unsplash.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Unsplash</a> — Free high-resolution photos</li>
+<li><a href="https://www.pexels.com/zh-cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Pexels</a> — Free high-resolution photos</li>
+<li><a href="https://picsum.photos/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Lorem Picsum</a> — Free placeholder images</li>
+<li><a href="https://www.freepik.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">freepik</a> — Banner image library</li>
+<li><a href="http://www.51yuansu.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Miyuansu</a> — Pre-cut design elements</li>
+<li><a href="https://www.gaoding.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Gaoding Design</a> — Cutouts and design</li>
+<li><a href="https://huaban.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Huaban</a></li>
+<li><a href="https://huke88.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Huke</a> — Photoshop tutorials</li>
+<li><a href="https://themes.muffingroup.com/be/splash/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">beTheme</a></li>
+<li><a href="https://error404.fun/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">404 Page Assets</a></li>
+</ul>
+<p><strong>Design Tools</strong></p>
+<ul>
+<li><a href="https://www.canva.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Canva</a> — Illustrations, covers, posters, avatars</li>
+<li><a href="https://www.designcap.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">designcap</a> — Online poster design</li>
+<li><a href="https://smartmockups.com/zh"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">smartmockups</a> — Product mockup generation</li>
+<li><a href="https://www.arkie.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Arkie Poster Maker</a></li>
+<li><a href="http://apps.eky.hk/css-triangle-generator/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">CSS triangle generator</a> — Make triangles with CSS</li>
+<li><a href="http://bennettfeely.com/clippy/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">clippy</a> — CSS clip-path shapes</li>
+<li><a href="https://www.shapedivider.app/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">shapedivider</a> — Generate wave dividers</li>
+</ul>
+<p><strong>Interaction</strong></p>
+<ul>
+<li><a href="http://aliscued.lofter.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Micro-interactions</a> — Examples of micro-interactions</li>
+<li><a href="http://littlebigdetails.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Little Big Details</a> — A collection of micro-interactions from abroad</li>
+<li><a href="https://cruip.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">cruip</a> — Landing page designs with free downloadable templates</li>
+<li><a href="https://comixify.ii.pw.edu.pl/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Comixify</a> — Automatically turn video into comics</li>
+<li><a href="https://github.com/bui/taiko-web"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">taiko-web</a> — Web version of Taiko no Tatsujin</li>
+</ul>
+<p><strong>Products</strong></p>
+<ul>
+<li><a href="https://www.producthunt.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Product Hunt</a> — Recommendations for good products</li>
+<li><a href="http://www.pmdaniu.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">PM Daniu</a> — Complete product prototype references</li>
+<li><a href="https://modao.cc/pricing"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Modao</a> — Quickly produce UI prototypes</li>
+</ul>
+
+<h3 class="relative group">Media and Life
+    <div id="media-and-life" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#media-and-life" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p><strong>Video</strong></p>
+<ul>
+<li><a href="https://www.bilibili.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">bilibili</a> — A wealth of free instructional videos</li>
+<li><a href="https://www.imooc.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Imooc</a> — Hands-on video tutorials</li>
+<li><a href="https://www.miaov.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Miaov Classroom</a> — Systematic beginner video tutorials</li>
+<li><a href="https://www.icourse163.org/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">China University MOOC</a> — Free courses in computer science, foreign languages, psychology, and more</li>
+<li><a href="http://le.ouchn.cn/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Lifelong Education Platform</a> — Free courses on life, hobbies, workplace skills, and more</li>
+<li><a href="http://egghead.io"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">egghead</a> — Short video tutorials of decent quality</li>
+</ul>
+<p><strong>Movies</strong></p>
+<ul>
+<li><a href="https://libvio.vip/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">LIBVIO</a></li>
+<li><a href="https://www.cupfox.in/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Chabeihu</a></li>
+<li><a href="https://nnyy.in/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Nunu Cinema</a></li>
+<li><a href="https://www.hdmoli.pro/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">HDmoli</a></li>
+</ul>
+<p><strong>Wallpapers</strong></p>
+<ul>
+<li><a href="https://wallhaven.cc/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">wallhaven</a></li>
+<li><a href="https://konachan.net/post"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Konachan</a></li>
+</ul>
+<p><strong>Fun</strong></p>
+<ul>
+<li><a href="https://pranx.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Computer Pranks</a> — Little web pages like the XP blue screen and hacker interfaces</li>
+<li><a href="https://neocities.org/browse"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">neocities</a> — Hosts lots of interesting websites</li>
+<li><a href="https://fuun.fun/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Curious Website Collector</a></li>
+<li><a href="https://game.xugaoyi.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">FC Online Emulator</a> — Childhood memories</li>
+<li><a href="http://www.baidu-x.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Let Me Baidu That for You</a></li>
+<li><a href="http://lmgtfy.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">International Version</a></li>
+<li><a href="http://matthewrayfield.com/articles/animating-urls-with-javascript-and-emojis/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Animate Emojis in the URL Bar</a></li>
+<li><a href="https://cantunsee.space/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Can&rsquo;t Unsee</a> — Test your sensitivity to design details</li>
+<li><a href="https://talk.swift.gg/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">ggtalk</a> — A tech podcast</li>
+<li><a href="https://github.com/Blankj/awesome-comment"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">awesome-comment</a> — Interesting code comments</li>
+<li><a href="https://www.text-image.com/index.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">text-img</a> — Convert images to ASCII</li>
+<li><a href="https://pessimistress.github.io/ascii/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">ascii video</a> — ASCII video animation</li>
+<li><a href="https://github.com/beizhedenglong/weird-fonts"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">weird-fonts</a> — Convert ordinary letters to special Unicode characters</li>
+<li><a href="https://github.com/epidemian/snake"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">snake</a> — Play Snake in the address bar</li>
+<li><a href="https://github.com/yuanfux/zero-width-lib"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">zero-width-lib</a> — Applications of zero-width characters</li>
+<li><a href="https://www.abbreviations.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">abbreviations</a> — Look up what abbreviations mean</li>
+<li><a href="https://www.qmsjmfb.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Online Name Generator</a></li>
+<li><a href="https://collet66.web.fc2.com/nijisanji/index.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Pixel Art GIFs</a></li>
+<li><a href="https://uchinoko-maker.jp/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Cat Generator</a></li>
+</ul>
+<p><strong>Generators</strong></p>
+<ul>
+<li><a href="https://toonme.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Cartoon Avatar Generator</a> — Turn real photos into cartoons</li>
+<li><a href="https://www.artbreeder.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">artbreeder</a> — Generate realistic images from anime pictures</li>
+<li><a href="https://neal.fun/ambient-chaos/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Sound Generator</a> — Ambient sounds like rain, cafés, and ocean waves</li>
+<li><a href="https://zzkia.noddl.me:8020/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Nokia SMS Image Generator</a></li>
+<li><a href="https://zfb.xugaoyi.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Payment Notification Voice Generator</a></li>
+</ul>
+<p><strong>Utilities</strong></p>
+<ul>
+<li><a href="https://browser-update.org/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">browser-update</a> — Browser version update prompts</li>
+<li><a href="https://admin.typeform.com/signup"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">typeform</a> — Online surveys</li>
+<li><a href="https://www.videofk.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">VideoFk</a> — Parse and download online videos</li>
+<li><a href="https://www.allhistory.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">All History</a> — Aggregated historical content</li>
+<li><a href="https://www.uzer.me/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">UzerMe</a> — Cloud office tools</li>
+<li><a href="https://dalipan.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Dalipan</a> — Baidu Netdisk search</li>
+<li><a href="https://www.macbl.com/app/internet/enfi"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">ENFI Downloader</a> — Downloader without speed limits</li>
+<li><a href="https://www.laihua.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Laihua Video</a> — Make short videos like you make slides</li>
+<li><a href="http://www.ypppt.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Youpin PPT</a></li>
+<li><a href="http://www.tretars.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Bige PPT</a></li>
+<li><a href="https://www.notion.so/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Notion</a> — Knowledge base, notes, TaskList, diary, reading list</li>
+</ul>
+<p><strong>Life</strong></p>
+<ul>
+<li><a href="https://www.ventusky.com/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Ventusky</a> — Wind, rain, and temperature maps</li>
+</ul>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fblog%2Ffactory-guide%2F&amp;subject=Guide&#43;to&#43;Entering&#43;the&#43;Factory"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Web Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/backend-development/web-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Web Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-02-28T00:00:00&#43;08:00">2021-02-28</time><span class="px-2 text-primary-500">&middot;</span><span>6521 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/backend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Backend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Blogs and Film"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/frontend-development/blogs-and-film/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Blogs and Film
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-02-14T00:00:00&#43;08:00">2021-02-14</time><span class="px-2 text-primary-500">&middot;</span><span>6605 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/frontend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Frontend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Java Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/backend-development/java-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Java Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-02-12T00:00:00&#43;08:00">2021-02-12</time><span class="px-2 text-primary-500">&middot;</span><span>6779 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/backend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Backend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Text Styling"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/frontend-development/text-styling/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Text Styling
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-01-14T00:00:00&#43;08:00">2021-01-14</time><span class="px-2 text-primary-500">&middot;</span><span>7996 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/frontend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Frontend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/blog/zhongjing-formula-essentials/">
+              <span class="leading-6">
+                Essentials of Zhongjing&#39;s Formula-Patterns&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2026-09-26T10:00:00&#43;08:00">2026-09-26</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

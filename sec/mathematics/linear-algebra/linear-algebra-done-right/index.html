@@ -1,0 +1,4641 @@
+<!doctype html>
+<html
+  lang="zh-cn"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="zh-cn">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Linear Algebra Done Right &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Linear Algebra Done Right &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="《Linear Algebra Done Right》前七章，向量空间、线性映射与本征值">
+  
+  
+    <meta name="keywords" content="线性代数,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-algebra-done-right/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Linear Algebra Done Right">
+	<meta property="og:description" content="《Linear Algebra Done Right》前七章，向量空间、线性映射与本征值">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="sec">
+		<meta property="article:published_time" content="2022-05-27T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-05-27T00:00:00+08:00">
+		<meta property="article:tag" content="线性代数">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Linear Algebra Done Right">
+	<meta name="twitter:description" content="《Linear Algebra Done Right》前七章，向量空间、线性映射与本征值">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"zh-cn","currentLanguageCode":"zh-cn","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/sec/mathematics/linear-algebra/linear-algebra-done-right/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/sec/mathematics/linear-algebra/linear-algebra-done-right/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="复制"
+      data-copied="已复制"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "网络空间安全",
+    "name": "Linear Algebra Done Right",
+    "headline": "Linear Algebra Done Right",
+    "description": "《Linear Algebra Done Right》前七章，向量空间、线性映射与本征值",
+    "inLanguage": "zh-cn",
+    "url" : "https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2022",
+    "dateCreated": "2022-05-27T00:00:00\u002b08:00",
+    "datePublished": "2022-05-27T00:00:00\u002b08:00",
+    
+    "dateModified": "2022-05-27T00:00:00\u002b08:00",
+    
+    "keywords": ["线性代数"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/",
+    "wordCount":  7950 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "线性代数",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "数学",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "网络空间安全",
+            "item": "https://northboat.github.io/sec/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Linear Algebra Done Right",
+        "item": "https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        跳过正文
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="计算机科学"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          计算机科学
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="技术工程"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          技术工程
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="网络空间安全"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          网络空间安全
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="随笔"
+      title="随笔">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          随笔
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="标签"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          标签
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="文章"
+      title="文章">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          文章
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (在新标签页中打开)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Linear Algebra Done Right">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/linear-algebra/linear-algebra-done-right/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Linear Algebra Done Right">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/linear-algebra/linear-algebra-done-right/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Linear Algebra Done Right">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="切换为深色模式"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="切换为深色模式">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="搜索 (/)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Linear Algebra Done Right">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/linear-algebra/linear-algebra-done-right/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Linear Algebra Done Right">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/linear-algebra/linear-algebra-done-right/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Linear Algebra Done Right">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="切换为深色模式"
+      title="切换为深色模式"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="搜索 (/)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label=""
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label=""
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only"></span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label=""
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/cs/"
+          aria-label="计算机科学"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            计算机科学
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/te/"
+          aria-label="技术工程"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            技术工程
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/sec/"
+          aria-label="网络空间安全"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            网络空间安全
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/blog/"
+          aria-label="随笔"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="随笔" class="text-2xl font-bold tracking-tight">
+            随笔
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/tags/"
+          aria-label="标签"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            标签
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/archives/"
+          aria-label="文章"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="文章" class="text-2xl font-bold tracking-tight">
+            文章
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (在新标签页中打开)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/waves.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/sec/"
+      >网络空间安全</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >数学</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >线性代数</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/sec/mathematics/linear-algebra/linear-algebra-done-right/"
+      >Linear Algebra Done Right</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Linear Algebra Done Right
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>7950 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">16 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="啟用阅读模式"
+    data-title-i18n-disable="啟用阅读模式"
+    data-title-i18n-enable="停用阅读模式">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    线性代数
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="目录">
+  <ul>
+    <li><a href="#向量空间">向量空间</a>
+      <ul>
+        <li><a href="#复数">复数</a></li>
+        <li><a href="#向量空间的定义和性质">向量空间的定义和性质</a></li>
+        <li><a href="#子空间">子空间</a></li>
+        <li><a href="#和与直和">和与直和</a></li>
+      </ul>
+    </li>
+    <li><a href="#有限维向量空间">有限维向量空间</a>
+      <ul>
+        <li><a href="#张成与线性无关">张成与线性无关</a></li>
+        <li><a href="#基">基</a></li>
+        <li><a href="#维数">维数</a></li>
+      </ul>
+    </li>
+    <li><a href="#线性映射">线性映射</a>
+      <ul>
+        <li><a href="#定义与运算">定义与运算</a></li>
+        <li><a href="#零空间与值域">零空间与值域</a></li>
+        <li><a href="#线性映射的矩阵">线性映射的矩阵</a></li>
+        <li><a href="#可逆性">可逆性</a></li>
+      </ul>
+    </li>
+    <li><a href="#多项式">多项式</a>
+      <ul>
+        <li><a href="#次数">次数</a></li>
+        <li><a href="#复系数">复系数</a></li>
+        <li><a href="#实系数">实系数</a></li>
+      </ul>
+    </li>
+    <li><a href="#本征值和本征向量">本征值和本征向量</a>
+      <ul>
+        <li><a href="#不变子空间">不变子空间</a></li>
+        <li><a href="#多项式对算子的作用">多项式对算子的作用</a></li>
+        <li><a href="#上三角矩阵">上三角矩阵</a></li>
+        <li><a href="#对角矩阵">对角矩阵</a></li>
+        <li><a href="#实向量空间的不变子空间">实向量空间的不变子空间</a></li>
+      </ul>
+    </li>
+    <li><a href="#内积空间">内积空间</a>
+      <ul>
+        <li><a href="#内积">内积</a></li>
+        <li><a href="#范数">范数</a></li>
+        <li><a href="#规范正交基">规范正交基</a></li>
+        <li><a href="#正交投影与极小化问题">正交投影与极小化问题</a></li>
+        <li><a href="#线性泛函与伴随">线性泛函与伴随</a></li>
+      </ul>
+    </li>
+    <li><a href="#内积空间上的算子">内积空间上的算子</a>
+      <ul>
+        <li><a href="#自伴算子与正规算子">自伴算子与正规算子</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="目录">
+  <ul>
+    <li><a href="#向量空间">向量空间</a>
+      <ul>
+        <li><a href="#复数">复数</a></li>
+        <li><a href="#向量空间的定义和性质">向量空间的定义和性质</a></li>
+        <li><a href="#子空间">子空间</a></li>
+        <li><a href="#和与直和">和与直和</a></li>
+      </ul>
+    </li>
+    <li><a href="#有限维向量空间">有限维向量空间</a>
+      <ul>
+        <li><a href="#张成与线性无关">张成与线性无关</a></li>
+        <li><a href="#基">基</a></li>
+        <li><a href="#维数">维数</a></li>
+      </ul>
+    </li>
+    <li><a href="#线性映射">线性映射</a>
+      <ul>
+        <li><a href="#定义与运算">定义与运算</a></li>
+        <li><a href="#零空间与值域">零空间与值域</a></li>
+        <li><a href="#线性映射的矩阵">线性映射的矩阵</a></li>
+        <li><a href="#可逆性">可逆性</a></li>
+      </ul>
+    </li>
+    <li><a href="#多项式">多项式</a>
+      <ul>
+        <li><a href="#次数">次数</a></li>
+        <li><a href="#复系数">复系数</a></li>
+        <li><a href="#实系数">实系数</a></li>
+      </ul>
+    </li>
+    <li><a href="#本征值和本征向量">本征值和本征向量</a>
+      <ul>
+        <li><a href="#不变子空间">不变子空间</a></li>
+        <li><a href="#多项式对算子的作用">多项式对算子的作用</a></li>
+        <li><a href="#上三角矩阵">上三角矩阵</a></li>
+        <li><a href="#对角矩阵">对角矩阵</a></li>
+        <li><a href="#实向量空间的不变子空间">实向量空间的不变子空间</a></li>
+      </ul>
+    </li>
+    <li><a href="#内积空间">内积空间</a>
+      <ul>
+        <li><a href="#内积">内积</a></li>
+        <li><a href="#范数">范数</a></li>
+        <li><a href="#规范正交基">规范正交基</a></li>
+        <li><a href="#正交投影与极小化问题">正交投影与极小化问题</a></li>
+        <li><a href="#线性泛函与伴随">线性泛函与伴随</a></li>
+      </ul>
+    </li>
+    <li><a href="#内积空间上的算子">内积空间上的算子</a>
+      <ul>
+        <li><a href="#自伴算子与正规算子">自伴算子与正规算子</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          <blockquote><p>《Linear Algebra Done Right》第 1-7 章</p>
+</blockquote><p>线代主要研究有限维向量空间上的线性映射</p>
+
+<h2 class="relative group">向量空间
+    <div id="向量空间" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%90%91%e9%87%8f%e7%a9%ba%e9%97%b4" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">复数
+    <div id="复数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%a4%8d%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>复数集合：<code>C = {a+bi: a,b∈R}</code></p>
+<ul>
+<li>其中<code>i^2 = -1</code></li>
+</ul>
+<p>复数运算</p>
+<ul>
+<li>
+<p>加法：实部加实部，虚部加虚部</p>
+</li>
+<li>
+<p>乘法：<code>(a+bi)*(c+di) = (ac-bd)+(ad+bc)i</code></p>
+<p>就是把<code>i</code>视作实数进行乘法运算，将<code>i^2</code>替换为<code>-1</code>即可</p>
+</li>
+</ul>
+<p>运算性质：<code>z,z1,z2∈C</code></p>
+<ul>
+<li>交换性：乘法交换、加法交换</li>
+<li>结合性：乘法结合、加法结合</li>
+<li>单位元：有唯一的<code>0,1</code>使得<code>z+0=z1, z*1=1</code></li>
+<li>加法逆：总存在唯一的<code>w∈C</code>使得<code>w+z=0</code>，记为<code>-z</code></li>
+<li>乘法逆：总存在唯一的<code>w∈C</code>使得<code>w*z=0</code>，记为<code>1/z</code></li>
+<li>分配性质：<code>z(z1+z2) = zz1+zz2</code></li>
+</ul>
+
+<h3 class="relative group">向量空间的定义和性质
+    <div id="向量空间的定义和性质" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%90%91%e9%87%8f%e7%a9%ba%e9%97%b4%e7%9a%84%e5%ae%9a%e4%b9%89%e5%92%8c%e6%80%a7%e8%b4%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>二维向量空间：<code>R² = {(x,y): x,y∈R}</code>，可视作平面</p>
+<p>二维向量空间：<code>R³ = {(x,y,z): x,y,z∈R}</code>，可视作空间</p>
+<p>长度为<code>n</code>元组：<code>(x1,x2,...,xn)</code></p>
+<ul>
+<li>称<code>x1</code>为第1个坐标，<code>x2</code>为第二个坐标，以此类推</li>
+<li>组的长度是有限的非负整数，<code>(x1,x2...)</code>不称为组，<code>()</code>为组</li>
+<li>与集合的区别：集合<code>{4,4,4}</code>等价于<code>{4}</code>，而组不等价</li>
+</ul>
+<p>定义<code>F=R/C</code>，正整数<code>n</code>，则有高维向量空间：<code>F(n) = {(x1,x2,...,xn): xi∈F,i=1,...,n}</code></p>
+<ul>
+<li>维数3以外，人脑不能产生几何模型，但仍能进行代数运算</li>
+<li>我们不关注高维向量的物理意义，只是计算
+<ul>
+<li>什么是向量？即具体的值，如<code>(1,2,3,4)</code>便是<code>R(4)</code>上的一个向量</li>
+<li>与二维的箭头一样，所有向量平行移动后仍视其为同一向量（长度和方向没变）</li>
+</ul>
+</li>
+</ul>
+<p>运算：</p>
+<ul>
+<li>定义<code>0=(0,...,0)</code>，为高维的<code>零</code>，任意向量加0为其本身，相乘得零向量</li>
+<li>定义<code>1=(1,...,1)</code>，为高维的单位向量，任何向量与之相乘的等于自身</li>
+<li>向量的标量乘法：<code>a∈F, a(x1,x2,...,xn) = (ax1,ax2,...,axn)</code></li>
+</ul>
+<p>向量的运算同样满足：<code>z,z1,z2∈F(n)</code></p>
+<ul>
+<li>交换性：乘法交换、加法交换</li>
+<li>结合性：乘法结合、加法结合</li>
+<li>加法单位元：存在唯一的向量<code>0</code>使得<code>z+0=z</code></li>
+<li>加法逆：总存在唯一的<code>w∈C</code>使得<code>w+z=0</code>，记为<code>-z</code></li>
+<li>乘法单位元：存在唯一的向量<code>1</code>使得<code>z*1=z</code></li>
+<li>分配性质：<code>z(z1+z2) = z*z1+z*z2</code></li>
+</ul>
+<p>在向量空间中：</p>
+<ul>
+<li>加法单位元唯一：零向量唯一</li>
+<li>每个向量<code>v</code>有其唯一的加法逆<code>-v</code></li>
+<li>任意向量与标量0相乘，得零向量</li>
+<li>任意标量与零向量相乘，得零向量</li>
+<li>标量-1乘以任意向量，得该向量的加法逆</li>
+</ul>
+
+<h3 class="relative group">子空间
+    <div id="子空间" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%ad%90%e7%a9%ba%e9%97%b4" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>子空间也是向量空间，如<code>{(x1,x2,0)}</code>是<code>R³</code>的子空间</p>
+<ul>
+<li>子集不一定是子空间</li>
+</ul>
+<p>当<code>U</code>是<code>V</code>的子集，如何证明<code>U</code>是<code>V</code>子空间？</p>
+<ul>
+<li>具有加法单位元，<code>0∈U</code>
+<ul>
+<li>所以<code>{(x1,x2,1)}</code>就不是<code>R³</code>的子空间</li>
+<li>过原点的平面为子空间（包含<code>(0,...,0)</code>）</li>
+</ul>
+</li>
+<li>对加法封闭，即子空间内任意向量相加，仍为子空间内向量</li>
+<li>对标量乘法封闭，解释同上</li>
+</ul>
+
+<h3 class="relative group">和与直和
+    <div id="和与直和" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%92%8c%e4%b8%8e%e7%9b%b4%e5%92%8c" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>子空间的<strong>和</strong>：设<code>U1,U2,..,Un</code>都是向量空间<code>V</code>的子空间，则子空间的和为
+</p>
+$$
+U_1+U_2+...+U_n = {u_1+u_2+...+u_n, u_i∈U_i}
+$$<ul>
+<li>易知子空间的和仍为子空间</li>
+</ul>
+<p>当子空间相加等于整个向量空间，我们称这种和为子空间的直和</p>
+<ul>
+<li>如<code>U1+U2 = {x,y,0}+{0,0,z} = {x,y,z}</code>，<code>{x,y,0}+{0,0,z}</code>便为直和</li>
+<li>记作<code>R³ = U1⊕U2</code>，这个符号⊕表示直和</li>
+</ul>
+<p>设<code>U1,...,Un</code>都是<code>V</code>的子空间，则<code>V=U1⊕...⊕Un</code>当且仅当</p>
+<ul>
+<li><code>V = U1+U2+...+Un</code></li>
+<li>若<code>u1+u2+...+un = 0</code>，则每个<code>ui</code>均为0</li>
+</ul>
+
+<h2 class="relative group">有限维向量空间
+    <div id="有限维向量空间" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%9c%89%e9%99%90%e7%bb%b4%e5%90%91%e9%87%8f%e7%a9%ba%e9%97%b4" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>线代关注的并不是任意的向量空间，而是有限维向量空间，这种空间有这样一些重要概念：张成、线性无关、基和维数</p>
+</blockquote>
+<h3 class="relative group">张成与线性无关
+    <div id="张成与线性无关" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%bc%a0%e6%88%90%e4%b8%8e%e7%ba%bf%e6%80%a7%e6%97%a0%e5%85%b3" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>定义向量空间<code>V</code>中一组向量的线性组合：
+</p>
+$$
+a_1v_1+a_2v_2+...+a_mv_m
+$$<ul>
+<li>其中<code>ai</code>为常数</li>
+<li><code>vi</code>为向量在各维度的具体取值</li>
+</ul>
+<p>向量<code>(v1,v2,...,vm)</code>所有线性组合的集合称为该向量<strong>张成(span)</strong></p>
+<ul>
+<li>即<code>ai</code>的取值任意，任意的线性组合</li>
+<li>空组<code>()</code>的张成为<code>{0}</code></li>
+<li>空集不是<code>V</code>的子空间</li>
+</ul>
+<p><strong>张成</strong>可以作用于多个向量，如<code>span((2,1,3),(1,0,1)) = a1(2,1,3)+a2(1,0,1)</code></p>
+<ul>
+<li>我们也可以说向量<code>(7,2,9)</code>可以由<code>(2,1,3),(1,0,1)</code>张成（a=2,b=1）</li>
+</ul>
+<p>容易证明向量空间任一向量的<em>张成</em>都为<code>V</code>的子空间</p>
+<p>若一个向量空间可以由它的<strong>一组</strong>向量<em>张成</em>，那么这个向量空间就是有限维的，因为：</p>
+<ul>
+<li><code>((1,0,...,0), (0,1,...,0),..., (0,...,1))</code>总能<em>张成</em>为<code>Fn</code></li>
+</ul>
+<p>线性无关：是向量之间的关系</p>
+<p>向量空间的张成组：一组向量</p>
+<p>如果一组向量<code>(v1,v2,...,vn)</code></p>
+<p>令其线性组合<code>a1v1+...+...anvn = 0</code></p>
+<ul>
+<li>
+<p>若只有在<code>a1=a2=...=an=0</code>上述等式成立，那么我们称向量<code>(v1,...,vn)</code>是线性无关的</p>
+</li>
+<li>
+<p>否则则是线性有关的</p>
+</li>
+<li>
+<p>也可以这样理解，某一维度上的值可以由剩余值线性表示，即
+</p>
+$$
+  a_iv_i = a_1v_1+...+a_{i-1}v_{i-1}+a_{i+1}v_{i+1}+...+a_nv_n
+  $$<p>
+这样的话，即使标量不全为零，也可以使线性组合和为0</p>
+</li>
+</ul>
+<p>上述的第二种理解方式等价与<code>vi = span(剩余元素)</code></p>
+<p>定理：线性无关组的长度小于等于张成组的长度</p>
+<ul>
+<li>即线性无关组元素个数小于等于向量空间的维数</li>
+</ul>
+<p>命题：有限维向量空间的子空间都是有限维的</p>
+
+<h3 class="relative group">基
+    <div id="基" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%9f%ba" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>基：一个向量组</p>
+<p>若向量空间V中一个<strong>向量组</strong></p>
+<ul>
+<li>可以张成为V</li>
+<li>线性无关</li>
+</ul>
+<p>那么这个向量称为V的基</p>
+<p>如
+</p>
+$$
+((1,0,...,0),(0,1,...,0),...,(0,...,0,1))是F^n的基
+$$<p>并且这是<code>Fn</code>的<strong>标准基</strong></p>
+<p>基的用处：可以唯一地线性表达向量空间内任一向量</p>
+<ul>
+<li>注意向量空间的张成组不一定是基，因为他有可能是线性相关的</li>
+</ul>
+<p>定理：向量空间中，每个张成组都可以化简为一个基</p>
+<ul>
+<li>自然的，张成组必然可以张成向量空间</li>
+<li>同时，去掉张成组中线性相关的向量，化为线性无关组</li>
+<li>线性无关的张成组 = 基</li>
+</ul>
+<p>推论：每个有限维向量空间都有基</p>
+<ul>
+<li>有限维向量空间 —&gt; 张成组 —&gt; 基</li>
+</ul>
+<p>定理：向量空间中每个线性无关组都可以扩充成一个基</p>
+<ul>
+<li>这里的扩充是指人为地往向量组中添加向量</li>
+<li>扩充时始终保证向量组的线性无关性</li>
+<li>如何扩充？从V中任取一个张成组，遍历该组，加入线性无关组的张成中不含的向量即可</li>
+</ul>
+<p>定理：对于向量空间V中任一子空间U，总存在另一子空间W，使得
+</p>
+$$
+V = U\bigoplus W
+$$<p>
+上式等价与
+</p>
+$$
+V=U+W,U\bigcap V=\lbrace 0\rbrace
+$$<p>
+这里向量组的加和并计算如下
+</p>
+$$
+U+W=\lbrace v|v=a_1u_1+a_2u_2+...+a_nu_n+b_1w_1+...+b_mw_m)
+$$$$
+U\bigcap W=\lbrace v|v= a_1u_1+...+a_mu_m = b_1w_1+...+b_nw_n\rbrace
+$$
+<h3 class="relative group">维数
+    <div id="维数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%bb%b4%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>定理：有限维向量空间的任意两个基长度相同</p>
+<p>于是我们定义向量空间V基的长度n为向量空间的维数，记作
+</p>
+$$
+dimV = n
+$$<p>
+命题：子空间的维数小于等于其父空间的维数，即若U是V的子空间，V有限维，则
+</p>
+$$
+dimU \leq dimV
+$$<ul>
+<li>U的任意基都是V上的一个线性无关组，从而可以扩充成V的一个基，自然<code>dimU &lt;= dimV</code></li>
+</ul>
+<p>命题：若V有限维，则V中每个长度为<code>dimV</code>的张成组都是V的一个基</p>
+<p>命题：若V有限维，则V中每个长度为<code>dimV</code>的线性无关组都是V的一个基</p>
+<p>定理：若<code>U1,U2</code>同为<code>V</code>的子空间且<code>V</code>有限维，则
+</p>
+$$
+dim(U+W) = dimU+dimW-dim(U\bigcap W)
+$$<p>
+好吧，据我理解（太几把抽象了）
+</p>
+$$
+U+W=(u_1,u_2,...,u_n,w_1,w_2,..,w_m)\\U\bigcap W=\lbrace u_i|u_i=aw_j,a\in R\rbrace
+$$<p>
+命题：若V有限维，<code>U1,U2,...,Um</code>是V的子空间，有<code>V=U1+...+Um</code>，且<code>dimV=dimU1+...+dimUm</code>，则
+</p>
+$$
+V=U_1\bigoplus U2\bigoplus......\bigoplus U_m
+$$
+<h2 class="relative group">线性映射
+    <div id="线性映射" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%ba%bf%e6%80%a7%e6%98%a0%e5%b0%84" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>就是线性变换：linear transformation</p>
+<p>这一章一半来自科师的讲义，其讲义说的其实更像是算子</p>
+</blockquote>
+<h3 class="relative group">定义与运算
+    <div id="定义与运算" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%ae%9a%e4%b9%89%e4%b8%8e%e8%bf%90%e7%ae%97" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>线性映射时满足以下性质的函数<code>T: V —&gt; W</code></p>
+<p>对于<code>u,v∈V</code></p>
+<ul>
+<li>齐性：<code>T(kv) = k(Tv)</code></li>
+<li>加性：<code>T(u+v) = Tu + Tv</code></li>
+</ul>
+<p>线性映射是一种变换规则，在形式上可被视作矩阵，作用于向量组</p>
+<p>线性变换有以下性质：</p>
+<ul>
+<li>线性映射经过线性映射后，仍为线性映射，这意味着
+<ul>
+<li>线性映射作用于线性变换后，仍为线性变换</li>
+<li>线性映射相加后仍为线性变换</li>
+<li>线性映射经过标量乘法后仍为线性变换</li>
+</ul>
+</li>
+<li>线性映射的运算满足“乘法”结合律、分解律，一般不满足交换律（矩阵的左乘和右乘区别很大）</li>
+</ul>
+<p>线性映射的运算，设有线性变换<code>A,B</code></p>
+<ul>
+<li>
+<p>加法：<code>(A+B)a = Aa + Ba</code></p>
+</li>
+<li>
+<p>数乘：标量乘法，瞎几把乱乘</p>
+</li>
+<li>
+<p>乘法：可结合，但不可交换<code>(AB)a = A(Ba)</code></p>
+<p>行列相乘之和构成新元素</p>
+</li>
+<li>
+<p>幂运算：矩阵自身相乘</p>
+</li>
+<li>
+<p>逆运算：即矩阵求逆</p>
+<p>若<code>AB=BA=E</code>，则<code>B</code>为<code>A</code>的逆矩阵，A为可逆矩阵</p>
+<p>求逆方法：</p>
+<ul>
+<li>定义求逆</li>
+<li>初等变换法</li>
+<li>伴随矩阵</li>
+<li>恒等变形法</li>
+</ul>
+</li>
+</ul>
+<p>零：零变换，该函数将所有元素变换为加法单位元（0矩阵）</p>
+<p>恒等变换：就是单位矩阵，将任何元素映射为自身</p>
+<p>幂运算：自身乘自身，结果始终保持同构</p>
+<p>求逆</p>
+
+<h3 class="relative group">零空间与值域
+    <div id="零空间与值域" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%9b%b6%e7%a9%ba%e9%97%b4%e4%b8%8e%e5%80%bc%e5%9f%9f" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>零空间的定义：设有线性映射<code>T</code>，<code>T</code>的零空间<code>nullT</code>为所有被<code>T</code>映射为<code>0</code>的向量组成的空间</p>
+<p>在映射<code>T∈L(V,W)</code>中，若<code>Tu=Tv</code>，必有<code>u=v</code>，则称线性变换T是单的</p>
+<ul>
+<li>
+<p>单的，即一一映射</p>
+</li>
+<li>
+<p>只需证明0是唯一一个被映称0的向量，可证明线性变换是单的</p>
+<p>即证明<code>nullT={0}</code></p>
+</li>
+<li>
+<p>当<code>dimV &gt; dimW</code>，映射T一定不是单的</p>
+</li>
+</ul>
+<p>线性映射的值域：对于<code>T: V -&gt; W</code>，其值域
+</p>
+$$
+range\quad T=\lbrace Tv: v\in T\rbrace
+$$<ul>
+<li>其中<code>Tv∈W</code></li>
+</ul>
+<p>当<code>range T = W</code>，我们称线性变换T是满的</p>
+<p>注意<code>range T</code>同样是一个空间，且具有以下性质</p>
+<ul>
+<li><code>dim V = dim nullT + dim rangeT</code></li>
+<li>当<code>dim W &gt; dim V</code>，线性变换T一定不是满的</li>
+</ul>
+
+<h3 class="relative group">线性映射的矩阵
+    <div id="线性映射的矩阵" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%ba%bf%e6%80%a7%e6%98%a0%e5%b0%84%e7%9a%84%e7%9f%a9%e9%98%b5" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>线性变换的矩阵：线性变换<code>T</code>本身就是一个<code>nxn</code>矩阵，将其视为常数，右乘以一组基<code>A</code>，得到新的一组基<code>B</code>，这个矩阵<code>B</code>就称为线性变换<code>T</code>在基<code>A</code>下的矩阵</p>
+<p>线性映射和他的矩阵的关系：线性变换<code>T</code>和他的矩阵<code>B</code>保持同构，即矩阵行列大小一样</p>
+<p>我们把矩阵的第k列视为对第k个基向量的作用，如
+</p>
+$$
+T(x,y) =(x+3y, 2x+5y, 7x+9y)
+$$<p>
+那么<code>T(1,0)=(1,2,7), T(0,1)=(3,5,9)</code>，那么T关于标准基的矩阵即为
+</p>
+$$
+\begin{bmatrix}
+1&3\\
+2&5\\
+7&9
+\end{bmatrix}
+$$<p>
+线性变换的矩阵同样满足一切矩阵运算法则</p>
+<ul>
+<li>
+<p>矩阵加法：各元素相加</p>
+</li>
+<li>
+<p>矩阵标量乘法：各元素乘以标量</p>
+</li>
+<li>
+<p>矩阵乘法
+</p>
+$$
+  \begin{bmatrix}
+  1&2\\
+  3&4\\
+  5&6
+  \end{bmatrix}
+  \begin{bmatrix}
+  6&5&4&3\\
+  2&1&0&-1
+  \end{bmatrix}
+  =\begin{bmatrix}
+  10&7&4&1\\
+  26&19&12&5\\
+  42&31&20&9
+  \end{bmatrix}
+  $$</li>
+</ul>
+
+<h3 class="relative group">可逆性
+    <div id="可逆性" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%af%e9%80%86%e6%80%a7" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>现有从V到W的线性映射<code>T∈L(V,W)</code>，若存在从W到V的线性映射<code>S∈L(W,V)</code>，使得<code>ST</code>为<code>V</code>上的恒等映射（1）且<code>TS</code>为<code>W</code>上的恒等映射，则称<code>S</code>是<code>T</code>的逆，<code>T</code>是可逆的</p>
+<ul>
+<li>逆是唯一的</li>
+</ul>
+<p>记作
+</p>
+$$
+TT^{-1} = I
+$$<ul>
+<li>其中<code>I</code>是向量空间的恒等映射</li>
+</ul>
+<p>命题：只有当线性映射既是单的又是满的时，才可逆</p>
+<p>向量空间的同构：即维度相等</p>
+<p>相似变换矩阵：
+</p>
+$$
+B=T^{-1}AT
+$$<ul>
+<li>其中<code>T</code>是可逆的线性变换，<code>A,B</code>是向量空间上的两个方阵</li>
+</ul>
+<p>此时我们称<code>A</code>和<code>B</code>相似，记作<code>A~B</code></p>
+
+<h2 class="relative group">多项式
+    <div id="多项式" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%a4%9a%e9%a1%b9%e5%bc%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">次数
+    <div id="次数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%ac%a1%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>对于函数<code>p: F —&gt; F</code>， 对于所有<code>z</code>，都有
+</p>
+$$
+p(z)=a_0+a_1z+a_2z^2+...+a_mz^m,ai\in F
+$$<p>
+则称<code>p</code>为系数在<code>F</code>中的多项式，若<code>am!=0</code>，则多项式次数为<code>m</code>，若<code>ai</code>全为0，则多项式次数为<code>-∞</code>，记作
+</p>
+$$
+deg\quad p=n
+$$<p>
+若
+</p>
+$$
+p(\lambda) = 0,\lambda \in F
+$$<p>
+则称$\lambda$为多项式<code>p</code>的根</p>
+<p>向量空间可以由多项式表示：将<code>(z,z^2,...,z^m)</code>视作空间上的一组基，<code>a</code>为系数</p>
+<ul>
+<li>当z$\in F$，若多项式始终为0，则系数全为零 —&gt; 线性无关</li>
+<li><code>P(F)</code>表示在F中所有多项式（z取任意值）所组成的向量空间</li>
+</ul>
+<p>命题：多项式的根总是(z-$\lambda$)的形式
+</p>
+$$
+p(z) = (z-\lambda)q(z),z\in F,p,q\in P(F)
+$$<p>
+推论：若多项式次数为<code>m</code>，那么他最多只有<code>m</code>个互不相同的根</p>
+<p>带余除法：设p,q$\in$P(F)且p!=0，则存在多项式s,r$\in$P(F)，使得
+</p>
+$$
+q=sp+r
+$$<ul>
+<li>且<code>deg r &lt; deg p</code></li>
+</ul>
+
+<h3 class="relative group">复系数
+    <div id="复系数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%a4%8d%e7%b3%bb%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>顾名思义，即多项式的系数为复数的多项式叫做复系数多项式，但注意多项式的未知数属于<code>F={R，C}</code></p>
+<p>代数学基本定理：每个不是常数的复系数多项式都有根</p>
+<p>推论：若p$\in$P(C)，p是非常数多项式，则p可以唯一分解为如下形式：
+</p>
+$$
+p(z)=c(z-\lambda_1)×...×(z-\lambda_m)
+$$<p>
+逆天</p>
+
+<h3 class="relative group">实系数
+    <div id="实系数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%ae%9e%e7%b3%bb%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>同理，系数为实数的多项式叫做实系数多项式</p>
+<p>复共轭：虚部取反，如<code>2+3i</code>的复共轭为<code>2-3i</code></p>
+<p>命题：若p是实系数多项式，$\lambda \in C$是p的根，则他的复共轭$\overline{\lambda}$也是p的根</p>
+<p>命题：$b^2-4ac\geq 0$，则$ax^2+bx+c$有根</p>
+<ul>
+<li><code>= 0</code>为一个根</li>
+<li><code>&gt; 0</code>为两个根</li>
+</ul>
+<p>定理：若p$\in$P(R)是非常数多项式，则p可以唯一分解为：
+</p>
+$$
+p(x)=c(x-\lambda_1)×...×(x-\lambda_m)(x^2+\alpha_1x+\beta_1)×...×(x^2+\alpha_Mx+\beta_M)
+$$<p>
+逆天</p>
+
+<h2 class="relative group">本征值和本征向量
+    <div id="本征值和本征向量" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%9c%ac%e5%be%81%e5%80%bc%e5%92%8c%e6%9c%ac%e5%be%81%e5%90%91%e9%87%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<blockquote><p><code>eigenvalue</code>，一半德文一半英文，本征值即特征值</p>
+</blockquote>
+<h3 class="relative group">不变子空间
+    <div id="不变子空间" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%8d%e5%8f%98%e5%ad%90%e7%a9%ba%e9%97%b4" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>算子：一种映射，作用范围在同一向量空间，即从自身空间  映射到自身空间，如向量空间<code>V</code>上算子的集合记作<code>L(V)</code>，等价于<code>L(V,V)</code></p>
+<p>对于<code>V</code>的子空间<code>U</code>，对于线性映射<code>T</code>，对于其任意向量组<code>u</code>
+</p>
+$$
+Tu\in U,u\in U
+$$<p>
+则称<code>U</code>是<code>V</code>在<code>T</code>上的不变子空间</p>
+<ul>
+<li><code>V</code>自身是不变子空间</li>
+<li><code>{0}</code>是不变子空间</li>
+<li><code>nullT</code>是不变子空间：零空间是被<code>T</code>映射为<code>0</code>的向量组的集合</li>
+</ul>
+<p>一维不变子空间的证法：</p>
+<p>要证明一个一维（注意是一维）子空间<code>U</code>为线性变换<code>T</code>的不变子空间，可以通过证明在<code>U</code>上，总有<code>u∈U</code>，存在标量<code>λ</code>，使得下式成立
+</p>
+$$
+Tu=\lambda u
+$$<p>
+上式也等价于
+</p>
+$$
+(T-\lambda I)u=0
+$$<ul>
+<li>其中<code>I</code>为标准基</li>
+</ul>
+<p>这个向量<code>u</code>便是线性映射<code>T</code>的特征向量</p>
+<p>这个<code>λ</code>就是线性映射<code>T</code>的特征值</p>
+<ul>
+<li>要注意这里的<code>u</code>必须是非零向量，不然<code>λ</code>不管怎么取等式总会成立</li>
+</ul>
+<p>定理：不同特征值所对应的特征向量是线性无关的</p>
+<p>推论：向量空间<code>V</code>上的每个算子（线性映射）最多有<code>dimV</code>个特征值</p>
+
+<h3 class="relative group">多项式对算子的作用
+    <div id="多项式对算子的作用" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%a4%9a%e9%a1%b9%e5%bc%8f%e5%af%b9%e7%ae%97%e5%ad%90%e7%9a%84%e4%bd%9c%e7%94%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>对于算子<code>T∈L(V)</code></p>
+<p>定义<code>T</code>上的幂运算
+</p>
+$$
+T^m=\underbrace{T……T}_{m个}
+$$<p>
+进一步有
+</p>
+$$
+T^nT^m =T^{n+m},(T^m)^n=T^{mn}
+$$<p>
+当<code>T</code>可逆时，其中<code>m,n</code>可以为任意整数，不可逆时是非负整数</p>
+<p>设有多项式<code>p∈P(F)</code>，有
+</p>
+$$
+p(z)=a_0+a_1z+a_2z^2+...+a_nz^n,z\in F
+$$<p>
+则对于算子<code>T</code>，<code>p(T)</code>为如下定义的算子
+</p>
+$$
+p(T)=a_0I+a_1T+a_2T^2+...+a_nT^n
+$$<p>
+例如：<code>p(z)=z^2</code>，则<code>p(T)=T^2</code>，这是多项式的新用法，即作用于算子上而不是定义域内的元素</p>
+<p>若<code>p,q</code>都是多项式，且系数都在<code>F</code>中，则<code>pq</code>是一个新的多项式，满足
+</p>
+$$
+pq(z)=p(z)q(z),z\in F
+$$<p>
+同理有
+</p>
+$$
+pq(T)=p(T)q(T)
+$$<p>
+并且这里等式左右的组合是可以交换的，即：<code>pq(T)=qp(T),p(T)q(T)=q(T)p(T)</code></p>
+
+<h3 class="relative group">上三角矩阵
+    <div id="上三角矩阵" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%8a%e4%b8%89%e8%a7%92%e7%9f%a9%e9%98%b5" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>复向量空间上算子的中心结果之一</p>
+</blockquote><p>算子关于基的矩阵于线性映射关于基的矩阵定义保持一致
+</p>
+$$
+M(T,(v_1,...,v_n))=T(v_1,...,v_n)=
+\begin{bmatrix}
+a_{11}&...&a_{1n}\\
+.&&.\\
+.&&.\\
+a_{n1}&...&a_{nn}
+\end{bmatrix}
+$$<p>
+其中每个<code>vi</code>是一个长度为<code>n</code>的向量，<code>T</code>变换本身是一个<code>nxn</code>的矩阵</p>
+<p>线代的一个中心目标就是要证明：给定一个算子<code>T∈L(V)</code>，在<code>V</code>中有一个基使得<code>T</code>关于此基有相对简单的矩阵</p>
+<ul>
+<li>相对简单指希望矩阵中<code>0</code>的个数越多越好</li>
+</ul>
+<p>对角线：从矩阵左上到矩阵右下</p>
+<p>上三角矩阵：矩阵对角线下方元素全为<code>0</code>的矩阵</p>
+<p>定理：对于任意算子<code>T∈L(V)</code>，总有基使得<code>T</code>的矩阵为一个上三角矩阵</p>
+<p>命题：当<code>T</code>的上三角矩阵对角线元素都不是<code>0</code>时，这个算子<code>T</code>自身是可逆的，这是一个充要条件</p>
+<p>命题：<code>T</code>关于某个基的矩阵若为上三角矩阵，则这个上三角矩阵对角线上的元素恰好是<code>T</code>的所有特征值</p>
+<p>回忆一下：特征值指<code>Tu=λu</code>中<code>λ</code>的取值，这个等式等价于<code>(T-λI)u=0</code>，自然<code>u</code>不为<code>0</code>阵</p>
+
+<h3 class="relative group">对角矩阵
+    <div id="对角矩阵" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%af%b9%e8%a7%92%e7%9f%a9%e9%98%b5" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>对角矩阵指除对角线之外其他位置均为<code>0</code>的矩阵</p>
+<ul>
+<li>对角矩阵一定是上三角矩阵，反之不成立</li>
+</ul>
+<p>对角矩阵用<code>diag</code>表示，如<code>diag(1,1,1,8)</code>为
+</p>
+$$
+\begin{bmatrix}
+1&0&0&0\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&8
+\end{bmatrix}
+$$<p>
+不是所有算子都有对应的对角矩阵，相对于上三角矩阵更加稀少</p>
+<p>命题：只有当算子互不相同的特征值数量等于向量空间的维数时，这个算子才有其对应的对角矩阵，且对角线上各元素对应算子的各个特征值</p>
+
+<h3 class="relative group">实向量空间的不变子空间
+    <div id="实向量空间的不变子空间" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%ae%9e%e5%90%91%e9%87%8f%e7%a9%ba%e9%97%b4%e7%9a%84%e4%b8%8d%e5%8f%98%e5%ad%90%e7%a9%ba%e9%97%b4" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>在复向量空间中，每个算子都有其特征值，即复向量空间总有一维子空间，但对于实向量空间，这一结论并不成立</p>
+<p>定理：在实向量空间中，算子可能不存在特征值，但实向量空间总有<code>1维或2维</code>不变子空间</p>
+<p>定理：在奇数维的实向量空间中，每个算子都有特征值，即奇数维的实向量空间总有一维不变子空间</p>
+
+<h2 class="relative group">内积空间
+    <div id="内积空间" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%86%85%e7%a7%af%e7%a9%ba%e9%97%b4" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">内积
+    <div id="内积" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%86%85%e7%a7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>范数：向量的长度，如向量<code>x=(1,2,3)</code>的长度（范数）为
+</p>
+$$
+||x||=\sqrt{1^2+2^2+3^2}=\sqrt{13}
+$$<p>
+向量的点积：各分量乘积之和，如<code>x=(1,2,3),y=(4,5,6)</code>，其点积为
+</p>
+$$
+xy=1×4+2×5+3×6=32
+$$<p>
+显然点积满足交换律：即<code>xy=yx</code></p>
+<ul>
+<li>范数和点积都是一个数，而不是向量</li>
+<li>点积是高维向量空间到一维向量空间的一种映射</li>
+</ul>
+<p>容易得到
+</p>
+$$
+xx=||x||^2
+$$<p>
+内积是点积在复向量空间的推广，对于一个复向量空间向量<code>z</code>（其分量均为复数<code>a+bi</code>的形式），有
+</p>
+$$
+||z||=\sqrt{z_1\overline{z_1}+...+\sqrt{z_n\overline{z_n}}}\\
+wz=w_1\overline{z_1}+...+w_n\overline{z_n}\\
+zw=z_1\overline{w_1}+...+z_n\overline{w_n}
+$$<p>
+<code>V</code>上的内积就是一个函数，它把<code>V</code>中元素的每个有序对<code>(u,v)</code>都映成一个数<code>&lt;u,v&gt;</code>（用尖括号表示内积结果）
+</p>
+$$
+<(w_1,...,w_n),(z_1,...,z_n)>=w_1\overline{z_1}+...+w_n\overline{z_n}
+$$<p>
+上式也被称为<code>Fn</code>上的欧几里得内积</p>
+<p>内积空间：带有内积的向量空间<code>V</code></p>
+
+<h3 class="relative group">范数
+    <div id="范数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%8c%83%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>对于向量<code>v</code>，其范数记为<code>||v||</code>，定义为
+</p>
+$$
+||v||=\sqrt{\langle v,v\rangle }
+$$<p>实际上也就等于各分量平方值和开根</p>
+<p>正交：对于两个向量<code>v,w</code>，若二者的内积<code>&lt;v,w&gt;=0</code>，则称这两个向量正交</p>
+<p>勾股定理（毕达哥拉斯定理）：若<code>u,v</code>是<code>V</code>中的正交向量，则
+</p>
+$$
+||u+v||^2=||u||^2+||v||^2
+$$<p>
+柯西不等式：若<code>u,v</code>在向量空间<code>V</code>中，则
+</p>
+$$
+|\langle u,v\rangle |\leq ||u||*||v||
+$$<ul>
+<li>两向量内积的绝对值小于等于两向量范数之积</li>
+<li>当二者线性相关时等号成立</li>
+</ul>
+<p>三角不等式：若<code>u,v</code>在向量空间<code>V</code>中，则
+</p>
+$$
+||u+v||\leq ||u||+||v||
+$$<p>两向量和的范数小于等于两向量范数的和</p>
+<p>平行四边形等式：若<code>u,v</code>在向量空间<code>V</code>中，则
+</p>
+$$
+||u+v||^2+||u-v||^2=2(||u||^2+||v||^2)
+$$<p>完全平方公式</p>
+
+<h3 class="relative group">规范正交基
+    <div id="规范正交基" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%a7%84%e8%8c%83%e6%ad%a3%e4%ba%a4%e5%9f%ba" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>如果一个向量组中的向量两两正交，并且每个向量的范数都为1，则称这个向量组是规范正交的，如向量组<code>((1,0,0),(0,1,0),(0,0,1))</code>就是一个规范正交的向量组</p>
+<ul>
+<li>向量空间的标准基都是规范正交的</li>
+</ul>
+<p>对于规范正交向量组<code>(e1,e2,...,em)</code>，有
+</p>
+$$
+||a_1e_1+...+a_me_m||^2=|a_1|^2+...+|a_m|^2
+$$<p>
+容易证明：每个规范正交向量组都是线性无关的</p>
+<p>规范正交基：向量空间<code>V</code>中一个由规范正交向量组构成的基，如标准基</p>
+<p>正常来说，用基去表示向量
+</p>
+$$
+v=a_1e_1+...+a_ne_n
+$$<p>
+需要找到每个分量上的标量，即<code>(a1,...,an)</code>，这很困难，但对于规范正交基，这很简单，规范正交基的重要性也源于此（下述定理）</p>
+<p>对于<code>V</code>中的规范正交基，对于每个<code>V</code>中向量组<code>v</code>，都有
+</p>
+$$
+v=\langle v,e_1\rangle e_1+...+\langle v,e_n\rangle e_n
+$$<p>
+并且
+</p>
+$$
+||v||^2=|\langle v,e_1\rangle|^2+...+|\langle v,e_n\rangle|^2
+$$<p>
+如何找到规范正交基？</p>
+<p>格拉姆-施密特过程：设<code>(a1,a2,...,an)</code>是向量空间<code>V</code>的一个基，<code>(b1,...,bn)</code>是用于转换的中间向量</p>
+$$
+\begin{aligned}
+b_1&=a_1\quad e_1=\frac{b_1}{||b_1||}\\
+b_2&=a_2-\langle a_2,e_1\rangle e_1\quad e2=\frac{b_2}{||b_2||}\\
+b_3&=a_3-\langle a_3,e_2\rangle e_2-\langle a_3,e_1\rangle e_1\quad e_3=\frac{b_3}{||b_3||}\\
+&...\\
+b_n&=a_n-\langle a_n,e_{n-1}\rangle e_{n-1}-...-\langle a_n,e_1\rangle e_1\quad e_n=\frac{b_n}{||b_n||}
+\end{aligned}
+$$<p>
+<code>(e1,e2,...,en)</code>便是由<code>(a1,a2,...,an)</code>所得到的一个两两正交的单位向量，并且是<code>V</code>的基，即为<code>V</code>的规范正交基</p>
+
+<h3 class="relative group">正交投影与极小化问题
+    <div id="正交投影与极小化问题" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%ad%a3%e4%ba%a4%e6%8a%95%e5%bd%b1%e4%b8%8e%e6%9e%81%e5%b0%8f%e5%8c%96%e9%97%ae%e9%a2%98" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>正交补：<code>U</code>是<code>V</code>的子空间，<code>U</code>的正交补
+</p>
+$$
+U^{\perp}=\lbrace v\in V:\langle v,u\rangle =0,u\in U\rbrace
+$$<p>
+就是和自身空间中所有向量垂直的向量组成的集合（空间）</p>
+<p>可证得：
+</p>
+$$
+V=U\oplus U^{\perp}\\\\
+U=(U^{\perp})^{\perp}\\\\
+U\bigcap U^{\perp}=\lbrace 0\rbrace\\\\
+{\lbrace 0\rbrace}^{\perp}=V\\\\
+$$<p>
+正交投影：因为$V=U\oplus U^{\perp}$，所以理论上对于任意$v\in V$，都可以表示为
+</p>
+$$
+v=u+w,\quad u\in U,w\in U^{\perp}
+$$<p>
+利用这种分解方式来定义<code>V</code>上的算子<code>P(U)</code>，称为<code>V</code>到<code>U</code>上的正交投影（算子：变换规则）</p>
+<p>在上一节中提到，若所使用的分解基为规范正交基，那么这个正交分解可以写为
+</p>
+$$
+v=\langle v,e_1\rangle e_1+...+\langle v,e_m\rangle e_m
+$$<p>
+极小化问题先略</p>
+
+<h3 class="relative group">线性泛函与伴随
+    <div id="线性泛函与伴随" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%ba%bf%e6%80%a7%e6%b3%9b%e5%87%bd%e4%b8%8e%e4%bc%b4%e9%9a%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>这里的伴随和伴随矩阵是不相干的两个概念</p>
+</blockquote><p>线性泛函：就是一个函数（映射），如
+</p>
+$$
+\varphi (z_1,z_2,z_3)=2z_1-5z_2+z_3\\
+\varphi (z_1,z_2,z_3)=(2z_1-5z_2,z_3)
+$$<p>
+分别对应标准基的矩阵为
+</p>
+$$
+\begin{bmatrix}
+2&-5&1
+\end{bmatrix}\quad
+\begin{bmatrix}
+2&0\\
+-5&0\\
+0&1
+\end{bmatrix}
+$$<p>
+第一个函数是<code>F3</code>上的一个线性泛函，从三维映射到一维；第二个函数是由三维映射到二维的函数</p>
+<p>定义线性泛函<code>T</code>的伴随<code>T*</code>为
+</p>
+$$
+\langle T(v),w\rangle=\langle v,T^*(w)\rangle
+$$<p>
+举个栗子：T是从三维映射到二维的线性泛函
+</p>
+$$
+T(x_1,x_2,x_3)=(x_2+3x_3,2x_1)
+$$<p>
+设
+</p>
+$$
+v=(x_1,x_2,x_3),w=(y_1,y_2)
+$$<p>
+则
+</p>
+$$
+\begin{align}
+\langle (x_1,x_2,x_3),T^*(y_1,y_2)\rangle &=\langle T(x_1,x_2,x_3),(y_1,y_2)\rangle\\\\
+&=\langle (x_2+3x_3,2x_1),(y_1,y_2)\rangle\\\\
+&=2x_1y_2+x_2y_1+3x_3y_1\\\\
+&=\langle (x_1,x_2,x_3),(2y_2,y_1,3y_1)
+\end{align}
+$$<p>
+故有
+</p>
+$$
+T^*(y_1,y_2)=(2y_2,y_1,3y_1)
+$$<ul>
+<li>注意，若原泛函为<code>n</code>维映射到<code>m</code>维，则它的伴随是由<code>m</code>维映射到<code>n</code>维</li>
+</ul>
+<p>矩阵的共轭转置：对行与列互换，并对每个元素取复共轭</p>
+<p>如何求泛函的伴随？</p>
+<p>先复习一下线性映射的矩阵：线性变换<code>T</code>本身就是一个<code>nxn</code>矩阵，将其视为常数，右乘以一组基<code>A</code>，得到新的一组基<code>B</code>，这个基<code>B</code>的矩阵就称为线性变换<code>T</code>在基<code>A</code>下的矩阵</p>
+<p>我们把矩阵的第k列视为对第k个基向量的作用，如
+</p>
+$$
+T(x,y) =(x+3y, 2x+5y, 7x+9y)
+$$<p>
+那么<code>T(1,0)=(1,2,7), T(0,1)=(3,5,9)</code>，那么T关于标准基的矩阵即为
+</p>
+$$
+\begin{bmatrix}
+1&3\\
+2&5\\
+7&9
+\end{bmatrix}
+$$<p>
+定理：在处理规范正交基时，即作用于的基<code>u,w</code>均为规范正交基，<code>u</code>对应泛函<code>T</code>的矩阵的共轭转置为其伴随<code>T*</code>关于基<code>w</code>的矩阵</p>
+<ul>
+<li>一般来说使用标准基处理</li>
+<li>另外需要注意的是，伴随和基的选取其实是无关的，即无论基如何选取，伴随还是那个伴随，只不过当基为规范正交时，映射和伴随的矩阵恰为共轭转置</li>
+</ul>
+
+<h2 class="relative group">内积空间上的算子
+    <div id="内积空间上的算子" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%86%85%e7%a7%af%e7%a9%ba%e9%97%b4%e4%b8%8a%e7%9a%84%e7%ae%97%e5%ad%90" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>算子：线性映射、函数、线性泛函</p>
+</blockquote>
+<h3 class="relative group">自伴算子与正规算子
+    <div id="自伴算子与正规算子" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%87%aa%e4%bc%b4%e7%ae%97%e5%ad%90%e4%b8%8e%e6%ad%a3%e8%a7%84%e7%ae%97%e5%ad%90" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>算子的矩阵：<code>f(z1,z2,z3) = ((2z1-5z2),(z2+z3),(-z1-z3))</code>关于标准基<code>((1,0,0),(0,1,0),(0,0,1))</code>的矩阵为
+</p>
+$$
+\begin{bmatrix}
+2&-5&0\\
+0&1&3\\
+-1&0&-1
+\end{bmatrix}
+$$<p>我们把矩阵的第<code>k</code>列视为对第<code>k</code>个基向量的作用</p>
+<p>自伴算子：即算子自身矩阵和其伴随的矩阵相同的算子</p>
+<p>如<code>T</code>关于标准基（标准正交基）的矩阵为
+</p>
+$$
+\begin{bmatrix}
+2&b\\
+3&7
+\end{bmatrix}
+$$<p>
+因为是作用于标准正交基，映射的矩阵的共轭转置即为其伴随关于这个基的矩阵，即
+</p>
+$$
+\begin{bmatrix}
+2&3\\
+b&7
+\end{bmatrix}
+$$<p>
+若<code>T</code>是自伴的，当且仅当<code>b=3</code>，此时上述两个矩阵完全相同，<code>T=T*</code></p>
+<hr>
+<p>剩下内容</p>
+<ul>
+<li>谱定理</li>
+<li>实内积空间上的正规算子</li>
+<li>正算子</li>
+<li>等距同构</li>
+<li>极分解与奇异值分解</li>
+</ul>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fsec%2Fmathematics%2Flinear-algebra%2Flinear-algebra-done-right%2F&amp;subject=Linear&#43;Algebra&#43;Done&#43;Right"
+          title="通过电子邮件发送"
+          aria-label="通过电子邮件发送">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">相关文章</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="数据库系统概述"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/databases/database-systems-overview/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          数据库系统概述
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>8905 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">18 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数据库
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="汇编语言基础"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/computer-systems/assembly-and-compilers/assembly-language-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          汇编语言基础
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>5428 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">11 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%B1%87%E7%BC%96%E4%B8%8E%E7%BC%96%E8%AF%91/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    汇编与编译
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="触发器和半导体存储电路"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          触发器和半导体存储电路
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-17T00:00:00&#43;08:00">2022-05-17</time><span class="px-2 text-primary-500">&middot;</span><span>6135 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">13 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数字电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="组合逻辑电路"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/digital-circuits/combinational-logic-circuits/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          组合逻辑电路
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-12T00:00:00&#43;08:00">2022-05-12</time><span class="px-2 text-primary-500">&middot;</span><span>5174 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">11 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数字电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="隐马尔科夫和机器学习"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/hmm-and-machine-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          隐马尔科夫和机器学习
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-09T00:00:00&#43;08:00">2022-05-09</time><span class="px-2 text-primary-500">&middot;</span><span>5404 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">11 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="不确定知识和概率推理"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          不确定知识和概率推理
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-27T00:00:00&#43;08:00">2022-04-27</time><span class="px-2 text-primary-500">&middot;</span><span>9314 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="马尔可夫决策和强化学习"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/mdp-and-reinforcement-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          马尔可夫决策和强化学习
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-24T00:00:00&#43;08:00">2022-04-24</time><span class="px-2 text-primary-500">&middot;</span><span>5559 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="逻辑代数基础和门电路"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          逻辑代数基础和门电路
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-15T00:00:00&#43;08:00">2022-04-15</time><span class="px-2 text-primary-500">&middot;</span><span>6143 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">13 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数字电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="搜索约束满足与博弈"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/search-constraint-satisfaction-and-games/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          搜索约束满足与博弈
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-12T00:00:00&#43;08:00">2022-04-12</time><span class="px-2 text-primary-500">&middot;</span><span>7659 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">16 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/sec/mathematics/linear-algebra/determinants-and-matrices/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;行列式和矩阵
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-03-22T00:00:00&#43;08:00">2023-03-22</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="返回顶部"
+    title="返回顶部">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/cs/"
+                title="">
+                
+                计算机科学
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/te/"
+                title="">
+                
+                技术工程
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/sec/"
+                title="">
+                
+                网络空间安全
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/blog/"
+                title="随笔">
+                
+                随笔
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/tags/"
+                title="Tags">
+                
+                标签
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/archives/"
+                title="文章">
+                
+                文章
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        由 <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Blowfish</a> 强力驱动
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="搜索"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="搜索"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="搜索"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="关闭 (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

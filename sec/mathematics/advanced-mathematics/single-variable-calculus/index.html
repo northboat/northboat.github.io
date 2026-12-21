@@ -1,0 +1,4520 @@
+<!doctype html>
+<html
+  lang="zh-cn"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="zh-cn">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>一元函数微积分 &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="一元函数微积分 &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="导数与微分的概念计算、中值定理，以及定积分与反常积分">
+  
+  
+    <meta name="keywords" content="高等数学,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/sec/mathematics/advanced-mathematics/single-variable-calculus/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/sec/mathematics/advanced-mathematics/single-variable-calculus/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/sec/mathematics/advanced-mathematics/single-variable-calculus/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/sec/mathematics/advanced-mathematics/single-variable-calculus/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="一元函数微积分">
+	<meta property="og:description" content="导数与微分的概念计算、中值定理，以及定积分与反常积分">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="sec">
+		<meta property="article:published_time" content="2023-01-19T00:00:00+08:00">
+		<meta property="article:modified_time" content="2023-01-19T00:00:00+08:00">
+		<meta property="article:tag" content="高等数学">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="一元函数微积分">
+	<meta name="twitter:description" content="导数与微分的概念计算、中值定理，以及定积分与反常积分">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"zh-cn","currentLanguageCode":"zh-cn","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/sec/mathematics/advanced-mathematics/single-variable-calculus/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/sec/mathematics/advanced-mathematics/single-variable-calculus/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="复制"
+      data-copied="已复制"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "网络空间安全",
+    "name": "一元函数微积分",
+    "headline": "一元函数微积分",
+    "description": "导数与微分的概念计算、中值定理，以及定积分与反常积分",
+    "inLanguage": "zh-cn",
+    "url" : "https://northboat.github.io/sec/mathematics/advanced-mathematics/single-variable-calculus/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2023",
+    "dateCreated": "2023-01-19T00:00:00\u002b08:00",
+    "datePublished": "2023-01-19T00:00:00\u002b08:00",
+    
+    "dateModified": "2023-01-19T00:00:00\u002b08:00",
+    
+    "keywords": ["高等数学"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/sec/mathematics/advanced-mathematics/single-variable-calculus/",
+    "wordCount":  5639 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "高等数学",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "数学",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "网络空间安全",
+            "item": "https://northboat.github.io/sec/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "一元函数微积分",
+        "item": "https://northboat.github.io/sec/mathematics/advanced-mathematics/single-variable-calculus/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        跳过正文
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="计算机科学"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          计算机科学
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="技术工程"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          技术工程
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="网络空间安全"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          网络空间安全
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="随笔"
+      title="随笔">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          随笔
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="标签"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          标签
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="文章"
+      title="文章">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          文章
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (在新标签页中打开)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="一元函数微积分">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/advanced-mathematics/single-variable-calculus/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Single-Variable Calculus">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/advanced-mathematics/single-variable-calculus/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="一元函数微积分">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="切换为深色模式"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="切换为深色模式">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="搜索 (/)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="一元函数微积分">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/advanced-mathematics/single-variable-calculus/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Single-Variable Calculus">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/advanced-mathematics/single-variable-calculus/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="一元函数微积分">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="切换为深色模式"
+      title="切换为深色模式"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="搜索 (/)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label=""
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label=""
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only"></span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label=""
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/cs/"
+          aria-label="计算机科学"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            计算机科学
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/te/"
+          aria-label="技术工程"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            技术工程
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/sec/"
+          aria-label="网络空间安全"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            网络空间安全
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/blog/"
+          aria-label="随笔"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="随笔" class="text-2xl font-bold tracking-tight">
+            随笔
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/tags/"
+          aria-label="标签"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            标签
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/archives/"
+          aria-label="文章"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="文章" class="text-2xl font-bold tracking-tight">
+            文章
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (在新标签页中打开)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/rain.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/sec/"
+      >网络空间安全</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >数学</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >高等数学</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/sec/mathematics/advanced-mathematics/single-variable-calculus/"
+      >一元函数微积分</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        一元函数微积分
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-19T00:00:00&#43;08:00">2023-01-19</time><span class="px-2 text-primary-500">&middot;</span><span>5639 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="啟用阅读模式"
+    data-title-i18n-disable="啟用阅读模式"
+    data-title-i18n-enable="停用阅读模式">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    高等数学
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="目录">
+  <ul>
+    <li><a href="#导数和微分概念">导数和微分概念</a>
+      <ul>
+        <li><a href="#导数的概念及几何意义">导数的概念及几何意义</a>
+          <ul>
+            <li><a href="#导数概念">导数概念</a></li>
+            <li><a href="#导数几何意义">导数几何意义</a></li>
+          </ul>
+        </li>
+        <li><a href="#微分的概念及几何意义">微分的概念及几何意义</a>
+          <ul>
+            <li><a href="#微分概念">微分概念</a></li>
+            <li><a href="#微分几何意义">微分几何意义</a></li>
+          </ul>
+        </li>
+        <li><a href="#连续可导可微的关系">连续、可导、可微的关系</a></li>
+      </ul>
+    </li>
+    <li><a href="#导数和微分的计算">导数和微分的计算</a>
+      <ul>
+        <li><a href="#导数的计算">导数的计算</a>
+          <ul>
+            <li><a href="#初等函数求导公式">初等函数求导公式</a></li>
+            <li><a href="#复合函数求导">复合函数求导</a></li>
+            <li><a href="#反函数求导">反函数求导</a></li>
+            <li><a href="#隐函数求导">隐函数求导</a></li>
+            <li><a href="#对数求导法">对数求导法</a></li>
+            <li><a href="#参数方程求导">参数方程求导</a></li>
+            <li><a href="#分段函数求导">分段函数求导</a></li>
+            <li><a href="#有关导数的结论">有关导数的结论</a></li>
+          </ul>
+        </li>
+        <li><a href="#高阶导数的计算">高阶导数的计算</a>
+          <ul>
+            <li><a href="#找规律">找规律</a></li>
+            <li><a href="#莱布利茨公式">莱布利茨公式</a></li>
+            <li><a href="#三角变换">三角变换</a></li>
+            <li><a href="#特殊二阶导">特殊二阶导</a></li>
+          </ul>
+        </li>
+        <li><a href="#微分的计算">微分的计算</a></li>
+      </ul>
+    </li>
+    <li><a href="#中值定理不等式与零点问题">中值定理、不等式与零点问题</a>
+      <ul>
+        <li><a href="#中值定理">中值定理</a></li>
+        <li><a href="#不等式的证明">不等式的证明</a></li>
+        <li><a href="#零点问题">零点问题</a></li>
+        <li><a href="#导数应用">导数应用</a></li>
+      </ul>
+    </li>
+    <li><a href="#不定积分与定积分概念性质">不定积分与定积分概念性质</a>
+      <ul>
+        <li><a href="#原函数不定积分和定积分">原函数、不定积分和定积分</a></li>
+        <li><a href="#变限积分">变限积分</a></li>
+      </ul>
+    </li>
+    <li><a href="#不定积分与定积分计算">不定积分与定积分计算</a>
+      <ul>
+        <li><a href="#基本积分公式">基本积分公式</a></li>
+        <li><a href="#基本积分方法">基本积分方法</a></li>
+      </ul>
+    </li>
+    <li><a href="#反常积分及其计算">反常积分及其计算</a>
+      <ul>
+        <li><a href="#反常积分">反常积分</a></li>
+        <li><a href="#对称区间上奇偶函数的反常积分">对称区间上奇偶函数的反常积分</a></li>
+      </ul>
+    </li>
+    <li><a href="#定积分的应用">定积分的应用</a>
+      <ul>
+        <li><a href="#基本方法">基本方法</a></li>
+        <li><a href="#重要几何公式和物理应用">重要几何公式和物理应用</a></li>
+      </ul>
+    </li>
+    <li><a href="#定积分的综合题">定积分的综合题</a></li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="目录">
+  <ul>
+    <li><a href="#导数和微分概念">导数和微分概念</a>
+      <ul>
+        <li><a href="#导数的概念及几何意义">导数的概念及几何意义</a>
+          <ul>
+            <li><a href="#导数概念">导数概念</a></li>
+            <li><a href="#导数几何意义">导数几何意义</a></li>
+          </ul>
+        </li>
+        <li><a href="#微分的概念及几何意义">微分的概念及几何意义</a>
+          <ul>
+            <li><a href="#微分概念">微分概念</a></li>
+            <li><a href="#微分几何意义">微分几何意义</a></li>
+          </ul>
+        </li>
+        <li><a href="#连续可导可微的关系">连续、可导、可微的关系</a></li>
+      </ul>
+    </li>
+    <li><a href="#导数和微分的计算">导数和微分的计算</a>
+      <ul>
+        <li><a href="#导数的计算">导数的计算</a>
+          <ul>
+            <li><a href="#初等函数求导公式">初等函数求导公式</a></li>
+            <li><a href="#复合函数求导">复合函数求导</a></li>
+            <li><a href="#反函数求导">反函数求导</a></li>
+            <li><a href="#隐函数求导">隐函数求导</a></li>
+            <li><a href="#对数求导法">对数求导法</a></li>
+            <li><a href="#参数方程求导">参数方程求导</a></li>
+            <li><a href="#分段函数求导">分段函数求导</a></li>
+            <li><a href="#有关导数的结论">有关导数的结论</a></li>
+          </ul>
+        </li>
+        <li><a href="#高阶导数的计算">高阶导数的计算</a>
+          <ul>
+            <li><a href="#找规律">找规律</a></li>
+            <li><a href="#莱布利茨公式">莱布利茨公式</a></li>
+            <li><a href="#三角变换">三角变换</a></li>
+            <li><a href="#特殊二阶导">特殊二阶导</a></li>
+          </ul>
+        </li>
+        <li><a href="#微分的计算">微分的计算</a></li>
+      </ul>
+    </li>
+    <li><a href="#中值定理不等式与零点问题">中值定理、不等式与零点问题</a>
+      <ul>
+        <li><a href="#中值定理">中值定理</a></li>
+        <li><a href="#不等式的证明">不等式的证明</a></li>
+        <li><a href="#零点问题">零点问题</a></li>
+        <li><a href="#导数应用">导数应用</a></li>
+      </ul>
+    </li>
+    <li><a href="#不定积分与定积分概念性质">不定积分与定积分概念性质</a>
+      <ul>
+        <li><a href="#原函数不定积分和定积分">原函数、不定积分和定积分</a></li>
+        <li><a href="#变限积分">变限积分</a></li>
+      </ul>
+    </li>
+    <li><a href="#不定积分与定积分计算">不定积分与定积分计算</a>
+      <ul>
+        <li><a href="#基本积分公式">基本积分公式</a></li>
+        <li><a href="#基本积分方法">基本积分方法</a></li>
+      </ul>
+    </li>
+    <li><a href="#反常积分及其计算">反常积分及其计算</a>
+      <ul>
+        <li><a href="#反常积分">反常积分</a></li>
+        <li><a href="#对称区间上奇偶函数的反常积分">对称区间上奇偶函数的反常积分</a></li>
+      </ul>
+    </li>
+    <li><a href="#定积分的应用">定积分的应用</a>
+      <ul>
+        <li><a href="#基本方法">基本方法</a></li>
+        <li><a href="#重要几何公式和物理应用">重要几何公式和物理应用</a></li>
+      </ul>
+    </li>
+    <li><a href="#定积分的综合题">定积分的综合题</a></li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">导数和微分概念
+    <div id="导数和微分概念" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%af%bc%e6%95%b0%e5%92%8c%e5%be%ae%e5%88%86%e6%a6%82%e5%bf%b5" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">导数的概念及几何意义
+    <div id="导数的概念及几何意义" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%af%bc%e6%95%b0%e7%9a%84%e6%a6%82%e5%bf%b5%e5%8f%8a%e5%87%a0%e4%bd%95%e6%84%8f%e4%b9%89" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">导数概念
+    <div id="导数概念" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%af%bc%e6%95%b0%e6%a6%82%e5%bf%b5" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>导数概念：若<code>f(x0)</code>有定义，则函数<code>f</code>在<code>x0</code>的导数为
+</p>
+$$
+f(x_0)' = 
+\lim_{\triangle x\rightarrow0}\frac{\triangle y}{\triangle x} = 
+\lim_{\triangle x\rightarrow0}\frac{f(x_0+\triangle x) - f(x_0)}{\triangle x}
+$$<p>
+左导数和右导数：求极限的时候取正反，右极限对应右导数，左极限对应左导数，记作
+</p>
+$$
+f'_{-}(x_0)\,,\,f'_{+}(x_0)
+$$<p>
+可导</p>
+<ul>
+<li>函数在某处可导：函数在该处左右导数均存在且相等（充要）</li>
+<li>函数区间可导：函数在区间内任意一点均可导</li>
+</ul>
+<p>对于求单点的导数，多采用定义求解</p>
+<img src="./image-20230129160610420.png">
+<p>根据定义求导数，如
+</p>
+$$
+求\,f(x)\,在\,x=1\,的导数\rightarrow
+则求\,\lim_{x\rightarrow0}\frac{f(1+x)-f(1)}{x}
+$$<p>
+左导数则<code>x-&gt;0-</code>，右导数则<code>x-&gt;0+</code>，等价于
+</p>
+$$
+\lim_{x\rightarrow1}\frac{f(x)-f(1)}{x-1}
+$$<p>
+<img src="./image-20230129164142826.png"></p>
+<p>不需要看到绝对值就一定分情况讨论，直接不化绝对值求解，最后一步化开绝对值可能简便无数倍</p>
+<img src="./image-20230129172804745.png">
+<ul>
+<li>分割极限式，分别计算再相乘</li>
+<li>这里定义求导数令<code>x-&gt;0 -/+</code>也可，我倾向于设变化的 x 趋于 0 来求极限</li>
+</ul>
+<p>已知函数在 x0 连续，基于此进行一些个代换
+</p>
+$$
+\lim_{\triangle x\rightarrow0}\frac{f(x_0+\triangle ax)-f(x_0)}{\triangle x} = af'(x_0)
+$$<p>分母也乘以 a 后等于<code>f'(x0)</code>，所以原式为 a 倍的<code>f'(x0)</code></p>
+<p>凑分母 - 自变量，纯尼玛流氓解法</p>
+<img src="./image-20230129175711878.png">
+<p>一定要明确下面两种定义，<strong>力求令函数括号内等于分母</strong>，进行这一个从极限到导数的替换，但要时刻<strong>注意需满足这里趋近条件</strong>
+</p>
+$$
+\mathop{lim}_{🐕\rightarrow x_0}\frac{f(🐕)-f(x_0)}{🐕-x_0}\quad
+\mathop{lim}_{🐕\rightarrow 0}\frac{f(x_0+🐕)-f(x_0)}{🐕}
+$$<p>
+<img src="./image-20230129181446371.png"></p>
+
+<h4 class="relative group">导数几何意义
+    <div id="导数几何意义" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%af%bc%e6%95%b0%e5%87%a0%e4%bd%95%e6%84%8f%e4%b9%89" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>导数即为切线斜率</p>
+</blockquote><p>切线方程
+</p>
+$$
+y-f(x_0) = f'(x_0)(x-x_0)
+$$<p>
+法线：和切线垂直，斜率为导数的倒数的负数
+</p>
+$$
+y-f(x_0) = \frac{-1}{f'(x_0)}(x-x_0)
+$$<p>注意若导数为 ∞ 但函数连续，说明该点的切线为一条平行于 x 轴的直线</p>
+<p>结合导数的定义考察，无非在求导的基础上加了一条直线定义</p>
+<img src="./image-20230131174639878.png">
+
+<h3 class="relative group">微分的概念及几何意义
+    <div id="微分的概念及几何意义" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%be%ae%e5%88%86%e7%9a%84%e6%a6%82%e5%bf%b5%e5%8f%8a%e5%87%a0%e4%bd%95%e6%84%8f%e4%b9%89" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">微分概念
+    <div id="微分概念" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%be%ae%e5%88%86%e6%a6%82%e5%bf%b5" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>微分，即微小的变化量</p>
+</blockquote><p>先考虑因变量 y 在自变量 x 微小变化时的变化量 ▲y
+</p>
+$$
+\triangle y = f(x_0+\triangle x)-f(x_0)
+$$<p>
+若上式可以表示为这样的多项式形式，则称<strong>该函数在x0点可微</strong>
+</p>
+$$
+\triangle y = A\triangle x + o(\triangle x)
+$$<ul>
+<li>其中 A 为一个表达式（多项式）</li>
+<li>o(x) 为 ▲x 的高阶无穷小，即当 x 趋于 0 时该项被视为 0</li>
+</ul>
+<p>理所当然的，当 x 微小变化时，y 的变化仅由<code>Ax</code>决定，于是我们定义微分
+</p>
+$$
+dy = A\triangle x
+$$<p>
+在实际函数中，这个 A 就是导数，x 即为 dx
+</p>
+$$
+dy = f'(x_0)\triangle x = f'(x_0)dx
+$$<p>这个<code>d</code>有取无穷小的意思，如<code>dx</code>表示<code>x, x-&gt;0</code>，也就是所谓<strong>微分</strong></p>
+<p>给我狠狠地代入定义</p>
+<img src="./image-20230131182327282.png">
+<img src="./image-20230131182349974.png">
+<p>注意，这两种写法是完全等价的
+</p>
+$$
+\mathop{lim}_{\triangle x\rightarrow0}\triangle x\sim dx
+$$<p>
+<img src="./image-20230131182637825.png"></p>
+
+<h4 class="relative group">微分几何意义
+    <div id="微分几何意义" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%be%ae%e5%88%86%e5%87%a0%e4%bd%95%e6%84%8f%e4%b9%89" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>微分的几何意义：就是当自变量微小变化时，纵坐标的<strong>增量</strong></p>
+<p>但要注意<strong>增量总是大于微分</strong>，除了当自变量趋于 0 时</p>
+
+<h3 class="relative group">连续、可导、可微的关系
+    <div id="连续可导可微的关系" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%bf%9e%e7%bb%ad%e5%8f%af%e5%af%bc%e5%8f%af%e5%be%ae%e7%9a%84%e5%85%b3%e7%b3%bb" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>可导是可微的充分必要条件，连续不一定可导，可导一定连续</p>
+<ul>
+<li>连续是函数值极限相等</li>
+<li>可导是函数值变化量极限相等</li>
+</ul>
+<img src="./image-20230131194322657.png">
+<img src="./image-20230131194344284.png">
+<p>其实也没有这么麻烦，从直觉上来说，如果<code>f(x)</code>在<code>x=0</code>处可导，也就是说下式存在</p>
+<p>已经假设可导，所以连续，故<code>f(0) = limf(x) = 0</code>
+</p>
+$$
+\lim_{\triangle x\rightarrow0}\frac{f(\triangle x)}{\triangle x}
+$$<p>换一个说法，<code>f(x)</code>和<code>x</code>是同阶无穷小，于是可以直接根据无穷小的阶数判断选项是趋于 0 还是无穷</p>
+<p>这里一定要注意在<strong>分子分母都趋于 0 时，分母阶数越高，整体将趋于无穷</strong>，不要想当然的觉得更高阶就会趋于 0，越高表示越小</p>
+
+<h2 class="relative group">导数和微分的计算
+    <div id="导数和微分的计算" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%af%bc%e6%95%b0%e5%92%8c%e5%be%ae%e5%88%86%e7%9a%84%e8%ae%a1%e7%ae%97" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">导数的计算
+    <div id="导数的计算" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%af%bc%e6%95%b0%e7%9a%84%e8%ae%a1%e7%ae%97" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">初等函数求导公式
+    <div id="初等函数求导公式" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%88%9d%e7%ad%89%e5%87%bd%e6%95%b0%e6%b1%82%e5%af%bc%e5%85%ac%e5%bc%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>实际上就是泰勒展开的第一项</p>
+<img src="./image-20230206141440813.png">
+<p>复合函数求导
+</p>
+$$
+[f(x)g(x)]' = f'(x)g(x) + f(x)g'(x)
+$$<p>
+</p>
+$$
+[\frac{f(x)}{g(x)}]' = \frac{f'(x)g(x)-f(x)g'(x)}{g(x)^2}
+$$$$
+f[g(x)]' = f'(u)g'(x)\,,\,\,u = g(x)
+$$<p>对复杂函数求导，尽量先化简，特别对于对数中套指数，将指数作为系数提出，对数乘除化为对数加减，同底指数乘除化为指数加减</p>
+<img src="./image-20230206150112352.png">
+<p>带有极限的函数求导，把 x 视作常数，运用第二个重要极限化简</p>
+<img src="./image-20230207142609147.png">
+
+<h4 class="relative group">复合函数求导
+    <div id="复合函数求导" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%a4%8d%e5%90%88%e5%87%bd%e6%95%b0%e6%b1%82%e5%af%bc" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>复合函数求导，严格遵守展开规律</p>
+<img src="./image-20230207142519565.png">
+
+<h4 class="relative group">反函数求导
+    <div id="反函数求导" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%8d%e5%87%bd%e6%95%b0%e6%b1%82%e5%af%bc" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>反函数：将自变量和因变量的关系置换，但不改变原函数等式，如<code>y = arccosx</code>的反函数为<code>x = cosy</code>，<code>y = arctanx</code>的反函数为<code>x = tany</code></p>
+<p>反函数求导法则，设<code>f(x)</code>为原函数<code>g(y)</code>为其反函数，则
+</p>
+$$
+f(x)' = 1/g(y)'
+$$<p>
+如
+</p>
+$$
+arcsinx' = \frac{1}{sixy'} = \frac{1}{cosy} = \frac{1}{(1-sin^2y)^{1/2}} = \frac{1}{(1-x^2)^{1/2}}
+$$<p>
+重点在于反函数为<code>x = siny</code>，且该等式可以把 y 代换为 x</p>
+<img src="./image-20230210203004257.png">
+
+<h4 class="relative group">隐函数求导
+    <div id="隐函数求导" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%9a%90%e5%87%bd%e6%95%b0%e6%b1%82%e5%af%bc" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>所谓隐函数，就是在函数表达式中，隐藏了一个以 x 为自变量的函数，这个函数可以是其自身，如<code>tany = ln(x+y)+2x</code>，在这要求其导数<code>y'</code>，则要对等式两侧同时对 x 求导，得
+</p>
+$$
+(1+y^2)y' = \frac{y'}{x+y}+2 \Rightarrow y' = \frac{2}{1+y^2-\frac{1}{x+y}}
+$$<p>
+<img src="./image-20230210204631957.png"></p>
+<p>结合导数定义考察
+</p>
+$$
+f(x)' = \lim_{\triangle x\rightarrow0}\frac{f(x+\triangle x)-f(x)}{\triangle x}
+$$<p>
+<img src="./image-20230210205820337.png"></p>
+<img src="./image-20230210205838813.png">
+
+<h4 class="relative group">对数求导法
+    <div id="对数求导法" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%af%b9%e6%95%b0%e6%b1%82%e5%af%bc%e6%b3%95" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>对于形如
+</p>
+$$
+y = f(x)^{g(x)}
+$$<p>
+的函数，对等式两侧加上对数<code>ln</code>
+</p>
+$$
+lny = ln\,f(x)^{g(x)}
+$$<p>
+再分别求导，移项得到<code>y'</code>，即<code>dy/dx</code></p>
+<p>也可以像求指数极限那样，化为
+</p>
+$$
+y = e^{g(x)lnf(x)}
+$$<p>
+再对该等式求导得到<code>y'</code></p>
+<p>要注意的是，最后得到<code>y'</code>后，要把<code>y</code>换成<code>x</code>的表达式（因为<code>lny</code>求导必得<code>y'/y</code>存在一个<code>y</code>，移项后再代换），举个栗子</p>
+<img src="./image-20230215001346367.png">
+<p>化简属于基本功</p>
+
+<h4 class="relative group">参数方程求导
+    <div id="参数方程求导" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%82%e6%95%b0%e6%96%b9%e7%a8%8b%e6%b1%82%e5%af%bc" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>给定<code>y</code>和<code>x</code>关于<code>t</code>的函数式，则
+</p>
+$$
+y' = \frac{dy}{dx} = \frac{dy/dt}{dx/dt}
+$$<p>
+举个栗子</p>
+<img src="./image-20230215001742163.png">
+<img src="./image-20230215001805219.png">
+
+<h4 class="relative group">分段函数求导
+    <div id="分段函数求导" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%88%86%e6%ae%b5%e5%87%bd%e6%95%b0%e6%b1%82%e5%af%bc" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>就是一段段求，但是要注意判断一个分段点是否存在导数</p>
+<ul>
+<li>导数是否存在，根据定义，即左右极限是否相同</li>
+</ul>
+<p>像这个函数，他的分段点<code>x=0</code>很明显左右极限不同，左极限为 1，右极限为 0，所以<code>f'(x)</code>在<code>x=0</code>处没有定义，在写时要剔除掉该点</p>
+<img src="./image-20230215001930437.png">
+<p>有时要根据定义求断点极限，举个栗子</p>
+<img src="./image-20230215002129774.png">
+<img src="./image-20230215002159540.png">
+
+<h4 class="relative group">有关导数的结论
+    <div id="有关导数的结论" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%9c%89%e5%85%b3%e5%af%bc%e6%95%b0%e7%9a%84%e7%bb%93%e8%ae%ba" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<ul>
+<li>偶函数导数为奇函数</li>
+<li>奇函数导数为偶函数</li>
+<li>周期函数导数为周期函数，且周期不变</li>
+</ul>
+
+<h3 class="relative group">高阶导数的计算
+    <div id="高阶导数的计算" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%ab%98%e9%98%b6%e5%af%bc%e6%95%b0%e7%9a%84%e8%ae%a1%e7%ae%97" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">找规律
+    <div id="找规律" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%89%be%e8%a7%84%e5%be%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>普通复合函数直接导就行，进行一个规律的找</p>
+<img src="./image-20230216233757393.png">
+<p>这里用到奇偶性：奇函数导数为偶，偶函数导数为奇，无限循环</p>
+<img src="./image-20230216233848393.png">
+<img src="./image-20230216233907144.png">
+<p>纯纯的找规律，指数求高阶导会出现阶乘，指数为负要考虑 n 时的正负号</p>
+
+<h4 class="relative group">莱布利茨公式
+    <div id="莱布利茨公式" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%8e%b1%e5%b8%83%e5%88%a9%e8%8c%a8%e5%85%ac%e5%bc%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>对于某些没有明显规律的复合函数求高阶，可能要用到莱布里茨公式
+</p>
+$$
+[f(x)g(x)]^n = \sum_{i=0}^{n}\,C_n^i\,f(x)^i\,g(x)^{n-i}
+$$<p>
+<img src="./image-20230216233650425.png"></p>
+
+<h4 class="relative group">三角变换
+    <div id="三角变换" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%89%e8%a7%92%e5%8f%98%e6%8d%a2" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>注意有些三角函数的变换，在求导时，最好化为同一三角函数（如全化为 sin）进行一个规律的找</p>
+<img src="./image-20230216234006972.png">
+
+<h4 class="relative group">特殊二阶导
+    <div id="特殊二阶导" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%89%b9%e6%ae%8a%e4%ba%8c%e9%98%b6%e5%af%bc" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>抽象复合函数的二阶导，直接求就完事了，直接用<code>f'(x)</code>和<code>f''(x)</code>写</p>
+<img src="./image-20230216234550164.png">
+<p>由方程确定的隐函数的二阶导</p>
+<ul>
+<li>先算一阶导，用 x 和 y 表示</li>
+<li>再对一阶导求导，得到二阶导，同样要全部用 x 和 y 表示</li>
+</ul>
+<p>在第二部中肯定还会出现一阶导，即 y&rsquo;，一定要把最后结果里的 y&rsquo; 用第一步求出来的式子代入并化简</p>
+<img src="./image-20230216234527100.png">
+<p>参数方程的二阶导
+</p>
+$$
+y' = \frac{dy/dt}{dx/dt}\Rightarrow y'' = \frac{dy'/dt}{dx/dt}
+$$<p>
+这个 y&rsquo; 实际上求出来也是一个关于 t 的函数，要求他关于 x 的导数（也就是 y 的二阶导），就是对这个关于 t 的函数再对 x 求一次导，可能有点绕，所以这里求二阶导的分母仍然是<code>dx/dt</code></p>
+<img src="./image-20230216235255062.png">
+
+<h3 class="relative group">微分的计算
+    <div id="微分的计算" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%be%ae%e5%88%86%e7%9a%84%e8%ae%a1%e7%ae%97" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>就是在求导数的基础上加上一个<code>dx</code>，即正常求导，再在导数后乘上一项<code>dx</code>
+</p>
+$$
+y' = \frac{dy}{dx} \Rightarrow dy = y'dx
+$$<p>
+当然可以直接对<code>dy</code>进行微分，其实是一样的
+</p>
+$$
+df(x) = f'(x)dx
+$$<p>
+你譬如
+</p>
+$$
+dy = dx^2 = 2xdx
+$$<p>
+举个栗子</p>
+<img src="./image-20230217231700131.png">
+<p>当然我习惯的求法是这样，令
+</p>
+$$
+lny = xln(1+sinx)
+$$<p>
+在对方程两边对<code>x</code>求导，移项解出<code>y'</code>，将<code>y</code>用原式替代（不替也行，因为这里是求具体值），最后带入<code>x=Π</code>求解</p>
+
+<h2 class="relative group">中值定理、不等式与零点问题
+    <div id="中值定理不等式与零点问题" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%ad%e5%80%bc%e5%ae%9a%e7%90%86%e4%b8%8d%e7%ad%89%e5%bc%8f%e4%b8%8e%e9%9b%b6%e7%82%b9%e9%97%ae%e9%a2%98" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">中值定理
+    <div id="中值定理" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%ad%e5%80%bc%e5%ae%9a%e7%90%86" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>费马定理：极值点的导数一定为 0</p>
+<p>罗尔定理：两个相等的函数值之间，必有一点导数为 0</p>
+<p>拉格朗日中值定理：连续可导函数的两点之间必有某点的斜率等于该区间的平均斜率
+</p>
+$$
+\frac{f(x)-f(x_0)}{x-x_0} = f'(\xi)
+$$<p>
+</p>
+$$
+f(x) = f(x_0) + (x-x_0)f'(\xi)
+$$<p>其中
+</p>
+$$
+\xi \in [x_0, x]
+$$<p>柯西中值定理：可以视作拉氏定理的推广（在参数方程形式下的拉格朗日中值定理），相应的，拉氏定理可以视作柯西中值定理的特殊情况，即<code>g(x)=x</code>时的柯西中值定理
+</p>
+$$
+\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f'(\xi)}{g'(\xi)}
+$$<p>
+柯西中值定理的罗尔定理证明，设<code>F(X)</code>
+</p>
+$$
+F(x) = [f(b)-f(a)]\,[g(x)-g(a)] - [g(b)-g(a)]\,[f(x)-f(a)]
+$$<p>
+当<code>x=a/b</code>时，代入<code>F(x)</code>可知<code>F(a) = F(b) = 0</code>，根据罗尔定理，必有
+</p>
+$$
+\xi \in [a,b]\,\,令\,\,F'(\xi) = 0
+$$<p>
+又可知
+</p>
+$$
+F'(x) = [f(b)-f(a)]\,g(x) - [g(b)-g(a)]\,f(x)
+$$<p>
+将<code>ξ</code>代入<code>F'(x)</code>，可得
+</p>
+$$
+0 = [f(b)-f(a)]\,g(\xi) - [g(b)-g(a)]\,f(\xi)
+$$<p>
+移项得
+</p>
+$$
+\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f'(\xi)}{g'(\xi)}
+$$<p>
+即为柯西中值定理</p>
+<p>泰勒公式</p>
+<ul>
+<li>基本思想：以多项式逼近光滑曲线，用开口不同的奇偶函数相加以逼近曲线</li>
+<li>奇偶函数即指（其中<code>o(x^n)</code>表示<code>x^n</code>的无穷小项），其系数由导数反向确定</li>
+</ul>
+$$
+a_1x + a_2x^2 + a_3x^3 + ... + a_nx^n + o(x^n)
+$$<p>泰勒展开式
+</p>
+$$
+f(x) = f(x_0) + \frac{f'(x_0)}{1!}(x-x_0) + \frac{f''(x_0)}{2!}(x-x_0)^2 + ... + \frac{f^n(x_0)}{n!}(x-x_0)^n + R_n(x)
+$$<p>
+x 的指数越来越高，是因为越逼近差距越小，于是相加的项数越来越趋近无穷小以实现逼近的效果</p>
+<p>注意，当<code>x0 = 0</code>时，泰勒公式退化成<strong>麦克劳林公式</strong></p>
+<p>拉格朗日余项和佩亚诺余项：高阶无穷小的两种表达方式</p>
+<p>1️⃣ 拉格朗日余项：泰勒多展一轮，自变量<code>ξ</code>为<code>x-x0</code>之间的某一常数
+</p>
+$$
+R_n(x) = \frac{f^{n+1}(\xi)}{(n+1)!}(x-x_0)^{n+1}
+$$<p>
+2️⃣ 佩亚诺余项：即为<code>x^n</code>的高阶无穷小
+</p>
+$$
+R_n(x) = o((x-x_0)^{n})
+$$<p>
+常见的佩亚诺余项的麦克劳林展开</p>
+<img src="./image-20230228231445029.png">
+<p>用泰勒展开解决无穷小问题：这里不需要考虑<code>等价无穷小</code>必须是乘除才能替换的问题，泰勒展开是严格的等价，直接替换</p>
+<img src="./image-20230228231310354.png">
+<p>这个吊展开直接看不懂，但有理化的方法值得借鉴</p>
+<img src="./image-20230228231550182.png">
+
+<h3 class="relative group">不等式的证明
+    <div id="不等式的证明" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%8d%e7%ad%89%e5%bc%8f%e7%9a%84%e8%af%81%e6%98%8e" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>证明不等式</p>
+<ul>
+<li>单调性</li>
+<li>最值</li>
+<li>拉格朗日中值定理：证明关于斜率的不等式</li>
+<li>泰勒展开的拉格朗日余项：通过移动展开位置，一到两次展开转换原式子（用泰勒展开等价替代），对不等式进行转换</li>
+</ul>
+<img src="./image-20230228224656254.png">
+<img src="./image-20230228224736932.png">
+
+<h3 class="relative group">零点问题
+    <div id="零点问题" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%9b%b6%e7%82%b9%e9%97%ae%e9%a2%98" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>连续函数介值定理</p>
+<p>罗尔定理</p>
+<ul>
+<li>一般来说，都是通过导数对于原函数的趋势进行一定的限制，原函数对导数的趋势没有必然影响</li>
+<li>结合导数判断原函数极值 / 最值对零点进行判断</li>
+</ul>
+
+<h3 class="relative group">导数应用
+    <div id="导数应用" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%af%bc%e6%95%b0%e5%ba%94%e7%94%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>极值：包括驻点、拐点、弧微分、曲率-曲率-曲率半径-曲率中心问题</p>
+</blockquote><p>驻点：一阶导为 0 的点，意为驻留；当碰到不可导的点时（不连续），通过定义进行判断，即驻点的邻域内驻点对应函数值为最小 / 最大</p>
+<p>拐点：二阶导为 0 的点；和驻点同理，当二阶导在该点两侧异号时（该点不连续），凹凸性改变，同样为拐点</p>
+<p>弧微分：即曲线微分，在变化量很小时等于三角形的斜边
+</p>
+$$
+ds = \sqrt{(dx)^2 + (dy)^2} = \sqrt{1+y'^2}dx
+$$<p>
+曲率：表示角度随弧变化的速度
+</p>
+$$
+tan\theta = dy/dx \Rightarrow \theta = arctan\,dy/dx
+$$<p>
+</p>
+$$
+d\theta = d\,arctan \frac{dy}{dx} \Rightarrow \frac{d\theta}{ds} = \frac{d\,arctan\frac{dy}{dx}}{ds}
+$$<p>求导约去<code>dx</code>可得
+</p>
+$$
+K = d\theta = \frac{y''}{(1+y'^2)^{3/2}}
+$$<p>
+曲率半径即为<code>1/K</code>，曲率中心即为在当前点的发线上距离该点<code>1/K</code>的点（弧内侧）</p>
+<p>最值：需要考虑不可导点、极值点、自变量边界</p>
+<p>凹凸：考虑二阶导数正负，正为凹，负为凸（从上往下看）</p>
+<p>渐进</p>
+<ul>
+<li>水平渐进线：自变量取无穷时，因变量为常数，则为水平渐进线</li>
+<li>垂直渐进线：自变量取常数，因变量为无穷，则为垂直渐进线</li>
+<li>斜渐进线：自变量取常数，<code>f(x)/x</code>在该点极限为常数，则存在斜渐进线，斜率为<code>lim f(x)/x</code>，过点<code>(x,f(x))</code></li>
+</ul>
+
+<h2 class="relative group">不定积分与定积分概念性质
+    <div id="不定积分与定积分概念性质" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%8d%e5%ae%9a%e7%a7%af%e5%88%86%e4%b8%8e%e5%ae%9a%e7%a7%af%e5%88%86%e6%a6%82%e5%bf%b5%e6%80%a7%e8%b4%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">原函数、不定积分和定积分
+    <div id="原函数不定积分和定积分" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8e%9f%e5%87%bd%e6%95%b0%e4%b8%8d%e5%ae%9a%e7%a7%af%e5%88%86%e5%92%8c%e5%ae%9a%e7%a7%af%e5%88%86" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>主要涉及一个原函数到导函数的转换问题，也就是微分、积分、导数的转换
+</p>
+$$
+dy = y'dx\quad\int dy = \int y'dx = y+C\quad\int f(x)\,dx = \int dF(x) = F(x) + C
+$$<p>
+然后是定积分的连续性
+</p>
+$$
+\int_a^b f'(x)dx = \int_a^c f'(x)dx + \int_c^b f'(x)dx
+$$<p>
+通过导数大小，可以判断同区间内不同函数定积分的大小（定积分大小取决于高度差和跨度，同区间跨度相同，高度差取决于函数变化快慢，导数越大，原函数变化越快，自然高度差越大，定积分越大）
+</p>
+$$
+f'(x) \geq g'(x) \Rightarrow \int_a^b f'(x)dx \geq \int_a^b g'(x)dx
+$$<p>
+这里可以加入中间函数对不同导数进行一个判断，如在<code>0-π/2</code>之间判断<code>sin(sinx) / cos(sinx)</code>，可以明确的是在这一区间内，<code>x &gt; sinx</code>（相减求最值）</p>
+<ul>
+<li>因为<code>sint</code>在区间内递增，<code>x</code>和<code>sinx</code>作为自变量<code>t</code>，前者更大，由于递增，自然<code>sin(sinx) &lt; sinx</code></li>
+<li>又因为<code>cost</code>在区间内递减，<code>x</code>和<code>sinx</code>作为自变量，前者更大，由于递减，所以<code>cos(x) &lt; cos(sinx)</code></li>
+</ul>
+<p>我们分别求出<code>sinx</code>和<code>cosx</code>的定积分（基础积分），均为 1，则有<code>sin(sinx) &lt; 1 &lt; cos(sinx)</code>
+，作为导数，后者在区间内始终大于前者，自然其定积分也更大，判断完毕</p>
+
+<h3 class="relative group">变限积分
+    <div id="变限积分" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%98%e9%99%90%e7%a7%af%e5%88%86" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>一类很重要的定积分，其积分上或下界为自变量<code>x</code>的定积分，会积出一个原函数加减一个原函数值的形式，对这个定积分重新求导会得到原导函数
+</p>
+$$
+\int_a^xf(t)dt = F(x)-F(a)\quad [F(x)-F(a)]' = f(x)
+$$<p>
+积分中值定理
+</p>
+$$
+∃\,\xi \in (a,b) \,使得\, f(\xi) = \frac{\int_a^bf(x)dx}{b-a}
+$$<p>
+即：在区间<code>(a,b)</code>内始终存在一点函数值等于其函数均值</p>
+
+<h2 class="relative group">不定积分与定积分计算
+    <div id="不定积分与定积分计算" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%8d%e5%ae%9a%e7%a7%af%e5%88%86%e4%b8%8e%e5%ae%9a%e7%a7%af%e5%88%86%e8%ae%a1%e7%ae%97" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">基本积分公式
+    <div id="基本积分公式" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%9f%ba%e6%9c%ac%e7%a7%af%e5%88%86%e5%85%ac%e5%bc%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<img src="./image-20230308001110825.png">
+
+<h3 class="relative group">基本积分方法
+    <div id="基本积分方法" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%9f%ba%e6%9c%ac%e7%a7%af%e5%88%86%e6%96%b9%e6%b3%95" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>换元法</p>
+</blockquote><p>第一类换元法（凑微分法）：将 d 左边的项积分化到 d 右边，并将其试做一个整体 u 对剩下部分进行积分</p>
+<p>第二类换元法（换元积分法）：将 d 右边的项，如 x 化为 log t，同样的要将 d 左边的 x 进行替换，然后将 log t 微分，d 右边仅保留 t（即 dt，对 t 进行积分）</p>
+<p>常见几种典型类型的换元法</p>
+<img src="./image-20230308002418578.png">
+<p>万能代换
+</p>
+$$
+令\,tan\frac{x}{2} = t \Rightarrow sinx = \frac{t}{1+t^2}\,\,,\,\, cosx = \frac{1-t^2}{1+t^2}
+$$<p>
+</p>
+$$
+dx = 2d(arctant) = \frac{2}{1+t^2}dt
+$$<p>定积分的换元积分：就是<code>第二类换元法 ＋ 第一类换元法 ＋ 牛顿莱布利兹公式</code>求解定积分</p>
+<p>牛顿莱布利兹公式
+</p>
+$$
+\int _a^bf(x)dx = F(a)-F(b)
+$$<p>
+分部积分法
+</p>
+$$
+\int u(x)dv(x) = u(x)v(x) - \int v(x)du(x)
+$$<p>几个好用的定积分公式</p>
+<img src="./image-20230308002728652.png">
+<img src="./image-20230308002754290.png">
+
+<h2 class="relative group">反常积分及其计算
+    <div id="反常积分及其计算" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%8d%e5%b8%b8%e7%a7%af%e5%88%86%e5%8f%8a%e5%85%b6%e8%ae%a1%e7%ae%97" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">反常积分
+    <div id="反常积分" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%8d%e5%b8%b8%e7%a7%af%e5%88%86" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>对于定积分，若上下界至少有一个为无穷，则称该积分为无穷区间上的反常积分</p>
+<ul>
+<li>若自变量趋于无穷时，被积函数极限值存在，则称该反常积分收敛</li>
+<li>若极限值不存在，即被积函数函数值趋于无穷，则称其发散</li>
+</ul>
+<p>瑕积分：对于被积函数<code>f(x)</code>若其在<code>x=a</code>处发散（即函数值趋于无穷），对该函数进行定积分时上下界包含了 a 点，则该积分为瑕积分，也是一种反常积分</p>
+<ul>
+<li>当<code>lim f(a) = 无穷</code>时，该瑕积分发散；若为常数，则收敛</li>
+<li>点 a 也被称作瑕积分 f(x) 的奇点</li>
+</ul>
+
+<h3 class="relative group">对称区间上奇偶函数的反常积分
+    <div id="对称区间上奇偶函数的反常积分" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%af%b9%e7%a7%b0%e5%8c%ba%e9%97%b4%e4%b8%8a%e5%a5%87%e5%81%b6%e5%87%bd%e6%95%b0%e7%9a%84%e5%8f%8d%e5%b8%b8%e7%a7%af%e5%88%86" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>一定要注意这里奇偶函数反常积分的规律都是建立在收敛的基础上，一旦发散，各种规律将不存在，一定要先判断反常积分的收敛性</p>
+<p>一个误解：对于偶函数<code>f(x)</code>，<code>F(+∞) - F(-∞) != 0</code>，一定不能有这种幻觉，这显然是不对的，因为<code>+∞ + 1 = +∞</code>，你无法对其划等号
+</p>
+$$
+\int _{-∞}^{+∞} 2xdx = x^2 |_{-∞}^{+∞} = 0
+$$<p>
+一个重要的反常积分
+</p>
+$$
+\int_{-∞}^{+∞} e^{-x^2} = \sqrt{\pi}
+$$
+<h2 class="relative group">定积分的应用
+    <div id="定积分的应用" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%ae%9a%e7%a7%af%e5%88%86%e7%9a%84%e5%ba%94%e7%94%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>物理题</p>
+
+<h3 class="relative group">基本方法
+    <div id="基本方法" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%9f%ba%e6%9c%ac%e6%96%b9%e6%b3%95" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>就是微分法：要求某个量的积量（积分），如<code>w</code>，首先找他的微分，即<code>dw</code>，然后在给定区间上对<code>dw</code>进行积分求值，即为微分法</p>
+
+<h3 class="relative group">重要几何公式和物理应用
+    <div id="重要几何公式和物理应用" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%87%8d%e8%a6%81%e5%87%a0%e4%bd%95%e5%85%ac%e5%bc%8f%e5%92%8c%e7%89%a9%e7%90%86%e5%ba%94%e7%94%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>平面图形面积：极坐标系下，自变量为角度，因变量为线段长度</p>
+<img src="./image-20230308004535989.png">
+<img src="./image-20230308004609915.png">
+<p>旋转体体积</p>
+<img src="./image-20230308004717928.png">
+<p>函数的平均值：将函数在区间内视作一个长方形，长为区间长度，平均值即为其平均宽度
+</p>
+$$
+f_均 = \frac{\int_a^bf(x)dx}{b-a}
+$$<p>已知横截面积求体积：就是对截面积分，求得体积
+</p>
+$$
+V = \int_a^bS(x)dx
+$$<blockquote><p>平面曲线的弧长</p>
+</blockquote><p>已知弧长公式，就是加了一个定积分，注意极坐标系下的公式</p>
+<img src="./image-20230308005239070.png">
+<img src="./image-20230308005312592.png">
+<blockquote><p>旋转曲面面积</p>
+</blockquote><p>和旋转曲面体积完全不同，一个是面积，一个是体积</p>
+<img src="./image-20230308010134825.png">
+<p>相较于旋转曲面体积，明显不同捏
+</p>
+$$
+V = \pi\int_a^by(x)^2dx
+$$<p>
+在求绕 y 轴旋转的曲面面积时，实际上是在对圆周长进行积分，所以用到了 2π，和这里还是有点点像
+</p>
+$$
+V = 2\pi\int_a^b xy(x)dx
+$$<p>其他物理应用：变力做功；液体静压力；引力；物体的质心（球心）</p>
+<p>要深刻理解微分法思想</p>
+
+<h2 class="relative group">定积分的综合题
+    <div id="定积分的综合题" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%ae%9a%e7%a7%af%e5%88%86%e7%9a%84%e7%bb%bc%e5%90%88%e9%a2%98" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>结合函数性质（单调性、奇偶性）、极限、夹逼定理、中值定理考察不定积分、定积分、反常积分、变限积分，一整个大锅汇</p>
+<p>考察定积分的奇偶性</p>
+<img src="./image-20230309000731634.png">
+<p>结合夹逼定理考察定积分</p>
+<img src="./image-20230309000546929.png">
+<img src="./image-20230309000610821.png">
+<p>结合中值定理和单调性考察定积分应用</p>
+<img src="./image-20230309000501763.png">
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fsec%2Fmathematics%2Fadvanced-mathematics%2Fsingle-variable-calculus%2F&amp;subject=%E4%B8%80%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E7%A7%AF%E5%88%86"
+          title="通过电子邮件发送"
+          aria-label="通过电子邮件发送">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">相关文章</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="函数、极限和连续"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/sec/mathematics/advanced-mathematics/functions-limits-and-continuity/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          函数、极限和连续
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-14T00:00:00&#43;08:00">2023-01-14</time><span class="px-2 text-primary-500">&middot;</span><span>4183 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">9 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    高等数学
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="动态规划"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/data-structure/dynamic-programming/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          动态规划
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-12T00:00:00&#43;08:00">2023-01-12</time><span class="px-2 text-primary-500">&middot;</span><span>5527 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数据结构
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="递归分治与贪心"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/data-structure/recursion-divide-and-conquer-greedy/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          递归分治与贪心
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-12T00:00:00&#43;08:00">2023-01-12</time><span class="px-2 text-primary-500">&middot;</span><span>7052 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">15 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数据结构
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="五级流水 CPU 设计与实现"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/integrated-circuits/five-stage-pipeline-cpu-design/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          五级流水 CPU 设计与实现
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-02T00:00:00&#43;08:00">2023-01-02</time><span class="px-2 text-primary-500">&middot;</span><span>6938 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">14 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E9%9B%86%E6%88%90%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    集成电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="集成电路设计基础"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/integrated-circuits/ic-design-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          集成电路设计基础
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-12-29T00:00:00&#43;08:00">2022-12-29</time><span class="px-2 text-primary-500">&middot;</span><span>4952 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">10 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E9%9B%86%E6%88%90%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    集成电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="存储管理"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/computer-systems/operating-systems/memory-management/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          存储管理
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-27T00:00:00&#43;08:00">2022-10-27</time><span class="px-2 text-primary-500">&middot;</span><span>9161 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    操作系统
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="编译器前端实现"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/computer-systems/assembly-and-compilers/compiler-frontend-implementation/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          编译器前端实现
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-26T00:00:00&#43;08:00">2022-10-26</time><span class="px-2 text-primary-500">&middot;</span><span>8116 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">17 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%B1%87%E7%BC%96%E4%B8%8E%E7%BC%96%E8%AF%91/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    汇编与编译
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="同步互斥与死锁"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/computer-systems/operating-systems/synchronization-mutex-and-deadlock/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          同步互斥与死锁
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-24T00:00:00&#43;08:00">2022-10-24</time><span class="px-2 text-primary-500">&middot;</span><span>9431 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    操作系统
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="处理机调度"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/computer-systems/operating-systems/processor-scheduling/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          处理机调度
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-21T00:00:00&#43;08:00">2022-10-21</time><span class="px-2 text-primary-500">&middot;</span><span>5779 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    操作系统
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;多元函数微积分与微分方程
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-03-09T00:00:00&#43;08:00">2023-03-09</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/sec/mathematics/advanced-mathematics/functions-limits-and-continuity/">
+              <span class="leading-6">
+                函数、极限和连续&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-01-14T00:00:00&#43;08:00">2023-01-14</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="返回顶部"
+    title="返回顶部">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/cs/"
+                title="">
+                
+                计算机科学
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/te/"
+                title="">
+                
+                技术工程
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/sec/"
+                title="">
+                
+                网络空间安全
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/blog/"
+                title="随笔">
+                
+                随笔
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/tags/"
+                title="Tags">
+                
+                标签
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/archives/"
+                title="文章">
+                
+                文章
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        由 <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Blowfish</a> 强力驱动
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="搜索"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="搜索"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="搜索"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="关闭 (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

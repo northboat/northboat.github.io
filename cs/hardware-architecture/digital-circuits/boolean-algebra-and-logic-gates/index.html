@@ -1,0 +1,4437 @@
+<!doctype html>
+<html
+  lang="zh-cn"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="zh-cn">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>逻辑代数基础和门电路 &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="逻辑代数基础和门电路 &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="数制与码制、逻辑代数的化简方法，以及 TTL 与 CMOS 门电路的电气特性">
+  
+  
+    <meta name="keywords" content="数字电路,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="逻辑代数基础和门电路">
+	<meta property="og:description" content="数制与码制、逻辑代数的化简方法，以及 TTL 与 CMOS 门电路的电气特性">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="cs">
+		<meta property="article:published_time" content="2022-04-15T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-04-15T00:00:00+08:00">
+		<meta property="article:tag" content="数字电路">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="逻辑代数基础和门电路">
+	<meta name="twitter:description" content="数制与码制、逻辑代数的化简方法，以及 TTL 与 CMOS 门电路的电气特性">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"zh-cn","currentLanguageCode":"zh-cn","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="复制"
+      data-copied="已复制"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "计算机科学",
+    "name": "逻辑代数基础和门电路",
+    "headline": "逻辑代数基础和门电路",
+    "description": "数制与码制、逻辑代数的化简方法，以及 TTL 与 CMOS 门电路的电气特性",
+    "inLanguage": "zh-cn",
+    "url" : "https://northboat.github.io/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2022",
+    "dateCreated": "2022-04-15T00:00:00\u002b08:00",
+    "datePublished": "2022-04-15T00:00:00\u002b08:00",
+    
+    "dateModified": "2022-04-15T00:00:00\u002b08:00",
+    
+    "keywords": ["数字电路"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/",
+    "wordCount":  6143 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "数字电路",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "硬件与体系结构",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "计算机科学",
+            "item": "https://northboat.github.io/cs/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "逻辑代数基础和门电路",
+        "item": "https://northboat.github.io/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        跳过正文
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="计算机科学"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          计算机科学
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="技术工程"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          技术工程
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="网络空间安全"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          网络空间安全
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="随笔"
+      title="随笔">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          随笔
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="标签"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          标签
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="文章"
+      title="文章">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          文章
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (在新标签页中打开)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="逻辑代数基础和门电路">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Fundamentals of Boolean Algebra and Logic Gates">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="逻辑代数基础和门电路">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="切换为深色模式"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="切换为深色模式">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="搜索 (/)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="逻辑代数基础和门电路">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Fundamentals of Boolean Algebra and Logic Gates">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="逻辑代数基础和门电路">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="切换为深色模式"
+      title="切换为深色模式"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="搜索 (/)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label=""
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label=""
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only"></span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label=""
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/cs/"
+          aria-label="计算机科学"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            计算机科学
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/te/"
+          aria-label="技术工程"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            技术工程
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/sec/"
+          aria-label="网络空间安全"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            网络空间安全
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/blog/"
+          aria-label="随笔"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="随笔" class="text-2xl font-bold tracking-tight">
+            随笔
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/tags/"
+          aria-label="标签"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            标签
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/archives/"
+          aria-label="文章"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="文章" class="text-2xl font-bold tracking-tight">
+            文章
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (在新标签页中打开)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/featured.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/cs/"
+      >计算机科学</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >硬件与体系结构</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >数字电路</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"
+      >逻辑代数基础和门电路</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        逻辑代数基础和门电路
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-15T00:00:00&#43;08:00">2022-04-15</time><span class="px-2 text-primary-500">&middot;</span><span>6143 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">13 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="啟用阅读模式"
+    data-title-i18n-disable="啟用阅读模式"
+    data-title-i18n-enable="停用阅读模式">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数字电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="目录">
+  <ul>
+    <li><a href="#数制与码制">数制与码制</a></li>
+    <li><a href="#逻辑代数基础">逻辑代数基础</a>
+      <ul>
+        <li><a href="#最小项和最大项">最小项和最大项</a></li>
+        <li><a href="#逻辑函数的化简">逻辑函数的化简</a>
+          <ul>
+            <li><a href="#公式法">公式法</a></li>
+            <li><a href="#卡诺图">卡诺图</a></li>
+            <li><a href="#无关项">无关项</a></li>
+            <li><a href="#机器化简法">机器化简法</a></li>
+            <li><a href="#多输出逻辑函数化简">多输出逻辑函数化简</a></li>
+          </ul>
+        </li>
+        <li><a href="#逻辑函数形式的变换">逻辑函数形式的变换</a></li>
+      </ul>
+    </li>
+    <li><a href="#门电路">门电路</a>
+      <ul>
+        <li><a href="#二极管门电路">二极管门电路</a>
+          <ul>
+            <li><a href="#二极管开关特性">二极管开关特性</a></li>
+            <li><a href="#二极管的与门电路">二极管的与门电路</a></li>
+          </ul>
+        </li>
+        <li><a href="#mos门电路">MOS门电路</a>
+          <ul>
+            <li><a href="#mos管的开关特性">MOS管的开关特性</a></li>
+            <li><a href="#输入输出特性">输入输出特性</a></li>
+            <li><a href="#mos管的基本开关电路">MOS管的基本开关电路</a></li>
+          </ul>
+        </li>
+        <li><a href="#cmos门电路">CMOS门电路</a>
+          <ul>
+            <li><a href="#cmos反相器">CMOS反相器</a></li>
+            <li><a href="#带缓冲级的cmos电路">带缓冲级的CMOS电路</a></li>
+            <li><a href="#od门">OD门</a></li>
+            <li><a href="#tg门">TG门</a></li>
+            <li><a href="#三态输出的cmos门电路">三态输出的CMOS门电路</a></li>
+          </ul>
+        </li>
+        <li><a href="#ttl门电路">TTL门电路</a>
+          <ul>
+            <li><a href="#开关电路">开关电路</a></li>
+            <li><a href="#三极管非门">三极管非门</a></li>
+            <li><a href="#ttl反相器">TTL反相器</a></li>
+            <li><a href="#其他类型ttl门">其他类型TTL门</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="目录">
+  <ul>
+    <li><a href="#数制与码制">数制与码制</a></li>
+    <li><a href="#逻辑代数基础">逻辑代数基础</a>
+      <ul>
+        <li><a href="#最小项和最大项">最小项和最大项</a></li>
+        <li><a href="#逻辑函数的化简">逻辑函数的化简</a>
+          <ul>
+            <li><a href="#公式法">公式法</a></li>
+            <li><a href="#卡诺图">卡诺图</a></li>
+            <li><a href="#无关项">无关项</a></li>
+            <li><a href="#机器化简法">机器化简法</a></li>
+            <li><a href="#多输出逻辑函数化简">多输出逻辑函数化简</a></li>
+          </ul>
+        </li>
+        <li><a href="#逻辑函数形式的变换">逻辑函数形式的变换</a></li>
+      </ul>
+    </li>
+    <li><a href="#门电路">门电路</a>
+      <ul>
+        <li><a href="#二极管门电路">二极管门电路</a>
+          <ul>
+            <li><a href="#二极管开关特性">二极管开关特性</a></li>
+            <li><a href="#二极管的与门电路">二极管的与门电路</a></li>
+          </ul>
+        </li>
+        <li><a href="#mos门电路">MOS门电路</a>
+          <ul>
+            <li><a href="#mos管的开关特性">MOS管的开关特性</a></li>
+            <li><a href="#输入输出特性">输入输出特性</a></li>
+            <li><a href="#mos管的基本开关电路">MOS管的基本开关电路</a></li>
+          </ul>
+        </li>
+        <li><a href="#cmos门电路">CMOS门电路</a>
+          <ul>
+            <li><a href="#cmos反相器">CMOS反相器</a></li>
+            <li><a href="#带缓冲级的cmos电路">带缓冲级的CMOS电路</a></li>
+            <li><a href="#od门">OD门</a></li>
+            <li><a href="#tg门">TG门</a></li>
+            <li><a href="#三态输出的cmos门电路">三态输出的CMOS门电路</a></li>
+          </ul>
+        </li>
+        <li><a href="#ttl门电路">TTL门电路</a>
+          <ul>
+            <li><a href="#开关电路">开关电路</a></li>
+            <li><a href="#三极管非门">三极管非门</a></li>
+            <li><a href="#ttl反相器">TTL反相器</a></li>
+            <li><a href="#其他类型ttl门">其他类型TTL门</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">数制与码制
+    <div id="数制与码制" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e5%88%b6%e4%b8%8e%e7%a0%81%e5%88%b6" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>二进制、八进制、十进制、十六进制转换及运算</p>
+<p>原码、反码、补码运算</p>
+
+<h2 class="relative group">逻辑代数基础
+    <div id="逻辑代数基础" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%80%bb%e8%be%91%e4%bb%a3%e6%95%b0%e5%9f%ba%e7%a1%80" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>公式和定理：常用公式、基本公式、代入定理、反演定理、吸收定理</p>
+<p>表示方法：真值表、逻辑式、逻辑图、卡诺图、波形图</p>
+<p>化简方法：公式法、卡诺图、QM算法、或、非、异或、并</p>
+
+<h3 class="relative group">最小项和最大项
+    <div id="最小项和最大项" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%9c%80%e5%b0%8f%e9%a1%b9%e5%92%8c%e6%9c%80%e5%a4%a7%e9%a1%b9" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>最小项：每个变量只出现一次的乘积</p>
+<ul>
+<li>ABC        √</li>
+<li>ABCC&rsquo;     ×</li>
+</ul>
+<p>最小项记法</p>
+<ul>
+<li>ABC ——&gt; 111 ——&gt; 7</li>
+<li>A&rsquo;BC&rsquo; ——&gt; 010 ——&gt; 2</li>
+</ul>
+<p>最小项和</p>
+<ul>
+<li>ABC+ABC&rsquo; = Σm(7, 6)</li>
+<li>A&rsquo;B&rsquo;C+A&rsquo;BC&rsquo; = Σm(1, 2)</li>
+</ul>
+<p>逻辑相邻的最小项可以合并</p>
+<ul>
+<li>逻辑相邻：1101和1111或0101或1001或1100，即只有一个位置不同</li>
+<li>合并：ABC+ABC&rsquo;=AB，即合并公因数约掉1</li>
+</ul>
+<p>最大项：每个变量只出现一次的和</p>
+<p>如A、B的最大项有</p>
+<ul>
+<li>A+B ——&gt; 11 ——&gt; 3</li>
+<li>A+B&rsquo; ——&gt; 10 ——&gt; 2</li>
+<li>A&rsquo;+B ——&gt; 01 ——&gt; 1</li>
+<li>A&rsquo;+B&rsquo; ——&gt; 00 ——&gt; 0</li>
+</ul>
+<p>性质：</p>
+<ul>
+<li>只有一个最大项为0，其余均为1（若有）</li>
+<li>任两个最大项之和为1</li>
+</ul>
+<p>最小项和和最大项积的对应关系：</p>
+<ul>
+<li><code>Σmi = Πm'k(i!=k)</code></li>
+</ul>
+
+<h3 class="relative group">逻辑函数的化简
+    <div id="逻辑函数的化简" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%80%bb%e8%be%91%e5%87%bd%e6%95%b0%e7%9a%84%e5%8c%96%e7%ae%80" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>不能化简 != 最简</p>
+
+<h4 class="relative group">公式法
+    <div id="公式法" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%ac%e5%bc%8f%e6%b3%95" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>公式不一样结果不一样，可能不是最简</p>
+<p>就有点像化简公因式，折磨</p>
+
+<h4 class="relative group">卡诺图
+    <div id="卡诺图" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8d%a1%e8%af%ba%e5%9b%be" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>必然得到最简，可能不唯一</p>
+<p><strong>表示：</strong></p>
+<p>画卡诺图（二维表）</p>
+<table>
+	<thead>
+			<tr>
+					<th>0000</th>
+					<th>0001</th>
+					<th>0011</th>
+					<th>0010</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0100</td>
+					<td>0101</td>
+					<td>0111</td>
+					<td>0110</td>
+			</tr>
+			<tr>
+					<td>1100</td>
+					<td>1101</td>
+					<td>1111</td>
+					<td>1110</td>
+			</tr>
+			<tr>
+					<td>1000</td>
+					<td>1001</td>
+					<td>1011</td>
+					<td>1010</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>m0</th>
+					<th>m1</th>
+					<th>m3</th>
+					<th>m2</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>m4</td>
+					<td>m5</td>
+					<td>m7</td>
+					<td>m6</td>
+			</tr>
+			<tr>
+					<td>m12</td>
+					<td>m13</td>
+					<td>m15</td>
+					<td>m14</td>
+			</tr>
+			<tr>
+					<td>m8</td>
+					<td>m9</td>
+					<td>m11</td>
+					<td>m10</td>
+			</tr>
+	</tbody>
+</table>
+<img src="./image-20220427172409286.png">
+<p>将函数表示为最小项和的形式</p>
+<p>在卡诺图上标注0/1</p>
+<ul>
+<li>Σm(1, 2)则在卡诺图上m1、m2位置标1，其余标注0</li>
+</ul>
+<p><strong>画圈：</strong></p>
+<p>依据：逻辑相邻的最小项可合并消除公因子</p>
+<p>卡诺图的逻辑相邻和几何相邻是统一的</p>
+<p>画圈规则：</p>
+<ul>
+<li>相邻两个1可以合并成一个，消去一个因子</li>
+<li>相邻四个1可以合并成一个，消去两个因子</li>
+<li>相邻八个1也可以合并，消去三个因子</li>
+<li>对边相邻性和四角相邻性，这意味着上下左右互通，四个角也可以组成一个矩形</li>
+<li>尽量画大圈，圈的个数尽量少</li>
+<li>所有1都要被圈过</li>
+<li>每画一个新圈必须要有一个1是没被圈过的，不然这个圈就是多余的</li>
+</ul>
+<img src="./image-20220427175456511.png">
+<p>画俩大圈</p>
+
+<h4 class="relative group">无关项
+    <div id="无关项" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%97%a0%e5%85%b3%e9%a1%b9" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+
+<h5 class="relative group">约束项
+    <div id="约束项" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%ba%a6%e6%9d%9f%e9%a1%b9" aria-label="锚点">#</a>
+    </span>
+    
+</h5>
+<p>逻辑上不可能出现的项</p>
+<p>1️⃣ 如一共只有三种状态，开车前进、停车、倒挡分别为<code>01,10,00</code>，但在数字上还有<code>11</code>的情况，此时<code>11</code>便是约束项</p>
+<p>2️⃣ 又如：我明天8点去上课，记作y</p>
+<ol>
+<li>明天不下雨</li>
+<li>明天不生病</li>
+<li>明天太阳从西边出来</li>
+</ol>
+<p>y=①+②+③，这个③你怎么说，他是不可能出现的，③也是一个约束项</p>
+
+<h5 class="relative group">任意项
+    <div id="任意项" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%bb%bb%e6%84%8f%e9%a1%b9" aria-label="锚点">#</a>
+    </span>
+    
+</h5>
+<p>体育分数满分不影响高考结果，前者有可能出现，但不影响逻辑函数</p>
+<p>约束项和任意项可以写入函数式，也可以不写入，因此称为无关项，局外人</p>
+<p>利用无关项可得到更简单的化简结果 —— 令卡诺图的圈更大</p>
+<ul>
+<li>约束条件项，各项均为X</li>
+</ul>
+<img src="./image-20220427193034351.png">
+<p>X默认当作1，充当用于画圈的工具人</p>
+
+<h4 class="relative group">机器化简法
+    <div id="机器化简法" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%9c%ba%e5%99%a8%e5%8c%96%e7%ae%80%e6%b3%95" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>Q-M算法</p>
+<ol>
+<li>将逻辑函数表示为最小项和形式</li>
+<li>按照1的个数分组，列表</li>
+<li>循环对比，消去最小项中的因子项，逻辑相邻则可以消去，消去的项用<code>*</code>号表示，如<code>ACD'</code>表示为<code>1*10</code></li>
+<li>去掉重复项</li>
+</ol>
+
+<h4 class="relative group">多输出逻辑函数化简
+    <div id="多输出逻辑函数化简" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%a4%9a%e8%be%93%e5%87%ba%e9%80%bb%e8%be%91%e5%87%bd%e6%95%b0%e5%8c%96%e7%ae%80" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>如Y有以下三个输出</p>
+<ul>
+<li>Y1=B+AC&rsquo;+A&rsquo;C&rsquo;D</li>
+<li>Y2=A&rsquo;D+BD'</li>
+<li>Y3=A&rsquo;CD+AB&rsquo;C'</li>
+</ul>
+<p>在各自的函数表达式中，都是最简的，Y共有7个输出门</p>
+<p>我们考虑这样化简</p>
+<ul>
+<li>Y1=B+AB&rsquo;C+A&rsquo;C&rsquo;D</li>
+<li>Y2=A&rsquo;C&rsquo;D+A&rsquo;CD+BD'</li>
+<li>Y3=A&rsquo;CD+AB&rsquo;C</li>
+</ul>
+<p>Y1和Y3共用AB&rsquo;C，Y1和Y2共用A&rsquo;C&rsquo;D，Y2和Y3共用A&rsquo;CD，这样只有5个输出门</p>
+<p>怎样在使用卡诺图化简时达到整体最简的效果？</p>
+<ul>
+<li>局部最简：先追求最大，再最求公用</li>
+<li>整体最简：先追求公用，再追求最大</li>
+</ul>
+
+<h3 class="relative group">逻辑函数形式的变换
+    <div id="逻辑函数形式的变换" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%80%bb%e8%be%91%e5%87%bd%e6%95%b0%e5%bd%a2%e5%bc%8f%e7%9a%84%e5%8f%98%e6%8d%a2" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>有时电门的类型有限，为节省成本，会使用其他的逻辑形式复杂化函数式</p>
+
+<h2 class="relative group">门电路
+    <div id="门电路" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%97%a8%e7%94%b5%e8%b7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<ul>
+<li>高电平/低电平 ——&gt; 逻辑电平：1/0</li>
+<li>构造出高质量的0/1，如5为高电平，4.9便是高质量</li>
+<li>如何从半导体构建出基本的逻辑门电路</li>
+</ul>
+<p>正逻辑：1表示高电平，0表示低电平</p>
+<p>负逻辑：0表示高电平，1表示低电平</p>
+<p>单开关控制高低电平：开关打开，输出信号（电平）为电源电压，为高电平；开关闭合，输出信号为开关两端的电压，<code>U1=r/(R+r)U</code>，为低电平，当R越大低电平质量越好，但耗能太大（P=i^2*R）</p>
+
+<h3 class="relative group">二极管门电路
+    <div id="二极管门电路" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e6%9e%81%e7%ae%a1%e9%97%a8%e7%94%b5%e8%b7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>二极管只能正向高压、负向低压才能导通，并且压强差至少大于等于0.7V</p>
+</blockquote>
+<h4 class="relative group">二极管开关特性
+    <div id="二极管开关特性" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e6%9e%81%e7%ae%a1%e5%bc%80%e5%85%b3%e7%89%b9%e6%80%a7" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>P、N极，截止从低到高的电压</p>
+<p>二极管的导通压降：0.7V</p>
+<p>负接二极管，D截止，断路，输出电压为电源电压，为高电压，逻辑表示1</p>
+<p>当D导通，保证二极管负极为0.那么正极压强约为0.7，视为低电压，逻辑表示0，很显然质量不好，但勉强可接受</p>
+<ul>
+<li>导通：二极管亮</li>
+</ul>
+
+<h4 class="relative group">二极管的与门电路
+    <div id="二极管的与门电路" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e6%9e%81%e7%ae%a1%e7%9a%84%e4%b8%8e%e9%97%a8%e7%94%b5%e8%b7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>干路为Y，电流流入，两个并联的二极管电路A、B，<code>Vcc=5V，Vm=3V，Vn=0V</code>，当二极管导通时，压降为<code>0.7V</code></p>
+<table>
+	<thead>
+			<tr>
+					<th>A</th>
+					<th>B</th>
+					<th>Y</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0v</td>
+					<td>0v</td>
+					<td>0.7v</td>
+			</tr>
+			<tr>
+					<td>0v</td>
+					<td>3v</td>
+					<td>0.7v</td>
+			</tr>
+			<tr>
+					<td>3v</td>
+					<td>0v</td>
+					<td>0.7v</td>
+			</tr>
+			<tr>
+					<td>3v</td>
+					<td>3v</td>
+					<td>3.7v</td>
+			</tr>
+	</tbody>
+</table>
+<p>规定3V以上为1，0.7以下为0</p>
+<table>
+	<thead>
+			<tr>
+					<th>A</th>
+					<th>B</th>
+					<th>Y</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>1</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+	</tbody>
+</table>
+
+<h5 class="relative group">二极管或门
+    <div id="二极管或门" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e6%9e%81%e7%ae%a1%e6%88%96%e9%97%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h5>
+<p>干路为Y，电流从两个并联的二极管电路流出到Y</p>
+<table>
+	<thead>
+			<tr>
+					<th>A</th>
+					<th>B</th>
+					<th>Y</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>0</td>
+					<td>2.3</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>3</td>
+					<td>2.3</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>3</td>
+					<td>2.3</td>
+			</tr>
+	</tbody>
+</table>
+<p>规定2.3v及以上为1，0及以下为0</p>
+<table>
+	<thead>
+			<tr>
+					<th>A</th>
+					<th>B</th>
+					<th>Y</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+	</tbody>
+</table>
+<p>可以看到高低电平中间有很大的模糊区间，在实际电路设计时很少用二极管做逻辑门使用</p>
+<ul>
+<li>在不级联的电路中可使用</li>
+</ul>
+
+<h5 class="relative group">二极管的动态电流
+    <div id="二极管的动态电流" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e6%9e%81%e7%ae%a1%e7%9a%84%e5%8a%a8%e6%80%81%e7%94%b5%e6%b5%81" aria-label="锚点">#</a>
+    </span>
+    
+</h5>
+<p>电压可以突变，电流不能突变</p>
+
+<h3 class="relative group">MOS门电路
+    <div id="mos门电路" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#mos%e9%97%a8%e7%94%b5%e8%b7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">MOS管的开关特性
+    <div id="mos管的开关特性" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#mos%e7%ae%a1%e7%9a%84%e5%bc%80%e5%85%b3%e7%89%b9%e6%80%a7" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>金属半导体氧化物产生的网（P型半导体）</p>
+<ul>
+<li>P型半导体：空穴多，电子少</li>
+<li>N型半导体：空穴少，电子多</li>
+<li>少子：少数电流子的简称</li>
+</ul>
+<p>结构：</p>
+<ul>
+<li>S：极源</li>
+<li>G：栅极</li>
+<li>D：漏极</li>
+</ul>
+<p>考量D和S（漏源）之间的关系，二者相当于一个背靠背的N、P、N极，之间一定是一个截止状态（就相当于两个背靠背的二极管串联）</p>
+<img src="./image-20220502133831179.png">
+<p>当GB通电，即增加垂直电场，少子上移，局部构成N型半导体，称为反型层</p>
+<img src="./image-20220502135900865.png">
+<p>此时N-P-N转变为N-N-N，加上横向电场，SD之间可以导通：导电沟道（N型区域、反型层）</p>
+<p>防止S和B电势差影响电路，短接S、B，使之电压一致，那么<code>v(GS)==v(GB)</code></p>
+<ul>
+<li>当<code>Vgs &gt; Vgs(th)（固定值）</code>，才能形成导电沟道，即提供充足的动力使少子上移</li>
+</ul>
+<p>此为N沟道增强型MOS管：加垂直电压生成N沟道</p>
+
+<h4 class="relative group">输入输出特性
+    <div id="输入输出特性" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%be%93%e5%85%a5%e8%be%93%e5%87%ba%e7%89%b9%e6%80%a7" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>栅极(G)-源极(S)回路为输入回路</p>
+<p>栅极和衬底之间被绝缘层隔开，不会有电流参与，但之间有电场，无输入曲线</p>
+<p>漏极(D)-源极(S)回路为输出回路</p>
+<p><strong>截止区</strong></p>
+<p><code>Vgs&lt;Vgs(th)</code>，漏源间无导电沟道，<code>i(D)-&gt;0</code></p>
+<p><strong>可变电阻区</strong></p>
+<p><code>v(GS)</code>固定，并产生了导电沟道，<code>i(D)</code>随<code>v(DS)</code>增大而增大，但有上限，该上限由导电沟道的少子数量决定</p>
+<p>此时<code>i(d)/v(DS)</code>的图像类似于一个可变电阻</p>
+<p><strong>横流区</strong></p>
+<p><code>i(D)</code>达到当前<code>v(GS)</code>上限，为常数，<code>v(DS)</code>对其影响很小</p>
+
+<h4 class="relative group">MOS管的基本开关电路
+    <div id="mos管的基本开关电路" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#mos%e7%ae%a1%e7%9a%84%e5%9f%ba%e6%9c%ac%e5%bc%80%e5%85%b3%e7%94%b5%e8%b7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>思路即控制<code>v(GS)</code>大小控制<code>i(D)</code>的有无，控制<code>v(DS)</code>大小控制<code>i(D)</code>的大小</p>
+<ul>
+<li>截止区：<code>v1=v(GS)&lt;Vgs(th)</code></li>
+<li>横流区：<code>v1&gt;Vgs(th)</code>且<code>v(DS)</code>较高</li>
+</ul>
+<p>截止区为0，横流区为1，尽量跳过可变电阻区</p>
+<p>电压不够，断开；电压够，以电阻连接，压降约在0.1-0.2v</p>
+<p>四种MOS管：</p>
+<ul>
+<li>N沟道增强型</li>
+<li>P沟道增强型</li>
+<li>N沟道耗尽型</li>
+<li>P沟道耗尽型</li>
+</ul>
+<p>这里也有一个外置电阻和横流区电阻的问题，要令<code>R&gt;&gt;r</code>，效果更好，但也更耗能</p>
+
+<h3 class="relative group">CMOS门电路
+    <div id="cmos门电路" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#cmos%e9%97%a8%e7%94%b5%e8%b7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>互补型MOS门电路</p>
+<p>主流门电路</p>
+</blockquote><p>N沟道增强型和P沟道增强型连起来使用</p>
+<p>下开关接地，上开关两端连接<code>Vdd</code></p>
+<ul>
+<li>上连接，下断开，输出电压接近<code>Vdd</code></li>
+<li>上断开，下连接，接地电压接近0</li>
+<li>必须保证同时一开一合</li>
+<li>两开关均使用MOS管控制，一个为P沟道增强型，一个为N沟道增强型，导通电压分别为+、-
+<ul>
+<li>输入电压为低电压时，P沟道上接<code>Vdd</code>，下为0，导通；N沟道上为0，下为接地，断开，此时为高电平</li>
+<li>输入电压为高电压时，P沟道上下均为高电压，断开，N沟道上为高电压，下接地，导通，此时为低电平</li>
+</ul>
+</li>
+</ul>
+<p>两MOS自动一开一合，基本完美解决开关电路</p>
+<p>互补：</p>
+<ul>
+<li>沟道互补：P/N沟道互补</li>
+<li>互补的状态，上导通下截止，下截止上导通</li>
+</ul>
+
+<h4 class="relative group">CMOS反相器
+    <div id="cmos反相器" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#cmos%e5%8f%8d%e7%9b%b8%e5%99%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>就是一个反逻辑实现</p>
+<ul>
+<li>输入0，输出1</li>
+<li>输入1，输出0</li>
+</ul>
+<p>两个MOS管相接，分别为P\N沟道增强型MOS，解决了二极管门电路的弊端</p>
+<ul>
+<li>电平定义不统一、电平漂移</li>
+<li>电阻R的选择，必须不大不小，导致电平也不大不小</li>
+</ul>
+<p><strong>电压传输特性和电流传输特性</strong></p>
+<blockquote><p>深度饱和</p>
+</blockquote><p>输入电压从0增加，先经过一段横流区：<code>Vdd</code>保持高电平</p>
+<ul>
+<li>P沟道联通，N沟道截止</li>
+</ul>
+<p>继续增加，<code>Vdd</code>迅速减少</p>
+<ul>
+<li>P沟道逐渐截止，N沟道逐渐导通</li>
+<li>在这个期间，电路连通，电阻较大，会造成一定量的消耗，甚至有可能烧坏</li>
+</ul>
+<p><code>Vdd</code>为0</p>
+<ul>
+<li>P沟道截止，N沟道导通</li>
+</ul>
+<p>如此便实现了输入1输出0和输入0输出1的需求</p>
+<p><strong>输入端噪声容限</strong></p>
+<p>CMOS门在出厂时签订协议：可以提供高质量的0和1，防止信息丢失</p>
+<p>高质量</p>
+<ul>
+<li>可以接收一个质量不太高的1，输出一个高质量的1，如4.3v入，4.9v出</li>
+<li>可以接收一个质量不太高的0，输出一个高质量的0，如0.7v入，0.1v出</li>
+</ul>
+<p>无论如何拷贝翻转，始终输出高质量的电平（变化在小数点后两位，不影响4.9和0.1），鲁棒性很高，不会造成信息丢失</p>
+<ul>
+<li>比如一个985大学，进去是个中等，出来保证是个中上</li>
+</ul>
+<p>允许输入端在某一范围波动而不影响输出，这就叫输入端噪声容限</p>
+<p><strong>CMOS反相器的静态输入输出特性</strong></p>
+<p>输入特性</p>
+<p>栅极和衬底之间存在SiO2为介质的绝缘层，很薄容易被击穿，常常在MOS管中添加电容作为保护电路，使之可以通过较大的电流</p>
+<p>输出特性</p>
+<p>输入为0输出高电平时，随电流增加，输出电压会有少量的增加（门电阻上电流增加）</p>
+<p>输入为高电平输出低电平时，随电流增加，输出电压些微增加又趋于横线</p>
+<p><strong>CMOS反相器的动态性能</strong></p>
+<p>1️⃣ 传输延迟时间：电流的聚集和消散造成输出的延迟</p>
+<p>2️⃣ 交流噪声容限</p>
+<p>3️⃣ 动态功耗：中间态会存在功耗</p>
+<p><strong>其他CMOS门电路</strong></p>
+<blockquote><p>我们更在意电路的逻辑功能，即0到1的变化，而不是具体数值</p>
+</blockquote><p>与非门，基于反相器：两个输入都为1，输出为0；其余情况输出均为1</p>
+<ul>
+<li>两个输入，四个MOS管，两个反相器</li>
+</ul>
+<p>或非门：两个输入都为0，输出为1；其余情况输出均为0</p>
+<p>与门、或门：略</p>
+<p>PS：管越少，稳定性越好</p>
+
+<h4 class="relative group">带缓冲级的CMOS电路
+    <div id="带缓冲级的cmos电路" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%b8%a6%e7%bc%93%e5%86%b2%e7%ba%a7%e7%9a%84cmos%e7%94%b5%e8%b7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>已有的CMOS解决了电平定义、电平飘逸、R问题</p>
+<p>但仍有一些小问题</p>
+<ul>
+<li>A=1，B=1，电路联通串联，开关内阻为2Ron</li>
+<li>A=0，B=0，电路联通并联，开关内阻为Ron/2</li>
+<li>A=0，B=1，电路断开，开关内阻为Ron</li>
+<li>A=1，B=0，电路断开，开关内阻为Ron</li>
+</ul>
+<p>在不同情况Ron不一样，必然会带来一些影响，输入端越多，并联时内阻越低，串联时内阻越高，影响更大</p>
+<p>缺点：</p>
+<ul>
+<li>输出电阻受输入端状态影响</li>
+<li>输出的高低电平受输入端数目影响</li>
+<li>输入端高低电平对传输有影响</li>
+</ul>
+<p>增加缓冲，在输入、输出端各增一级反相器，取非再取非，追求极高稳定性（大于成本）</p>
+<p>作用当输入<code>&gt;=1</code>改为<code>1</code></p>
+
+<h4 class="relative group">OD门
+    <div id="od门" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#od%e9%97%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>漏极开路的门电路，漏极即MOS管中的D/S</p>
+<p>线与：将两根实际导线相接</p>
+<p>按道理来说，是不可以将高电压导线直接与低电压导线直接相接，要么烧坏电源，要么打穿导线</p>
+<p>线与的好处，如将所有低电平的线接在一起，使用公共地（数字地）</p>
+<p>OD门进行电平转换，如要从5V升到10V，通过输出的外界电源线与输出接口，提高输出电压</p>
+<p>同理，可以直接在输出接口线与其他的输出接口实现更丰富的逻辑运算</p>
+
+<h4 class="relative group">TG门
+    <div id="tg门" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tg%e9%97%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>CMOS传输门，双向开关</p>
+<p>上下两端电压相反，上有外界电压<code>Vdd</code>，下负上正，T1、T2同时截止，输入和输出间呈高阻态；下正上负，T1、T2至少一个导通，呈低阻态</p>
+<p>就是说得两个配合才能接通，总闸和单闸的关系，这样能更好地控制各个单闸，分开工作</p>
+<p>传输门的作用</p>
+<ul>
+<li>组合成各种复杂的逻辑电路，如数据选择器、寄存器、计数器</li>
+<li>作模拟开关，用来传输连续变化的模拟电压信号</li>
+</ul>
+
+<h4 class="relative group">三态输出的CMOS门电路
+    <div id="三态输出的cmos门电路" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%89%e6%80%81%e8%be%93%e5%87%ba%e7%9a%84cmos%e9%97%a8%e7%94%b5%e8%b7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>三态：</p>
+<ul>
+<li>高电平</li>
+<li>低电平</li>
+<li>高阻态</li>
+</ul>
+<p>在反向门的基础上加了一个EN（enable）输入端（低电平输入才有效，高电平将造成高阻态）</p>
+<p>当EN门符合要求，正常当非门使用，当不符合要求，输出端高阻态</p>
+<p>就是在正常的门上加一个EN输入端，控制正常使用和高阻态</p>
+<p>反相器串联TG门的三态门</p>
+
+<h3 class="relative group">TTL门电路
+    <div id="ttl门电路" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ttl%e9%97%a8%e7%94%b5%e8%b7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>三极管-三极管逻辑电路：2000年后渐渐淘汰</p>
+</blockquote><p>集成度高低：<code>SSI,MSI,LSL,VLSI</code></p>
+<p>按照工艺：双极型、单极型</p>
+<p>N-P-N双极型三极管（背靠背的PN极），P越薄性能越好</p>
+<ul>
+<li>C：集电极，有固定阻值Rc（上）</li>
+<li>B：基极 base（左）</li>
+<li>E：发射极（下）</li>
+</ul>
+<p>输入特性：</p>
+<p>基地为输入极</p>
+<p>BE的压差越大，输入电流越大，当超过开启电压后，i将迅速上涨</p>
+<p>开启电压：0.3-0.7V</p>
+<p>输出特性：</p>
+<p>截止区：当<code>V(BE)</code>很小，小于0.7，无输出电流</p>
+<ul>
+<li>相当于CMOS的<code>V(GSth)</code></li>
+</ul>
+<p>放大区：放大器，<code>ic</code>（输入电流）和<code>ib</code>（输出电流）间有固定的放大系数β</p>
+<ul>
+<li>发射结正偏</li>
+<li>集电结反偏</li>
+<li>水平的、等间隔的</li>
+</ul>
+<p>饱和区：放大到了极限，<code>ic&lt;βib</code>，深度饱和，<code>ic</code>躺平，不变辽</p>
+<ul>
+<li>V(CE)压降随输入电流增大而不断减小</li>
+<li>深度饱和时V(CE)将接近于0，通常在0.1-0.3V，为固定值</li>
+</ul>
+
+<h4 class="relative group">开关电路
+    <div id="开关电路" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%bc%80%e5%85%b3%e7%94%b5%e8%b7%af" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>当输入电压低于Von，断开，输出高电平</p>
+<p>当输入电压高于Von，连接，三极管进入放大区</p>
+<ul>
+<li>满足如下等式：<code>V1 = Vcc-Vr = Vcc-Rc*ic = Vcc-Rc*βib</code></li>
+<li>得输出电流：<code>ib = Vcc-V1/βRc</code></li>
+</ul>
+<p>当输出电压<code>ib &gt; Vcc-V(CEsat)/βRc = I(BS)</code>，达到饱和工作状态，输出低电平</p>
+<p>则三极管得c-e之间就相当于一个受V1控制的开关，输入电压小时高电平，大时低电平</p>
+<p><strong>开关等效电路</strong></p>
+<p>导通时，be之间是二极管，ce之间为闭合的开关</p>
+<p>截止时，be、ce间均为断开</p>
+<p><strong>开关特性</strong></p>
+<p>ib、ic、io的建立和消散都需要一定时间，将落后于电压V1的变化，Vo的变化也落后于V1的变化</p>
+
+<h4 class="relative group">三极管非门
+    <div id="三极管非门" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%89%e6%9e%81%e7%ae%a1%e9%9d%9e%e9%97%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p><code>Vbe</code>低时，低于开启电压，<code>Vce</code>为高电平（断路）</p>
+<p>反之<code>Vbe</code>高，电路联通，<code>Vce</code>为低电平</p>
+<p>实现逻辑非</p>
+<p>存在电平漂移等问题</p>
+
+<h4 class="relative group">TTL反相器
+    <div id="ttl反相器" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ttl%e5%8f%8d%e7%9b%b8%e5%99%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>四个三极管，四个电阻，两个二极管</p>
+<p>输入极-倒向极-输出极</p>
+<p>输入低电压0.2V，T1管基极导通，加上输入电压0.2V，共0.9V，中间要打通两个BE极，需要1.4V，于是打不通，断路；<code>Vcc=5V</code>，打通两个PN极，输出高电平</p>
+<ul>
+<li><code>Vo = Vcc-1.4 = 3.6</code></li>
+<li>测量值一般为3.4-3.5V</li>
+</ul>
+<p>输入高电压3.4V，T1管截止，Vcc向下导通T2、T3管，向右导不通T4管，T2、T3管又导通输出极（T3管接地），于是输出极约为0V（0.1-0.2）</p>
+<p><strong>电压传输特性</strong></p>
+<p>截止区(0.1-0.6)-线性区(0.6-1.4)-转折区(1.4-1.5)-饱和区(&gt;1.5)</p>
+<ul>
+<li>以上括号内均为输入电压值</li>
+</ul>
+<p><strong>输入特性</strong></p>
+<p>当输入电压为负数，反向电流激增</p>
+<p>输入电压低于1.5V时，输出电流均为负数，<code>Vcc</code>流入输入端口，传递到输出极，逐渐靠向0A</p>
+<p>当大于1.5V，存在微弱的反向电流，忽略</p>
+<p><strong>输出特性</strong></p>
+<p>高电平输出特性：</p>
+<p>电流值为0，电压为3.4V；电流减少（为负），电压减少</p>
+<p>低电平输出特性：</p>
+<p>电压随电流增加缓慢增加，因为是饱和导通</p>
+<p><strong>动态特性</strong></p>
+<p>传输延迟时间</p>
+<p>导通和截止转换需要一定时间，而且个元器件寄生电容存在</p>
+<p>交流噪声容限</p>
+<p>动态尖峰电流：线性区T4和T5同时导通，有个尖峰电流，可能烧坏电路，会增加电源平均电流</p>
+
+<h4 class="relative group">其他类型TTL门
+    <div id="其他类型ttl门" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b6%e4%bb%96%e7%b1%bb%e5%9e%8bttl%e9%97%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>首先实现了一个非门：反相器</p>
+<p><strong>与非门</strong></p>
+<p>在反相器的基础上增加一个发射极</p>
+<p>当输入极AB都为高电平，输出极接地为低电平，其余都是高电平</p>
+<p><strong>或非门</strong></p>
+<p>并接两个反相器</p>
+<p><strong>三态门</strong></p>
+<p>TS门：反相器输入端并一个EN输入，当EN结果为0时，输出极上下端均截止，同时<code>Vcc</code>被短路，输出极处于一个隔离状态，是为高阻态</p>
+<p>当EN结果为1时，就是一个正常的非门电路</p>
+<p>应用：</p>
+<ul>
+<li>单向总线</li>
+<li>双向总线</li>
+</ul>
+<p><strong>总结</strong></p>
+<blockquote><p>from hzy</p>
+</blockquote><p>在实际门电路图中，悬空视为1，接地视为0，电阻视为导线</p>
+<ul>
+<li><code>VDD/VCC</code>一般为外接电压</li>
+<li><code>Vix</code>为输入电压：input</li>
+<li><code>Vox</code>为输出电压：output</li>
+<li><code>Vxl</code>为低电压：low</li>
+<li><code>Vxh</code>为高电压：high</li>
+</ul>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fcs%2Fhardware-architecture%2Fdigital-circuits%2Fboolean-algebra-and-logic-gates%2F&amp;subject=%E9%80%BB%E8%BE%91%E4%BB%A3%E6%95%B0%E5%9F%BA%E7%A1%80%E5%92%8C%E9%97%A8%E7%94%B5%E8%B7%AF"
+          title="通过电子邮件发送"
+          aria-label="通过电子邮件发送">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">相关文章</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="搜索约束满足与博弈"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/search-constraint-satisfaction-and-games/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          搜索约束满足与博弈
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-12T00:00:00&#43;08:00">2022-04-12</time><span class="px-2 text-primary-500">&middot;</span><span>7659 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">16 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="汇编程序设计"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/computer-systems/assembly-and-compilers/assembly-programming/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          汇编程序设计
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-09T00:00:00&#43;08:00">2022-04-09</time><span class="px-2 text-primary-500">&middot;</span><span>9264 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%B1%87%E7%BC%96%E4%B8%8E%E7%BC%96%E8%AF%91/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    汇编与编译
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Vue.js 基础"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/fullstack/frontend-development/vuejs-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Vue.js 基础
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-01-17T00:00:00&#43;08:00">2022-01-17</time><span class="px-2 text-primary-500">&middot;</span><span>6596 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">14 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    前端开发
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="编译原理基础"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/computer-systems/assembly-and-compilers/compiler-principles-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          编译原理基础
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-09-12T00:00:00&#43;08:00">2021-09-12</time><span class="px-2 text-primary-500">&middot;</span><span>4940 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">10 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%B1%87%E7%BC%96%E4%B8%8E%E7%BC%96%E8%AF%91/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    汇编与编译
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="JUC 基础"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/fullstack/backend-development/juc-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          JUC 基础
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-07-12T00:00:00&#43;08:00">2021-07-12</time><span class="px-2 text-primary-500">&middot;</span><span>9166 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    后端开发
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="数据科学"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/engineering-practice/data-analysis/data-science/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          数据科学
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-15T00:00:00&#43;08:00">2021-05-15</time><span class="px-2 text-primary-500">&middot;</span><span>5672 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数据分析
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Docker 与镜像构建"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/system-design/infrastructure/docker-and-image-building/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Docker 与镜像构建
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-08T00:00:00&#43;08:00">2021-05-08</time><span class="px-2 text-primary-500">&middot;</span><span>9345 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    基础设施
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Linux 系统与运维"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/system-design/infrastructure/linux-system-and-ops/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Linux 系统与运维
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-04T00:00:00&#43;08:00">2021-05-04</time><span class="px-2 text-primary-500">&middot;</span><span>8764 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">18 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    基础设施
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="摘抄"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/blog/excerpts/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          摘抄
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-03T00:00:00&#43;08:00">2021-05-03</time><span class="px-2 text-primary-500">&middot;</span><span>1995 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">4 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/cs/hardware-architecture/digital-circuits/combinational-logic-circuits/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;组合逻辑电路
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-05-12T00:00:00&#43;08:00">2022-05-12</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="返回顶部"
+    title="返回顶部">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/cs/"
+                title="">
+                
+                计算机科学
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/te/"
+                title="">
+                
+                技术工程
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/sec/"
+                title="">
+                
+                网络空间安全
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/blog/"
+                title="随笔">
+                
+                随笔
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/tags/"
+                title="Tags">
+                
+                标签
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/archives/"
+                title="文章">
+                
+                文章
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        由 <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Blowfish</a> 强力驱动
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="搜索"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="搜索"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="搜索"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="关闭 (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

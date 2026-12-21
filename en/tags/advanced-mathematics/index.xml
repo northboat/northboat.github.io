@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Advanced Mathematics on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/en/tags/advanced-mathematics/</link>
+    <description>Recent content in Advanced Mathematics on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Wed, 03 May 2023 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/en/tags/advanced-mathematics/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Functions, Limits, and Continuity</title>
+      <link>https://northboat.github.io/en/sec/mathematics/advanced-mathematics/functions-limits-and-continuity/</link>
+      <pubDate>Sat, 14 Jan 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/sec/mathematics/advanced-mathematics/functions-limits-and-continuity/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Functions&#xD;&#xA;    &lt;div id=&#34;functions&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#functions&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Definition of a Function&#xD;&#xA;    &lt;div id=&#34;definition-of-a-function&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#definition-of-a-function&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Composite function: &lt;code&gt;f[g(x)]&lt;/code&gt;. Note that the range of &lt;code&gt;g(x)&lt;/code&gt; corresponds to the domain of &lt;code&gt;f(x)&lt;/code&gt;; the domain of &lt;code&gt;f(g(x))&lt;/code&gt; is the range of values of &lt;code&gt;x&lt;/code&gt;, but what is conventionally specified is the range of &lt;code&gt;g(x)&lt;/code&gt;.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Single-Variable Calculus</title>
+      <link>https://northboat.github.io/en/sec/mathematics/advanced-mathematics/single-variable-calculus/</link>
+      <pubDate>Thu, 19 Jan 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/sec/mathematics/advanced-mathematics/single-variable-calculus/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Concepts of Derivatives and Differentials&#xD;&#xA;    &lt;div id=&#34;concepts-of-derivatives-and-differentials&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#concepts-of-derivatives-and-differentials&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;The Concept and Geometric Meaning of the Derivative&#xD;&#xA;    &lt;div id=&#34;the-concept-and-geometric-meaning-of-the-derivative&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#the-concept-and-geometric-meaning-of-the-derivative&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&#xD;&#xA;&lt;h4 class=&#34;relative group&#34;&gt;The Concept of the Derivative&#xD;&#xA;    &lt;div id=&#34;the-concept-of-the-derivative&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#the-concept-of-the-derivative&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h4&gt;&#xD;&#xA;&lt;p&gt;Concept of the derivative: if &lt;code&gt;f(x0)&lt;/code&gt; is defined, then the derivative of the function &lt;code&gt;f&lt;/code&gt; at &lt;code&gt;x0&lt;/code&gt; is&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Multivariable Calculus and Differential Equations</title>
+      <link>https://northboat.github.io/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/</link>
+      <pubDate>Thu, 09 Mar 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Limits and Continuity of Multivariable Functions&#xD;&#xA;    &lt;div id=&#34;limits-and-continuity-of-multivariable-functions&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#limits-and-continuity-of-multivariable-functions&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Definition of a Function of Two Variables&#xD;&#xA;    &lt;div id=&#34;definition-of-a-function-of-two-variables&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#definition-of-a-function-of-two-variables&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;&lt;code&gt;z&lt;/code&gt; is a function of two variables with &lt;code&gt;(x,y)&lt;/code&gt; as the independent variables; &lt;code&gt;(x,y)&lt;/code&gt; denotes a point in the plane, &lt;code&gt;D&lt;/code&gt; is a set of points (which can be viewed as a region of area), and the value of &lt;code&gt;f(x,y)&lt;/code&gt; is the height at the point &lt;code&gt;(x,y)&lt;/code&gt;.&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Vector Algebra, Solid Geometry, and Infinite Series</title>
+      <link>https://northboat.github.io/en/sec/mathematics/advanced-mathematics/vector-algebra-geometry-and-series/</link>
+      <pubDate>Wed, 03 May 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/sec/mathematics/advanced-mathematics/vector-algebra-geometry-and-series/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Vector Algebra&#xD;&#xA;    &lt;div id=&#34;vector-algebra&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#vector-algebra&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Definition of a Vector&#xD;&#xA;    &lt;div id=&#34;definition-of-a-vector&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#definition-of-a-vector&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Definition of a vector: consistent with linear algebra, it is simply a high-dimensional number, such as &lt;code&gt;a = (a1,a2,a3)&lt;/code&gt;&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

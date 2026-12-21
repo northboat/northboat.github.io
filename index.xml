@@ -1,0 +1,1073 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/</link>
+    <description>Recent content on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Mon, 02 Nov 2026 11:36:34 +0800</lastBuildDate><atom:link href="https://northboat.github.io/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>线性结构</title>
+      <link>https://northboat.github.io/cs/data-algorithm/data-structure/linear-structure/</link>
+      <pubDate>Fri, 28 Apr 2023 21:52:47 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/data-structure/linear-structure/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;C++ 基础&#xD;&#xA;    &lt;div id=&#34;c-基础&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#c-%e5%9f%ba%e7%a1%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;blockquote&gt;&lt;p&gt;刷题常用语法、STL 容器与工具库速查，只记常用接口&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>对称加密</title>
+      <link>https://northboat.github.io/sec/network-security/cryptography-engineering/symmetric-encryption/</link>
+      <pubDate>Wed, 26 Apr 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/cryptography-engineering/symmetric-encryption/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;古典密码&#xD;&#xA;    &lt;div id=&#34;古典密码&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%8f%a4%e5%85%b8%e5%af%86%e7%a0%81&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;密码和密码分析&#xD;&#xA;    &lt;div id=&#34;密码和密码分析&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%af%86%e7%a0%81%e5%92%8c%e5%af%86%e7%a0%81%e5%88%86%e6%9e%90&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;保密学是研究密码系统或通信安全的科学，它实际上包含两个分支，两者相互独立，相互促进&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>摘抄</title>
+      <link>https://northboat.github.io/blog/excerpts/</link>
+      <pubDate>Mon, 03 May 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/blog/excerpts/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;2020&#xD;&#xA;    &lt;div id=&#34;2020&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#2020&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;有一个夜晚，我烧毁了所有的记忆，从此我的梦透明了；有一个早晨，我扔掉所有的昨天，从此我的脚步就轻盈了&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Java 基础</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/java-fundamentals/</link>
+      <pubDate>Fri, 12 Feb 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/java-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Java OOP&#xD;&#xA;    &lt;div id=&#34;java-oop&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#java-oop&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;面向对象编程（OOP）的三大要素&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>酒吧舞</title>
+      <link>https://northboat.github.io/blog/jiubawu/</link>
+      <pubDate>Sun, 06 Jul 2025 22:59:01 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/blog/jiubawu/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;酒类通识&#xD;&#xA;    &lt;div id=&#34;酒类通识&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e9%85%92%e7%b1%bb%e9%80%9a%e8%af%86&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;基酒（Spirits）&#xD;&#xA;    &lt;div id=&#34;基酒spirits&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%9f%ba%e9%85%92spirits&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;烈酒通常被习惯分为六大类，同时是调鸡尾酒的六大基酒&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>非对称加密</title>
+      <link>https://northboat.github.io/sec/network-security/cryptography-engineering/asymmetric-encryption/</link>
+      <pubDate>Mon, 21 Aug 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/cryptography-engineering/asymmetric-encryption/</guid>
+      <description>&lt;p&gt;非对称加密，加密使用公钥，解密使用私钥&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;公钥密码体制&#xD;&#xA;    &lt;div id=&#34;公钥密码体制&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%85%ac%e9%92%a5%e5%af%86%e7%a0%81%e4%bd%93%e5%88%b6&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;非对称加密&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>非线性结构</title>
+      <link>https://northboat.github.io/cs/data-algorithm/data-structure/non-linear-structure/</link>
+      <pubDate>Thu, 25 May 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/data-structure/non-linear-structure/</guid>
+      <description>&lt;p&gt;二叉树的性质、遍历过程，树、森林的二叉化（孩子兄弟表示法），哈夫曼树的性质及应用，并查集的概念（双亲表示法）&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Web 基础</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/web-fundamentals/</link>
+      <pubDate>Sun, 28 Feb 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/web-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Web 服务器&#xD;&#xA;    &lt;div id=&#34;web-服务器&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#web-%e6%9c%8d%e5%8a%a1%e5%99%a8&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Web 服务器概述&#xD;&#xA;    &lt;div id=&#34;web-服务器概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#web-%e6%9c%8d%e5%8a%a1%e5%99%a8%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;web 即网页&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>乒乓球</title>
+      <link>https://northboat.github.io/blog/table-tennis/</link>
+      <pubDate>Sun, 06 Jul 2025 18:32:01 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/blog/table-tennis/</guid>
+      <description>&lt;p&gt;乒乒球无非旋转、速度和落点取其二；不管什么技术动作，空间最重要，无论是侧身还是压腕&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>可搜索加密</title>
+      <link>https://northboat.github.io/sec/network-security/cryptography-engineering/searchable-encryption/</link>
+      <pubDate>Tue, 23 Jul 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/cryptography-engineering/searchable-encryption/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Java PBC 基础&#xD;&#xA;    &lt;div id=&#34;java-pbc-基础&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#java-pbc-%e5%9f%ba%e7%a1%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;依赖导入导出&#xD;&#xA;    &lt;div id=&#34;依赖导入导出&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%be%9d%e8%b5%96%e5%af%bc%e5%85%a5%e5%af%bc%e5%87%ba&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;外部 jar 包导入&lt;code&gt;jpbc-api-2.0.0.jar&lt;/code&gt;以及&lt;code&gt;jpbc-plaf-2.0.0.jar&lt;/code&gt;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>查找和排序</title>
+      <link>https://northboat.github.io/cs/data-algorithm/data-structure/searching-and-sorting/</link>
+      <pubDate>Tue, 30 May 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/data-structure/searching-and-sorting/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;线性查找&#xD;&#xA;    &lt;div id=&#34;线性查找&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%ba%bf%e6%80%a7%e6%9f%a5%e6%89%be&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;顺序查找&#xD;&#xA;    &lt;div id=&#34;顺序查找&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e9%a1%ba%e5%ba%8f%e6%9f%a5%e6%89%be&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;顺序查找，就是最蠢的遍历&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>JUC 基础</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/juc-fundamentals/</link>
+      <pubDate>Mon, 12 Jul 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/juc-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Java JUC&#xD;&#xA;    &lt;div id=&#34;java-juc&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#java-juc&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;JUC 是 JDK 中一个包&lt;code&gt;java.util.concurrent&lt;/code&gt;的缩写&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>签名算法</title>
+      <link>https://northboat.github.io/sec/network-security/cryptography-engineering/signature-algorithms/</link>
+      <pubDate>Thu, 01 May 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/cryptography-engineering/signature-algorithms/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;加密模块总览&#xD;&#xA;    &lt;div id=&#34;加密模块总览&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%8a%a0%e5%af%86%e6%a8%a1%e5%9d%97%e6%80%bb%e8%a7%88&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;体系与算法&#xD;&#xA;    &lt;div id=&#34;体系与算法&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%bd%93%e7%b3%bb%e4%b8%8e%e7%ae%97%e6%b3%95&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;非对称加密体系&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>吉他</title>
+      <link>https://northboat.github.io/blog/guitar/</link>
+      <pubDate>Sun, 23 Feb 2025 14:14:01 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/blog/guitar/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;音调与音程&#xD;&#xA;    &lt;div id=&#34;音调与音程&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e9%9f%b3%e8%b0%83%e4%b8%8e%e9%9f%b3%e7%a8%8b&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;音调（Key）通常指的是调性，也就是某个音乐片段或整首乐曲围绕的主音（Tonic），调性决定了音乐的色彩和情绪，例如&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Spring Boot 基础</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/spring-boot-fundamentals/</link>
+      <pubDate>Fri, 13 Sep 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/spring-boot-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Spring Boot&#xD;&#xA;    &lt;div id=&#34;spring-boot&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#spring-boot&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;什么是 IOC&#xD;&#xA;    &lt;div id=&#34;什么是-ioc&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%bb%80%e4%b9%88%e6%98%af-ioc&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Inversion of Control（IoC）控制反转，通过 DI 依赖注入（Dependency Injection）的方式（如 @Autowired 注入）实现对象之间的松耦合关系。程序运行时，依赖对象由辅助程序动态生成并注入到被依赖对象中，动态绑定两者的使用关系&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>递归分治与贪心</title>
+      <link>https://northboat.github.io/cs/data-algorithm/data-structure/recursion-divide-and-conquer-greedy/</link>
+      <pubDate>Thu, 12 Jan 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/data-structure/recursion-divide-and-conquer-greedy/</guid>
+      <description>&lt;p&gt;架构是基石，在其上是设计模式、服务（中间件），顶层才是算法设计与编码&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>仲景方证精要</title>
+      <link>https://northboat.github.io/blog/zhongjing-formula-essentials/</link>
+      <pubDate>Sat, 26 Sep 2026 10:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/blog/zhongjing-formula-essentials/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;提要&#xD;&#xA;    &lt;div id=&#34;提要&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%8f%90%e8%a6%81&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;《伤寒论》以&lt;strong&gt;六经辨证&lt;/strong&gt;论外感，《金匮要略》以&lt;strong&gt;脏腑经络辨证&lt;/strong&gt;论杂病，二者同出《伤寒杂病论》，一脉相承&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Golang 基础</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/golang-fundamentals/</link>
+      <pubDate>Sun, 23 Mar 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/golang-fundamentals/</guid>
+      <description>&lt;p&gt;Go 无继承，Go 的编码天然就是模块化的，天然适配微服务，符合云原生直觉，Java 的继承过于臃肿以至于总是撑爆领域&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>轻量加密综述</title>
+      <link>https://northboat.github.io/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/</link>
+      <pubDate>Mon, 09 Sep 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;RFID 概述&#xD;&#xA;    &lt;div id=&#34;rfid-概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#rfid-%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;RFID 认证使用的都是交互式的协议，一般采用挑战-响应的工作模式&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>动态规划</title>
+      <link>https://northboat.github.io/cs/data-algorithm/data-structure/dynamic-programming/</link>
+      <pubDate>Thu, 12 Jan 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/data-structure/dynamic-programming/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;动态规划问题&#xD;&#xA;    &lt;div id=&#34;动态规划问题&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%8a%a8%e6%80%81%e8%a7%84%e5%88%92%e9%97%ae%e9%a2%98&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;动态规划是最简单的 P，比线性规划简单&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Agent 开发</title>
+      <link>https://northboat.github.io/te/fullstack/backend-development/agent-development/</link>
+      <pubDate>Thu, 18 Sep 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/backend-development/agent-development/</guid>
+      <description>&lt;p&gt;优化 Agent 的逻辑和优化人类无异&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Agent 概述&#xD;&#xA;    &lt;div id=&#34;agent-概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#agent-%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Agent 是什么&#xD;&#xA;    &lt;div id=&#34;agent-是什么&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#agent-%e6%98%af%e4%bb%80%e4%b9%88&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;智能体是能自主感知环境、决策并执行动作以达成目标的实体&lt;/strong&gt;。核心能力是&lt;strong&gt;工具调用&lt;/strong&gt;——把 LLM 连到外部世界。&lt;/li&gt;&#xA;&lt;li&gt;Agent vs Workflow：Workflow 是人工编排的固定步骤，Agent 让模型自主决定工具调用与规划，更灵活但不可控。选型看任务开放性：边界清晰用 Workflow，模糊探索用 Agent。&lt;/li&gt;&#xA;&lt;li&gt;LLM 能力链：输入 Prompt → LLM → output（纯文本）。通过工具调用，Agent 能访问数据库/API/知识库，突破纯文本限制。&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;div class=&#34;highlight-wrapper&#34;&gt;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-mermaid&#34; data-lang=&#34;mermaid&#34;&gt;flowchart LR&#xD;&#xA;    U[用户请求] --&amp;gt; LLM[LLM 推理]&#xD;&#xA;    LLM --&amp;gt;|决策| T[工具调用]&#xD;&#xA;    T --&amp;gt; DB[(数据库 / API / 知识库)]&#xD;&#xA;    DB --&amp;gt;|结果| LLM&#xD;&#xA;    LLM --&amp;gt; A[自主回答]&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;智能体架构&#xD;&#xA;    &lt;div id=&#34;智能体架构&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%99%ba%e8%83%bd%e4%bd%93%e6%9e%b6%e6%9e%84&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Agent 系统可拆解成若干模块，按需求组合：&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>面向机试编程</title>
+      <link>https://northboat.github.io/cs/data-algorithm/data-structure/machine-test-programming/</link>
+      <pubDate>Mon, 14 Apr 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/data-structure/machine-test-programming/</guid>
+      <description>&lt;p&gt;面向机试编程（Test Oriented Programming），在 2026 年考手撕，不亚于在 2012 年考汇编，代码正在变成很不值钱的玩意&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>前沿密码研讨</title>
+      <link>https://northboat.github.io/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/</link>
+      <pubDate>Mon, 16 Dec 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;区块链与比特币&#xD;&#xA;    &lt;div id=&#34;区块链与比特币&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%8c%ba%e5%9d%97%e9%93%be%e4%b8%8e%e6%af%94%e7%89%b9%e5%b8%81&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;blockquote&gt;&lt;p&gt;Blockchain&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>进厂指南</title>
+      <link>https://northboat.github.io/blog/factory-guide/</link>
+      <pubDate>Mon, 15 Mar 2021 14:27:01 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/blog/factory-guide/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;写在前面&#xD;&#xA;    &lt;div id=&#34;写在前面&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%86%99%e5%9c%a8%e5%89%8d%e9%9d%a2&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;对自己要求高的可以刷 ACM 的 OJ；基础一般的同学，想找工作或者读研准备机试，刷 Leetcode 就够了。&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>JVM 基础（一）</title>
+      <link>https://northboat.github.io/te/fullstack/runtime-mechanisms/jvm-fundamentals-1/</link>
+      <pubDate>Thu, 09 Oct 2025 03:58:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/runtime-mechanisms/jvm-fundamentals-1/</guid>
+      <description>&lt;p&gt;参考文献&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://juejin.cn/post/6844904048013869064&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;大白话带你认识 JVM - 掘金&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://javaguide.cn/java/jvm/class-loading-process.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;类加载过程详解 | JavaGuide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://javaguide.cn/java/jvm/classloader.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;类加载器详解 | JavaGuide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://www.bilibili.com/video/BV1he4y1e7nW/&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;【JVM 极简教程】2 小时快速学会 JVM，史上用时最短，效率最高！bilibili&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;JVM 和 JMM&#xD;&#xA;    &lt;div id=&#34;jvm-和-jmm&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#jvm-%e5%92%8c-jmm&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Java 虚拟机&#xD;&#xA;    &lt;div id=&#34;java-虚拟机&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#java-%e8%99%9a%e6%8b%9f%e6%9c%ba&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;JVM 即 Java Virtual Machine，Java 虚拟机，是软件层面的对各类计算机功能的虚拟仿真模拟&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>整除和同余</title>
+      <link>https://northboat.github.io/sec/network-security/number-theory/divisibility-and-congruence/</link>
+      <pubDate>Thu, 15 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/number-theory/divisibility-and-congruence/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;整除&#xD;&#xA;    &lt;div id=&#34;整除&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%95%b4%e9%99%a4&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;素数和合数&#xD;&#xA;    &lt;div id=&#34;素数和合数&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%b4%a0%e6%95%b0%e5%92%8c%e5%90%88%e6%95%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;blockquote&gt;&lt;p&gt;素数是网络安全的基础&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>数据库系统概述</title>
+      <link>https://northboat.github.io/cs/data-algorithm/databases/database-systems-overview/</link>
+      <pubDate>Fri, 27 May 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/databases/database-systems-overview/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;数据库系统绪论&#xD;&#xA;    &lt;div id=&#34;数据库系统绪论&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f%e7%bb%aa%e8%ae%ba&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;数据库原理&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>JVM 基础（二）</title>
+      <link>https://northboat.github.io/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/</link>
+      <pubDate>Wed, 29 Oct 2025 20:02:21 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/</guid>
+      <description>&lt;p&gt;参考文献&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://juejin.cn/post/6844904048013869064&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;大白话带你认识JVM - 掘金&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://www.bilibili.com/video/BV1he4y1e7nW/&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;【JVM 极简教程】2 小时快速学会 JVM，史上用时最短，效率最高！bilibili&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://javaguide.cn/java/jvm/jvm-parameters-intro.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;最重要的JVM参数总结 | JavaGuide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://javaguide.cn/java/jvm/jdk-monitoring-and-troubleshooting-tools.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;JDK监控和故障处理工具总结 | JavaGuide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://javaguide.cn/java/jvm/jvm-in-action.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;JVM 线上问题排查和性能调优案例 | JavaGuide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;GC 垃圾回收&#xD;&#xA;    &lt;div id=&#34;gc-垃圾回收&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#gc-%e5%9e%83%e5%9c%be%e5%9b%9e%e6%94%b6&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;之前也提到，整个 JVM 包括类加载子系统、运行时数据区和执行引擎，其中执行引擎包括&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>一次同余方程和二次剩余</title>
+      <link>https://northboat.github.io/sec/network-security/number-theory/linear-congruence-and-quadratic-residues/</link>
+      <pubDate>Thu, 15 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/number-theory/linear-congruence-and-quadratic-residues/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;一次同余方程&#xD;&#xA;    &lt;div id=&#34;一次同余方程&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%b8%80%e6%ac%a1%e5%90%8c%e4%bd%99%e6%96%b9%e7%a8%8b&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;方程形式&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>数据库设计与应用</title>
+      <link>https://northboat.github.io/cs/data-algorithm/databases/database-design-and-application/</link>
+      <pubDate>Wed, 08 Jun 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/databases/database-design-and-application/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;结构化查询语言&#xD;&#xA;    &lt;div id=&#34;结构化查询语言&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%bb%93%e6%9e%84%e5%8c%96%e6%9f%a5%e8%af%a2%e8%af%ad%e8%a8%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;SQL（Structure Query Language）&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>IoC 容器</title>
+      <link>https://northboat.github.io/te/fullstack/runtime-mechanisms/ioc-container/</link>
+      <pubDate>Mon, 10 Nov 2025 22:17:19 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/runtime-mechanisms/ioc-container/</guid>
+      <description>&lt;p&gt;先学会使用再研究源码，切勿本末倒置，Spring 的控制反转无非是 BeanFactory 和 Context Application&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>先进数据库技术（一）</title>
+      <link>https://northboat.github.io/cs/data-algorithm/databases/advanced-database-technology-1/</link>
+      <pubDate>Wed, 14 May 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/databases/advanced-database-technology-1/</guid>
+      <description>&lt;p&gt;参考书目&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;《数据库系统概念》（译，原书第7版），机械工业出版社，杨冬青，李红燕，张金波等译&lt;/li&gt;&#xA;&lt;li&gt;《分布式数据库系统原理》（译，原书第3版），清华大学出版社，周立柱等译&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;数据库内核概述&#xD;&#xA;    &lt;div id=&#34;数据库内核概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%95%b0%e6%8d%ae%e5%ba%93%e5%86%85%e6%a0%b8%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;关系型数据库&#xD;&#xA;    &lt;div id=&#34;关系型数据库&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%85%b3%e7%b3%bb%e5%9e%8b%e6%95%b0%e6%8d%ae%e5%ba%93&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;数据管理技术三个阶段&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>离散对数和椭圆曲线</title>
+      <link>https://northboat.github.io/sec/network-security/number-theory/discrete-logarithms-and-elliptic-curves/</link>
+      <pubDate>Thu, 15 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/number-theory/discrete-logarithms-and-elliptic-curves/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;阶和原根&#xD;&#xA;    &lt;div id=&#34;阶和原根&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e9%98%b6%e5%92%8c%e5%8e%9f%e6%a0%b9&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;阶和原根的定义&#xD;&#xA;    &lt;div id=&#34;阶和原根的定义&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e9%98%b6%e5%92%8c%e5%8e%9f%e6%a0%b9%e7%9a%84%e5%ae%9a%e4%b9%89&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;若对于数 a，有&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>AOP 与容器机制</title>
+      <link>https://northboat.github.io/te/fullstack/runtime-mechanisms/aop-and-container-mechanisms/</link>
+      <pubDate>Sun, 16 Nov 2025 22:17:19 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/runtime-mechanisms/aop-and-container-mechanisms/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;字节码编程概述&#xD;&#xA;    &lt;div id=&#34;字节码编程概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%ad%97%e8%8a%82%e7%a0%81%e7%bc%96%e7%a8%8b%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;参考文献&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>先进数据库技术（二）</title>
+      <link>https://northboat.github.io/cs/data-algorithm/databases/advanced-database-technology-2/</link>
+      <pubDate>Fri, 20 Jun 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/databases/advanced-database-technology-2/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;事务引擎&#xD;&#xA;    &lt;div id=&#34;事务引擎&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%ba%8b%e5%8a%a1%e5%bc%95%e6%93%8e&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;事务处理、并发和恢复&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>离散数学基础</title>
+      <link>https://northboat.github.io/sec/network-security/number-theory/discrete-mathematics-fundamentals/</link>
+      <pubDate>Thu, 04 Jan 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/number-theory/discrete-mathematics-fundamentals/</guid>
+      <description>&lt;p&gt;试试你东 b 的离散书，very good&lt;/p&gt;&#xA;&lt;p&gt;1️⃣ 集合论：从集合到二元关系到函数&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>套接字编程</title>
+      <link>https://northboat.github.io/sec/network-security/network-engineering/socket-programming/</link>
+      <pubDate>Thu, 21 Jul 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/network-engineering/socket-programming/</guid>
+      <description>&lt;p&gt;《TCP/IP Sockets in C》第二版 from 覃辉&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Sockets 基础&#xD;&#xA;    &lt;div id=&#34;sockets-基础&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#sockets-%e5%9f%ba%e7%a1%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;说白了，一组用于网络通信的 API&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>搜索约束满足与博弈</title>
+      <link>https://northboat.github.io/cs/data-algorithm/artificial-intelligence/search-constraint-satisfaction-and-games/</link>
+      <pubDate>Tue, 12 Apr 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/artificial-intelligence/search-constraint-satisfaction-and-games/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;伯克利 CS188&lt;/p&gt;&#xA;&lt;/blockquote&gt;&lt;p&gt;Intro to AI&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;think like humam&lt;/li&gt;&#xA;&lt;li&gt;think rationally&lt;/li&gt;&#xA;&lt;li&gt;act like human&lt;/li&gt;&#xA;&lt;li&gt;act rationally&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Search&#xD;&#xA;    &lt;div id=&#34;search&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#search&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Uninformed Search&#xD;&#xA;    &lt;div id=&#34;uninformed-search&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#uninformed-search&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Search Properties&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>文本样式</title>
+      <link>https://northboat.github.io/te/fullstack/frontend-development/text-styling/</link>
+      <pubDate>Thu, 14 Jan 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/frontend-development/text-styling/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Markdown&#xD;&#xA;    &lt;div id=&#34;markdown&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#markdown&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;Markdown 是一种轻量级标记语言，排版语法简洁，让人们更多地关注内容本身而非排版&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>渗透与代码审计</title>
+      <link>https://northboat.github.io/sec/network-security/network-engineering/penetration-and-code-audit/</link>
+      <pubDate>Wed, 21 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/network-engineering/penetration-and-code-audit/</guid>
+      <description>&lt;p&gt;渗透最重要的是思路和经验&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;渗透测试基础&#xD;&#xA;    &lt;div id=&#34;渗透测试基础&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%b8%97%e9%80%8f%e6%b5%8b%e8%af%95%e5%9f%ba%e7%a1%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;ICSL 考试&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>马尔可夫决策和强化学习</title>
+      <link>https://northboat.github.io/cs/data-algorithm/artificial-intelligence/mdp-and-reinforcement-learning/</link>
+      <pubDate>Sun, 24 Apr 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/artificial-intelligence/mdp-and-reinforcement-learning/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;MDPs&#xD;&#xA;    &lt;div id=&#34;mdps&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#mdps&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;blockquote&gt;&lt;p&gt;Markov Decision Processes&lt;/p&gt;&#xA;&lt;p&gt;马尔可夫决定过程&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>博客和胶片</title>
+      <link>https://northboat.github.io/te/fullstack/frontend-development/blogs-and-film/</link>
+      <pubDate>Sun, 14 Feb 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/frontend-development/blogs-and-film/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Hexo 博客&#xD;&#xA;    &lt;div id=&#34;hexo-博客&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#hexo-%e5%8d%9a%e5%ae%a2&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;下载安装&#xD;&#xA;    &lt;div id=&#34;下载安装&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%b8%8b%e8%bd%bd%e5%ae%89%e8%a3%85&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;nodejs&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>登录认证</title>
+      <link>https://northboat.github.io/sec/network-security/network-engineering/login-and-authentication/</link>
+      <pubDate>Sun, 22 Jun 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/network-engineering/login-and-authentication/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;JWT&#xD;&#xA;    &lt;div id=&#34;jwt&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#jwt&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;给 WebSocket 连接添加 JWT 认证，参考：&lt;a href=&#34;https://www.cnblogs.com/duanxz/p/5440716.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;websocket 之四：WebSocket 的鉴权授权方案 - duanxz - 博客园 (cnblogs.com)&lt;/a&gt;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>不确定知识和概率推理</title>
+      <link>https://northboat.github.io/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/</link>
+      <pubDate>Wed, 27 Apr 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/</guid>
+      <description>&lt;p&gt;Probabilistic Reasoning&lt;/p&gt;&#xA;&lt;p&gt;概率推理&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Probability&#xD;&#xA;    &lt;div id=&#34;probability&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#probability&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;blockquote&gt;&lt;p&gt;概率论：不确定性下建模和计算以及人工智能的基础&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Vue.js 基础</title>
+      <link>https://northboat.github.io/te/fullstack/frontend-development/vuejs-fundamentals/</link>
+      <pubDate>Mon, 17 Jan 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/frontend-development/vuejs-fundamentals/</guid>
+      <description>&lt;p&gt;Vue 的哲学&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;MVVM 架构：Model-View-ViewModel&lt;/li&gt;&#xA;&lt;li&gt;事件驱动编程&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Node 和 Npm&#xD;&#xA;    &lt;div id=&#34;node-和-npm&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#node-%e5%92%8c-npm&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;安装与配置&#xD;&#xA;    &lt;div id=&#34;安装与配置&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%ae%89%e8%a3%85%e4%b8%8e%e9%85%8d%e7%bd%ae&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;nvm 安装&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>网关与代理</title>
+      <link>https://northboat.github.io/sec/network-security/network-engineering/gateway-and-proxy/</link>
+      <pubDate>Thu, 28 May 2026 00:08:58 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/network-security/network-engineering/gateway-and-proxy/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;无 IP 访问方案&#xD;&#xA;    &lt;div id=&#34;无-ip-访问方案&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%97%a0-ip-%e8%ae%bf%e9%97%ae%e6%96%b9%e6%a1%88&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;静态 IP 资源有限，AI 容器太多了，分配不过来，所以只能开辟无 IP 容器，但用户仍有 ssh 直连 AI 容器调试的需求，必须要新增一层转发控制，支持无 IP 容器的连接，这包括&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>React 基础</title>
+      <link>https://northboat.github.io/te/fullstack/frontend-development/react-fundamentals/</link>
+      <pubDate>Wed, 29 May 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/fullstack/frontend-development/react-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;JS 基础&#xD;&#xA;    &lt;div id=&#34;js-基础&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#js-%e5%9f%ba%e7%a1%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;JS 语法&#xD;&#xA;    &lt;div id=&#34;js-语法&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#js-%e8%af%ad%e6%b3%95&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;什么是 JS&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>隐马尔科夫和机器学习</title>
+      <link>https://northboat.github.io/cs/data-algorithm/artificial-intelligence/hmm-and-machine-learning/</link>
+      <pubDate>Mon, 09 May 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/artificial-intelligence/hmm-and-machine-learning/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;HMMs&#xD;&#xA;    &lt;div id=&#34;hmms&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#hmms&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;blockquote&gt;&lt;p&gt;隐式马尔科夫模型：Hidden Markov Models&lt;/p&gt;&#xA;&lt;p&gt;最常用的贝叶斯模型&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>业务场景</title>
+      <link>https://northboat.github.io/te/system-design/backend-design/business-scenarios/</link>
+      <pubDate>Wed, 18 Mar 2026 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/backend-design/business-scenarios/</guid>
+      <description>&lt;p&gt;业务场景是框架能力的试金石&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;数据构造&#xD;&#xA;    &lt;div id=&#34;数据构造&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%95%b0%e6%8d%ae%e6%9e%84%e9%80%a0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;评论区盖楼&#xD;&#xA;    &lt;div id=&#34;评论区盖楼&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%af%84%e8%ae%ba%e5%8c%ba%e7%9b%96%e6%a5%bc&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;大二的设计，用一个 List 存放当前 floor 楼层下的所有回复，to 为当前楼层的 comment 将放在这个 List 中，由此来构造树形结构&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>函数、极限和连续</title>
+      <link>https://northboat.github.io/sec/mathematics/advanced-mathematics/functions-limits-and-continuity/</link>
+      <pubDate>Sat, 14 Jan 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/advanced-mathematics/functions-limits-and-continuity/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;函数&#xD;&#xA;    &lt;div id=&#34;函数&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%87%bd%e6%95%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;函数的定义&#xD;&#xA;    &lt;div id=&#34;函数的定义&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%87%bd%e6%95%b0%e7%9a%84%e5%ae%9a%e4%b9%89&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;复合函数：&lt;code&gt;f[g(x)]&lt;/code&gt;，注意&lt;code&gt;g(x)&lt;/code&gt;的值域对应&lt;code&gt;f(x)&lt;/code&gt;的定义域，&lt;code&gt;f(g(x))&lt;/code&gt;的定义域是&lt;code&gt;x&lt;/code&gt;的取值范围，但一般规范的是&lt;code&gt;g(x)&lt;/code&gt;的取值范围&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>总线与 CPU 系统</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/computer-organization/bus-and-cpu-system/</link>
+      <pubDate>Fri, 09 Sep 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/computer-organization/bus-and-cpu-system/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;计算机系统组成&#xD;&#xA;    &lt;div id=&#34;计算机系统组成&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%ae%a1%e7%ae%97%e6%9c%ba%e7%b3%bb%e7%bb%9f%e7%bb%84%e6%88%90&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;硬件、软件系统&#xD;&#xA;    &lt;div id=&#34;硬件软件系统&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%a1%ac%e4%bb%b6%e8%bd%af%e4%bb%b6%e7%b3%bb%e7%bb%9f&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;硬件系统和软件系统共同构成计算机系统，硬件是基础，软件是发挥硬件的条件&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>并发和锁</title>
+      <link>https://northboat.github.io/te/system-design/backend-design/concurrency-and-locks/</link>
+      <pubDate>Sat, 25 Jul 2026 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/backend-design/concurrency-and-locks/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;生产消费和锁&#xD;&#xA;    &lt;div id=&#34;生产消费和锁&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%94%9f%e4%ba%a7%e6%b6%88%e8%b4%b9%e5%92%8c%e9%94%81&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;只要是并发编程必须要加锁&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>一元函数微积分</title>
+      <link>https://northboat.github.io/sec/mathematics/advanced-mathematics/single-variable-calculus/</link>
+      <pubDate>Thu, 19 Jan 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/advanced-mathematics/single-variable-calculus/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;导数和微分概念&#xD;&#xA;    &lt;div id=&#34;导数和微分概念&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%af%bc%e6%95%b0%e5%92%8c%e5%be%ae%e5%88%86%e6%a6%82%e5%bf%b5&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;导数的概念及几何意义&#xD;&#xA;    &lt;div id=&#34;导数的概念及几何意义&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%af%bc%e6%95%b0%e7%9a%84%e6%a6%82%e5%bf%b5%e5%8f%8a%e5%87%a0%e4%bd%95%e6%84%8f%e4%b9%89&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&#xD;&#xA;&lt;h4 class=&#34;relative group&#34;&gt;导数概念&#xD;&#xA;    &lt;div id=&#34;导数概念&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%af%bc%e6%95%b0%e6%a6%82%e5%bf%b5&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h4&gt;&#xD;&#xA;&lt;p&gt;导数概念：若&lt;code&gt;f(x0)&lt;/code&gt;有定义，则函数&lt;code&gt;f&lt;/code&gt;在&lt;code&gt;x0&lt;/code&gt;的导数为&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>内存系统</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/computer-organization/memory-system/</link>
+      <pubDate>Wed, 21 Sep 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/computer-organization/memory-system/</guid>
+      <description>&lt;ul&gt;&#xA;&lt;li&gt;主存储器基本概念&lt;/li&gt;&#xA;&lt;li&gt;主存储器构成和工作原理&lt;/li&gt;&#xA;&lt;li&gt;改善存储器性能的途径&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;存储器硬件分类&#xD;&#xA;    &lt;div id=&#34;存储器硬件分类&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%ad%98%e5%82%a8%e5%99%a8%e7%a1%ac%e4%bb%b6%e5%88%86%e7%b1%bb&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;存储器概述&#xD;&#xA;    &lt;div id=&#34;存储器概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%ad%98%e5%82%a8%e5%99%a8%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;分为主存储器（内存）和辅存储器（磁盘外存）&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>接口与表设计</title>
+      <link>https://northboat.github.io/te/system-design/backend-design/api-and-table-design/</link>
+      <pubDate>Mon, 20 Jul 2026 22:04:47 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/backend-design/api-and-table-design/</guid>
+      <description>&lt;blockquote&gt;&lt;ol&gt;&#xA;&lt;li&gt;不要把需求想的太复杂，anydev 大部分业务也就是对数据库进行crud操作而已，我入职一两年，也还是一个 sql boy，很多时候，只需要很基础的设计就可以了&lt;/li&gt;&#xA;&lt;li&gt;不要钻牛角尖，也不要害羞，有问题我们及时沟通，快速迭代修改，很多方案肯定不是一开始就是没有任何问题的&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;/blockquote&gt;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;API 接口设计&#xD;&#xA;    &lt;div id=&#34;api-接口设计&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#api-%e6%8e%a5%e5%8f%a3%e8%ae%be%e8%ae%a1&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;接口的修改&#xD;&#xA;    &lt;div id=&#34;接口的修改&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%8e%a5%e5%8f%a3%e7%9a%84%e4%bf%ae%e6%94%b9&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;修改一个已有接口，遵循最小改动原则，尽量不动原有逻辑，不影响已有 API 调用&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>多元函数微积分与微分方程</title>
+      <link>https://northboat.github.io/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/</link>
+      <pubDate>Thu, 09 Mar 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;多元函数的极限和连续&#xD;&#xA;    &lt;div id=&#34;多元函数的极限和连续&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%a4%9a%e5%85%83%e5%87%bd%e6%95%b0%e7%9a%84%e6%9e%81%e9%99%90%e5%92%8c%e8%bf%9e%e7%bb%ad&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;二元函数定义&#xD;&#xA;    &lt;div id=&#34;二元函数定义&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%ba%8c%e5%85%83%e5%87%bd%e6%95%b0%e5%ae%9a%e4%b9%89&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;&lt;code&gt;z&lt;/code&gt;为一个以&lt;code&gt;(x,y)&lt;/code&gt;为自变量的二元函数，&lt;code&gt;(x,y)&lt;/code&gt;指平面上的一个点，&lt;code&gt;D&lt;/code&gt;为一个点集（可以视作一块面积），&lt;code&gt;f(x,y)&lt;/code&gt;的值即为在点&lt;code&gt;(x,y)&lt;/code&gt;处的高&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>输入输出系统</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/computer-organization/input-output-system/</link>
+      <pubDate>Wed, 12 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/computer-organization/input-output-system/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;注意 I/O 方式：给 I/O 时间和 CPU 时间计算比例；计算整个 I/O 时间&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;输入输出接口&#xD;&#xA;    &lt;div id=&#34;输入输出接口&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%be%93%e5%85%a5%e8%be%93%e5%87%ba%e6%8e%a5%e5%8f%a3&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;也就是 I/O 控制器&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>向量代数、空间几何和无穷级数</title>
+      <link>https://northboat.github.io/sec/mathematics/advanced-mathematics/vector-algebra-geometry-and-series/</link>
+      <pubDate>Wed, 03 May 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/advanced-mathematics/vector-algebra-geometry-and-series/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;向量代数&#xD;&#xA;    &lt;div id=&#34;向量代数&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%90%91%e9%87%8f%e4%bb%a3%e6%95%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;向量定义&#xD;&#xA;    &lt;div id=&#34;向量定义&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%90%91%e9%87%8f%e5%ae%9a%e4%b9%89&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;向量定义：和线代保持一致，就是一个高维数，如&lt;code&gt;a = (a1,a2,a3)&lt;/code&gt;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>数值与指令系统</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/computer-organization/number-and-instruction-system/</link>
+      <pubDate>Fri, 09 Sep 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/computer-organization/number-and-instruction-system/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;进制系统与转换&#xD;&#xA;    &lt;div id=&#34;进制系统与转换&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%bf%9b%e5%88%b6%e7%b3%bb%e7%bb%9f%e4%b8%8e%e8%bd%ac%e6%8d%a2&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;十进制转换&#xD;&#xA;    &lt;div id=&#34;十进制转换&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%8d%81%e8%bf%9b%e5%88%b6%e8%bd%ac%e6%8d%a2&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&#xD;&#xA;&lt;h4 class=&#34;relative group&#34;&gt;转十进制&#xD;&#xA;    &lt;div id=&#34;转十进制&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%bd%ac%e5%8d%81%e8%bf%9b%e5%88%b6&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h4&gt;&#xD;&#xA;&lt;p&gt;基数和权的概念：如&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Linux 系统与运维</title>
+      <link>https://northboat.github.io/te/system-design/infrastructure/linux-system-and-ops/</link>
+      <pubDate>Tue, 04 May 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/infrastructure/linux-system-and-ops/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;基本命令&#xD;&#xA;    &lt;div id=&#34;基本命令&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%9f%ba%e6%9c%ac%e5%91%bd%e4%bb%a4&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;环境&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>随机变量及其概率分布</title>
+      <link>https://northboat.github.io/sec/mathematics/probability-theory/random-variables-and-distributions/</link>
+      <pubDate>Wed, 01 Jun 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/probability-theory/random-variables-and-distributions/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;随机事件和概率&#xD;&#xA;    &lt;div id=&#34;随机事件和概率&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e9%9a%8f%e6%9c%ba%e4%ba%8b%e4%bb%b6%e5%92%8c%e6%a6%82%e7%8e%87&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;随机事件、事件间的关系与运算&#xD;&#xA;    &lt;div id=&#34;随机事件事件间的关系与运算&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e9%9a%8f%e6%9c%ba%e4%ba%8b%e4%bb%b6%e4%ba%8b%e4%bb%b6%e9%97%b4%e7%9a%84%e5%85%b3%e7%b3%bb%e4%b8%8e%e8%bf%90%e7%ae%97&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;一些名词解释&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>逻辑代数基础和门电路</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/</link>
+      <pubDate>Fri, 15 Apr 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;数制与码制&#xD;&#xA;    &lt;div id=&#34;数制与码制&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%95%b0%e5%88%b6%e4%b8%8e%e7%a0%81%e5%88%b6&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;二进制、八进制、十进制、十六进制转换及运算&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>MySQL 与索引</title>
+      <link>https://northboat.github.io/te/system-design/infrastructure/mysql-and-indexes/</link>
+      <pubDate>Sat, 01 May 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/infrastructure/mysql-and-indexes/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;关系型 DB 基础&#xD;&#xA;    &lt;div id=&#34;关系型-db-基础&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%85%b3%e7%b3%bb%e5%9e%8b-db-%e5%9f%ba%e7%a1%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;MySQL 初始化&#xD;&#xA;    &lt;div id=&#34;mysql-初始化&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#mysql-%e5%88%9d%e5%a7%8b%e5%8c%96&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Windos 下安装并初始化&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>数字特征、大数定律和中心极限</title>
+      <link>https://northboat.github.io/sec/mathematics/probability-theory/numerical-characteristics-lln-and-clt/</link>
+      <pubDate>Mon, 19 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/probability-theory/numerical-characteristics-lln-and-clt/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;离散随机变量数学特征&#xD;&#xA;    &lt;div id=&#34;离散随机变量数学特征&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%a6%bb%e6%95%a3%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e6%95%b0%e5%ad%a6%e7%89%b9%e5%be%81&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;数学期望&#xD;&#xA;    &lt;div id=&#34;数学期望&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%95%b0%e5%ad%a6%e6%9c%9f%e6%9c%9b&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;一维离散随机变量得数学期望定义：数学期望即所有值乘以其发生概率之和&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>组合逻辑电路</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/digital-circuits/combinational-logic-circuits/</link>
+      <pubDate>Thu, 12 May 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/digital-circuits/combinational-logic-circuits/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;门电路实现了各种底层逻辑功能&lt;/p&gt;&#xA;&lt;p&gt;将这些门电路进行排列组合，便变成了组合逻辑电路&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Docker 与镜像构建</title>
+      <link>https://northboat.github.io/te/system-design/infrastructure/docker-and-image-building/</link>
+      <pubDate>Sat, 08 May 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/infrastructure/docker-and-image-building/</guid>
+      <description>&lt;p&gt;编排永远是容器技术的灵魂&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Docker 基础&#xD;&#xA;    &lt;div id=&#34;docker-基础&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#docker-%e5%9f%ba%e7%a1%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Docker 概述&#xD;&#xA;    &lt;div id=&#34;docker-概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#docker-%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;开发即运维：发布一个项目 jar + Redis + MySQL + ES 需要项目和环境打包发布，环境配置是十分麻烦的，每一个机器都要部署环境，费时费力&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Redis 缓存与分布式</title>
+      <link>https://northboat.github.io/te/system-design/infrastructure/redis-cache-and-distributed/</link>
+      <pubDate>Tue, 09 Sep 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/infrastructure/redis-cache-and-distributed/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;NoSQL KV 数据库&#xD;&#xA;    &lt;div id=&#34;nosql-kv-数据库&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#nosql-kv-%e6%95%b0%e6%8d%ae%e5%ba%93&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;主要的三个使用场景&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>数理统计、参数估计和假设检验</title>
+      <link>https://northboat.github.io/sec/mathematics/probability-theory/statistics-estimation-and-hypothesis-testing/</link>
+      <pubDate>Sun, 19 Jun 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/probability-theory/statistics-estimation-and-hypothesis-testing/</guid>
+      <description>&lt;p&gt;在实际应用中，很多情况事先并不知道随机变量的分布函数是什么，有的时候即便知道服从什么样的分布类型，但是却不清楚具体的参数是什么，这就需要借助于统计的知识加以明确&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>触发器和半导体存储电路</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/</link>
+      <pubDate>Tue, 17 May 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;触发器&#xD;&#xA;    &lt;div id=&#34;触发器&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%a7%a6%e5%8f%91%e5%99%a8&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;概述&#xD;&#xA;    &lt;div id=&#34;概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;blockquote&gt;&lt;p&gt;所有软件算法都是在硬件基础上实现的&lt;/p&gt;&#xA;&lt;p&gt;数据是怎么存在内存里的&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>K8s 集群与运维</title>
+      <link>https://northboat.github.io/te/system-design/infrastructure/k8s-cluster-and-ops/</link>
+      <pubDate>Tue, 07 Jul 2026 22:15:03 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/infrastructure/k8s-cluster-and-ops/</guid>
+      <description>&lt;p&gt;“编排”永远都是容器云项目的灵魂所在，Linux 的进程模型对于容器本身的重要意义&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>时序逻辑电路</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/digital-circuits/sequential-logic-circuits/</link>
+      <pubDate>Tue, 07 Jun 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/digital-circuits/sequential-logic-circuits/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;时序逻辑电路概述&#xD;&#xA;    &lt;div id=&#34;时序逻辑电路概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%97%b6%e5%ba%8f%e9%80%bb%e8%be%91%e7%94%b5%e8%b7%af%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;blockquote&gt;&lt;p&gt;时序逻辑电路在触发器的基础上开展，是数字电路的核心部分&lt;/p&gt;&#xA;&lt;p&gt;CLK时钟开关&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Linear Algebra Done Right</title>
+      <link>https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/</link>
+      <pubDate>Fri, 27 May 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;《Linear Algebra Done Right》第 1-7 章&lt;/p&gt;&#xA;&lt;/blockquote&gt;&lt;p&gt;线代主要研究有限维向量空间上的线性映射&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>微服务和 Monorepo</title>
+      <link>https://northboat.github.io/te/system-design/architecture-design/microservices-and-monorepo/</link>
+      <pubDate>Wed, 04 Feb 2026 22:17:19 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/architecture-design/microservices-and-monorepo/</guid>
+      <description>&lt;p&gt;软件业的人乐于做这样的事 —— 找一些词汇，并把它们引申到大量微妙而又互相矛盾的意义，例如“架构” —— 《Patterns of Enterprise Application Architecture》&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>计算机体系结构基础</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/computer-architecture-fundamentals/</link>
+      <pubDate>Sun, 02 Jul 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/computer-architecture-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;计算机体系结构基础知识&#xD;&#xA;    &lt;div id=&#34;计算机体系结构基础知识&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%ae%a1%e7%ae%97%e6%9c%ba%e4%bd%93%e7%b3%bb%e7%bb%93%e6%9e%84%e5%9f%ba%e7%a1%80%e7%9f%a5%e8%af%86&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;体系结构的层次、定义和分类&#xD;&#xA;    &lt;div id=&#34;体系结构的层次定义和分类&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%bd%93%e7%b3%bb%e7%bb%93%e6%9e%84%e7%9a%84%e5%b1%82%e6%ac%a1%e5%ae%9a%e4%b9%89%e5%92%8c%e5%88%86%e7%b1%bb&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;计算机系统的多级层次结构，从下到上（P2）&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>行列式和矩阵</title>
+      <link>https://northboat.github.io/sec/mathematics/linear-algebra/determinants-and-matrices/</link>
+      <pubDate>Wed, 22 Mar 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/linear-algebra/determinants-and-matrices/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;行列式概念及性质&#xD;&#xA;    &lt;div id=&#34;行列式概念及性质&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%a1%8c%e5%88%97%e5%bc%8f%e6%a6%82%e5%bf%b5%e5%8f%8a%e6%80%a7%e8%b4%a8&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;行列式定义&#xD;&#xA;    &lt;div id=&#34;行列式定义&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%a1%8c%e5%88%97%e5%bc%8f%e5%ae%9a%e4%b9%89&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;行列式是&lt;strong&gt;一个数&lt;/strong&gt;，他是不同行不同列元素乘积的代数和&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>设计模式与领域驱动</title>
+      <link>https://northboat.github.io/te/system-design/architecture-design/design-patterns-and-ddd/</link>
+      <pubDate>Mon, 18 May 2026 22:17:19 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/architecture-design/design-patterns-and-ddd/</guid>
+      <description>&lt;p&gt;DDD（Domain-Driven Design）领域驱动设计&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://www.cnblogs.com/Microants/p/19069971&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;第二章 领域驱动设计基础 - 高宏顺 - 博客园&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://bugstack.cn/md/develop/framework/ddd/2019-10-15-DDD%E4%B8%93%E9%A2%98%E6%A1%88%E4%BE%8B%E4%B8%80%E3%80%8A%E5%88%9D%E8%AF%86%E9%A2%86%E5%9F%9F%E9%A9%B1%E5%8A%A8%E8%AE%BE%E8%AE%A1DDD%E8%90%BD%E5%9C%B0%E3%80%8B.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;DDD专题案例一《初识领域驱动设计DDD落地》 | 小傅哥 bugstack 虫洞栈&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;软件设计的核心目的：高内聚低耦合&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>线性方程组与特征值</title>
+      <link>https://northboat.github.io/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/</link>
+      <pubDate>Thu, 06 Apr 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;线性方程组&#xD;&#xA;    &lt;div id=&#34;线性方程组&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%ba%bf%e6%80%a7%e6%96%b9%e7%a8%8b%e7%bb%84&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;解方程组的步骤&#xD;&#xA;    &lt;div id=&#34;解方程组的步骤&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%a7%a3%e6%96%b9%e7%a8%8b%e7%bb%84%e7%9a%84%e6%ad%a5%e9%aa%a4&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;线性方程组，就是多元一次方程组，如下列方程组&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>集成电路设计基础</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/ic-design-fundamentals/</link>
+      <pubDate>Thu, 29 Dec 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/ic-design-fundamentals/</guid>
+      <description>&lt;p&gt;IC（Integrated Circuit），集成电路，芯片&lt;/p&gt;&#xA;&lt;p&gt;常用工具和语言&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>GenFlow 智能体架构</title>
+      <link>https://northboat.github.io/te/system-design/architecture-design/genflow-agent-architecture/</link>
+      <pubDate>Fri, 17 Apr 2026 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/architecture-design/genflow-agent-architecture/</guid>
+      <description>&lt;p&gt;大模型驱动的产品形态，从固定 return 到高质量的概率返回，这是 AI 时代互联网产品的演化趋势&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>毛选</title>
+      <link>https://northboat.github.io/sec/social-engineering/selected-works/</link>
+      <pubDate>Sun, 10 Dec 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/social-engineering/selected-works/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;毛泽东是一个殉道者，他的所做所为，包括对绝对权力的追逐，都是为了实现中华民族独立自主的理想&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;p&gt;这个民族几千年以来一而再、再而三地遭遇昏君、赃官、奸商和西方强盗的抢劫和凌辱，毛泽东只是想把灾难深重的中国人从这些魔鬼制造的梦魇中解救出来，这是他幼稚的地方，也是他可爱的地方。昏君、赃官、奸商和西方强盗这些邪恶势力，是一种和地球引力一样无所不在的力量，他要把他的民众从这些人魔掌下解救出来，就象要抓住自己的头发，想让自己离开地球一样不可能。在他的晚年，他认识到了自己的失败，陷入悲观绝望之中，曾经说过死亡是摆脱痛苦的最有效的途径这样让人心痛不已的话&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;p&gt;他是一个英雄，一个义无反顾地全力实现自己目标的理想主义者，当代中外的政客连当他学生的资格都没有。他是一个真诚的人，把自己的儿子派往朝鲜并血洒疆场。而不像小布什一样嘴里呼吁美国青年为伊拉克的“民主”而战，却允许自己的女儿去参加淫乱的派对，像沙龙一样让别人的儿子去消灭哈马斯，他自己的儿子到处收取贿赂&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>五级流水 CPU 设计与实现</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/five-stage-pipeline-cpu-design/</link>
+      <pubDate>Mon, 02 Jan 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/five-stage-pipeline-cpu-design/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;流水线 CPU&#xD;&#xA;    &lt;div id=&#34;流水线-cpu&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%b5%81%e6%b0%b4%e7%ba%bf-cpu&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;流水线 CPU 概述&#xD;&#xA;    &lt;div id=&#34;流水线-cpu-概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%b5%81%e6%b0%b4%e7%ba%bf-cpu-%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;在单周期 CPU 里，一个 clk 上升沿将完成以下内容：取值 - 译码 - 执行 - 回写&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>图解博弈论</title>
+      <link>https://northboat.github.io/sec/social-engineering/illustrated-game-theory/</link>
+      <pubDate>Wed, 02 Sep 2026 22:56:38 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/social-engineering/illustrated-game-theory/</guid>
+      <description>&lt;p&gt;有冲突 = 有博弈&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;博弈论概述&#xD;&#xA;    &lt;div id=&#34;博弈论概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%8d%9a%e5%bc%88%e8%ae%ba%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;博弈定义&#xD;&#xA;    &lt;div id=&#34;博弈定义&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%8d%9a%e5%bc%88%e5%ae%9a%e4%b9%89&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;博弈模型三要素&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>软工原理与应用</title>
+      <link>https://northboat.github.io/te/engineering-practice/software-engineering/software-engineering-principles/</link>
+      <pubDate>Sat, 08 Jul 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/engineering-practice/software-engineering/software-engineering-principles/</guid>
+      <description>&lt;p&gt;软件工程是一门管理学科，软件会死，但工程不会&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;软件工程概述&#xD;&#xA;    &lt;div id=&#34;软件工程概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%bd%af%e4%bb%b6%e5%b7%a5%e7%a8%8b%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;软件生命周期活动&#xD;&#xA;    &lt;div id=&#34;软件生命周期活动&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%bd%af%e4%bb%b6%e7%94%9f%e5%91%bd%e5%91%a8%e6%9c%9f%e6%b4%bb%e5%8a%a8&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;软件是一种知识（或逻辑）性工业产品，软件工程是一门工程性的学科，软件文档是文书和资料（文档：有关计算机程序功能、设计、编制、使用的文字或图形资料）&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>微机原理与接口技术</title>
+      <link>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/microcomputer-principles-and-interfacing/</link>
+      <pubDate>Wed, 29 Mar 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/hardware-architecture/integrated-circuits/microcomputer-principles-and-interfacing/</guid>
+      <description>&lt;p&gt;本文记录微机原理与接口技术课程中的四个实验，均在 &lt;code&gt;Tpc-zk-II&lt;/code&gt; 集成开发环境与微机原理与接口技术实验箱上完成，汇编程序在 &lt;code&gt;IDE&lt;/code&gt; 中编译并下载运行，涵盖 8259 中断、8253 定时/计数、8255 并行接口与 ADC0809 模数转换四部分。实验前需检查各种插线是否稳固（&lt;code&gt;USB&lt;/code&gt; 接口、电路板插稳后会亮灯指示），并在 &lt;code&gt;IDE&lt;/code&gt; 中完成硬件检测这一步，&lt;code&gt;IDE&lt;/code&gt; 对汇编代码的报错详细到行，逐行核对即可&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>小岛经济学</title>
+      <link>https://northboat.github.io/sec/social-engineering/island-economics/</link>
+      <pubDate>Fri, 25 Sep 2026 01:29:18 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/social-engineering/island-economics/</guid>
+      <description>&lt;p&gt;国富论 + 经济学原理&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>自动化集成部署</title>
+      <link>https://northboat.github.io/te/engineering-practice/software-engineering/ci-cd/</link>
+      <pubDate>Thu, 28 Nov 2024 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/engineering-practice/software-engineering/ci-cd/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;CI/CD 流程&#xD;&#xA;    &lt;div id=&#34;cicd-流程&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#cicd-%e6%b5%81%e7%a8%8b&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;什么是 CI/CD&#xD;&#xA;    &lt;div id=&#34;什么是-cicd&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%bb%80%e4%b9%88%e6%98%af-cicd&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;CI/CD（Continuous Integration and Continuous Delivery），即持续集成和持续交付，给工业软件开发提供以下能力&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>物理和数据链路</title>
+      <link>https://northboat.github.io/cs/computer-systems/computer-networks/physical-and-data-link-layer/</link>
+      <pubDate>Wed, 07 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/computer-networks/physical-and-data-link-layer/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;计算机网络概述&#xD;&#xA;    &lt;div id=&#34;计算机网络概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%ae%a1%e7%ae%97%e6%9c%ba%e7%bd%91%e7%bb%9c%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;基本概念&#xD;&#xA;    &lt;div id=&#34;基本概念&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%9f%ba%e6%9c%ac%e6%a6%82%e5%bf%b5&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;三大基本概念：协议、端口和服务&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>非暴力沟通</title>
+      <link>https://northboat.github.io/sec/social-engineering/nonviolent-communication/</link>
+      <pubDate>Fri, 25 Sep 2026 01:44:12 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/social-engineering/nonviolent-communication/</guid>
+      <description>&lt;p&gt;墨菲定律&lt;/p&gt;&#xA;&lt;p&gt;思考，快与慢&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>团队开发与上线</title>
+      <link>https://northboat.github.io/te/engineering-practice/software-engineering/team-development-and-release/</link>
+      <pubDate>Thu, 11 Jun 2026 21:39:09 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/engineering-practice/software-engineering/team-development-and-release/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;UnitTest 单测&#xD;&#xA;    &lt;div id=&#34;unittest-单测&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#unittest-%e5%8d%95%e6%b5%8b&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;为了提高代码质量，将 Bug 尽早扼杀，这在大团队的开发实践中是有必要的，就程序 Bug 而言，一般包括&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>局域网与网络路由</title>
+      <link>https://northboat.github.io/cs/computer-systems/computer-networks/lan-and-routing/</link>
+      <pubDate>Mon, 12 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/computer-networks/lan-and-routing/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;局域网和广域网&#xD;&#xA;    &lt;div id=&#34;局域网和广域网&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%b1%80%e5%9f%9f%e7%bd%91%e5%92%8c%e5%b9%bf%e5%9f%9f%e7%bd%91&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;IEEE（美国电气电子工程师协会）的经典贡献：有关局域网的 802 系列协议&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Agent 工程</title>
+      <link>https://northboat.github.io/te/engineering-practice/software-engineering/agent-engineering/</link>
+      <pubDate>Wed, 19 Aug 2026 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/engineering-practice/software-engineering/agent-engineering/</guid>
+      <description>&lt;p&gt;软件是现实世界的解决方案在数字世界的映射，程序员的工作是将现实世界的解决方案翻译为在数字世界运行的程序代码&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>IP 与传输应用</title>
+      <link>https://northboat.github.io/cs/computer-systems/computer-networks/ip-and-transport-applications/</link>
+      <pubDate>Sun, 25 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/computer-networks/ip-and-transport-applications/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;IPv4 和 NAT&#xD;&#xA;    &lt;div id=&#34;ipv4-和-nat&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#ipv4-%e5%92%8c-nat&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;为什么说网络层统一了下三层的数据传输？数据通过 IP 地址在异构网络中进行定位，但注意实际传输的仍然是比特流（或者说，是帧），帧和分组在每个转发的站点进行拆封和封装，由内部的 IP 地址，通过 ARP 等协议获取下一跳的 MAC 地址（这里实际上是把 MAC 地址映射到 IP 地址上），帧在物理链路上传输的定位一定还是靠的 MAC 地址&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>绪论与文件系统</title>
+      <link>https://northboat.github.io/cs/computer-systems/operating-systems/introduction-and-file-systems/</link>
+      <pubDate>Wed, 05 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/operating-systems/introduction-and-file-systems/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;操作系统概述&#xD;&#xA;    &lt;div id=&#34;操作系统概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%93%8d%e4%bd%9c%e7%b3%bb%e7%bb%9f%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;概念、特征及功能&#xD;&#xA;    &lt;div id=&#34;概念特征及功能&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%a6%82%e5%bf%b5%e7%89%b9%e5%be%81%e5%8f%8a%e5%8a%9f%e8%83%bd&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;操作系统，OS，指控制和管理计算机系统资源（软件和硬件）、合理调度各类资源，提高系统效率，方便用户使用的系统软件&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>数据科学</title>
+      <link>https://northboat.github.io/te/engineering-practice/data-analysis/data-science/</link>
+      <pubDate>Sat, 15 May 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/engineering-practice/data-analysis/data-science/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Python 基础&#xD;&#xA;    &lt;div id=&#34;python-基础&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#python-%e5%9f%ba%e7%a1%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;包管理&#xD;&#xA;    &lt;div id=&#34;包管理&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%8c%85%e7%ae%a1%e7%90%86&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;uv python 版本管理&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>进程与线程</title>
+      <link>https://northboat.github.io/cs/computer-systems/operating-systems/processes-and-threads/</link>
+      <pubDate>Wed, 19 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/operating-systems/processes-and-threads/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;进程管理，又称 CPU 管理，包括了两章内容，内容非常之多&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;进程&#xD;&#xA;    &lt;div id=&#34;进程&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%bf%9b%e7%a8%8b&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;前趋图和程序执行&#xD;&#xA;    &lt;div id=&#34;前趋图和程序执行&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%89%8d%e8%b6%8b%e5%9b%be%e5%92%8c%e7%a8%8b%e5%ba%8f%e6%89%a7%e8%a1%8c&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&#xD;&#xA;&lt;h4 class=&#34;relative group&#34;&gt;前趋图&#xD;&#xA;    &lt;div id=&#34;前趋图&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%89%8d%e8%b6%8b%e5%9b%be&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h4&gt;&#xD;&#xA;&lt;p&gt;描述进程或程序各部分之间执行顺序的有向无环图，具有一个开始节点和一个终止节点，只有在所有前驱均完成时，当前进程才可以开始执行&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>SKLearn 基础</title>
+      <link>https://northboat.github.io/te/engineering-practice/data-analysis/sklearn-fundamentals/</link>
+      <pubDate>Tue, 12 Jul 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/engineering-practice/data-analysis/sklearn-fundamentals/</guid>
+      <description>&lt;p&gt;SKLearn（Scikit Learn），针对 Python 的机器学习库，具有各种分类、回归和聚类算法，包括支持向量机，随机森林，梯度提升，k 均值和 DBSCAN&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>机器学习</title>
+      <link>https://northboat.github.io/te/engineering-practice/data-analysis/machine-learning/</link>
+      <pubDate>Wed, 07 Jun 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/engineering-practice/data-analysis/machine-learning/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;机器学习基础&#xD;&#xA;    &lt;div id=&#34;机器学习基础&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%9c%ba%e5%99%a8%e5%ad%a6%e4%b9%a0%e5%9f%ba%e7%a1%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;简而言之，就是让机器调整非线性函数参数，通过不断喂数据集，校正参数拟合一条符合当前数据集的函数，这一过程称之为“学习”&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>处理机调度</title>
+      <link>https://northboat.github.io/cs/computer-systems/operating-systems/processor-scheduling/</link>
+      <pubDate>Fri, 21 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/operating-systems/processor-scheduling/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;处理机调度&#xD;&#xA;    &lt;div id=&#34;处理机调度&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%a4%84%e7%90%86%e6%9c%ba%e8%b0%83%e5%ba%a6&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;内存中存在多个运行实体（进程），而 CPU 数量有限（资源不足）无法真正使其并行，于是我们就要挑进程进行执行，令其他进程处于准备执行的状态（就绪），操作系统需要通过调度程序为各进程分配所需资源&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Linux in Android</title>
+      <link>https://northboat.github.io/te/engineering-practice/open-source-engineering/linux-in-android/</link>
+      <pubDate>Thu, 29 Oct 2026 02:48:41 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/engineering-practice/open-source-engineering/linux-in-android/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Termux&#xD;&#xA;    &lt;div id=&#34;termux&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#termux&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;Termux 是 Android 上的 Linux 终端&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>同步互斥与死锁</title>
+      <link>https://northboat.github.io/cs/computer-systems/operating-systems/synchronization-mutex-and-deadlock/</link>
+      <pubDate>Mon, 24 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/operating-systems/synchronization-mutex-and-deadlock/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;同步互斥和锁&#xD;&#xA;    &lt;div id=&#34;同步互斥和锁&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%90%8c%e6%ad%a5%e4%ba%92%e6%96%a5%e5%92%8c%e9%94%81&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;同步互斥机制与锁&#xD;&#xA;    &lt;div id=&#34;同步互斥机制与锁&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%90%8c%e6%ad%a5%e4%ba%92%e6%96%a5%e6%9c%ba%e5%88%b6%e4%b8%8e%e9%94%81&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;并发是操作系统的基本特征，引入进程/线程使多道程序可以并发，同时带来很复杂的运行环境，各进程之间既同步（合作实现作业），又互斥（资源占用），为了保证多个进程有条不紊工作，引入&lt;strong&gt;同步机制&lt;/strong&gt;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>ESP32 固件开发</title>
+      <link>https://northboat.github.io/te/engineering-practice/open-source-engineering/esp32-firmware-development/</link>
+      <pubDate>Mon, 02 Nov 2026 11:36:34 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/engineering-practice/open-source-engineering/esp32-firmware-development/</guid>
+      <description>&lt;p&gt;S3 特指带触摸的 ESP32 板子&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;ESP32 基础&#xD;&#xA;    &lt;div id=&#34;esp32-基础&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#esp32-%e5%9f%ba%e7%a1%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;固件开发，本质上就是在电脑上编代码，然后把交叉编译的二进制程序烧录到硬件上&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>存储管理</title>
+      <link>https://northboat.github.io/cs/computer-systems/operating-systems/memory-management/</link>
+      <pubDate>Thu, 27 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/operating-systems/memory-management/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;内存管理&#xD;&#xA;    &lt;div id=&#34;内存管理&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%86%85%e5%ad%98%e7%ae%a1%e7%90%86&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;内存管理，又称实存管理，用户进程需要全部进入内存，实存管理分为连续（单一、固定、可变）和可离散（页式、段式、段页式）&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>汇编语言基础</title>
+      <link>https://northboat.github.io/cs/computer-systems/assembly-and-compilers/assembly-language-fundamentals/</link>
+      <pubDate>Fri, 27 May 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/assembly-and-compilers/assembly-language-fundamentals/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;基础知识&#xD;&#xA;    &lt;div id=&#34;基础知识&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%9f%ba%e7%a1%80%e7%9f%a5%e8%af%86&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;指令系统&#xD;&#xA;    &lt;div id=&#34;指令系统&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%8c%87%e4%bb%a4%e7%b3%bb%e7%bb%9f&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;复杂指令集（&lt;code&gt;CISC&lt;/code&gt;）：&lt;code&gt;Intel系、VAX&lt;/code&gt;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>汇编程序设计</title>
+      <link>https://northboat.github.io/cs/computer-systems/assembly-and-compilers/assembly-programming/</link>
+      <pubDate>Sat, 09 Apr 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/assembly-and-compilers/assembly-programming/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;基于x8086 16位寄存器的基础汇编程序编写&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Debug 和基本汇编指令&#xD;&#xA;    &lt;div id=&#34;debug-和基本汇编指令&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#debug-%e5%92%8c%e5%9f%ba%e6%9c%ac%e6%b1%87%e7%bc%96%e6%8c%87%e4%bb%a4&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;&lt;strong&gt;Debug&lt;/strong&gt;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>编译原理基础</title>
+      <link>https://northboat.github.io/cs/computer-systems/assembly-and-compilers/compiler-principles-fundamentals/</link>
+      <pubDate>Sun, 12 Sep 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/assembly-and-compilers/compiler-principles-fundamentals/</guid>
+      <description>&lt;p&gt;唉，差点就入行了捏&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;编译原理概述&#xD;&#xA;    &lt;div id=&#34;编译原理概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%bc%96%e8%af%91%e5%8e%9f%e7%90%86%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;img src=&#34;./20221106140610.png&#34;&gt;&#xD;&#xA;&lt;p&gt;翻译程序&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>编译器前端实现</title>
+      <link>https://northboat.github.io/cs/computer-systems/assembly-and-compilers/compiler-frontend-implementation/</link>
+      <pubDate>Wed, 26 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/computer-systems/assembly-and-compilers/compiler-frontend-implementation/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;高级语言词法分析&#xD;&#xA;    &lt;div id=&#34;高级语言词法分析&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e9%ab%98%e7%ba%a7%e8%af%ad%e8%a8%80%e8%af%8d%e6%b3%95%e5%88%86%e6%9e%90&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;基于 Java 实现，参考&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

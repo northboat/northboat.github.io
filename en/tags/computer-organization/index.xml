@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Computer Organization on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/en/tags/computer-organization/</link>
+    <description>Recent content in Computer Organization on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Wed, 12 Oct 2022 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/en/tags/computer-organization/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Bus and CPU Systems</title>
+      <link>https://northboat.github.io/en/cs/hardware-architecture/computer-organization/bus-and-cpu-system/</link>
+      <pubDate>Fri, 09 Sep 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/hardware-architecture/computer-organization/bus-and-cpu-system/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Composition of a Computer System&#xD;&#xA;    &lt;div id=&#34;composition-of-a-computer-system&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#composition-of-a-computer-system&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Hardware and Software Systems&#xD;&#xA;    &lt;div id=&#34;hardware-and-software-systems&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#hardware-and-software-systems&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Hardware and software systems together make up a computer system; hardware is the foundation, and software is the condition for putting hardware to use.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Memory System</title>
+      <link>https://northboat.github.io/en/cs/hardware-architecture/computer-organization/memory-system/</link>
+      <pubDate>Wed, 21 Sep 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/hardware-architecture/computer-organization/memory-system/</guid>
+      <description>&lt;ul&gt;&#xA;&lt;li&gt;Basic concepts of main memory&lt;/li&gt;&#xA;&lt;li&gt;Composition and working principles of main memory&lt;/li&gt;&#xA;&lt;li&gt;Ways to improve memory performance&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Classification of Memory Hardware&#xD;&#xA;    &lt;div id=&#34;classification-of-memory-hardware&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#classification-of-memory-hardware&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Overview of Memory&#xD;&#xA;    &lt;div id=&#34;overview-of-memory&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#overview-of-memory&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;It is divided into main memory (internal memory) and auxiliary memory (disk/external storage).&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Input/Output Systems</title>
+      <link>https://northboat.github.io/en/cs/hardware-architecture/computer-organization/input-output-system/</link>
+      <pubDate>Wed, 12 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/hardware-architecture/computer-organization/input-output-system/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;Note on I/O modes: calculate the ratio of I/O time to CPU time; calculate the total I/O time&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Input/Output Interfaces&#xD;&#xA;    &lt;div id=&#34;inputoutput-interfaces&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#inputoutput-interfaces&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;That is, the I/O controller&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Number and Instruction Systems</title>
+      <link>https://northboat.github.io/en/cs/hardware-architecture/computer-organization/number-and-instruction-system/</link>
+      <pubDate>Fri, 09 Sep 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/hardware-architecture/computer-organization/number-and-instruction-system/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Number Systems and Conversion&#xD;&#xA;    &lt;div id=&#34;number-systems-and-conversion&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#number-systems-and-conversion&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Decimal Conversion&#xD;&#xA;    &lt;div id=&#34;decimal-conversion&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#decimal-conversion&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&#xD;&#xA;&lt;h4 class=&#34;relative group&#34;&gt;Converting to Decimal&#xD;&#xA;    &lt;div id=&#34;converting-to-decimal&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#converting-to-decimal&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h4&gt;&#xD;&#xA;&lt;p&gt;The concepts of radix and weight, e.g.:&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

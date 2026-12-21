@@ -1,0 +1,4437 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Fundamentals of Boolean Algebra and Logic Gates &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Fundamentals of Boolean Algebra and Logic Gates &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Number systems and codes, methods for simplifying Boolean algebra, and the electrical characteristics of TTL and CMOS logic gates">
+  
+  
+    <meta name="keywords" content="Digital Circuits,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Fundamentals of Boolean Algebra and Logic Gates">
+	<meta property="og:description" content="Number systems and codes, methods for simplifying Boolean algebra, and the electrical characteristics of TTL and CMOS logic gates">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="cs">
+		<meta property="article:published_time" content="2022-04-15T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-04-15T00:00:00+08:00">
+		<meta property="article:tag" content="Digital Circuits">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Fundamentals of Boolean Algebra and Logic Gates">
+	<meta name="twitter:description" content="Number systems and codes, methods for simplifying Boolean algebra, and the electrical characteristics of TTL and CMOS logic gates">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Computer Science",
+    "name": "Fundamentals of Boolean Algebra and Logic Gates",
+    "headline": "Fundamentals of Boolean Algebra and Logic Gates",
+    "description": "Number systems and codes, methods for simplifying Boolean algebra, and the electrical characteristics of TTL and CMOS logic gates",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2022",
+    "dateCreated": "2022-04-15T00:00:00\u002b08:00",
+    "datePublished": "2022-04-15T00:00:00\u002b08:00",
+    
+    "dateModified": "2022-04-15T00:00:00\u002b08:00",
+    
+    "keywords": ["Digital Circuits"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/",
+    "wordCount":  4297 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Digital Circuits",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Hardware \u0026 Architecture",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Computer Science",
+            "item": "https://northboat.github.io/en/cs/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Fundamentals of Boolean Algebra and Logic Gates",
+        "item": "https://northboat.github.io/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Fundamentals of Boolean Algebra and Logic Gates">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Fundamentals of Boolean Algebra and Logic Gates">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="逻辑代数基础和门电路">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Fundamentals of Boolean Algebra and Logic Gates">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Fundamentals of Boolean Algebra and Logic Gates">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="逻辑代数基础和门电路">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/featured.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/"
+      >Computer Science</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Hardware &amp; Architecture</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Digital Circuits</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"
+      >Fundamentals of Boolean Algebra and Logic Gates</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Fundamentals of Boolean Algebra and Logic Gates
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-15T00:00:00&#43;08:00">2022-04-15</time><span class="px-2 text-primary-500">&middot;</span><span>4297 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/digital-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Digital Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#number-systems-and-codes">Number Systems and Codes</a></li>
+    <li><a href="#fundamentals-of-boolean-algebra">Fundamentals of Boolean Algebra</a>
+      <ul>
+        <li><a href="#minterms-and-maxterms">Minterms and Maxterms</a></li>
+        <li><a href="#simplifying-logic-functions">Simplifying Logic Functions</a>
+          <ul>
+            <li><a href="#formula-method">Formula Method</a></li>
+            <li><a href="#karnaugh-maps">Karnaugh Maps</a></li>
+            <li><a href="#dont-care-terms">Don&rsquo;t-Care Terms</a></li>
+            <li><a href="#machine-simplification">Machine Simplification</a></li>
+            <li><a href="#simplifying-multiple-output-logic-functions">Simplifying Multiple-Output Logic Functions</a></li>
+          </ul>
+        </li>
+        <li><a href="#transformations-of-logic-function-forms">Transformations of Logic Function Forms</a></li>
+      </ul>
+    </li>
+    <li><a href="#logic-gates">Logic Gates</a>
+      <ul>
+        <li><a href="#diode-logic-gates">Diode Logic Gates</a>
+          <ul>
+            <li><a href="#switching-characteristics-of-diodes">Switching Characteristics of Diodes</a></li>
+            <li><a href="#diode-and-gate-circuit">Diode AND Gate Circuit</a></li>
+          </ul>
+        </li>
+        <li><a href="#mos-logic-gates">MOS Logic Gates</a>
+          <ul>
+            <li><a href="#switching-characteristics-of-mosfets">Switching Characteristics of MOSFETs</a></li>
+            <li><a href="#input-and-output-characteristics">Input and Output Characteristics</a></li>
+            <li><a href="#basic-switching-circuit-of-a-mosfet">Basic Switching Circuit of a MOSFET</a></li>
+          </ul>
+        </li>
+        <li><a href="#cmos-logic-gates">CMOS Logic Gates</a>
+          <ul>
+            <li><a href="#cmos-inverter">CMOS Inverter</a></li>
+            <li><a href="#cmos-circuits-with-buffer-stages">CMOS Circuits with Buffer Stages</a></li>
+            <li><a href="#od-gates">OD Gates</a></li>
+            <li><a href="#tg-gates">TG Gates</a></li>
+            <li><a href="#three-state-output-cmos-gates">Three-State Output CMOS Gates</a></li>
+          </ul>
+        </li>
+        <li><a href="#ttl-logic-gates">TTL Logic Gates</a>
+          <ul>
+            <li><a href="#switching-circuit">Switching Circuit</a></li>
+            <li><a href="#transistor-not-gate">Transistor NOT Gate</a></li>
+            <li><a href="#ttl-inverter">TTL Inverter</a></li>
+            <li><a href="#other-types-of-ttl-gates">Other Types of TTL Gates</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#number-systems-and-codes">Number Systems and Codes</a></li>
+    <li><a href="#fundamentals-of-boolean-algebra">Fundamentals of Boolean Algebra</a>
+      <ul>
+        <li><a href="#minterms-and-maxterms">Minterms and Maxterms</a></li>
+        <li><a href="#simplifying-logic-functions">Simplifying Logic Functions</a>
+          <ul>
+            <li><a href="#formula-method">Formula Method</a></li>
+            <li><a href="#karnaugh-maps">Karnaugh Maps</a></li>
+            <li><a href="#dont-care-terms">Don&rsquo;t-Care Terms</a></li>
+            <li><a href="#machine-simplification">Machine Simplification</a></li>
+            <li><a href="#simplifying-multiple-output-logic-functions">Simplifying Multiple-Output Logic Functions</a></li>
+          </ul>
+        </li>
+        <li><a href="#transformations-of-logic-function-forms">Transformations of Logic Function Forms</a></li>
+      </ul>
+    </li>
+    <li><a href="#logic-gates">Logic Gates</a>
+      <ul>
+        <li><a href="#diode-logic-gates">Diode Logic Gates</a>
+          <ul>
+            <li><a href="#switching-characteristics-of-diodes">Switching Characteristics of Diodes</a></li>
+            <li><a href="#diode-and-gate-circuit">Diode AND Gate Circuit</a></li>
+          </ul>
+        </li>
+        <li><a href="#mos-logic-gates">MOS Logic Gates</a>
+          <ul>
+            <li><a href="#switching-characteristics-of-mosfets">Switching Characteristics of MOSFETs</a></li>
+            <li><a href="#input-and-output-characteristics">Input and Output Characteristics</a></li>
+            <li><a href="#basic-switching-circuit-of-a-mosfet">Basic Switching Circuit of a MOSFET</a></li>
+          </ul>
+        </li>
+        <li><a href="#cmos-logic-gates">CMOS Logic Gates</a>
+          <ul>
+            <li><a href="#cmos-inverter">CMOS Inverter</a></li>
+            <li><a href="#cmos-circuits-with-buffer-stages">CMOS Circuits with Buffer Stages</a></li>
+            <li><a href="#od-gates">OD Gates</a></li>
+            <li><a href="#tg-gates">TG Gates</a></li>
+            <li><a href="#three-state-output-cmos-gates">Three-State Output CMOS Gates</a></li>
+          </ul>
+        </li>
+        <li><a href="#ttl-logic-gates">TTL Logic Gates</a>
+          <ul>
+            <li><a href="#switching-circuit">Switching Circuit</a></li>
+            <li><a href="#transistor-not-gate">Transistor NOT Gate</a></li>
+            <li><a href="#ttl-inverter">TTL Inverter</a></li>
+            <li><a href="#other-types-of-ttl-gates">Other Types of TTL Gates</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Number Systems and Codes
+    <div id="number-systems-and-codes" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#number-systems-and-codes" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Conversion and arithmetic in binary, octal, decimal, and hexadecimal</p>
+<p>Sign-magnitude, ones&rsquo; complement, and two&rsquo;s complement arithmetic</p>
+
+<h2 class="relative group">Fundamentals of Boolean Algebra
+    <div id="fundamentals-of-boolean-algebra" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#fundamentals-of-boolean-algebra" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Formulas and theorems: commonly used formulas, fundamental formulas, the substitution theorem, the inversion theorem, and the absorption theorem</p>
+<p>Representation methods: truth tables, logic expressions, logic diagrams, Karnaugh maps, and waveform diagrams</p>
+<p>Simplification methods: the formula method, Karnaugh maps, the QM algorithm, OR, NOT, XOR, and union</p>
+
+<h3 class="relative group">Minterms and Maxterms
+    <div id="minterms-and-maxterms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#minterms-and-maxterms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A minterm is a product in which each variable appears exactly once.</p>
+<ul>
+<li>ABC        √</li>
+<li>ABCC&rsquo;     ×</li>
+</ul>
+<p>Minterm notation</p>
+<ul>
+<li>ABC ——&gt; 111 ——&gt; 7</li>
+<li>A&rsquo;BC&rsquo; ——&gt; 010 ——&gt; 2</li>
+</ul>
+<p>Sum of minterms</p>
+<ul>
+<li>ABC+ABC&rsquo; = Σm(7, 6)</li>
+<li>A&rsquo;B&rsquo;C+A&rsquo;BC&rsquo; = Σm(1, 2)</li>
+</ul>
+<p>Logically adjacent minterms can be combined.</p>
+<ul>
+<li>Logical adjacency: 1101 is adjacent to 1111, 0101, 1001, or 1100; that is, only one position differs.</li>
+<li>Combination: ABC+ABC&rsquo;=AB, meaning common factors are combined and one factor is eliminated.</li>
+</ul>
+<p>A maxterm is a sum in which each variable appears exactly once.</p>
+<p>For example, the maxterms of A and B are:</p>
+<ul>
+<li>A+B ——&gt; 11 ——&gt; 3</li>
+<li>A+B&rsquo; ——&gt; 10 ——&gt; 2</li>
+<li>A&rsquo;+B ——&gt; 01 ——&gt; 1</li>
+<li>A&rsquo;+B&rsquo; ——&gt; 00 ——&gt; 0</li>
+</ul>
+<p>Properties:</p>
+<ul>
+<li>Only one maxterm is 0, and all the others are 1 (where applicable).</li>
+<li>The sum of any two maxterms is 1.</li>
+</ul>
+<p>Correspondence between the sum of minterms and the product of maxterms:</p>
+<ul>
+<li><code>Σmi = Πm'k(i!=k)</code></li>
+</ul>
+
+<h3 class="relative group">Simplifying Logic Functions
+    <div id="simplifying-logic-functions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#simplifying-logic-functions" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Not being further simplifiable != being minimal</p>
+
+<h4 class="relative group">Formula Method
+    <div id="formula-method" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#formula-method" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Different formulas produce different results, which may not be minimal.</p>
+<p>It is a bit like simplifying common factors—a real pain.</p>
+
+<h4 class="relative group">Karnaugh Maps
+    <div id="karnaugh-maps" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#karnaugh-maps" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>A minimal result is guaranteed, but it may not be unique.</p>
+<p><strong>Representation:</strong></p>
+<p>Draw a Karnaugh map (a two-dimensional table).</p>
+<table>
+	<thead>
+			<tr>
+					<th>0000</th>
+					<th>0001</th>
+					<th>0011</th>
+					<th>0010</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0100</td>
+					<td>0101</td>
+					<td>0111</td>
+					<td>0110</td>
+			</tr>
+			<tr>
+					<td>1100</td>
+					<td>1101</td>
+					<td>1111</td>
+					<td>1110</td>
+			</tr>
+			<tr>
+					<td>1000</td>
+					<td>1001</td>
+					<td>1011</td>
+					<td>1010</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>m0</th>
+					<th>m1</th>
+					<th>m3</th>
+					<th>m2</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>m4</td>
+					<td>m5</td>
+					<td>m7</td>
+					<td>m6</td>
+			</tr>
+			<tr>
+					<td>m12</td>
+					<td>m13</td>
+					<td>m15</td>
+					<td>m14</td>
+			</tr>
+			<tr>
+					<td>m8</td>
+					<td>m9</td>
+					<td>m11</td>
+					<td>m10</td>
+			</tr>
+	</tbody>
+</table>
+<img src="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/image-20220427172409286.png">
+<p>Express the function as a sum of minterms.</p>
+<p>Mark 0s and 1s on the Karnaugh map.</p>
+<ul>
+<li>For Σm(1, 2), mark 1 at positions m1 and m2 on the Karnaugh map and 0 everywhere else.</li>
+</ul>
+<p><strong>Grouping:</strong></p>
+<p>Basis: logically adjacent minterms can be combined to eliminate common factors.</p>
+<p>In a Karnaugh map, logical adjacency and geometric adjacency coincide.</p>
+<p>Grouping rules:</p>
+<ul>
+<li>Two adjacent 1s can be combined into one, eliminating one factor.</li>
+<li>Four adjacent 1s can be combined into one, eliminating two factors.</li>
+<li>Eight adjacent 1s can also be combined, eliminating three factors.</li>
+<li>Opposite edges and the four corners are adjacent: this means top and bottom and left and right connect to each other, and the four corners can also form a rectangle.</li>
+<li>Draw the largest possible groups and use as few groups as possible.</li>
+<li>Every 1 must be covered by a group.</li>
+<li>Every new group must contain at least one 1 that has not been grouped before; otherwise the group is redundant.</li>
+</ul>
+<img src="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/image-20220427175456511.png">
+<p>Draw two large groups.</p>
+
+<h4 class="relative group">Don&rsquo;t-Care Terms
+    <div id="dont-care-terms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dont-care-terms" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+
+<h5 class="relative group">Constraint Terms
+    <div id="constraint-terms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#constraint-terms" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Terms that cannot logically occur</p>
+<p>1️⃣ For example, suppose there are only three states—driving forward, stopping, and reverse—represented by <code>01,10,00</code>, respectively. Numerically, however, <code>11</code> is also possible; in this case <code>11</code> is a constraint term.</p>
+<p>2️⃣ Another example: I will go to class at 8 tomorrow, denoted y.</p>
+<ol>
+<li>It does not rain tomorrow.</li>
+<li>I am not sick tomorrow.</li>
+<li>The sun rises in the west tomorrow.</li>
+</ol>
+<p>y = ① + ② + ③. What about ③? It cannot possibly occur, so ③ is also a constraint term.</p>
+
+<h5 class="relative group">Arbitrary Terms
+    <div id="arbitrary-terms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#arbitrary-terms" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>A perfect score in physical education does not affect the results of the gaokao. The former can occur, but it does not affect the logic function.</p>
+<p>Constraint terms and arbitrary terms may or may not be included in a function expression; hence they are called don&rsquo;t-care terms—outsiders.</p>
+<p>Using don&rsquo;t-care terms can yield a simpler minimized result—by making the groups on the Karnaugh map larger.</p>
+<ul>
+<li>For constraint terms, mark every entry with X.</li>
+</ul>
+<img src="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/image-20220427193034351.png">
+<p>X is treated as 1 by default, serving as a handy helper for drawing groups.</p>
+
+<h4 class="relative group">Machine Simplification
+    <div id="machine-simplification" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#machine-simplification" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The Q-M algorithm</p>
+<ol>
+<li>Express the logic function in sum-of-minterms form.</li>
+<li>Group the minterms according to the number of 1s and list them.</li>
+<li>Compare iteratively, eliminating factors from the minterms; elimination is possible when they are logically adjacent. An eliminated factor is indicated with <code>*</code>, for example, <code>ACD'</code> represented as <code>1*10</code>.</li>
+<li>Remove duplicate terms.</li>
+</ol>
+
+<h4 class="relative group">Simplifying Multiple-Output Logic Functions
+    <div id="simplifying-multiple-output-logic-functions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#simplifying-multiple-output-logic-functions" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Suppose Y has the following three outputs:</p>
+<ul>
+<li>Y1=B+AC&rsquo;+A&rsquo;C&rsquo;D</li>
+<li>Y2=A&rsquo;D+BD'</li>
+<li>Y3=A&rsquo;CD+AB&rsquo;C'</li>
+</ul>
+<p>Each expression is minimal in its own right, and Y has seven output gates in total.</p>
+<p>Consider simplifying them as follows:</p>
+<ul>
+<li>Y1=B+AB&rsquo;C+A&rsquo;C&rsquo;D</li>
+<li>Y2=A&rsquo;C&rsquo;D+A&rsquo;CD+BD'</li>
+<li>Y3=A&rsquo;CD+AB&rsquo;C</li>
+</ul>
+<p>Y1 and Y3 share AB&rsquo;C, Y1 and Y2 share A&rsquo;C&rsquo;D, and Y2 and Y3 share A&rsquo;CD, so only five output gates are needed.</p>
+<p>How can overall minimality be achieved when simplifying with Karnaugh maps?</p>
+<ul>
+<li>Local minimum: first pursue the largest groups, then pursue sharing.</li>
+<li>Overall minimum: first pursue sharing, then pursue the largest groups.</li>
+</ul>
+
+<h3 class="relative group">Transformations of Logic Function Forms
+    <div id="transformations-of-logic-function-forms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#transformations-of-logic-function-forms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sometimes the available types of gates are limited. To save cost, other logic forms are used, which can make the expression more complex.</p>
+
+<h2 class="relative group">Logic Gates
+    <div id="logic-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#logic-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<ul>
+<li>High level/low level ——&gt; logic levels: 1/0</li>
+<li>Construct high-quality 0s and 1s; for example, if 5 V is a high level, 4.9 V is a high-quality high level</li>
+<li>How to build basic logic gate circuits from semiconductors</li>
+</ul>
+<p>Positive logic: 1 represents a high level and 0 represents a low level.</p>
+<p>Negative logic: 0 represents a high level and 1 represents a low level.</p>
+<p>With a single switch controlling high and low levels: when the switch is open, the output signal (level) is the supply voltage, a high level; when the switch is closed, the output signal is the voltage across the switch, <code>U1=r/(R+r)U</code>, a low level. The larger R is, the better the low-level quality, but power consumption is too high（P=i^2*R）.</p>
+
+<h3 class="relative group">Diode Logic Gates
+    <div id="diode-logic-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#diode-logic-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>A diode conducts only when its anode is at a higher voltage than its cathode, and the voltage difference is at least 0.7 V.</p>
+</blockquote>
+<h4 class="relative group">Switching Characteristics of Diodes
+    <div id="switching-characteristics-of-diodes" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#switching-characteristics-of-diodes" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The P and N terminals, and the voltage transition from cutoff to conduction</p>
+<p>The forward voltage drop of a diode: 0.7 V</p>
+<p>With the diode reverse-biased, D is cut off and the circuit is open; the output voltage is the supply voltage, a high voltage, logically represented as 1.</p>
+<p>When D conducts, its cathode is held at 0, so the anode is at about 0.7 V. This is treated as a low voltage and logically represented as 0. Obviously the quality is poor, but it is barely acceptable.</p>
+<ul>
+<li>Conducting: the diode is on</li>
+</ul>
+
+<h4 class="relative group">Diode AND Gate Circuit
+    <div id="diode-and-gate-circuit" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#diode-and-gate-circuit" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The main branch is Y, with current flowing in, and two parallel diode circuits A and B. <code>Vcc=5V，Vm=3V，Vn=0V</code>. When a diode conducts, the voltage drop is <code>0.7V</code>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>A</th>
+					<th>B</th>
+					<th>Y</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0v</td>
+					<td>0v</td>
+					<td>0.7v</td>
+			</tr>
+			<tr>
+					<td>0v</td>
+					<td>3v</td>
+					<td>0.7v</td>
+			</tr>
+			<tr>
+					<td>3v</td>
+					<td>0v</td>
+					<td>0.7v</td>
+			</tr>
+			<tr>
+					<td>3v</td>
+					<td>3v</td>
+					<td>3.7v</td>
+			</tr>
+	</tbody>
+</table>
+<p>Define 3 V or above as 1 and 0.7 V or below as 0.</p>
+<table>
+	<thead>
+			<tr>
+					<th>A</th>
+					<th>B</th>
+					<th>Y</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>1</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+	</tbody>
+</table>
+
+<h5 class="relative group">Diode OR Gate
+    <div id="diode-or-gate" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#diode-or-gate" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>The main branch is Y, and current flows out from the two parallel diode circuits into Y.</p>
+<table>
+	<thead>
+			<tr>
+					<th>A</th>
+					<th>B</th>
+					<th>Y</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>0</td>
+					<td>2.3</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>3</td>
+					<td>2.3</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>3</td>
+					<td>2.3</td>
+			</tr>
+	</tbody>
+</table>
+<p>Define 2.3 V and above as 1 and 0 or below as 0.</p>
+<table>
+	<thead>
+			<tr>
+					<th>A</th>
+					<th>B</th>
+					<th>Y</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>0</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>1</td>
+					<td>1</td>
+			</tr>
+	</tbody>
+</table>
+<p>There is a large ambiguous region between the high and low levels, so in practical circuit design diodes are rarely used to make logic gates.</p>
+<ul>
+<li>They can be used in circuits that are not cascaded.</li>
+</ul>
+
+<h5 class="relative group">Dynamic Current in a Diode
+    <div id="dynamic-current-in-a-diode" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dynamic-current-in-a-diode" aria-label="Anchor">#</a>
+    </span>
+    
+</h5>
+<p>Voltage can change abruptly; current cannot.</p>
+
+<h3 class="relative group">MOS Logic Gates
+    <div id="mos-logic-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#mos-logic-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Switching Characteristics of MOSFETs
+    <div id="switching-characteristics-of-mosfets" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#switching-characteristics-of-mosfets" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The gate formed by the metal–oxide–semiconductor structure (P-type semiconductor)</p>
+<ul>
+<li>P-type semiconductor: many holes, few electrons</li>
+<li>N-type semiconductor: few holes, many electrons</li>
+<li>Minority carriers: short for minority current carriers</li>
+</ul>
+<p>Structure:</p>
+<ul>
+<li>S: source</li>
+<li>G: gate</li>
+<li>D: drain</li>
+</ul>
+<p>Considering the relationship between D and S (drain and source), they are equivalent to back-to-back N-P-N regions, so there is always a cutoff state between them (equivalent to two back-to-back diodes in series).</p>
+<img src="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/image-20220502133831179.png">
+<p>When GB is energized—that is, when a vertical electric field is applied—minority carriers move upward and locally form an N-type semiconductor, called the inversion layer.</p>
+<img src="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/image-20220502135900865.png">
+<p>At this point N-P-N becomes N-N-N; with a lateral electric field applied, current can flow between S and D: a conducting channel (an N-type region, the inversion layer).</p>
+<p>To prevent the potential difference between S and B from affecting the circuit, short S and B so that their voltages are the same; then <code>v(GS)==v(GB)</code>.</p>
+<ul>
+<li>A conducting channel forms only when <code>Vgs &gt; Vgs(th)（固定值）</code>, that is, when enough energy is supplied to move minority carriers upward.</li>
+</ul>
+<p>This is an N-channel enhancement-mode MOSFET: applying a vertical voltage generates an N channel.</p>
+
+<h4 class="relative group">Input and Output Characteristics
+    <div id="input-and-output-characteristics" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#input-and-output-characteristics" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The gate (G)–source (S) loop is the input loop.</p>
+<p>The gate and substrate are separated by an insulating layer, so no current flows between them. An electric field exists between them, but there is no input characteristic curve.</p>
+<p>The drain (D)–source (S) loop is the output loop.</p>
+<p><strong>Cutoff region</strong></p>
+<p><code>Vgs&lt;Vgs(th)</code>: there is no conducting channel between drain and source, and <code>i(D)-&gt;0</code>.</p>
+<p><strong>Variable-resistor region</strong></p>
+<p>With <code>v(GS)</code> fixed and a conducting channel already formed, <code>i(D)</code> increases as <code>v(DS)</code> increases, but it has an upper limit determined by the number of minority carriers in the channel.</p>
+<p>At this point the graph of <code>i(d)/v(DS)</code> resembles that of a variable resistor.</p>
+<p><strong>Constant-current region</strong></p>
+<p><code>i(D)</code> reaches the upper limit for the current <code>v(GS)</code> and becomes constant; <code>v(DS)</code> has little effect on it.</p>
+
+<h4 class="relative group">Basic Switching Circuit of a MOSFET
+    <div id="basic-switching-circuit-of-a-mosfet" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#basic-switching-circuit-of-a-mosfet" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The idea is to use <code>v(GS)</code> to control whether <code>i(D)</code> exists and <code>v(DS)</code> to control the magnitude of <code>i(D)</code>.</p>
+<ul>
+<li>Cutoff region: <code>v1=v(GS)&lt;Vgs(th)</code></li>
+<li>Constant-current region: <code>v1&gt;Vgs(th)</code> and <code>v(DS)</code> is high</li>
+</ul>
+<p>The cutoff region represents 0 and the constant-current region represents 1; try to avoid the variable-resistor region as much as possible.</p>
+<p>Insufficient voltage: open. Sufficient voltage: connected through a resistance, with a voltage drop of roughly 0.1–0.2 V.</p>
+<p>Four types of MOSFET:</p>
+<ul>
+<li>N-channel enhancement mode</li>
+<li>P-channel enhancement mode</li>
+<li>N-channel depletion mode</li>
+<li>P-channel depletion mode</li>
+</ul>
+<p>There is also the issue of the external resistor versus the resistance of the constant-current region. Making <code>R&gt;&gt;r</code> works better, but consumes more energy.</p>
+
+<h3 class="relative group">CMOS Logic Gates
+    <div id="cmos-logic-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#cmos-logic-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Complementary MOS logic gates</p>
+<p>Mainstream logic gate circuits</p>
+</blockquote><p>N-channel enhancement-mode and P-channel enhancement-mode transistors are used together.</p>
+<p>The lower switch is connected to ground, and the terminals of the upper switch are connected to <code>Vdd</code>.</p>
+<ul>
+<li>Upper connected, lower open: the output voltage is close to <code>Vdd</code>.</li>
+<li>Upper open, lower connected: the output voltage is close to 0 because of ground.</li>
+<li>One switch must always be on while the other is off.</li>
+<li>Both switches are controlled by MOSFETs, one P-channel enhancement mode and one N-channel enhancement mode, with turn-on voltages of + and −, respectively.
+<ul>
+<li>When the input voltage is low, the P-channel upper switch connects to <code>Vdd</code> and the lower terminal is 0, so it conducts; the N-channel upper terminal is 0 and the lower terminal is grounded, so it is off. The output is high.</li>
+<li>When the input voltage is high, both terminals of the P-channel switch are high, so it is off; the N-channel upper terminal is high and the lower terminal is grounded, so it conducts. The output is low.</li>
+</ul>
+</li>
+</ul>
+<p>The two MOSFETs automatically alternate between on and off, essentially solving the switching circuit problem perfectly.</p>
+<p>Complementarity:</p>
+<ul>
+<li>Complementary channels: P/N channels complement each other.</li>
+<li>Complementary states: upper conducting and lower cut off; lower cut off and upper conducting.</li>
+</ul>
+
+<h4 class="relative group">CMOS Inverter
+    <div id="cmos-inverter" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#cmos-inverter" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>It simply implements logical inversion.</p>
+<ul>
+<li>Input 0, output 1</li>
+<li>Input 1, output 0</li>
+</ul>
+<p>Two MOSFETs are connected, one P-channel and one N-channel enhancement-mode MOSFET, overcoming the drawbacks of diode logic gates:</p>
+<ul>
+<li>Inconsistent level definitions and level drift</li>
+<li>The need to choose resistor R to be neither too large nor too small, which makes the levels neither too high nor too low</li>
+</ul>
+<p><strong>Voltage transfer and current transfer characteristics</strong></p>
+<blockquote><p>Deep saturation</p>
+</blockquote><p>As the input voltage increases from 0, it first passes through a constant-current region: <code>Vdd</code> remains high.</p>
+<ul>
+<li>The P channel is conducting and the N channel is cut off.</li>
+</ul>
+<p>As it continues to increase, <code>Vdd</code> drops rapidly.</p>
+<ul>
+<li>The P channel gradually cuts off and the N channel gradually turns on.</li>
+<li>During this interval the circuit conducts and has a high resistance, causing a certain amount of power consumption and possibly even burning out.</li>
+</ul>
+<p><code>Vdd</code> is 0.</p>
+<ul>
+<li>The P channel is cut off and the N channel conducts.</li>
+</ul>
+<p>This achieves the required behavior of input 1 producing output 0 and input 0 producing output 1.</p>
+<p><strong>Input noise margin</strong></p>
+<p>CMOS gates are guaranteed at the factory: they can provide high-quality 0s and 1s to prevent information loss.</p>
+<p>High quality:</p>
+<ul>
+<li>They can accept a not-so-good 1 and output a high-quality 1, for example, 4.3 V in and 4.9 V out.</li>
+<li>They can accept a not-so-good 0 and output a high-quality 0, for example, 0.7 V in and 0.1 V out.</li>
+</ul>
+<p>No matter how many times signals are copied or inverted, the output always has a high-quality level (the variation is in the second decimal place and does not affect 4.9 or 0.1). Robustness is very high and no information is lost.</p>
+<ul>
+<li>For example, at a Project 985 university, you enter as an average student and are guaranteed to leave as an above-average one.</li>
+</ul>
+<p>Allowing the input to fluctuate within a certain range without affecting the output is called the input noise margin.</p>
+<p><strong>Static input and output characteristics of a CMOS inverter</strong></p>
+<p>Input characteristics</p>
+<p>There is a thin SiO2 insulating layer between the gate and substrate, which is easily broken down. Capacitors are often added to a MOSFET as a protection circuit so that it can carry larger currents.</p>
+<p>Output characteristics</p>
+<p>When the input is 0 and the output is high, the output voltage rises slightly as the current increases (the current through the gate resistance increases).</p>
+<p>When the input is high and the output is low, the output voltage rises slightly as the current increases and then levels off.</p>
+<p><strong>Dynamic performance of a CMOS inverter</strong></p>
+<p>1️⃣ Propagation delay time: the buildup and dissipation of current cause output delay.</p>
+<p>2️⃣ AC noise margin</p>
+<p>3️⃣ Dynamic power consumption: power is consumed in the intermediate state.</p>
+<p><strong>Other CMOS logic gates</strong></p>
+<blockquote><p>We care more about the circuit&rsquo;s logic function—the change from 0 to 1—than about the specific values.</p>
+</blockquote><p>NAND gate, based on the inverter: when both inputs are 1, the output is 0; in all other cases the output is 1.</p>
+<ul>
+<li>Two inputs, four MOSFETs, two inverters</li>
+</ul>
+<p>NOR gate: when both inputs are 0, the output is 1; in all other cases the output is 0.</p>
+<p>AND gates and OR gates: omitted.</p>
+<p>PS: The fewer transistors, the better the stability.</p>
+
+<h4 class="relative group">CMOS Circuits with Buffer Stages
+    <div id="cmos-circuits-with-buffer-stages" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#cmos-circuits-with-buffer-stages" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Existing CMOS gates have solved the problems of level definition, level drift, and R.</p>
+<p>But a few smaller problems remain:</p>
+<ul>
+<li>A=1, B=1: the series path conducts and the switch&rsquo;s on-resistance is 2Ron.</li>
+<li>A=0, B=0: the parallel path conducts and the switch&rsquo;s on-resistance is Ron/2.</li>
+<li>A=0, B=1: the circuit is open and the switch&rsquo;s on-resistance is Ron.</li>
+<li>A=1, B=0: the circuit is open and the switch&rsquo;s on-resistance is Ron.</li>
+</ul>
+<p>Because Ron differs under different conditions, this inevitably has some effect. The more inputs there are, the lower the parallel resistance and the higher the series resistance, making the effect greater.</p>
+<p>Disadvantages:</p>
+<ul>
+<li>Output resistance is affected by the states of the inputs.</li>
+<li>Output high and low levels are affected by the number of inputs.</li>
+<li>Input high and low levels affect transmission.</li>
+</ul>
+<p>Add buffers by placing one additional inverter stage at the input and output, negating and then negating again, in pursuit of extremely high stability (worth the cost).</p>
+<p>Its effect is to change an input <code>&gt;=1</code> to <code>1</code>.</p>
+
+<h4 class="relative group">OD Gates
+    <div id="od-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#od-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>An open-drain gate circuit; the drain is the D/S terminal of the MOSFET.</p>
+<p>Wired-AND: physically connecting two wires together.</p>
+<p>In principle, a wire at a high voltage should not be connected directly to a wire at a low voltage; either the power supply will burn out or the wire will break down.</p>
+<p>The benefit of wired-AND is that all low-level lines can be connected together using a common ground (digital ground).</p>
+<p>OD gates perform level conversion. To step up from 5 V to 10 V, for example, connect an external supply line to the output interface, raising the output voltage.</p>
+<p>Likewise, an output interface line can be connected directly to other output interfaces to implement richer logic operations.</p>
+
+<h4 class="relative group">TG Gates
+    <div id="tg-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tg-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>A CMOS transmission gate is a bidirectional switch.</p>
+<p>The voltages at the upper and lower ends are opposite. If the upper end has an external voltage <code>Vdd</code> and the lower end is negative while the upper is positive, T1 and T2 are both cut off and the input-to-output state is high impedance; if the lower end is positive and the upper end is negative, at least one of T1 and T2 conducts, producing a low-impedance state.</p>
+<p>That is, the two must work together to make a connection—the relationship between a master switch and individual switches—so that the individual switches can be controlled and operated separately.</p>
+<p>Uses of transmission gates:</p>
+<ul>
+<li>Forming various complex logic circuits, such as data selectors, registers, and counters</li>
+<li>Acting as analog switches to transmit continuously varying analog voltage signals</li>
+</ul>
+
+<h4 class="relative group">Three-State Output CMOS Gates
+    <div id="three-state-output-cmos-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#three-state-output-cmos-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Three states:</p>
+<ul>
+<li>High level</li>
+<li>Low level</li>
+<li>High-impedance state</li>
+</ul>
+<p>An EN (enable) input is added to the inverter (only a low-level input is active; a high level produces a high-impedance state).</p>
+<p>When the EN gate meets the requirement, it functions as a normal inverter; when it does not, the output is in a high-impedance state.</p>
+<p>It is simply a normal gate with an added EN input that controls normal operation and the high-impedance state.</p>
+<p>A three-state gate consisting of an inverter in series with a TG gate.</p>
+
+<h3 class="relative group">TTL Logic Gates
+    <div id="ttl-logic-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ttl-logic-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Transistor–transistor logic circuits: gradually phased out after 2000</p>
+</blockquote><p>Integration levels: <code>SSI,MSI,LSL,VLSI</code></p>
+<p>Classified by manufacturing process: bipolar and unipolar</p>
+<p>N-P-N bipolar transistor (back-to-back PN junctions); the thinner the P region, the better the performance.</p>
+<ul>
+<li>C: collector, with a fixed resistance Rc (upper)</li>
+<li>B: base (left)</li>
+<li>E: emitter (lower)</li>
+</ul>
+<p>Input characteristics:</p>
+<p>The base is the input terminal.</p>
+<p>The larger the voltage difference across BE, the larger the input current; once the turn-on voltage is exceeded, i rises rapidly.</p>
+<p>Turn-on voltage: 0.3–0.7 V</p>
+<p>Output characteristics:</p>
+<p>Cutoff region: when <code>V(BE)</code> is very small, less than 0.7, there is no output current.</p>
+<ul>
+<li>Equivalent to the CMOS <code>V(GSth)</code></li>
+</ul>
+<p>Active region: an amplifier, with a fixed gain β between <code>ic</code> (input current) and <code>ib</code> (output current).</p>
+<ul>
+<li>Emitter junction forward biased</li>
+<li>Collector junction reverse biased</li>
+<li>Horizontal and equally spaced</li>
+</ul>
+<p>Saturation region: the amplification limit has been reached, <code>ic&lt;βib</code>, deep saturation, and <code>ic</code> flatlines and no longer changes.</p>
+<ul>
+<li>The V(CE) voltage drop steadily decreases as the input current increases.</li>
+<li>In deep saturation V(CE) approaches 0, typically 0.1–0.3 V, a fixed value.</li>
+</ul>
+
+<h4 class="relative group">Switching Circuit
+    <div id="switching-circuit" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#switching-circuit" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>When the input voltage is below Von, the circuit is open and the output is high.</p>
+<p>When the input voltage is above Von, the circuit is connected and the transistor enters the active region.</p>
+<ul>
+<li>The following equation is satisfied: <code>V1 = Vcc-Vr = Vcc-Rc*ic = Vcc-Rc*βib</code></li>
+<li>The output current is: <code>ib = Vcc-V1/βRc</code></li>
+</ul>
+<p>When the output voltage <code>ib &gt; Vcc-V(CEsat)/βRc = I(BS)</code>, the saturated operating state is reached and the output is low.</p>
+<p>The c–e path of the transistor is then equivalent to a switch controlled by V1: a small input voltage gives a high output, and a large input voltage gives a low output.</p>
+<p><strong>Switch equivalent circuit</strong></p>
+<p>When conducting, b–e is a diode and c–e is a closed switch.</p>
+<p>When cut off, both b–e and c–e are open.</p>
+<p><strong>Switching characteristics</strong></p>
+<p>The buildup and dissipation of ib, ic, and io all take a certain amount of time, so they lag behind changes in V1; changes in Vo also lag behind V1.</p>
+
+<h4 class="relative group">Transistor NOT Gate
+    <div id="transistor-not-gate" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#transistor-not-gate" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>When <code>Vbe</code> is low, below the turn-on voltage, <code>Vce</code> is high (open circuit).</p>
+<p>Conversely, when <code>Vbe</code> is high, the circuit conducts and <code>Vce</code> is low.</p>
+<p>This implements logical NOT.</p>
+<p>Problems such as level drift exist.</p>
+
+<h4 class="relative group">TTL Inverter
+    <div id="ttl-inverter" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ttl-inverter" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Four transistors, four resistors, and two diodes</p>
+<p>Input stage – phase-splitting stage – output stage</p>
+<p>With a low input of 0.2 V, the base of T1 conducts; adding the input voltage of 0.2 V gives 0.9 V. Turning on two BE junctions requires 1.4 V, so they cannot turn on and the circuit is open; with <code>Vcc=5V</code>, two PN junctions turn on and the output is high.</p>
+<ul>
+<li><code>Vo = Vcc-1.4 = 3.6</code></li>
+<li>The measured value is typically 3.4–3.5 V.</li>
+</ul>
+<p>With a high input of 3.4 V, T1 is cut off, Vcc conducts downward through T2 and T3 but cannot conduct to the right through T4, and T2 and T3 in turn turn on the output stage (with T3 grounded), so the output stage is about 0 V (0.1–0.2 V).</p>
+<p><strong>Voltage transfer characteristics</strong></p>
+<p>Cutoff region (0.1–0.6) – linear region (0.6–1.4) – transition region (1.4–1.5) – saturation region (&gt;1.5)</p>
+<ul>
+<li>The values in parentheses are all input voltages.</li>
+</ul>
+<p><strong>Input characteristics</strong></p>
+<p>When the input voltage is negative, the reverse current surges.</p>
+<p>When the input voltage is below 1.5 V, the output current is always negative; <code>Vcc</code> flows into the input port, passes to the output stage, and gradually approaches 0 A.</p>
+<p>When it is above 1.5 V, a weak reverse current exists and can be ignored.</p>
+<p><strong>Output characteristics</strong></p>
+<p>High-level output characteristics:</p>
+<p>When the current is 0, the voltage is 3.4 V; as the current decreases (becomes negative), the voltage decreases.</p>
+<p>Low-level output characteristics:</p>
+<p>The voltage increases slowly with current because the transistor is in saturated conduction.</p>
+<p><strong>Dynamic characteristics</strong></p>
+<p>Propagation delay time</p>
+<p>Turn-on and turn-off transitions take a certain amount of time, and parasitic capacitances exist in the components.</p>
+<p>AC noise margin</p>
+<p>Dynamic spike current: in the linear region, T4 and T5 conduct simultaneously, producing a spike current that may burn out the circuit and increases the average supply current.</p>
+
+<h4 class="relative group">Other Types of TTL Gates
+    <div id="other-types-of-ttl-gates" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#other-types-of-ttl-gates" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>First, a NOT gate was implemented: the inverter.</p>
+<p><strong>NAND gate</strong></p>
+<p>An additional emitter is added to the inverter.</p>
+<p>When both inputs A and B are high, the output stage is grounded and the output is low; in all other cases it is high.</p>
+<p><strong>NOR gate</strong></p>
+<p>Two inverters are connected in parallel.</p>
+<p><strong>Three-state gate</strong></p>
+<p>A TS gate has an EN input connected in parallel with the inverter input. When the EN result is 0, the upper and lower parts of the output stage are both cut off, <code>Vcc</code> is short-circuited, and the output stage is isolated—a high-impedance state.</p>
+<p>When the EN result is 1, it is a normal NOT gate circuit.</p>
+<p>Applications:</p>
+<ul>
+<li>Unidirectional bus</li>
+<li>Bidirectional bus</li>
+</ul>
+<p><strong>Summary</strong></p>
+<blockquote><p>from hzy</p>
+</blockquote><p>In actual gate circuit diagrams, a floating terminal is treated as 1, a grounded terminal as 0, and a resistor as a wire.</p>
+<ul>
+<li><code>VDD/VCC</code> is generally the external supply voltage.</li>
+<li><code>Vix</code> is the input voltage: input</li>
+<li><code>Vox</code> is the output voltage: output</li>
+<li><code>Vxl</code> is a low voltage: low</li>
+<li><code>Vxh</code> is a high voltage: high</li>
+</ul>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fcs%2Fhardware-architecture%2Fdigital-circuits%2Fboolean-algebra-and-logic-gates%2F&amp;subject=Fundamentals&#43;of&#43;Boolean&#43;Algebra&#43;and&#43;Logic&#43;Gates"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Search, Constraint Satisfaction, and Games"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/artificial-intelligence/search-constraint-satisfaction-and-games/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Search, Constraint Satisfaction, and Games
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-12T00:00:00&#43;08:00">2022-04-12</time><span class="px-2 text-primary-500">&middot;</span><span>4494 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">22 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/artificial-intelligence/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Artificial Intelligence
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Assembly Program Design"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/assembly-and-compilers/assembly-programming/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Assembly Program Design
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-09T00:00:00&#43;08:00">2022-04-09</time><span class="px-2 text-primary-500">&middot;</span><span>7590 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">16 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/assembly--compilers/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Assembly &amp; Compilers
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Vue.js Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/frontend-development/vuejs-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Vue.js Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-01-17T00:00:00&#43;08:00">2022-01-17</time><span class="px-2 text-primary-500">&middot;</span><span>4706 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/frontend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Frontend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Compiler Principles Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/computer-systems/assembly-and-compilers/compiler-principles-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Compiler Principles Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-09-12T00:00:00&#43;08:00">2021-09-12</time><span class="px-2 text-primary-500">&middot;</span><span>3080 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/assembly--compilers/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Assembly &amp; Compilers
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="JUC Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/backend-development/juc-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          JUC Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-07-12T00:00:00&#43;08:00">2021-07-12</time><span class="px-2 text-primary-500">&middot;</span><span>6715 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/backend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Backend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Data Science"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/engineering-practice/data-analysis/data-science/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Data Science
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-15T00:00:00&#43;08:00">2021-05-15</time><span class="px-2 text-primary-500">&middot;</span><span>5267 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-analysis/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Analysis
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Docker and Image Building"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/system-design/infrastructure/docker-and-image-building/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Docker and Image Building
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-08T00:00:00&#43;08:00">2021-05-08</time><span class="px-2 text-primary-500">&middot;</span><span>6598 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/infrastructure/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Infrastructure
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Linux Systems and Operations"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/system-design/infrastructure/linux-system-and-ops/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Linux Systems and Operations
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-04T00:00:00&#43;08:00">2021-05-04</time><span class="px-2 text-primary-500">&middot;</span><span>6044 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">13 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/infrastructure/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Infrastructure
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Excerpts"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/blog/excerpts/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Excerpts
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2021-05-03T00:00:00&#43;08:00">2021-05-03</time><span class="px-2 text-primary-500">&middot;</span><span>1394 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/cs/hardware-architecture/digital-circuits/combinational-logic-circuits/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Combinational Logic Circuits
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-05-12T00:00:00&#43;08:00">2022-05-12</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

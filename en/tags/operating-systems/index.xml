@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Operating Systems on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/en/tags/operating-systems/</link>
+    <description>Recent content in Operating Systems on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Thu, 27 Oct 2022 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/en/tags/operating-systems/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Introduction and File Systems</title>
+      <link>https://northboat.github.io/en/cs/computer-systems/operating-systems/introduction-and-file-systems/</link>
+      <pubDate>Wed, 05 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/computer-systems/operating-systems/introduction-and-file-systems/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Overview of Operating Systems&#xD;&#xA;    &lt;div id=&#34;overview-of-operating-systems&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#overview-of-operating-systems&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Concept, Characteristics, and Functions&#xD;&#xA;    &lt;div id=&#34;concept-characteristics-and-functions&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#concept-characteristics-and-functions&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;An operating system (OS) is system software that controls and manages the resources (software and hardware) of a computer system, reasonably schedules various resources to improve system efficiency, and makes the computer convenient for users to use&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Processes and Threads</title>
+      <link>https://northboat.github.io/en/cs/computer-systems/operating-systems/processes-and-threads/</link>
+      <pubDate>Wed, 19 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/computer-systems/operating-systems/processes-and-threads/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;Process management, also known as CPU management, spans two chapters and covers a great deal of material&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Processes&#xD;&#xA;    &lt;div id=&#34;processes&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#processes&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Precedence Graphs and Program Execution&#xD;&#xA;    &lt;div id=&#34;precedence-graphs-and-program-execution&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#precedence-graphs-and-program-execution&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&#xD;&#xA;&lt;h4 class=&#34;relative group&#34;&gt;Precedence Graph&#xD;&#xA;    &lt;div id=&#34;precedence-graph&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#precedence-graph&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h4&gt;&#xD;&#xA;&lt;p&gt;A directed acyclic graph describing the execution order among the parts of a process or program; it has one start node and one termination node, and the current process can begin execution only after all its predecessors have completed&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Processor Scheduling</title>
+      <link>https://northboat.github.io/en/cs/computer-systems/operating-systems/processor-scheduling/</link>
+      <pubDate>Fri, 21 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/computer-systems/operating-systems/processor-scheduling/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Processor Scheduling&#xD;&#xA;    &lt;div id=&#34;processor-scheduling&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#processor-scheduling&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;Multiple running entities (processes) exist in memory, while the number of CPUs is limited (insufficient resources) and cannot truly make them parallel, so we must select processes to execute and leave the others in a state of readiness (ready). The operating system needs to allocate the required resources to each process through a scheduler&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Synchronization, Mutual Exclusion, and Deadlock</title>
+      <link>https://northboat.github.io/en/cs/computer-systems/operating-systems/synchronization-mutex-and-deadlock/</link>
+      <pubDate>Mon, 24 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/computer-systems/operating-systems/synchronization-mutex-and-deadlock/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Synchronization, Mutual Exclusion, and Locks&#xD;&#xA;    &lt;div id=&#34;synchronization-mutual-exclusion-and-locks&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#synchronization-mutual-exclusion-and-locks&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Synchronization and Mutual Exclusion Mechanisms and Locks&#xD;&#xA;    &lt;div id=&#34;synchronization-and-mutual-exclusion-mechanisms-and-locks&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#synchronization-and-mutual-exclusion-mechanisms-and-locks&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Concurrency is a fundamental characteristic of operating systems. Introducing processes/threads allows multiprograms to run concurrently, while also bringing about a very complex execution environment: processes both synchronize (cooperating to accomplish jobs) and mutually exclude (occupying resources). To ensure that multiple processes work in an orderly fashion, a &lt;strong&gt;synchronization mechanism&lt;/strong&gt; is introduced&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Memory Management</title>
+      <link>https://northboat.github.io/en/cs/computer-systems/operating-systems/memory-management/</link>
+      <pubDate>Thu, 27 Oct 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/cs/computer-systems/operating-systems/memory-management/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Memory Management&#xD;&#xA;    &lt;div id=&#34;memory-management&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#memory-management&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;Memory management, also known as real memory management, requires user processes to be loaded entirely into memory. Real memory management is divided into contiguous (single, fixed, variable) and non-contiguous (paged, segmented, segmented-paged) schemes.&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

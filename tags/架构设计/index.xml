@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>架构设计 on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/tags/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/</link>
+    <description>Recent content in 架构设计 on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Mon, 18 May 2026 22:17:19 +0800</lastBuildDate><atom:link href="https://northboat.github.io/tags/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>微服务和 Monorepo</title>
+      <link>https://northboat.github.io/te/system-design/architecture-design/microservices-and-monorepo/</link>
+      <pubDate>Wed, 04 Feb 2026 22:17:19 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/architecture-design/microservices-and-monorepo/</guid>
+      <description>&lt;p&gt;软件业的人乐于做这样的事 —— 找一些词汇，并把它们引申到大量微妙而又互相矛盾的意义，例如“架构” —— 《Patterns of Enterprise Application Architecture》&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>设计模式与领域驱动</title>
+      <link>https://northboat.github.io/te/system-design/architecture-design/design-patterns-and-ddd/</link>
+      <pubDate>Mon, 18 May 2026 22:17:19 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/architecture-design/design-patterns-and-ddd/</guid>
+      <description>&lt;p&gt;DDD（Domain-Driven Design）领域驱动设计&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://www.cnblogs.com/Microants/p/19069971&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;第二章 领域驱动设计基础 - 高宏顺 - 博客园&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://bugstack.cn/md/develop/framework/ddd/2019-10-15-DDD%E4%B8%93%E9%A2%98%E6%A1%88%E4%BE%8B%E4%B8%80%E3%80%8A%E5%88%9D%E8%AF%86%E9%A2%86%E5%9F%9F%E9%A9%B1%E5%8A%A8%E8%AE%BE%E8%AE%A1DDD%E8%90%BD%E5%9C%B0%E3%80%8B.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;在新标签页中打开&#34;&gt;DDD专题案例一《初识领域驱动设计DDD落地》 | 小傅哥 bugstack 虫洞栈&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;软件设计的核心目的：高内聚低耦合&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>GenFlow 智能体架构</title>
+      <link>https://northboat.github.io/te/system-design/architecture-design/genflow-agent-architecture/</link>
+      <pubDate>Fri, 17 Apr 2026 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/te/system-design/architecture-design/genflow-agent-architecture/</guid>
+      <description>&lt;p&gt;大模型驱动的产品形态，从固定 return 到高质量的概率返回，这是 AI 时代互联网产品的演化趋势&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

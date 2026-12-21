@@ -1,0 +1,4302 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Frontier Cryptography Seminar &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Frontier Cryptography Seminar &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Blockchain and Bitcoin, post-quantum encryption, and the Dilithium post-quantum signature">
+  
+  
+    <meta name="keywords" content="Cryptography Engineering,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Frontier Cryptography Seminar">
+	<meta property="og:description" content="Blockchain and Bitcoin, post-quantum encryption, and the Dilithium post-quantum signature">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="sec">
+		<meta property="article:published_time" content="2024-12-16T00:00:00+08:00">
+		<meta property="article:modified_time" content="2024-12-16T00:00:00+08:00">
+		<meta property="article:tag" content="Cryptography Engineering">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Frontier Cryptography Seminar">
+	<meta name="twitter:description" content="Blockchain and Bitcoin, post-quantum encryption, and the Dilithium post-quantum signature">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Cybersecurity",
+    "name": "Frontier Cryptography Seminar",
+    "headline": "Frontier Cryptography Seminar",
+    "description": "Blockchain and Bitcoin, post-quantum encryption, and the Dilithium post-quantum signature",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2024",
+    "dateCreated": "2024-12-16T00:00:00\u002b08:00",
+    "datePublished": "2024-12-16T00:00:00\u002b08:00",
+    
+    "dateModified": "2024-12-16T00:00:00\u002b08:00",
+    
+    "keywords": ["Cryptography Engineering"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/",
+    "wordCount":  4726 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Cryptography Engineering",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Network Security",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Cybersecurity",
+            "item": "https://northboat.github.io/en/sec/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Frontier Cryptography Seminar",
+        "item": "https://northboat.github.io/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Frontier Cryptography Seminar">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Frontier Cryptography Seminar">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="前沿密码研讨">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Frontier Cryptography Seminar">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Frontier Cryptography Seminar">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="前沿密码研讨">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/ripples.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/sec/"
+      >Cybersecurity</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Network Security</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Cryptography Engineering</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/"
+      >Frontier Cryptography Seminar</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Frontier Cryptography Seminar
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-12-16T00:00:00&#43;08:00">2024-12-16</time><span class="px-2 text-primary-500">&middot;</span><span>4726 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/cryptography-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Cryptography Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#blockchain-and-bitcoin">Blockchain and Bitcoin</a>
+      <ul>
+        <li><a href="#hashing-and-consensus-mechanisms">Hashing and Consensus Mechanisms</a></li>
+        <li><a href="#the-longest-valid-chain">The Longest Valid Chain</a></li>
+        <li><a href="#overview-of-bitcoin">Overview of Bitcoin</a></li>
+        <li><a href="#the-double-spending-problem">The Double-Spending Problem</a></li>
+        <li><a href="#the-halving-mechanism">The Halving Mechanism</a></li>
+        <li><a href="#a-simple-miner">A Simple Miner</a></li>
+      </ul>
+    </li>
+    <li><a href="#post-quantum-encryption">Post-Quantum Encryption</a>
+      <ul>
+        <li><a href="#shors-algorithm">Shor&rsquo;s Algorithm</a></li>
+        <li><a href="#post-quantum-symmetric-encryption">Post-Quantum Symmetric Encryption</a></li>
+        <li><a href="#post-quantum-signatures">Post-Quantum Signatures</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-dilithium-algorithm">The Dilithium Algorithm</a>
+      <ul>
+        <li><a href="#the-lwe-and-sis-problems">The LWE and SIS Problems</a></li>
+        <li><a href="#a-general-signature-form-of-the-lwe-problem">A General Signature Form of the LWE Problem</a></li>
+        <li><a href="#dilithium-encryption">Dilithium Encryption</a>
+          <ul>
+            <li><a href="#key-generation">Key Generation</a></li>
+            <li><a href="#signing">Signing</a></li>
+            <li><a href="#signature-verification">Signature Verification</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#blockchain-and-bitcoin">Blockchain and Bitcoin</a>
+      <ul>
+        <li><a href="#hashing-and-consensus-mechanisms">Hashing and Consensus Mechanisms</a></li>
+        <li><a href="#the-longest-valid-chain">The Longest Valid Chain</a></li>
+        <li><a href="#overview-of-bitcoin">Overview of Bitcoin</a></li>
+        <li><a href="#the-double-spending-problem">The Double-Spending Problem</a></li>
+        <li><a href="#the-halving-mechanism">The Halving Mechanism</a></li>
+        <li><a href="#a-simple-miner">A Simple Miner</a></li>
+      </ul>
+    </li>
+    <li><a href="#post-quantum-encryption">Post-Quantum Encryption</a>
+      <ul>
+        <li><a href="#shors-algorithm">Shor&rsquo;s Algorithm</a></li>
+        <li><a href="#post-quantum-symmetric-encryption">Post-Quantum Symmetric Encryption</a></li>
+        <li><a href="#post-quantum-signatures">Post-Quantum Signatures</a></li>
+      </ul>
+    </li>
+    <li><a href="#the-dilithium-algorithm">The Dilithium Algorithm</a>
+      <ul>
+        <li><a href="#the-lwe-and-sis-problems">The LWE and SIS Problems</a></li>
+        <li><a href="#a-general-signature-form-of-the-lwe-problem">A General Signature Form of the LWE Problem</a></li>
+        <li><a href="#dilithium-encryption">Dilithium Encryption</a>
+          <ul>
+            <li><a href="#key-generation">Key Generation</a></li>
+            <li><a href="#signing">Signing</a></li>
+            <li><a href="#signature-verification">Signature Verification</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Blockchain and Bitcoin
+    <div id="blockchain-and-bitcoin" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#blockchain-and-bitcoin" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>Blockchain</p>
+</blockquote><p>Blockchain is a <strong>decentralized distributed ledger technology</strong>. It was first used for Bitcoin and is now widely applied in finance, supply chains, identity authentication, healthcare, and other fields.</p>
+<ul>
+<li>Block: the unit formed after transaction data has been packaged</li>
+<li>Chain: these blocks linked together chronologically by cryptographic means, forming a chain structure</li>
+</ul>
+<p>In essence, a blockchain is a data structure composed of multiple &ldquo;blocks&rdquo; chained together <strong>in chronological order</strong>. Each block records <strong>a set of</strong> transaction data, and cryptographic methods guarantee that it cannot be tampered with.</p>
+<ul>
+<li>It is just a linked list, except that the node data is very special.</li>
+</ul>
+<p>Each block contains not only transaction data but also the hash value (cryptographic digest) of the previous block, forming an interconnected, irreversible chain structure. Once the content of an earlier block is modified, the hashes of all subsequent blocks change as well, thus effectively preventing data tampering.</p>
+<p>It has the following core characteristics:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Feature</th>
+					<th>Explanation</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Distributed</td>
+					<td>Data is not centralized on a single server but is stored on all nodes in the network</td>
+			</tr>
+			<tr>
+					<td>Decentralized</td>
+					<td>It does not rely on any single institution or third party; nodes reach agreement through a consensus mechanism</td>
+			</tr>
+			<tr>
+					<td>Immutable</td>
+					<td>Once data has been recorded on the blockchain, it cannot be changed</td>
+			</tr>
+			<tr>
+					<td>Traceability</td>
+					<td>Every transaction has a complete timestamp and history</td>
+			</tr>
+			<tr>
+					<td>Transparency and verifiability</td>
+					<td>All nodes can verify the authenticity and integrity of transactions</td>
+			</tr>
+	</tbody>
+</table>
+<p>A blockchain can be compared to a &ldquo;ledger&rdquo; shared by many people: each page is a block, and once the content of a page has been written it is <strong>stamped and sealed</strong> (hash + consensus mechanism) and then linked after the previous page. Everyone can see the recorded contents, but no one can secretly alter past records (doing so would cause them to lose validity).</p>
+
+<h3 class="relative group">Hashing and Consensus Mechanisms
+    <div id="hashing-and-consensus-mechanisms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hashing-and-consensus-mechanisms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>We can regard each block as a &ldquo;ledger page&rdquo;:</p>
+<ul>
+<li>The transactions of the current round are written on it</li>
+<li>To prevent later modification, the system stamps and seals it</li>
+</ul>
+<p>This &ldquo;sealing&rdquo; process consists of two parts:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Component</th>
+					<th>Meaning</th>
+					<th>Function</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Hash</td>
+					<td>Uses an encryption algorithm to &ldquo;compress&rdquo; the block into a unique digest value</td>
+					<td>Once the data changes, the hash value changes and this can be detected immediately</td>
+			</tr>
+			<tr>
+					<td>Consensus mechanism (e.g., PoW)</td>
+					<td>The majority of nodes in the network <strong>jointly agree</strong> that the block is valid</td>
+					<td>Prevents malicious nodes from forging data at will</td>
+			</tr>
+	</tbody>
+</table>
+<p>Hashing = placing an anti-counterfeit seal on each ledger page.</p>
+<p>In a blockchain:</p>
+<ul>
+<li>Each block records the hash value of the previous block</li>
+<li>If a block&rsquo;s content changes, its hash changes and the chain breaks</li>
+<li>This makes it virtually impossible for anyone to modify the historical records</li>
+</ul>
+<p>Hashing guarantees that neither the &ldquo;inside&rdquo; of a block nor the links &ldquo;between&rdquo; blocks can be secretly tampered with. We can guarantee the validity of any chain, and the blocks on the chain are protected against tampering by their digest values.</p>
+<p>How is the validity of a block guaranteed? Through the consensus mechanism:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Mechanism</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Proof of Work</td>
+					<td>Used by Bitcoin; one must compute a hash satisfying certain conditions (very hard)</td>
+			</tr>
+			<tr>
+					<td>Proof of Stake (PoS)</td>
+					<td>Used by Ethereum and others; decisions are made by voting according to &ldquo;amount of stake held&rdquo;</td>
+			</tr>
+			<tr>
+					<td>Byzantine fault tolerance, DPoS, PBFT, etc.</td>
+					<td>Used by other public chains / consortium chains</td>
+			</tr>
+	</tbody>
+</table>
+<p>Consensus = everyone witnesses and applies the official seal; whoever cheats will be exposed.</p>
+<p>In Bitcoin:</p>
+<ul>
+<li>Whoever wants to add a new block must compute a qualifying hash (mining)</li>
+<li>This consumes enormous computing power, meaning that this &ldquo;seal&rdquo; has a &ldquo;cost&rdquo;</li>
+<li>The network accepts only the <strong>longest valid chain</strong> as the true &ldquo;ledger&rdquo;</li>
+</ul>
+<p>The consensus mechanism ensures that everyone accepts the same history, so there is no chaos of &ldquo;forked ledgers&rdquo;.</p>
+<p>The security and trustworthiness of a blockchain come from the tamper-resistance provided by the hash algorithm and the collective endorsement provided by the consensus mechanism; this set of mechanisms is the most essential &ldquo;stamp and seal&rdquo; of the blockchain.</p>
+
+<h3 class="relative group">The Longest Valid Chain
+    <div id="the-longest-valid-chain" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-longest-valid-chain" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>What is the &ldquo;longest valid chain&rdquo;? In the Bitcoin system:</p>
+<ul>
+<li>Every new block is appended after the previous valid block</li>
+<li>Connecting them in this way forms a chain, called the &ldquo;blockchain&rdquo;</li>
+<li>Different miners may mine different new blocks at the same time, which can produce a fork</li>
+<li>Bitcoin stipulates: &ldquo;by amount of work, the chain with the most blocks on it is the main chain&rdquo;</li>
+</ul>
+<p>Therefore, the &ldquo;longest valid chain&rdquo; means: <strong>the blockchain with the greatest accumulated work as jointly recognized by the computing power of the entire network at present</strong> — the chain that all nodes regard as &ldquo;legitimate&rdquo;, that is, the unique <strong>ledger</strong>.</p>
+<p>Why &ldquo;longest&rdquo;? What length does this refer to? It does not refer to the number of bytes or the number of blocks, but to the &ldquo;accumulated work (difficulty)&rdquo;.</p>
+<ul>
+<li>In Bitcoin, every block must undergo mining computation (Proof of Work, PoW)</li>
+<li>The more you mine and the longer the chain, the more computing resources you have invested in that chain</li>
+<li>The network stipulates: the chain whose accumulated work is greatest is regarded as the &ldquo;main chain&rdquo;</li>
+<li>This usually manifests as the chain with the most blocks, since the difficulty of each block is fixed</li>
+</ul>
+<p>For example, suppose the blockchain has reached block 100. At some moment, two miners simultaneously mine block 101, called <code>101A</code> and <code>101B</code> respectively, and the network produces a &ldquo;temporary fork&rdquo;:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">... → 100 → 101A  
+</span></span><span class="line"><span class="cl">          ↘︎ 101B</span></span></code></pre></div></div>
+<p>At this point, some nodes receive <code>101A</code> and others receive <code>101B</code>, and the network is briefly inconsistent. If miner C then successfully mines <code>102A</code> on top of <code>101A</code>, the chain becomes:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">... → 100 → 101A → 102A  
+</span></span><span class="line"><span class="cl">          ↘︎ 101B</span></span></code></pre></div></div>
+<p>At this point, &ldquo;chain A&rdquo; is longer, and most nodes will choose it, so the longest valid chain = &hellip; → 100 → 101A → 102A.</p>
+<p>Meanwhile <code>101B</code> and its transactions are discarded, becoming an &ldquo;orphan block&rdquo;.</p>
+<ul>
+<li>Note that <code>101B</code> itself is a valid block (it correctly references the hash of the previous block 100 and satisfies the Proof of Work requirement), but it is not a valid Bitcoin, because that account entry has been abandoned by the main chain.</li>
+</ul>
+<p>What problem does the longest valid chain solve? It is the way to resolve conflicts and reach consensus in a decentralized world:</p>
+<ul>
+<li>No central server has the final say</li>
+<li>All nodes use the same rules to determine which chain is the main chain</li>
+<li>Even if a fork occurs, everyone knows: &ldquo;we follow the longest valid chain&rdquo;, which avoids confusion</li>
+</ul>
+
+<h3 class="relative group">Overview of Bitcoin
+    <div id="overview-of-bitcoin" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#overview-of-bitcoin" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Bitcoin is the <strong>first</strong> truly realized blockchain application. It is a decentralized <strong>digital cryptocurrency</strong>, proposed by Satoshi Nakamoto in 2008 and officially released in 2009. Its workflow is as follows:</p>
+<p>1️⃣ Transactions are packaged into blocks</p>
+<ul>
+<li>A user initiates a transaction (e.g., A transfers 1 bitcoin to B)</li>
+<li>Network nodes broadcast the transaction</li>
+<li>&ldquo;Miners&rdquo; collect a batch of transactions and package them into a block</li>
+</ul>
+<p>2️⃣ Proof of Work (PoW) mechanism: mining</p>
+<ul>
+<li>To add this new block, a miner must solve a complex mathematical puzzle (find a hash value satisfying certain conditions)</li>
+<li>This process is called &ldquo;mining&rdquo;; whoever solves the puzzle first can add the block to the blockchain and receive a <strong>bitcoin reward</strong></li>
+</ul>
+<p>3️⃣ Blocks are linked into a chain</p>
+<ul>
+<li>Each new block records the hash value of the previous block</li>
+<li>Forming an <strong>immutable chain structure</strong> — the blockchain</li>
+<li>Once a block is added, its internal data can hardly be changed, because changing one block would break the hashes of the entire subsequent chain</li>
+</ul>
+<p>4️⃣ Network-wide consensus</p>
+<ul>
+<li>All nodes verify whether the new block is valid (whether it follows the rules, whether there is double spending, etc.)</li>
+<li>Once it is accepted by consensus, the block is <strong>permanently recorded</strong></li>
+</ul>
+<p>So what exactly is Bitcoin — is it a string of hashes? In fact, it is a private key that confers the &ldquo;ability to control a certain address on the ledger&rdquo; — that is what owning bitcoin means.</p>
+<p>Hash algorithms are used extensively throughout the system:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Purpose</th>
+					<th>Content</th>
+					<th>Hash algorithm</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Blockchain structure</td>
+					<td>Each block has a hash value pointing to the previous block</td>
+					<td>SHA-256</td>
+			</tr>
+			<tr>
+					<td>Mining process</td>
+					<td>By continually trying different nonces, find a hash meeting the difficulty target</td>
+					<td>SHA-256 x2</td>
+			</tr>
+			<tr>
+					<td>Address generation</td>
+					<td>Bitcoin addresses are computed from the hash of the public key</td>
+					<td>RIPEMD-160 (SHA-256 pk)</td>
+			</tr>
+			<tr>
+					<td>Transaction ID</td>
+					<td>Every transaction also has a unique hash value (txid)</td>
+					<td>SHA-256 x2</td>
+			</tr>
+	</tbody>
+</table>
+<p>When you own 1 bitcoin, in fact:</p>
+<ul>
+<li>You have a private key corresponding to an address</li>
+<li>The blockchain ledger records one or more &ldquo;unspent outputs&rdquo; pointing to this address, with a total amount of 1 BTC</li>
+<li>When you transfer funds, the system checks these UTXOs and then generates a new transaction to &ldquo;spend&rdquo; these bitcoins</li>
+</ul>
+
+<h3 class="relative group">The Double-Spending Problem
+    <div id="the-double-spending-problem" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-double-spending-problem" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>&ldquo;Double spending&rdquo; is one of the most critical problems in blockchains and cryptocurrencies, and the one most in need of prevention. It refers to the same BTC being maliciously spent twice, for example:</p>
+<ul>
+<li>Pay 1 BTC to merchant A</li>
+<li>At the same time, broadcast another transaction paying the same 1 BTC to your other address B</li>
+<li>If you can get the &ldquo;payment to B&rdquo; transaction packaged into the blockchain first by the miners, then you have &ldquo;taken back&rdquo; that money and A has been cheated</li>
+</ul>
+<p>Bitcoin uses the following mechanisms to defend against double spending:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Defense mechanism</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Blockchain structure</td>
+					<td>All transactions must be packaged into a single main chain (the longest valid chain) and cannot be altered</td>
+			</tr>
+			<tr>
+					<td>Proof of Work (PoW)</td>
+					<td>To &ldquo;front-run&rdquo; and insert a forged transaction, extremely high computing power is needed to produce a &ldquo;longer chain&rdquo;</td>
+			</tr>
+			<tr>
+					<td>Waiting for multiple confirmations</td>
+					<td>Merchants wait for <strong>6 block confirmations</strong> before considering a transaction irreversible</td>
+			</tr>
+			<tr>
+					<td>Decentralization</td>
+					<td>Thousands of nodes in the network jointly verify and synchronize, making attacks extremely difficult</td>
+			</tr>
+	</tbody>
+</table>
+<p>Why is double spending difficult to achieve?</p>
+<ul>
+<li>To double-spend successfully, you must <strong>control more than half of the network&rsquo;s computing power</strong> (the so-called 51% attack)</li>
+<li>Even if you broadcast two conflicting transactions, miners will package only <strong>one</strong> of them</li>
+<li>The other will be judged a &ldquo;double-spending transaction&rdquo; by the network and simply discarded</li>
+</ul>
+
+<h3 class="relative group">The Halving Mechanism
+    <div id="the-halving-mechanism" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-halving-mechanism" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Bitcoin&rsquo;s &ldquo;halving mechanism&rdquo; is one of its most important monetary issuance mechanisms; it is the core of Bitcoin&rsquo;s <strong>deflationary model</strong>.</p>
+<ul>
+<li>The Bitcoin halving mechanism means: every time the network mines 210,000 blocks (roughly every 4 years), the bitcoin reward from mining is reduced by half, until the total issuance approaches 21 million bitcoins</li>
+</ul>
+<p>Why halve? To control the total supply and emulate the scarcity of gold:</p>
+<ul>
+<li>Bitcoin&rsquo;s maximum supply is 21 million coins</li>
+<li>Without halving, issuance would increase without limit</li>
+<li>The halving mechanism makes the issuance gradually approach 21 million</li>
+</ul>
+<p>Curbing inflation:</p>
+<ul>
+<li>Reducing the rate of supply ensures scarcity</li>
+<li>Attracting long-term investors and forming stable expectations</li>
+</ul>
+<p>Economic effects of halving:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Influencing factor</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Reduced miner income</td>
+					<td>If the coin price does not rise, miners&rsquo; revenue is cut in half</td>
+			</tr>
+			<tr>
+					<td>Expectations of rising prices</td>
+					<td>Because supply decreases while demand may remain stable or even rise</td>
+			</tr>
+			<tr>
+					<td>Market speculation and volatility</td>
+					<td>Halving is often accompanied by sharp price fluctuations before and after</td>
+			</tr>
+			<tr>
+					<td>Mining difficulty adjustment</td>
+					<td>As some miners drop out, the network difficulty automatically adjusts to maintain the block production rate</td>
+			</tr>
+	</tbody>
+</table>
+<p>This is actually an economic issue rather than a cryptographic one; <strong>the halving event is hard-coded into the Bitcoin code (Bitcoin Core) and cannot be changed by human intervention</strong>.</p>
+<p>The Bitcoin halving mechanism is a system rule that halves production every 4 years, used to emulate scarcity, control the total supply, and enhance long-term value. It is the fundamental source of Bitcoin&rsquo;s &ldquo;deflationary&rdquo; character and its status as &ldquo;digital gold&rdquo; (artificial scarcity).</p>
+
+<h3 class="relative group">A Simple Miner
+    <div id="a-simple-miner" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#a-simple-miner" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>In essence it is just a SHA-256 hash, with the goal of finding the <code>nonce</code> for which the hash value <code>hash(input)</code> meets specific requirements:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SimpleMiner</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// 将任意字符串进行 SHA-256 哈希</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">sha256</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">input</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">MessageDigest</span><span class="w"> </span><span class="n">digest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MessageDigest</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="s">&#34;SHA-256&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">hashBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">digest</span><span class="p">.</span><span class="na">digest</span><span class="p">(</span><span class="n">input</span><span class="p">.</span><span class="na">getBytes</span><span class="p">(</span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">));</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="c1">// 将字节数组转换为十六进制字符串</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">StringBuilder</span><span class="w"> </span><span class="n">hexString</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StringBuilder</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">byte</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">hashBytes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">hex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">toHexString</span><span class="p">(</span><span class="n">0xff</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hex</span><span class="p">.</span><span class="na">length</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">1</span><span class="p">)</span><span class="w"> </span><span class="n">hexString</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="sc">&#39;0&#39;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">hexString</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="n">hex</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">hexString</span><span class="p">.</span><span class="na">toString</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">mine</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">blockData</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">difficulty</span><span class="p">){</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">&gt;</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HashMap</span><span class="o">&lt;&gt;</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">nonce</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">0</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">hash</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">startTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="c1">// 要求哈希值的前缀有 difficulty 个 0，才满足要求</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">targetPrefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;0&#34;</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="n">difficulty</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="c1">// blockData 是假设的区块内容</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockData</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nonce</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="n">hash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sha256</span><span class="p">(</span><span class="n">input</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="n">data</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&#34;Error&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">data</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hash</span><span class="p">.</span><span class="na">startsWith</span><span class="p">(</span><span class="n">targetPrefix</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&#34;找到符合条件的 nonce: &#34;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nonce</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&#34;对应哈希值: &#34;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hash</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="n">data</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&#34;nonce&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">nonce</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="n">data</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&#34;hash&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">hash</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="k">break</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">nonce</span><span class="o">++</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">endTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&#34;耗时: &#34;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">endTime</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">startTime</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&#34; ms&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">data</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&#34;time_cost&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">endTime</span><span class="o">-</span><span class="n">startTime</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">data</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">SimpleMiner</span><span class="w"> </span><span class="n">miner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SimpleMiner</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">&gt;</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">miner</span><span class="p">.</span><span class="na">mine</span><span class="p">(</span><span class="s">&#34;Alice trade 10 btc to Bob&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">5</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">data</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>Input <code>{&quot;Alice trade 10 btc to Bob&quot;, 5}</code>, output:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">找到符合条件的 nonce: 1155772
+</span></span><span class="line"><span class="cl">对应哈希值: 00000a65e3e876194ca42b6663680bdd12dd6c0046b528e0cd4f1f19cb32d5d0
+</span></span><span class="line"><span class="cl">耗时: 1468 ms</span></span></code></pre></div></div>
+
+<h2 class="relative group">Post-Quantum Encryption
+    <div id="post-quantum-encryption" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#post-quantum-encryption" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Shor&rsquo;s Algorithm
+    <div id="shors-algorithm" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#shors-algorithm" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p><a href="https://zh.wikipedia.org/zh-cn/%E7%A7%80%E7%88%BE%E6%BC%94%E7%AE%97%E6%B3%95"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Shor&rsquo;s algorithm - Wikipedia</a></p>
+</blockquote><p>Shor&rsquo;s algorithm (1994) was a breakthrough discovery in quantum computing; it can solve, in polynomial time, mathematical problems that are intractable for classical computation, such as RSA and ECC.</p>
+<ul>
+<li>The advent of quantum computers will make Shor&rsquo;s algorithm a reality and render currently widely used encryption algorithms such as RSA, ECC, and DSA — which are based on large-number factorization and discrete logarithms — insecure.</li>
+</ul>
+<p>The widespread use of quantum computing may still be decades away, but to avoid a security crisis when quantum computing eventually breaks traditional encryption algorithms, it is highly necessary to prepare quantum-resistant signature algorithms in advance. By standardizing new quantum-resistant signature algorithms, we can make a smooth transition as quantum computing technology gradually matures, avoiding data leaks and loss of information.</p>
+<p>In addition, quantum-resistant algorithms may involve trade-offs in computational complexity and resource consumption; that is, when designing quantum-resistant signature algorithms one must consider the efficiency and security of the algorithm, ensuring that it can balance computational and storage costs in practical applications.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Scenario</th>
+					<th>Use</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Network communication</td>
+					<td>1. TLS/SSL protocols: used for server authentication and client authentication; Dilithium serves as a post-quantum signature candidate to replace traditional RSA or ECC signatures, resisting attack risks that quantum computing may bring<br />2. VPNs and secure tunnels: in the authentication phase of building encrypted tunnels, Dilithium provides fast, lightweight signature verification</td>
+			</tr>
+			<tr>
+					<td>IoT devices</td>
+					<td>1. Resource-constrained devices: Dilithium&rsquo;s signature generation and verification operations are both suitable for embedded devices, especially in low-power and limited-storage scenarios (e.g., smart homes, industrial sensors)<br />2. Edge computing and 5G scenarios: for secure authentication at device edge nodes, Dilithium is the preferred choice for post-quantum cryptography because of its storage and computational efficiency</td>
+			</tr>
+			<tr>
+					<td>Blockchain and electronic currency</td>
+					<td>1. Transaction authentication: in blockchain networks, used for transaction signing and node authentication, ensuring security against quantum attacks<br />2. Digital asset protection: supports secure signature mechanisms for smart contracts and digital assets, providing lasting protection against quantum attacks</td>
+			</tr>
+			<tr>
+					<td>Encryption systems</td>
+					<td>1. Long-term data protection: government secrets and military information require long-term secure storage; Dilithium provides quantum-resistant signatures to guarantee data integrity<br />2. Defense communications and security protocols: used for identity authentication and encryption key agreement in military communications</td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">Post-Quantum Symmetric Encryption
+    <div id="post-quantum-symmetric-encryption" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#post-quantum-symmetric-encryption" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Drawing on the design ideas of symmetric lightweight cryptographic algorithms such as PRESENT and SPARX, the lattice-based LPN problem (a special case of the LWE problem) is also commonly used in symmetric encryption scenarios.</p>
+
+<h3 class="relative group">Post-Quantum Signatures
+    <div id="post-quantum-signatures" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#post-quantum-signatures" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Post-quantum digital signatures.</p>
+</blockquote><p>Lattice-based algorithms: based on lattice problems, such as:</p>
+<ul>
+<li>Learning With Errors (LWE) (Dilithium)</li>
+<li>Short Integer Solution (SIS) (Falcon)</li>
+<li>Shortest Vector Problem (SVP) (NTRU)</li>
+</ul>
+<p>These are believed to be resistant to quantum computers and have therefore become a popular research direction in post-quantum cryptography.</p>
+<p>Kyber</p>
+<ol>
+<li>Kyber is a widely used encryption scheme based on <strong>LWE</strong>, and it also provides a signature scheme based on <strong>LWE</strong> (usually used together with the encryption protocol)</li>
+<li>The Kyber signature scheme is based on a key-exchange and public-key encryption system built on the LWE problem</li>
+<li>This signature scheme is suitable for public-key encryption systems and has good efficiency and compactness</li>
+</ol>
+<p>Falcon: an efficient quantum-resistant signature scheme based on NTRU lattices and the SIS problem. Its core ideas are:</p>
+<ol>
+<li>Use short vectors on the lattice as signatures, ensuring short signature lengths</li>
+<li>Introduce rejection sampling techniques to guarantee the randomness and attack resistance of signatures</li>
+</ol>
+<p><a href="https://tches.iacr.org/index.php/TCHES/article/view/839"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme | IACR Transactions on Cryptographic Hardware and Embedded Systems</a></p>
+<ol>
+<li>Based on the LWE problem</li>
+<li>A candidate algorithm in the NIST post-quantum cryptography standardization project (now selected)</li>
+<li>Features: small signature size, fast verification, suitable for general-purpose signing scenarios</li>
+<li>Reference scenarios: blockchains and identity authentication in post-quantum environments</li>
+</ol>
+<p>BLISS (Bimodal Lattice Signature Scheme)</p>
+<ol>
+<li>Based on discrete Gaussian sampling over lattices, adopting the design ideas of LWE</li>
+<li>Advantages: small signatures, fast computation, relatively efficient key generation.</li>
+<li>Disadvantages: may be at risk under side-channel attacks</li>
+</ol>
+<p>Hash-based quantum-resistant algorithms: the security of hash functions has been extensively studied for decades; hash-based signature algorithms are theoretically simple and resistant to quantum attacks.</p>
+<p>SPHINCS+</p>
+<ul>
+<li>Another candidate algorithm in the NIST post-quantum cryptography standardization project</li>
+<li>Features: stateless signatures, entirely based on hash functions, requiring no additional mathematical assumptions</li>
+<li>Disadvantages: longer signatures, but very high security</li>
+<li>Application scenarios: suitable for systems requiring strong security guarantees, such as military and government communications</li>
+</ul>
+<p>Merkle signature scheme</p>
+<ul>
+<li>Uses a Merkle tree as the core data structure, supporting large batches of signatures</li>
+<li>Advantages: simple and straightforward</li>
+<li>Disadvantages: signature efficiency is not high, and state must be maintained (improved versions such as SPHINCS+ solve this problem)</li>
+</ul>
+<p>Other quantum-resistant signature algorithms:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Algorithm</th>
+					<th>Mathematical theory</th>
+					<th>Features</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Rainbow</td>
+					<td>Based on multivariate polynomials</td>
+					<td>Uses a multi-layer multivariate polynomial system design; advantages: small signatures, fast verification; disadvantages: large keys and high storage cost in some applications; applications: lightweight devices or scenarios requiring fast signatures</td>
+			</tr>
+			<tr>
+					<td>Wave</td>
+					<td>Based on error-correcting codes</td>
+					<td>Based on error-correcting codes and sparse polynomials; advantages: small signatures, fast verification; disadvantages: still in the research stage with few practical applications</td>
+			</tr>
+			<tr>
+					<td>SeaSign</td>
+					<td>Based on isometries</td>
+					<td>Based on the isometry problem of supersingular elliptic curves; features: very small key and signature sizes, especially suitable for low-bandwidth environments; disadvantages: slow signature generation, still being optimized</td>
+			</tr>
+			<tr>
+					<td>Picnic</td>
+					<td>Based on combinatorics</td>
+					<td>Constructed from the difficulty of combinatorial mathematics problems, based on zero-knowledge proofs and hash functions; features: no complex mathematical assumptions, medium signature size; disadvantages: verification may be slow; applications: embedded devices or resource-constrained environments</td>
+			</tr>
+	</tbody>
+</table>
+
+<h2 class="relative group">The Dilithium Algorithm
+    <div id="the-dilithium-algorithm" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-dilithium-algorithm" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p><a href="https://tches.iacr.org/index.php/TCHES/article/view/839"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme</a></p>
+</blockquote>
+<h3 class="relative group">The LWE and SIS Problems
+    <div id="the-lwe-and-sis-problems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-lwe-and-sis-problems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>LWE (Learning With Errors) and SIS (Short Integer Solution) are two hard problems commonly encountered in lattice-based cryptography; they form the security foundation of many modern post-quantum cryptographic protocols.</p>
+</blockquote><p>LWE is a problem based on lattice theory that describes how to learn information from certain erroneous linear relations. Specifically, the LWE problem requires recovering an unknown key or vector from a set of linear equations with added noise. Its definition is as follows:</p>
+<p>The encryptor knows an n-dimensional secret key vector s and uses an m-dimensional noise vector e to encrypt an m×n matrix A into b:
+</p>
+$$
+b = As+e\quad(mod\,q)
+$$<p>
+For example, a 3×2 matrix A, a 2-dimensional vector s, and a 3-dimensional noise e:
+</p>
+$$
+A=\begin{bmatrix}
+1&2\\3&4\\5&6
+\end{bmatrix}\quad s=[7\quad 8]\quad e=[9\quad10\quad11]
+$$<p>
+can be encrypted as:
+</p>
+$$
+\begin{aligned}
+b&=As+e=\begin{bmatrix}
+1&2\\3&4\\5&6
+\end{bmatrix}\cdot[7\quad8]+[9\quad10\quad11]\\
+&=[23\quad53\quad83]+[9\quad10\quad11]\\
+&=[32\quad63\quad94]
+\end{aligned}
+$$<p>
+For an attacker to break this system, they must recover the key s from the intercepted ciphertext b — an extremely difficult operation, whose difficulty arises from two aspects:</p>
+<ol>
+<li>Noise: the introduction of the error vector e means that the problem is no longer a simple system of linear equations, so recovering s from the given A and b is difficult</li>
+<li>High-dimensional space: LWE instances typically involve large matrices and vectors (high dimensions), making the time complexity and computational complexity of algorithms very high</li>
+</ol>
+<p>Note: the LPN (Learning Parity with Noise) problem mentioned in RFID authentication is a special case of the LWE problem over the field where the modulus q is 2; its computation is always modulo-2 addition (the XOR operation), so it is more suitable for use in lightweight scenarios such as identity authentication and symmetric encryption.</p>
+<p>The SIS problem is closely related to the LWE problem and can be viewed as a variant of it. Its definition is as follows: given an m×n matrix A and an m-dimensional target vector b, the goal is to find an n-dimensional vector x such that:
+</p>
+$$
+Ax=b\quad(mod\,q)
+$$<p>
+and x is &ldquo;short&rdquo;, i.e., the elements of x are very small. In other words, the SIS problem requires us to find a small integer solution satisfying the above equation.</p>
+<p>The difficulty of the SIS problem lies in:</p>
+<ol>
+<li>Finding a short integer solution: we must search the space of possible solutions for one with small values, which makes the problem very hard to solve.</li>
+<li>Matrix size: similar to LWE, SIS problems typically involve high-dimensional matrices, so solving them requires substantial computational resources.</li>
+</ol>
+
+<h3 class="relative group">A General Signature Form of the LWE Problem
+    <div id="a-general-signature-form-of-the-lwe-problem" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#a-general-signature-form-of-the-lwe-problem" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p><a href="https://link.springer.com/chapter/10.1007/978-3-319-04852-9_2"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">An Improved Compression Technique for Signatures Based on Learning with Errors</a></p>
+</blockquote><p>Public key generation: obtain the private key <code>SK = S</code> and the public key <code>PK = (A, T)</code>:</p>
+<img src="/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/image-20241216184101947.png">
+<p>where E must be a sufficiently &ldquo;small&rdquo; noise satisfying the short-vector property; otherwise sampling is rejected.</p>
+<p>Signing:</p>
+<img src="/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/image-20241216184142468.png">
+<ol>
+<li>The data to be encrypted is a randomly generated vector y</li>
+<li>y is first inner-producted with the public key matrix A into a vector v</li>
+<li>Then it is hashed together with the random number μ to obtain c, and hashed a second time to obtain <strong>c</strong> (note that the two c&rsquo;s are distinguished by bolding)</li>
+<li>Then compute the ciphertext z = y + Sc</li>
+<li>The signature value is (z, c)</li>
+</ol>
+<p>Note that here c and z must satisfy conditions 6–8, i.e., satisfy the short-vector property; otherwise sampling is rejected.</p>
+<p>Signature verification: the received signature value is (z, c):</p>
+<img src="/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/image-20241216184212932.png">
+<p>1️⃣ First compute the double hash <strong>c</strong> = F(c)</p>
+<p>2️⃣ Since the public key (A, T) is known, compute w from (z, <strong>c</strong>); this w is actually equal to:
+</p>
+$$
+w=Az-T\pmb{c}=A(y+S\pmb{c})-(AS+E)\pmb{c}=Ay-E\pmb{c}\,(mod\,q)
+$$<p>
+3️⃣ Due to the properties of w, the Ec term in the expression is ignored, so w ≈ v.</p>
+<p>Then the server computes c&rsquo; = H([w], μ) and compares it with the hash value c; if they match and z is a short vector, verification succeeds.</p>
+
+<h3 class="relative group">Dilithium Encryption
+    <div id="dilithium-encryption" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dilithium-encryption" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Details of Dilithium encryption:</p>
+<img src="/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/image-20241216201624341.png">
+
+<h4 class="relative group">Key Generation
+    <div id="key-generation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#key-generation" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Random number / vector generation:</p>
+<ul>
+<li>Generate two 256-bit random numbers ρ, K</li>
+<li>Draw two secret key vectors s1 and s2 from a random distribution; the coefficients of these vectors belong to the ring Rq and do not exceed η in magnitude</li>
+</ul>
+<p>Matrix expansion: expand the seed ρ into a matrix A of size k×ℓ, whose elements lie in the polynomial ring <code>Rq = Zq[X]/(Xn+1)</code>, with <code>q = 2^23−2^13+1, n=256</code>. However, for a faster implementation, matrix A is actually output and stored in a matrix format with coefficients in <code>Zq^(256)</code>. Compute:
+</p>
+$$
+t = As_1+s_2
+$$<p>
+Then decompose t into two parts: the d-bit high-order part t1 and the remaining low-order part t0:</p>
+<ul>
+<li>In this scheme the second part of the public key is t1 rather than t, so that the public key requires only <code>⌈log⁡q⌉−d</code> bytes instead of <code>⌈log⁡q⌉</code> bytes</li>
+</ul>
+<p>Package (concatenate) ρ and t1 and hash them with SHAKE-256 to obtain a 384-bit tr, used as the message digest during signing.</p>
+<p>Finally output the key pair:
+</p>
+$$
+pk = (ρ, t_1), sk = (ρ, K, tr, s_1, s_2, t_0)
+$$
+<h4 class="relative group">Signing
+    <div id="signing" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#signing" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>1️⃣ Initialization</p>
+<ol>
+<li>Generate matrix A from the seed ρ</li>
+<li>Package tr and the message M and hash with SHAKE-256 to obtain a 384-bit message digest μ</li>
+<li>Initialize <code>κ = 0, (z, h) = ⊥</code>; while <code>(z, h) = ⊥</code>, repeat the following signing process and increment the counter <code>κ</code> until a valid signature is generated</li>
+</ol>
+<p>Generate the masking vector y: expand <code>K || μ || κ</code> to generate a polynomial vector y, where:
+</p>
+$$
+y\in S_{\gamma_1 - 1}^{\ell}
+$$<p>
+Note: since signing may require multiple repeated attempts, the counter κ appended on each attempt ensures that multiple signing attempts for the same message produce different random numbers.</p>
+<p>2️⃣ Compute <code>w = Ay</code></p>
+<p>Compute w1: split each coefficient of w into a high-order and a low-order part, according to:
+</p>
+$$
+w = w_1 \cdot 2\gamma_2 + w_0
+$$<p>
+extract its high-order part w1, where:
+</p>
+$$
+|w_0| \leq \gamma_2
+$$<p>
+Generate the challenge value c: the challenge value c is generated from the hash of message M and w1; c is a polynomial in the ring Rq with 60 coefficients equal to ±1 and all other coefficients equal to 0.</p>
+<p>3️⃣ Compute the initial signature value z</p>
+<p>Decompose the high and low parts of <code>w-cs2</code> to further check the validity of the signature:
+</p>
+$$
+w-cs_2\Rightarrow (r_1,r_0)
+$$<p>
+Rejection sampling and high/low-order checks:</p>
+<ol>
+<li>Set the parameter β to the maximum possible coefficient of cs1. Since c has only 60 coefficients of ±1 and the maximum coefficient of s1 is η, we have β ≤ 60η</li>
+<li>Check the low-order part of <code>Ay−cs2</code></li>
+<li>Check the high-order part of <code>Ay−cs2</code></li>
+</ol>
+<p>If any coefficient of z is greater than γ1−β, any coefficient of the low-order part of Ay−cs2 is greater than γ2−β, or the high-order part of Ay−cs2 does not match any element of w1, then reject this signature.</p>
+<p>Generate an additional hint h for verification, ensuring that the verifier can correctly recover the high-order information. Since the public key contains only the high-order part t1, during verification one cannot compute the full value of <code>Az−ct</code> directly, but can only compute:
+</p>
+$$
+Az - ct_1 \cdot 2^d = Az - ct + ct_0
+$$<p>
+To compensate for this, the signer must send the hint h, telling the verifier which positions of ct0 cause carries, so that the high-order part of <code>Az−ct</code> can be correctly recovered. At this point, if any coefficient of ct0 is greater than γ2, or the number of 1s in the hint h exceeds the limit ω, this signature is likewise rejected.</p>
+<p>4️⃣ Output the signature:
+</p>
+$$
+σ = (z, h, c)
+$$
+<h4 class="relative group">Signature Verification
+    <div id="signature-verification" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#signature-verification" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Given the public key pk, the plaintext message M, and the signature σ</p>
+</blockquote><p>1️⃣ Initialization</p>
+<ol>
+<li>Generate matrix A from the seed ρ</li>
+<li>Package ρ and t1 and hash with SHAKE-256, then hash the whole together with M to obtain a 384-bit message digest μ</li>
+</ol>
+<p>2️⃣ Compute w1′</p>
+<p>Use the hint h to recover the high-order part w1′ of <code>Az−ct1</code>. The verifier computes:
+</p>
+$$
+Az - ct_1 \cdot 2^d
+$$<p>
+This contains only the high-order parts of Az and ct1, and the carry information contained in h is used to recover w1′.</p>
+<p>3️⃣ Verification decisions</p>
+<ol>
+<li>Whether all coefficients of z are less than γ1−β</li>
+<li>Whether c equals H(M || w1′)</li>
+<li>Whether the number of 1s in the hint h exceeds the limit ω</li>
+</ol>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fsec%2Fnetwork-security%2Fcryptography-engineering%2Ffrontier-cryptography-seminar%2F&amp;subject=Frontier&#43;Cryptography&#43;Seminar"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="A Survey of Lightweight Cryptography"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          A Survey of Lightweight Cryptography
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-09-09T00:00:00&#43;08:00">2024-09-09</time><span class="px-2 text-primary-500">&middot;</span><span>5503 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">26 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/cryptography-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Cryptography Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Searchable Encryption"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/cryptography-engineering/searchable-encryption/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Searchable Encryption
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-07-23T00:00:00&#43;08:00">2024-07-23</time><span class="px-2 text-primary-500">&middot;</span><span>5825 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">12 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/cryptography-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Cryptography Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Asymmetric Encryption"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/cryptography-engineering/asymmetric-encryption/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Asymmetric Encryption
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-08-21T00:00:00&#43;08:00">2023-08-21</time><span class="px-2 text-primary-500">&middot;</span><span>2930 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">6 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/cryptography-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Cryptography Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Symmetric Encryption"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/cryptography-engineering/symmetric-encryption/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Symmetric Encryption
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-04-26T00:00:00&#43;08:00">2023-04-26</time><span class="px-2 text-primary-500">&middot;</span><span>3251 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/cryptography-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Cryptography Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Automated Integration and Deployment"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/engineering-practice/software-engineering/ci-cd/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Automated Integration and Deployment
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-11-28T00:00:00&#43;08:00">2024-11-28</time><span class="px-2 text-primary-500">&middot;</span><span>2808 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">6 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/software-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Software Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Spring Boot Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/backend-development/spring-boot-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Spring Boot Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-09-13T00:00:00&#43;08:00">2024-09-13</time><span class="px-2 text-primary-500">&middot;</span><span>4860 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/backend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Backend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="React Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/frontend-development/react-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          React Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-05-29T00:00:00&#43;08:00">2024-05-29</time><span class="px-2 text-primary-500">&middot;</span><span>8706 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">18 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/frontend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Frontend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Discrete Mathematics Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/number-theory/discrete-mathematics-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Discrete Mathematics Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-01-04T00:00:00&#43;08:00">2024-01-04</time><span class="px-2 text-primary-500">&middot;</span><span>4319 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/number-theory/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Number Theory
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Software Engineering Principles and Applications"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/engineering-practice/software-engineering/software-engineering-principles/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Software Engineering Principles and Applications
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-07-08T00:00:00&#43;08:00">2023-07-08</time><span class="px-2 text-primary-500">&middot;</span><span>2319 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/software-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Software Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/">
+              <span class="leading-6">
+                A Survey of Lightweight Cryptography&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2024-09-09T00:00:00&#43;08:00">2024-09-09</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

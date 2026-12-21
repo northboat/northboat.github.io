@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>数据库 on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/</link>
+    <description>Recent content in 数据库 on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Fri, 20 Jun 2025 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>数据库系统概述</title>
+      <link>https://northboat.github.io/cs/data-algorithm/databases/database-systems-overview/</link>
+      <pubDate>Fri, 27 May 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/databases/database-systems-overview/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;数据库系统绪论&#xD;&#xA;    &lt;div id=&#34;数据库系统绪论&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f%e7%bb%aa%e8%ae%ba&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;数据库原理&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>数据库设计与应用</title>
+      <link>https://northboat.github.io/cs/data-algorithm/databases/database-design-and-application/</link>
+      <pubDate>Wed, 08 Jun 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/databases/database-design-and-application/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;结构化查询语言&#xD;&#xA;    &lt;div id=&#34;结构化查询语言&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%bb%93%e6%9e%84%e5%8c%96%e6%9f%a5%e8%af%a2%e8%af%ad%e8%a8%80&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;SQL（Structure Query Language）&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>先进数据库技术（一）</title>
+      <link>https://northboat.github.io/cs/data-algorithm/databases/advanced-database-technology-1/</link>
+      <pubDate>Wed, 14 May 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/databases/advanced-database-technology-1/</guid>
+      <description>&lt;p&gt;参考书目&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;《数据库系统概念》（译，原书第7版），机械工业出版社，杨冬青，李红燕，张金波等译&lt;/li&gt;&#xA;&lt;li&gt;《分布式数据库系统原理》（译，原书第3版），清华大学出版社，周立柱等译&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;数据库内核概述&#xD;&#xA;    &lt;div id=&#34;数据库内核概述&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e6%95%b0%e6%8d%ae%e5%ba%93%e5%86%85%e6%a0%b8%e6%a6%82%e8%bf%b0&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;关系型数据库&#xD;&#xA;    &lt;div id=&#34;关系型数据库&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e5%85%b3%e7%b3%bb%e5%9e%8b%e6%95%b0%e6%8d%ae%e5%ba%93&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;数据管理技术三个阶段&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>先进数据库技术（二）</title>
+      <link>https://northboat.github.io/cs/data-algorithm/databases/advanced-database-technology-2/</link>
+      <pubDate>Fri, 20 Jun 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/cs/data-algorithm/databases/advanced-database-technology-2/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;事务引擎&#xD;&#xA;    &lt;div id=&#34;事务引擎&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e4%ba%8b%e5%8a%a1%e5%bc%95%e6%93%8e&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;事务处理、并发和恢复&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

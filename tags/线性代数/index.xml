@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>线性代数 on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/</link>
+    <description>Recent content in 线性代数 on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Thu, 06 Apr 2023 00:00:00 +0800</lastBuildDate><atom:link href="https://northboat.github.io/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Linear Algebra Done Right</title>
+      <link>https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/</link>
+      <pubDate>Fri, 27 May 2022 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/linear-algebra/linear-algebra-done-right/</guid>
+      <description>&lt;blockquote&gt;&lt;p&gt;《Linear Algebra Done Right》第 1-7 章&lt;/p&gt;&#xA;&lt;/blockquote&gt;&lt;p&gt;线代主要研究有限维向量空间上的线性映射&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>行列式和矩阵</title>
+      <link>https://northboat.github.io/sec/mathematics/linear-algebra/determinants-and-matrices/</link>
+      <pubDate>Wed, 22 Mar 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/linear-algebra/determinants-and-matrices/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;行列式概念及性质&#xD;&#xA;    &lt;div id=&#34;行列式概念及性质&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%a1%8c%e5%88%97%e5%bc%8f%e6%a6%82%e5%bf%b5%e5%8f%8a%e6%80%a7%e8%b4%a8&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;行列式定义&#xD;&#xA;    &lt;div id=&#34;行列式定义&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%a1%8c%e5%88%97%e5%bc%8f%e5%ae%9a%e4%b9%89&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;行列式是&lt;strong&gt;一个数&lt;/strong&gt;，他是不同行不同列元素乘积的代数和&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>线性方程组与特征值</title>
+      <link>https://northboat.github.io/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/</link>
+      <pubDate>Thu, 06 Apr 2023 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;线性方程组&#xD;&#xA;    &lt;div id=&#34;线性方程组&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e7%ba%bf%e6%80%a7%e6%96%b9%e7%a8%8b%e7%bb%84&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;解方程组的步骤&#xD;&#xA;    &lt;div id=&#34;解方程组的步骤&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%e8%a7%a3%e6%96%b9%e7%a8%8b%e7%bb%84%e7%9a%84%e6%ad%a5%e9%aa%a4&#34; aria-label=&#34;锚点&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;线性方程组，就是多元一次方程组，如下列方程组&#xA;&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

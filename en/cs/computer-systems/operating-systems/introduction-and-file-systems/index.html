@@ -1,0 +1,4491 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Introduction and File Systems &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Introduction and File Systems &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="The role of the operating system and the program execution environment, and how files and file systems are organized">
+  
+  
+    <meta name="keywords" content="Operating Systems,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/cs/computer-systems/operating-systems/introduction-and-file-systems/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/cs/computer-systems/operating-systems/introduction-and-file-systems/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/cs/computer-systems/operating-systems/introduction-and-file-systems/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/cs/computer-systems/operating-systems/introduction-and-file-systems/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Introduction and File Systems">
+	<meta property="og:description" content="The role of the operating system and the program execution environment, and how files and file systems are organized">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="cs">
+		<meta property="article:published_time" content="2022-10-05T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-10-05T00:00:00+08:00">
+		<meta property="article:tag" content="Operating Systems">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Introduction and File Systems">
+	<meta name="twitter:description" content="The role of the operating system and the program execution environment, and how files and file systems are organized">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/cs/computer-systems/operating-systems/introduction-and-file-systems/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/cs/computer-systems/operating-systems/introduction-and-file-systems/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Computer Science",
+    "name": "Introduction and File Systems",
+    "headline": "Introduction and File Systems",
+    "description": "The role of the operating system and the program execution environment, and how files and file systems are organized",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/cs/computer-systems/operating-systems/introduction-and-file-systems/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2022",
+    "dateCreated": "2022-10-05T00:00:00\u002b08:00",
+    "datePublished": "2022-10-05T00:00:00\u002b08:00",
+    
+    "dateModified": "2022-10-05T00:00:00\u002b08:00",
+    
+    "keywords": ["Operating Systems"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/cs/computer-systems/operating-systems/introduction-and-file-systems/",
+    "wordCount":  4832 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Operating Systems",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Computer Systems",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Computer Science",
+            "item": "https://northboat.github.io/en/cs/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Introduction and File Systems",
+        "item": "https://northboat.github.io/en/cs/computer-systems/operating-systems/introduction-and-file-systems/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Introduction and File Systems">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/computer-systems/operating-systems/introduction-and-file-systems/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Introduction and File Systems">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/computer-systems/operating-systems/introduction-and-file-systems/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="绪论与文件系统">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Introduction and File Systems">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/computer-systems/operating-systems/introduction-and-file-systems/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Introduction and File Systems">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/computer-systems/operating-systems/introduction-and-file-systems/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="绪论与文件系统">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/ripples.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/"
+      >Computer Science</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Computer Systems</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Operating Systems</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/cs/computer-systems/operating-systems/introduction-and-file-systems/"
+      >Introduction and File Systems</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Introduction and File Systems
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-10-05T00:00:00&#43;08:00">2022-10-05</time><span class="px-2 text-primary-500">&middot;</span><span>4832 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">23 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/operating-systems/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Operating Systems
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#overview-of-operating-systems">Overview of Operating Systems</a>
+      <ul>
+        <li><a href="#concept-characteristics-and-functions">Concept, Characteristics, and Functions</a></li>
+        <li><a href="#development-history-of-operating-systems">Development History of Operating Systems</a></li>
+        <li><a href="#operating-system-structure">Operating System Structure</a>
+          <ul>
+            <li><a href="#non-kernel-structure">Non-kernel Structure</a></li>
+            <li><a href="#kernel-structure">Kernel Structure</a></li>
+            <li><a href="#bootstrapping-and-virtual-machines">Bootstrapping and Virtual Machines</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#program-execution-environment">Program Execution Environment</a>
+      <ul>
+        <li><a href="#interrupt-and-exception-handling">Interrupt and Exception Handling</a></li>
+        <li><a href="#system-calls-and-address-mapping">System Calls and Address Mapping</a></li>
+        <li><a href="#program-execution">Program Execution</a></li>
+        <li><a href="#cpu-operating-modes">CPU Operating Modes</a></li>
+      </ul>
+    </li>
+    <li><a href="#files">Files</a>
+      <ul>
+        <li><a href="#files-and-metadata">Files and Metadata</a></li>
+        <li><a href="#fcb-and-indexing">FCB and Indexing</a></li>
+        <li><a href="#file-operations-and-protection">File Operations and Protection</a></li>
+        <li><a href="#logical-and-physical-structure">Logical and Physical Structure</a></li>
+        <li><a href="#directories">Directories</a></li>
+      </ul>
+    </li>
+    <li><a href="#file-systems">File Systems</a>
+      <ul>
+        <li><a href="#file-system-structure">File System Structure</a>
+          <ul>
+            <li><a href="#overall-structure">Overall Structure</a></li>
+            <li><a href="#external-storage-structure">External Storage Structure</a></li>
+            <li><a href="#memory-structure">Memory Structure</a></li>
+          </ul>
+        </li>
+        <li><a href="#external-storage-organization">External Storage Organization</a>
+          <ul>
+            <li><a href="#contiguous-mode">Contiguous Mode</a></li>
+            <li><a href="#linked-mode">Linked Mode</a></li>
+            <li><a href="#fat-mode">FAT Mode</a></li>
+            <li><a href="#ntfs">NTFS</a></li>
+            <li><a href="#index-mode">Index Mode</a></li>
+          </ul>
+        </li>
+        <li><a href="#external-storage-management">External Storage Management</a>
+          <ul>
+            <li><a href="#free-block-table">Free Block Table</a></li>
+            <li><a href="#free-linked-list">Free Linked List</a></li>
+            <li><a href="#bitmap">Bitmap</a></li>
+            <li><a href="#group-linking">Group Linking</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#overview-of-operating-systems">Overview of Operating Systems</a>
+      <ul>
+        <li><a href="#concept-characteristics-and-functions">Concept, Characteristics, and Functions</a></li>
+        <li><a href="#development-history-of-operating-systems">Development History of Operating Systems</a></li>
+        <li><a href="#operating-system-structure">Operating System Structure</a>
+          <ul>
+            <li><a href="#non-kernel-structure">Non-kernel Structure</a></li>
+            <li><a href="#kernel-structure">Kernel Structure</a></li>
+            <li><a href="#bootstrapping-and-virtual-machines">Bootstrapping and Virtual Machines</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#program-execution-environment">Program Execution Environment</a>
+      <ul>
+        <li><a href="#interrupt-and-exception-handling">Interrupt and Exception Handling</a></li>
+        <li><a href="#system-calls-and-address-mapping">System Calls and Address Mapping</a></li>
+        <li><a href="#program-execution">Program Execution</a></li>
+        <li><a href="#cpu-operating-modes">CPU Operating Modes</a></li>
+      </ul>
+    </li>
+    <li><a href="#files">Files</a>
+      <ul>
+        <li><a href="#files-and-metadata">Files and Metadata</a></li>
+        <li><a href="#fcb-and-indexing">FCB and Indexing</a></li>
+        <li><a href="#file-operations-and-protection">File Operations and Protection</a></li>
+        <li><a href="#logical-and-physical-structure">Logical and Physical Structure</a></li>
+        <li><a href="#directories">Directories</a></li>
+      </ul>
+    </li>
+    <li><a href="#file-systems">File Systems</a>
+      <ul>
+        <li><a href="#file-system-structure">File System Structure</a>
+          <ul>
+            <li><a href="#overall-structure">Overall Structure</a></li>
+            <li><a href="#external-storage-structure">External Storage Structure</a></li>
+            <li><a href="#memory-structure">Memory Structure</a></li>
+          </ul>
+        </li>
+        <li><a href="#external-storage-organization">External Storage Organization</a>
+          <ul>
+            <li><a href="#contiguous-mode">Contiguous Mode</a></li>
+            <li><a href="#linked-mode">Linked Mode</a></li>
+            <li><a href="#fat-mode">FAT Mode</a></li>
+            <li><a href="#ntfs">NTFS</a></li>
+            <li><a href="#index-mode">Index Mode</a></li>
+          </ul>
+        </li>
+        <li><a href="#external-storage-management">External Storage Management</a>
+          <ul>
+            <li><a href="#free-block-table">Free Block Table</a></li>
+            <li><a href="#free-linked-list">Free Linked List</a></li>
+            <li><a href="#bitmap">Bitmap</a></li>
+            <li><a href="#group-linking">Group Linking</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Overview of Operating Systems
+    <div id="overview-of-operating-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#overview-of-operating-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Concept, Characteristics, and Functions
+    <div id="concept-characteristics-and-functions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#concept-characteristics-and-functions" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>An operating system (OS) is system software that controls and manages the resources (software and hardware) of a computer system, reasonably schedules various resources to improve system efficiency, and makes the computer convenient for users to use</p>
+<ul>
+<li>Convenient for users to use</li>
+<li>The first layer of software above the hardware: a virtual machine</li>
+<li>Controls software and hardware resources</li>
+<li>Reasonably schedules resources to improve efficiency and throughput</li>
+</ul>
+<p>Basic characteristics</p>
+<ul>
+<li>Concurrency: executing two or more programs within the same time period, realized through resource reuse; concurrency is the most important characteristic of an operating system</li>
+<li>Sharing: namely resource reuse; according to resource attributes it is commonly divided into <strong>mutually exclusive sharing</strong> and <strong>simultaneous access</strong>
+<ul>
+<li>Mutually exclusive sharing: such as a printer, with processes executing sequentially</li>
+<li>Simultaneous access: such as a disk, with processes accessing alternately</li>
+</ul>
+</li>
+<li>Virtualization: evolving one physical entity into several logical objects (such as mapping real addresses to virtual addresses), commonly divided into time-division multiplexing and space-division multiplexing</li>
+<li>Asynchrony: in a multiprogramming environment, processes execute at unpredictable speeds, which may cause differences in execution results</li>
+</ul>
+<p><strong>Concurrency and sharing are the two most fundamental characteristics of a multi-user operating system</strong>, and are characteristics that an operating system must possess</p>
+<p>Main functions</p>
+<ul>
+<li>CPU management: CPU allocation is carried out in units of processes, turning CPU management into process management and scheduling. <strong>Process management</strong> includes process <strong>control</strong>, <strong>synchronization</strong>, and <strong>communication</strong>, including process control and process synchronization</li>
+<li>Memory management: provides a good environment for program execution, improves memory utilization, and logically expands memory (virtual memory), including memory allocation, memory protection, address mapping, and memory expansion</li>
+<li>Device management: treats devices as files, allocates I/O devices, and completes specified I/O operations, including buffer management, device allocation, and device processing</li>
+<li>File management: manages all files stored on external storage, including system files and user files</li>
+<li>Interface management: includes input/output interfaces, etc.</li>
+<li>System security: authentication technology, cryptography, access control technology, and anti-virus technology</li>
+</ul>
+
+<h3 class="relative group">Development History of Operating Systems
+    <div id="development-history-of-operating-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#development-history-of-operating-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>An operating system is not indispensable software for a computer</p>
+<ol>
+<li>
+<p>No operating system: manual operation mode, the user monopolizes all system resources, the CPU waits for manual operations, resource utilization is low, and the man-machine interaction contradiction is prominent</p>
+<p>Offline input/output mode: instructions and data on paper tape are first input onto magnetic tape through a paper tape machine under the control of a peripheral computer, and the CPU loads programs and data at high speed from the tape</p>
+</li>
+<li>
+<p>Batch processing operating system: divided into single-program batch processing and multi-program batch processing; the main driving force for the formation and development of batch operating systems is improving resource utilization and system throughput</p>
+</li>
+<li>
+<p>Time-sharing system: allows one host to serve multiple users and respond to user requests in a timely manner; one computer system provides multiple terminals for users</p>
+</li>
+<li>
+<p>Real-time system: built on time-sharing operating systems, <strong>mainly solving the problem of fast response</strong>, realizing real-time task processing; common real-time systems include industrial control systems, weapon control systems, signal query systems, multimedia systems, embedded systems, etc.</p>
+</li>
+<li>
+<p>Microcomputer operating system: single-user operating system, allowing only one user; divided into single-user single-task, single-user multi-task (Windows), and multi-user multi-task operating systems (UNIX / Linux)</p>
+</li>
+</ol>
+
+<h3 class="relative group">Operating System Structure
+    <div id="operating-system-structure" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#operating-system-structure" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Non-kernel Structure
+    <div id="non-kernel-structure" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#non-kernel-structure" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Unstructured</p>
+<ul>
+<li>Directly composed of numerous procedures, each of which can call any other arbitrarily</li>
+<li>The system is efficient, but large and messy, with relatively simple functionality</li>
+</ul>
+<p>Modular structure</p>
+<ul>
+<li>Divides functions into several modules; the structure is clear, from complex to simple, which is conducive to cooperation</li>
+<li>Partitioning modules and interfaces is relatively difficult, shared resources and exclusive resources are not distinguished, and the system structure may not be clear enough</li>
+</ul>
+<p>Layered structure: divided into several layers, like computer networks, from simple to complex, with lower layers providing services to upper layers</p>
+
+<h4 class="relative group">Kernel Structure
+    <div id="kernel-structure" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#kernel-structure" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Monolithic kernel: also called a large kernel, designed based on the modular idea; some functions closely related to hardware and used frequently, together with key data structures, are separated out to form a kernel resident in memory, and modules communicate by directly calling interface functions (such as UNIX / Linux)</p>
+<ul>
+<li>Reliability and security decrease as operating system complexity increases, and the kernel is large, contains many functions, and has a low fault tolerance</li>
+</ul>
+<p>Microkernel: only the most core functions, such as interrupts, CPU, and storage management, are retained in the memory-resident part of the operating system; more complex functions, such as program management, are obtained through requests from user programs (such as Windows XP, Mac OS)</p>
+<p>Exokernel: divided into a kernel and an exokernel; the kernel is responsible for resource allocation, and the exokernel is responsible for resource management</p>
+
+<h4 class="relative group">Bootstrapping and Virtual Machines
+    <div id="bootstrapping-and-virtual-machines" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#bootstrapping-and-virtual-machines" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The operating system is installed on external storage and is automatically loaded into memory to run after boot. Its startup process is as follows</p>
+<ol>
+<li>Power on and start the CPU</li>
+<li>Start the BIOS</li>
+<li>Record the entry point of the BIOS interrupt routine</li>
+<li>Perform hardware self-test (completed by the BIOS)</li>
+<li>Start operating system bootstrapping (MBR)</li>
+<li>Check the partition table (completed by the MBR)</li>
+</ol>
+<p>Virtual machines</p>
+<ul>
+<li>Type-1 virtual machine</li>
+<li>Type-2 virtual machine: a complete operating system simulated by software and running in an isolated environment</li>
+</ul>
+<p>Note that any function that can be implemented by software can definitely be implemented by hardware; that is, the &ldquo;program&rdquo; that is a virtual machine can be implemented by hardware</p>
+
+<h2 class="relative group">Program Execution Environment
+    <div id="program-execution-environment" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#program-execution-environment" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Interrupt and Exception Handling
+    <div id="interrupt-and-exception-handling" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#interrupt-and-exception-handling" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>It is just like a function call: the main program enters the function, pauses, and returns to continue executing after the function ends</p>
+<ul>
+<li>The difference, however, is that an interrupt occurs only when an abnormal situation or a special request appears; it is unexpected</li>
+</ul>
+<p>Little-endian and big-endian storage</p>
+<ul>
+<li>Little-endian storage means the <strong>low-order bytes of the content are stored at low memory addresses</strong>; for example, if 0080H stores 12 and 0081H stores 34, the correct order of the data is 3412</li>
+<li>Big-endian storage is the opposite, giving 1234</li>
+</ul>
+<p>Interrupts usually handle events outside the CPU, such as I/O, timer interrupts, hardware failures, etc.</p>
+<p>Interrupt vector: the entry address of an interrupt service routine</p>
+<ul>
+<li>Represented as CS:PC</li>
+<li>Its memory address is 16CS + PC</li>
+<li>Both CS and PC are 16-bit registers, while an interrupt vector is 20 bits and cannot be stored directly; it can only be stored in this offset manner</li>
+</ul>
+<p>Interrupt source / interrupt type number: an 8-bit type number is used to mark different devices requesting interrupts</p>
+<p>Interrupt vector table: a table that records interrupt vectors, stored in the lowest 1KB of memory</p>
+<ul>
+<li>0000H - 03FFH is system memory space that programs cannot access</li>
+<li>This is actually indirect addressing; what is stored is the entry address of the interrupt routine</li>
+<li>For an interrupt vector, the high part is CS and the low part is IP, and the actual memory address is 16CS+IP; for example, 12345678 represents memory address 1234x16+5678 = 25422H</li>
+</ul>
+<p>Interrupt hidden instruction: some fixed operations during interrupt execution whose function is similar to an instruction but which are implemented entirely by hardware</p>
+<ul>
+<li>Save the breakpoint</li>
+<li>Disable interrupts</li>
+<li>Execute the interrupt service routine</li>
+</ul>
+<p>Interrupt service routine flow</p>
+<ul>
+<li>Save the context</li>
+<li>Enable interrupts: in order to respond to higher-priority interrupts</li>
+<li>Interrupt handling</li>
+<li>Disable interrupts: at this point the current interrupt has been handled, preventing interference from other interrupts</li>
+<li>Restore the context</li>
+<li>Re-enable interrupts: re-enable the interrupts disabled by the interrupt hidden instruction</li>
+<li>Return from interrupt</li>
+</ul>
+<p>Exceptions, also called internal interrupts, are caused by instructions executed by the CPU and are divided into</p>
+<ul>
+<li>Trap: active type, try / catch, handing the program over to the operating system for execution (using system calls during programming is precisely the process of manually setting a trap exception)</li>
+<li>Fault: such as a page fault</li>
+<li>Abort: caused by an unrecoverable error</li>
+</ul>
+
+<h3 class="relative group">System Calls and Address Mapping
+    <div id="system-calls-and-address-mapping" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#system-calls-and-address-mapping" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Methods or functions that a user program sends to the operating system to request system services; at the same time, they are the way the operating system provides user programs with access to its underlying services, and the path by which users access the kernel (such as Java&rsquo;s native functions, which call underlying C++ to request system services)</p>
+<p>The process is as follows: the <strong>user</strong> executes a system call, the <strong>hardware</strong> completes the transition from user mode, and the <strong>operating system</strong> executes the system call interrupt routine</p>
+<p>Memory image and address space during program execution: user — source program — library functions — modules — memory</p>
+<ul>
+<li>Symbolic name space</li>
+<li>Target address space: compiled binary code</li>
+<li>Physical address space</li>
+</ul>
+
+<h3 class="relative group">Program Execution
+    <div id="program-execution" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#program-execution" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Editing: using unformatted editing software to create the user&rsquo;s source program</p>
+<p>Compilation: the process of translating user source code into target code</p>
+<p>Linking: linking target code together with the required library functions</p>
+<ul>
+<li>Static linking: before the program runs, target modules and library functions are linked into a complete load module starting from a single zero address</li>
+<li>Load-time dynamic linking: linking while loading, convenient for modification and updating and for sharing target modules</li>
+<li>Run-time dynamic linking: linking a target module when it is used at run time</li>
+</ul>
+<p>Loading: placing the load module into some area of memory, constructing a process control block (PCB), and forming an executable process</p>
+<ul>
+<li>Absolute loading: the program uses absolute addresses, specifying a fixed memory space into which each program is loaded</li>
+<li>Relocation mode: programs all use their own zero addresses, and physical addresses are relocated by hardware/software at load time
+<ul>
+<li>Static relocation: all address translation is completed at load time</li>
+<li>Dynamic relocation: no translation at load time; hardware performs the translation automatically during execution</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="relative group">CPU Operating Modes
+    <div id="cpu-operating-modes" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#cpu-operating-modes" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The operating system is basic system software; when running it occupies memory space (kernel space), which is shared by all programs; application software also occupies memory space (user space), which is private to that software</p>
+<ul>
+<li>To avoid excessive time overhead from switching processes, kernel space and user space coexist in the same address space, which requires the introduction of access permission management</li>
+</ul>
+<p>When a user program needs to access kernel space during execution, what is switched is the operating mode rather than the process</p>
+<p>To protect data security, the CPU has different operating modes, commonly <strong>kernel mode</strong> and <strong>user mode</strong></p>
+<ul>
+<li>Kernel mode, also called supervisor mode / core mode, is the mode in which core operating system components and most device drivers run. In this state the CPU can use all system resources, all memory addresses, external devices, registers, and all <strong>machine instructions</strong>
+<ul>
+<li>General instructions: such as trap instructions</li>
+<li>Privileged instructions: instructions that can only be used by the operating system, such as I/O, memory clearing, and enabling/disabling interrupts</li>
+</ul>
+</li>
+<li>User mode, also called user state or target state, can only access the private virtual address space and specified registers, and can only execute general instructions, not privileged instructions</li>
+</ul>
+<p>In kernel mode, any instruction except the trap instruction can be executed</p>
+<p>Mode transitions: the transition from user mode is completed by hardware</p>
+<ul>
+<li>User mode to kernel mode: when low-level operations such as input/output or requesting memory are needed, a system call must be used to switch to kernel mode
+<ul>
+<li>Trap instructions</li>
+<li>System calls</li>
+<li>I/O control commands</li>
+<li>Exceptions</li>
+</ul>
+</li>
+<li>Kernel mode to user mode: the operating system executes the interrupt return instruction</li>
+</ul>
+
+<h2 class="relative group">Files
+    <div id="files" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#files" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Files and Metadata
+    <div id="files-and-metadata" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#files-and-metadata" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>File: a collection of related information stored on external storage with a file name; stored persistently on external storage; a file is the basic unit of input and output, and operations on files are provided by the operating system&rsquo;s file system</p>
+<p>Basic concepts of a file system (equivalent to a data table)</p>
+<ul>
+<li>Data item: field, column
+<ul>
+<li>Basic data item</li>
+<li>Composite data item</li>
+</ul>
+</li>
+<li>Record: row</li>
+<li>Attribute: attribute of the file (table)
+<ul>
+<li>File name: character type, named by the user, including the main file name and extension</li>
+<li>Identifier: used by the system to identify the file</li>
+<li>Type: reflected by the extension</li>
+<li>Size: measured in bytes</li>
+<li>Location: external storage address</li>
+<li>Creation / modification time</li>
+<li>Storage mode: permissions, read and write, etc.</li>
+</ul>
+</li>
+</ul>
+<p>File classification</p>
+<ul>
+<li>By purpose: system files, user files, and library files</li>
+<li>By data type in the file: source files, object files, and executable files</li>
+<li>By access control attribute: execute-only files, read-only files, read-write files, and read-write-execute files</li>
+<li>By organization form and processing method: ordinary files, directory files, and special files</li>
+</ul>
+<p>Metadata: the <strong>attribute-type data</strong> of a file (the other type is data corresponding to the file content); metadata is mainly used to build directories and facilitate file retrieval; <strong>a user must obtain the file&rsquo;s metadata before operating on the file</strong></p>
+<p>Changes to metadata are saved in a <strong>log file</strong></p>
+<ul>
+<li>On system restart, the log is consulted rather than the file system, shortening system recovery time</li>
+<li>The log file can also be used to roll back file data</li>
+</ul>
+<p>Metadata management methods</p>
+<ul>
+<li>Centralized management: all metadata is stored on the storage device where the storage management node resides; cluster file systems often use centralized management
+<ul>
+<li>Simple management; consistency is easy to maintain</li>
+<li>Poor reliability: failure of the management node paralyses the entire system; operation frequency is limited, and overly frequent operations constrain system performance</li>
+</ul>
+</li>
+<li>Distributed management: metadata can be stored on any node of the system and migrate dynamically
+<ul>
+<li>High reliability and unlimited operation frequency</li>
+<li>Complex management implementation; consistency is relatively difficult to maintain</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="relative group">FCB and Indexing
+    <div id="fcb-and-indexing" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#fcb-and-indexing" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>FCB: file control block, a data structure used to describe and control a file (cf. process control block PCB, job control block JCB); the file management program uses the information in the FCB to perform various operations on the file</p>
+<p>The FCB contains the following information</p>
+<ul>
+<li>Basic information: file name; physical location (external storage location, external storage device name, starting disk block number, number of disk blocks used, length); file logical structure; file physical structure</li>
+<li>Access control information: file owner; authorized users; read, write, and execute permissions of general users</li>
+<li>Usage information: file creation time; modification time; current usage information (number of processes that have opened the file, whether it is locked, whether it has been modified in memory and not yet synchronized to external storage)</li>
+</ul>
+<p>Through the FCB one can perceive all states of a file on external storage, such as Microsoft DOS&rsquo;s file control block (occupies 32 B)</p>
+<table>
+	<thead>
+			<tr>
+					<th>Main file name</th>
+					<th>Extension</th>
+					<th>Attribute</th>
+					<th>Reserved</th>
+					<th>Time</th>
+					<th>Date</th>
+					<th>First block number</th>
+					<th>Number of disk blocks</th>
+			</tr>
+	</thead>
+	<tbody>
+	</tbody>
+</table>
+<p>Index node: implemented based on the FCB. Multi-level directories allow files to have duplicate names, solving the naming difficulty, but this also means that a directory file may have to store a large number of FCBs; for example, with 100 files in one directory, the directory file must store 100 FCBs, 3.2 KB</p>
+<p>When retrieving a file, one needs to</p>
+<ul>
+<li>Load the directory file into memory</li>
+<li>Find the specified file in the directory by file name</li>
+<li>Load the file from external storage into memory according to the FCB</li>
+</ul>
+<p>To reduce the space occupied by the directory while speeding up FCB retrieval, <strong>index nodes</strong> were introduced</p>
+<ul>
+<li>The FCB file stores only the file name and a pointer to the file&rsquo;s index node</li>
+<li>The index node stores the remaining attributes of the FCB other than the file name</li>
+</ul>
+<p>This is equivalent to creating an additional index table, stored in vertical sub-tables, separating keys from attributes and linking them with pointers to improve retrieval efficiency: the file directory stores only an index table of file names and pointers, and index nodes can be stored anywhere, thus reducing the space occupied by the directory</p>
+<p>Disk index node (index node stored on disk): primary identifier; type; access permissions; physical address; length; link count (number of pointers to the file in the file system); access time</p>
+<p>Memory index node (index node stored in memory): index node number; status (whether locked or modified); access count (number of processes accessing the node); logical device number; link pointer</p>
+
+<h3 class="relative group">File Operations and Protection
+    <div id="file-operations-and-protection" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#file-operations-and-protection" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>File operations</p>
+<ul>
+<li>Create: establish a directory entry (registration) for the file, allocate external storage space, etc.</li>
+<li>Delete: add a deletion mark to the record corresponding to the file in the directory file; when necessary (insufficient space or need to move), reclaim the external storage space occupied by the file</li>
+<li>Open: completed through a system call, such as the function <code>open(file_name, open_pattern)</code></li>
+<li>Read / write: retrieve the directory by file name, obtain the external storage address of the file, and perform reading/writing; opening operates on attributes, reading/writing operates on content</li>
+<li>Close: remove the file&rsquo;s entry from the <strong>open file table</strong>, revoke the file&rsquo;s data structure, and release memory space</li>
+</ul>
+<p>Attribute operations</p>
+<ul>
+<li>Ordinary files: rename a file, change the file owner, change file access rights, query file status, etc.</li>
+<li>Directory files: create a directory, delete a directory, change the current directory, etc.</li>
+</ul>
+<p>File protection</p>
+<ul>
+<li>Protection of memory: upper/lower bound registers, out-of-bounds illegal addresses, etc.</li>
+<li>External storage also needs protection: first, it must not go out of bounds; in addition, illegal operations or physical damage must be prevented from corrupting file data</li>
+</ul>
+<p>Factors affecting file security</p>
+<ul>
+<li>Human factors: such as accidental deletion</li>
+<li>System factors: such as disk failure</li>
+<li>Natural factors: disk data gradually disappears over time, demagnetization</li>
+</ul>
+<p>Security measures</p>
+<ul>
+<li>Fault-tolerant technology: redundant disks, multiple backups
+<ul>
+<li>SFT-1 low-level fault tolerance: backs up one copy of control information</li>
+<li>SFT-2 medium-level fault tolerance: read-after-write verification, disk mirroring</li>
+<li>SFT-3 high-level fault tolerance: based on cluster technology</li>
+</ul>
+</li>
+<li>Backup systems: prevent natural-factor hazards</li>
+<li>Access control: prevent human-factor hazards</li>
+</ul>
+<p>Access matrix with domain switching rights, copy rights, ownership rights, and control rights</p>
+<table>
+	<thead>
+			<tr>
+					<th>Domain</th>
+					<th>F1</th>
+					<th>F2</th>
+					<th>F3</th>
+					<th>F4</th>
+					<th>F5</th>
+					<th>Domain D1</th>
+					<th>Domain D2</th>
+					<th>Domain D3</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>D1</td>
+					<td>R*</td>
+					<td>R,W</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>S, Control</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>D2</td>
+					<td></td>
+					<td></td>
+					<td>R</td>
+					<td>W,O</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>S</td>
+			</tr>
+			<tr>
+					<td>D3</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>W</td>
+					<td>W,E</td>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>S indicates the right to switch to a certain domain; for example, the first row means D1 has the right to switch to D2, and the second row means D2 has the right to switch to D3</li>
+<li>R, W, E denote read, write, and execute permissions respectively</li>
+<li>Permissions marked with * indicate copy rights, meaning the permission can be granted to other domains</li>
+<li>O indicates ownership: the right to add or delete this entry&rsquo;s access right in any domain (modify freely along the column)</li>
+<li>Control indicates control rights; the figure shows that D2 has the right to add or delete all permissions in the D1 row</li>
+</ul>
+<p>As can be seen, the access matrix is actually a sparse matrix; Linux uses a <strong>triple</strong> representation to save space</p>
+
+<h3 class="relative group">Logical and Physical Structure
+    <div id="logical-and-physical-structure" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#logical-and-physical-structure" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Logical structure: logical organization, independent of the device, determines the retrieval speed of a file</p>
+<ul>
+<li>Unstructured file: stream file, in units of bytes, stored character by character, such as source programs, executable programs, library functions, etc.</li>
+<li>Structured file: record file, describes objects using records
+<ul>
+<li>Fixed-length records: formatted, neat</li>
+<li>Variable-length records: commonly used in the business domain</li>
+</ul>
+</li>
+<li>Sequential file: records are arranged one after another in some order</li>
+<li>Indexed file: index table (key, record length, disk starting position)</li>
+<li>Indexed sequential file: the sequential file is divided into groups, and the first record (start address) of each group occupies one entry in the index table; a file of n records</li>
+<li>Direct file: hash file, Hash file, Hash functions and collision resolution methods</li>
+</ul>
+<p>Physical structure: the physical structure is related to the disk medium and the <strong>external storage allocation method</strong>; usually a file system uses only one physical structure</p>
+<ul>
+<li>Contiguous mode —&gt; sequential structure</li>
+<li>Linked allocation mode —&gt; linked structure</li>
+<li>Index mode —&gt; indexed structure</li>
+</ul>
+<p>Different physical structures correspond to different files</p>
+<ul>
+<li>Sequential file: the same file is stored physically adjacent, such as file y stored consecutively in disk blocks x, x+1</li>
+<li>Linked file
+<ul>
+<li>Implicit linking: physical blocks contain implicit pointers, i.e., each disk block stores its own next pointer</li>
+<li>Explicit linking: the pointers linking the disk blocks are stored in a link table, called the file allocation table <strong>FAT</strong></li>
+</ul>
+</li>
+<li>Indexed file: each file corresponds to an index table recording all disk block numbers allocated to the file; single-level indexing directly records physical disk block addresses, while multi-level indexing adds layer upon layer of management over pages, e.g., level one points to a second-level index table, and the second-level index table points to physical addresses</li>
+</ul>
+
+<h3 class="relative group">Directories
+    <div id="directories" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#directories" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>A directory is also a file, used to manage (retrieve) files</p>
+</blockquote><p>To solve the problems of categorized storage and duplicate names, a directory can be</p>
+<ul>
+<li>An ordered collection of FCBs (FCBs are too large, so they are not stored this way)</li>
+<li>An ordered collection of file names + inodes (lookup based on file name)</li>
+</ul>
+<p>Functions of a directory</p>
+<ul>
+<li>Access by name (cannot view the content)</li>
+<li>Improve file retrieval speed</li>
+<li>File sharing</li>
+<li>Allow duplicate file names</li>
+</ul>
+<p>Tree directory: the most commonly used directory structure</p>
+<ul>
+<li>Advantages: fast query speed, clear hierarchical structure, convenient protection</li>
+<li>Disadvantages: accessing the path level by level increases the number of disk accesses, affecting query speed</li>
+</ul>
+<p>Directory operations</p>
+<ul>
+<li>Create</li>
+<li>Delete</li>
+<li>Change directory</li>
+<li>Move directory: adjust the directory structure</li>
+<li>Link: a specified file can have multiple parent directories, convenient for file sharing</li>
+<li>Search</li>
+</ul>
+<p>Hard links and soft links: two ways of linking, static sharing methods</p>
+<ul>
+<li>Hard link: file sharing based on index nodes; the file name and a pointer to the index node are added to the parent directory entry. After being hard-linked, the reference count count in the file&rsquo;s index node inode increases by 1; only when count is 0 (meaning the file is not pointed to by any parent directory) can the file be deleted</li>
+<li>Soft link: based on symbolic links; it is actually a file that stores the path of the shared file</li>
+</ul>
+<p>Characteristics of soft links</p>
+<ul>
+<li>No dangling pointer phenomenon; if invalid it is deleted immediately</li>
+<li>May misjudge, because it is based on the path, i.e., the file name, and cannot identify files with the same name</li>
+<li>Relatively large time overhead</li>
+<li>Extra space consumption</li>
+<li>Convenient for network sharing: hyperlinks</li>
+</ul>
+
+<h2 class="relative group">File Systems
+    <div id="file-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#file-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">File System Structure
+    <div id="file-system-structure" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#file-system-structure" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Overall Structure
+    <div id="overall-structure" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#overall-structure" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The file system adopts a layered model, facing users upward and devices downward, which means the file system only needs to provide a logical file system and basic I/O management routines</p>
+<p>File system interface: a set of methods provided to users for manipulating files and records (facing users upward)</p>
+<ul>
+<li>Command interface</li>
+<li>Program interface</li>
+</ul>
+<p>The set of software that manipulates and manages objects (the core layer, facing devices downward), with main functions</p>
+<ul>
+<li>File storage space management</li>
+<li>Directory management</li>
+<li>Conversion between logical and physical addresses of files</li>
+<li>File read/write management</li>
+<li>File sharing and protection</li>
+</ul>
+<p>These software include</p>
+<ul>
+<li>Logical file system: manages and controls FCBs, processes structural data of the file system, etc., and derives logical block numbers</li>
+<li>Basic I/O management routines: hardware-related, completing the conversion from logical block numbers to physical block numbers, etc.</li>
+<li>Basic file system layer</li>
+<li>I/O control layer</li>
+</ul>
+<p>Objects and their attributes: files; directories; external storage space</p>
+
+<h4 class="relative group">External Storage Structure
+    <div id="external-storage-structure" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#external-storage-structure" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>File area and directory area: the file area stores data information, and the directory area stores control information such as FCBs</p>
+<p>A physical disk can be divided into multiple logical disks (volumes), and a logical disk can consist of multiple physical disks</p>
+<p>Different storage media in external storage have different file systems, and each operating system can have multiple file systems</p>
+<p>Disk file systems include</p>
+<ul>
+<li>Boot control block (BCB): also called the boot block or boot sector; if there is no operating system on the disk it is empty, otherwise it stores the OS&rsquo;s boot information</li>
+<li>Volume control block (VCB): also called the superblock or Master File Table (MFT); records the volume&rsquo;s number of disk blocks, block capacity, addresses and counts of free blocks, addresses and counts of free FCBs, etc.</li>
+<li>Directory structure: used to organize and manage files</li>
+<li>FCB: file control block, one FCB per file</li>
+</ul>
+
+<h4 class="relative group">Memory Structure
+    <div id="memory-structure" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#memory-structure" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Installing a file system: loading the file system from external storage into memory and mounting the volume</p>
+<p>When the operating system has multiple file systems, VFS (virtual file system) is used to isolate different file system environments from one another</p>
+<p>The superblock of the file system</p>
+<ul>
+<li>System open file table (SFT)</li>
+<li>Process open file table (PFT)</li>
+<li>Mount table</li>
+<li>Cache</li>
+</ul>
+<p>Purposes of disk management: rational use of external storage space; improving disk I/O speed; improving the reliability of the disk system</p>
+
+<h3 class="relative group">External Storage Organization
+    <div id="external-storage-organization" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#external-storage-organization" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Key exam topic</p>
+</blockquote><p>The external storage organization of a file determines its physical structure. For ease of management, the operating system introduces the concept of a &ldquo;cluster,&rdquo; which can contain 2, 4, 8, 16, 32, or 64 sectors</p>
+
+<h4 class="relative group">Contiguous Mode
+    <div id="contiguous-mode" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#contiguous-mode" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Each file is stored in a group of adjacent disk blocks on the disk (same cylinder)</p>
+<p>File name + starting position + file length</p>
+
+<h4 class="relative group">Linked Mode
+    <div id="linked-mode" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#linked-mode" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Implicit linking: file name + start pointer + end pointer</p>
+<p>Explicit linking FAT: file name + start pointer</p>
+<ul>
+<li>The start pointer searches for successors in the FAT link table until it hits the EOF terminator</li>
+<li>FAT1 / FAT2 belong to the system area</li>
+</ul>
+
+<h4 class="relative group">FAT Mode
+    <div id="fat-mode" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#fat-mode" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>FAT12: each entry occupies 12 bits, 1.5 bytes (1.5B); similarly FAT32 occupies 32 bits, 4 bytes (4B)</p>
+<ul>
+<li>Main file name up to 8 characters, extension up to 3 characters, allocation unit is the disk block, up to 4096 entries (4096x1.5=6044B)</li>
+<li>The first disk block number of a file is stored in the file&rsquo;s FCB; the rest are stored in the FAT, ending with EOF</li>
+</ul>
+<p>FAT16: each entry occupies 16 bits, 2B; disk capacity up to 2GB (64K clusters x 32KB/cluster = 2GB)</p>
+<p>FAT32: each entry occupies 4B; disk capacity up to 2TB</p>
+<p>Different sector sizes correspond to different maximum partition capacities of FAT file systems</p>
+<table>
+	<thead>
+			<tr>
+					<th>Sector size</th>
+					<th>FAT12</th>
+					<th>FAT16</th>
+					<th>FAT32</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>512B</td>
+					<td>2MB</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>1KB</td>
+					<td>4MB</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>2KB</td>
+					<td>8MB</td>
+					<td>128MB</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>4KB</td>
+					<td>16MB</td>
+					<td>256MB</td>
+					<td>1TB</td>
+			</tr>
+			<tr>
+					<td>8KB</td>
+					<td></td>
+					<td>512MB</td>
+					<td>2TB</td>
+			</tr>
+			<tr>
+					<td>16KB</td>
+					<td></td>
+					<td>1GB</td>
+					<td>2TB</td>
+			</tr>
+			<tr>
+					<td>32KB</td>
+					<td></td>
+					<td>2GB</td>
+					<td>2TB</td>
+			</tr>
+	</tbody>
+</table>
+
+<h4 class="relative group">NTFS
+    <div id="ntfs" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ntfs" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>A brand-new file system: all file information, directory information, and available unallocated space information are stored as file records in the Master File Table (MFT). The MFT is the center of the NTFS volume structure; the record size is fixed at 1KB, and each row (record) corresponds to the metadata of one file</p>
+
+<h4 class="relative group">Index Mode
+    <div id="index-mode" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#index-mode" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>FCB: file name + index block number</p>
+<p>Single-level index: create an index table; each file is allocated one index block (this index block is also an external disk block). The index block records the sequence of blocks storing the file, e.g., <code>[2,41,23,5,-1,-1,-1,-1]</code> means the file is stored in order in disk blocks <code>2,41,23,5</code></p>
+<ul>
+<li>Note that each file has only one unique index block, which records the set of disk block numbers where the file is stored</li>
+<li>If a disk block is 1KB and each disk block number takes 4B, the index block can record at most 256 disk blocks, and the file is at most 256KB</li>
+</ul>
+<p>Two-level index: this unique index block records a set of level-one index blocks, and the level-one index blocks record the set of disk block numbers where the file content resides</p>
+<ul>
+<li>If a disk block is 1KB and each disk block number takes 4B, the index block records at most 256 disk blocks, and the file is at most 256x256 = 64MB</li>
+</ul>
+<p>Incremental index: assume a disk block is 4KB, a file has at least ten index disk blocks, and one disk block number requires 4B of storage space</p>
+<ul>
+<li>When the file is smaller than 40KB, these ten index disk blocks are used directly to store the file</li>
+<li>When the file is larger, besides the basic ten index disk blocks, one additional index disk is added for single indirection, which can store up to 1K disk block numbers; the maximum file capacity is then 40KB + 1K x 4KB = 4MB + 40KB</li>
+<li>When even larger, another index disk is added for double indirection, and the maximum capacity is 4MB + 40KB + 1K x 1K x 4KB = 4GB + 4MB + 4KB</li>
+<li>For even larger files, add another index disk for triple indirection&hellip; expanding up to 4TB</li>
+</ul>
+
+<h3 class="relative group">External Storage Management
+    <div id="external-storage-management" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#external-storage-management" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Important</p>
+</blockquote>
+<h4 class="relative group">Free Block Table
+    <div id="free-block-table" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#free-block-table" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>A table records all free areas in external storage; each free area (one free area contains several contiguous free disk blocks) corresponds to one entry in the free block table</p>
+<table>
+	<thead>
+			<tr>
+					<th>Number</th>
+					<th>First free disk block number</th>
+					<th>Number of free disk blocks</th>
+			</tr>
+	</thead>
+	<tbody>
+	</tbody>
+</table>
+<p>When reclaiming, the merging of free areas needs to be considered</p>
+<p>Advantages: fast allocation, relatively low I/O frequency</p>
+<p>Applicable to: small files, swap space, multimedia files (contiguous)</p>
+
+<h4 class="relative group">Free Linked List
+    <div id="free-linked-list" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#free-linked-list" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Implicit: all free disk blocks are linked into a linked list</p>
+<p>Characteristics: the list is relatively long, and the reclamation algorithm is very simple</p>
+<p>Free block-area chain: each node of the list changes from a disk block to a disk area, i.e., several contiguous disk blocks</p>
+<p>The linked list can also be managed explicitly in the FAT manner</p>
+
+<h4 class="relative group">Bitmap
+    <div id="bitmap" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#bitmap" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>A two-dimensional array represents the occupancy of each disk block: 1 means occupied, 0 means free. If each row of the array has n elements, the coordinates of disk block number m in the two-dimensional array are <code>bitmap[m/n][m%n]</code></p>
+<p>When searching for free disk blocks, scan the bitmap sequentially (from left to right, from top to bottom) until a contiguous free disk area of sufficient size is found, then return its block number</p>
+<p>When a disk block is reclaimed, its bit in the bitmap is set to zero</p>
+
+<h4 class="relative group">Group Linking
+    <div id="group-linking" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#group-linking" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Free block table + free linked list</p>
+<p>Virtual file system</p>
+<p>File system mounting</p>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fcs%2Fcomputer-systems%2Foperating-systems%2Fintroduction-and-file-systems%2F&amp;subject=Introduction&#43;and&#43;File&#43;Systems"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Memory System"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/computer-organization/memory-system/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Memory System
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-09-21T00:00:00&#43;08:00">2022-09-21</time><span class="px-2 text-primary-500">&middot;</span><span>6380 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">13 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-organization/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Organization
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Bus and CPU Systems"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/computer-organization/bus-and-cpu-system/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Bus and CPU Systems
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-09-09T00:00:00&#43;08:00">2022-09-09</time><span class="px-2 text-primary-500">&middot;</span><span>5165 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">25 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-organization/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Organization
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Number and Instruction Systems"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/computer-organization/number-and-instruction-system/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Number and Instruction Systems
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-09-09T00:00:00&#43;08:00">2022-09-09</time><span class="px-2 text-primary-500">&middot;</span><span>4960 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/computer-organization/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Computer Organization
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Socket Programming"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/network-engineering/socket-programming/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Socket Programming
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-07-21T00:00:00&#43;08:00">2022-07-21</time><span class="px-2 text-primary-500">&middot;</span><span>5122 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/network-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Network Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="SKLearn Fundamentals"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/engineering-practice/data-analysis/sklearn-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          SKLearn Fundamentals
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-07-12T00:00:00&#43;08:00">2022-07-12</time><span class="px-2 text-primary-500">&middot;</span><span>3402 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-analysis/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Analysis
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Mathematical Statistics, Parameter Estimation, and Hypothesis Testing"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/probability-theory/statistics-estimation-and-hypothesis-testing/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Mathematical Statistics, Parameter Estimation, and Hypothesis Testing
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-06-19T00:00:00&#43;08:00">2022-06-19</time><span class="px-2 text-primary-500">&middot;</span><span>2524 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">6 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/probability-theory/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Probability Theory
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Database Design and Application"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/databases/database-design-and-application/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Database Design and Application
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-06-08T00:00:00&#43;08:00">2022-06-08</time><span class="px-2 text-primary-500">&middot;</span><span>5269 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/databases/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Databases
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Sequential Logic Circuits"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/digital-circuits/sequential-logic-circuits/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Sequential Logic Circuits
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-06-07T00:00:00&#43;08:00">2022-06-07</time><span class="px-2 text-primary-500">&middot;</span><span>2442 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">5 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/digital-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Digital Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Random Variables and Their Probability Distributions"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/probability-theory/random-variables-and-distributions/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Random Variables and Their Probability Distributions
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-06-01T00:00:00&#43;08:00">2022-06-01</time><span class="px-2 text-primary-500">&middot;</span><span>3897 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">8 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/probability-theory/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Probability Theory
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/cs/computer-systems/operating-systems/processes-and-threads/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Processes and Threads
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-10-19T00:00:00&#43;08:00">2022-10-19</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

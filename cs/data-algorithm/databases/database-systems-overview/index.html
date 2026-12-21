@@ -1,0 +1,5129 @@
+<!doctype html>
+<html
+  lang="zh-cn"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="zh-cn">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>数据库系统概述 &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="数据库系统概述 &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="数据库系统基本概念、关系模型与 SQL、安全性与完整性约束">
+  
+  
+    <meta name="keywords" content="数据库,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/cs/data-algorithm/databases/database-systems-overview/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/cs/data-algorithm/databases/database-systems-overview/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/cs/data-algorithm/databases/database-systems-overview/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/cs/data-algorithm/databases/database-systems-overview/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="数据库系统概述">
+	<meta property="og:description" content="数据库系统基本概念、关系模型与 SQL、安全性与完整性约束">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="cs">
+		<meta property="article:published_time" content="2022-05-27T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-05-27T00:00:00+08:00">
+		<meta property="article:tag" content="数据库">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="数据库系统概述">
+	<meta name="twitter:description" content="数据库系统基本概念、关系模型与 SQL、安全性与完整性约束">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"zh-cn","currentLanguageCode":"zh-cn","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/cs/data-algorithm/databases/database-systems-overview/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/cs/data-algorithm/databases/database-systems-overview/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="复制"
+      data-copied="已复制"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "计算机科学",
+    "name": "数据库系统概述",
+    "headline": "数据库系统概述",
+    "description": "数据库系统基本概念、关系模型与 SQL、安全性与完整性约束",
+    "inLanguage": "zh-cn",
+    "url" : "https://northboat.github.io/cs/data-algorithm/databases/database-systems-overview/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2022",
+    "dateCreated": "2022-05-27T00:00:00\u002b08:00",
+    "datePublished": "2022-05-27T00:00:00\u002b08:00",
+    
+    "dateModified": "2022-05-27T00:00:00\u002b08:00",
+    
+    "keywords": ["数据库"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/cs/data-algorithm/databases/database-systems-overview/",
+    "wordCount":  8905 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "数据库",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "数据与算法",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "计算机科学",
+            "item": "https://northboat.github.io/cs/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "数据库系统概述",
+        "item": "https://northboat.github.io/cs/data-algorithm/databases/database-systems-overview/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        跳过正文
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="计算机科学"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          计算机科学
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="技术工程"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          技术工程
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="网络空间安全"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          网络空间安全
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="随笔"
+      title="随笔">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          随笔
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="标签"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          标签
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="文章"
+      title="文章">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          文章
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (在新标签页中打开)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="数据库系统概述">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/data-algorithm/databases/database-systems-overview/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Overview of Database Systems">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/data-algorithm/databases/database-systems-overview/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="数据库系统概述">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="切换为深色模式"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="切换为深色模式">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="搜索 (/)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="数据库系统概述">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/cs/data-algorithm/databases/database-systems-overview/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Overview of Database Systems">
+              English
+            </span>
+          </a>
+        
+          <a href="/cs/data-algorithm/databases/database-systems-overview/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="数据库系统概述">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="切换为深色模式"
+      title="切换为深色模式"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="搜索 (/)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label=""
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label=""
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only"></span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label=""
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/cs/"
+          aria-label="计算机科学"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            计算机科学
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/te/"
+          aria-label="技术工程"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            技术工程
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/sec/"
+          aria-label="网络空间安全"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            网络空间安全
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/blog/"
+          aria-label="随笔"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="随笔" class="text-2xl font-bold tracking-tight">
+            随笔
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/tags/"
+          aria-label="标签"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            标签
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/archives/"
+          aria-label="文章"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="文章" class="text-2xl font-bold tracking-tight">
+            文章
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (在新标签页中打开)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/lavalamp.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/cs/"
+      >计算机科学</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >数据与算法</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >数据库</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/cs/data-algorithm/databases/database-systems-overview/"
+      >数据库系统概述</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        数据库系统概述
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>8905 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">18 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="啟用阅读模式"
+    data-title-i18n-disable="啟用阅读模式"
+    data-title-i18n-enable="停用阅读模式">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数据库
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="目录">
+  <ul>
+    <li><a href="#数据库系统绪论">数据库系统绪论</a>
+      <ul>
+        <li><a href="#数据库系统概述">数据库系统概述</a>
+          <ul>
+            <li><a href="#四个基本概念">四个基本概念</a></li>
+            <li><a href="#数据管理技术的产生和发展">数据管理技术的产生和发展</a></li>
+            <li><a href="#数据库系统特点">数据库系统特点</a></li>
+          </ul>
+        </li>
+        <li><a href="#数据模型">数据模型</a>
+          <ul>
+            <li><a href="#两大类数据模型">两大类数据模型</a></li>
+            <li><a href="#概念模型">概念模型</a></li>
+            <li><a href="#数据模型组成">数据模型组成</a></li>
+            <li><a href="#最常用的逻辑数据模型">最常用的逻辑数据模型</a></li>
+            <li><a href="#层次模型">层次模型</a></li>
+            <li><a href="#网状模型">网状模型</a></li>
+            <li><a href="#关系模型">关系模型</a></li>
+          </ul>
+        </li>
+        <li><a href="#数据库系统结构">数据库系统结构</a></li>
+        <li><a href="#数据库系统组成">数据库系统组成</a></li>
+      </ul>
+    </li>
+    <li><a href="#关系数据库">关系数据库</a>
+      <ul>
+        <li><a href="#关系数据结构和形式化定义">关系数据结构和形式化定义</a>
+          <ul>
+            <li><a href="#关系">关系</a></li>
+            <li><a href="#关系模式">关系模式</a></li>
+            <li><a href="#关系数据库-1">关系数据库</a></li>
+            <li><a href="#关系模型的存储结构">关系模型的存储结构</a></li>
+          </ul>
+        </li>
+        <li><a href="#关系操作">关系操作</a></li>
+        <li><a href="#关系的完整性">关系的完整性</a></li>
+        <li><a href="#关系代数">关系代数</a></li>
+        <li><a href="#关系演算">关系演算</a></li>
+      </ul>
+    </li>
+    <li><a href="#关系数据库标准语言">关系数据库标准语言</a>
+      <ul>
+        <li><a href="#概述">概述</a></li>
+        <li><a href="#模式的定义和删除">模式的定义和删除</a></li>
+        <li><a href="#数据类型定义值域">数据类型定义值域</a></li>
+        <li><a href="#索引的建立与删除">索引的建立与删除</a></li>
+        <li><a href="#数据查询">数据查询</a>
+          <ul>
+            <li><a href="#关键字">关键字</a></li>
+            <li><a href="#连接查询">连接查询</a></li>
+            <li><a href="#嵌套查询">嵌套查询</a></li>
+            <li><a href="#集合查询">集合查询</a></li>
+            <li><a href="#基于派生表的查询">基于派生表的查询</a></li>
+          </ul>
+        </li>
+        <li><a href="#数据更新">数据更新</a></li>
+        <li><a href="#视图">视图</a></li>
+      </ul>
+    </li>
+    <li><a href="#数据库安全性">数据库安全性</a>
+      <ul>
+        <li><a href="#概述-1">概述</a></li>
+        <li><a href="#安全控制">安全控制</a></li>
+        <li><a href="#视图机制">视图机制</a></li>
+        <li><a href="#审计">审计</a></li>
+        <li><a href="#数据加密">数据加密</a></li>
+      </ul>
+    </li>
+    <li><a href="#数据库完整性">数据库完整性</a>
+      <ul>
+        <li><a href="#实体完整性">实体完整性</a></li>
+        <li><a href="#参照完整性">参照完整性</a></li>
+        <li><a href="#用户定义完整性">用户定义完整性</a>
+          <ul>
+            <li><a href="#属性上的约束条件的定义">属性上的约束条件的定义</a></li>
+            <li><a href="#元组上的约束条件的定义">元组上的约束条件的定义</a></li>
+          </ul>
+        </li>
+        <li><a href="#完整性约束子句">完整性约束子句</a></li>
+        <li><a href="#断言">断言</a></li>
+        <li><a href="#触发器">触发器</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="目录">
+  <ul>
+    <li><a href="#数据库系统绪论">数据库系统绪论</a>
+      <ul>
+        <li><a href="#数据库系统概述">数据库系统概述</a>
+          <ul>
+            <li><a href="#四个基本概念">四个基本概念</a></li>
+            <li><a href="#数据管理技术的产生和发展">数据管理技术的产生和发展</a></li>
+            <li><a href="#数据库系统特点">数据库系统特点</a></li>
+          </ul>
+        </li>
+        <li><a href="#数据模型">数据模型</a>
+          <ul>
+            <li><a href="#两大类数据模型">两大类数据模型</a></li>
+            <li><a href="#概念模型">概念模型</a></li>
+            <li><a href="#数据模型组成">数据模型组成</a></li>
+            <li><a href="#最常用的逻辑数据模型">最常用的逻辑数据模型</a></li>
+            <li><a href="#层次模型">层次模型</a></li>
+            <li><a href="#网状模型">网状模型</a></li>
+            <li><a href="#关系模型">关系模型</a></li>
+          </ul>
+        </li>
+        <li><a href="#数据库系统结构">数据库系统结构</a></li>
+        <li><a href="#数据库系统组成">数据库系统组成</a></li>
+      </ul>
+    </li>
+    <li><a href="#关系数据库">关系数据库</a>
+      <ul>
+        <li><a href="#关系数据结构和形式化定义">关系数据结构和形式化定义</a>
+          <ul>
+            <li><a href="#关系">关系</a></li>
+            <li><a href="#关系模式">关系模式</a></li>
+            <li><a href="#关系数据库-1">关系数据库</a></li>
+            <li><a href="#关系模型的存储结构">关系模型的存储结构</a></li>
+          </ul>
+        </li>
+        <li><a href="#关系操作">关系操作</a></li>
+        <li><a href="#关系的完整性">关系的完整性</a></li>
+        <li><a href="#关系代数">关系代数</a></li>
+        <li><a href="#关系演算">关系演算</a></li>
+      </ul>
+    </li>
+    <li><a href="#关系数据库标准语言">关系数据库标准语言</a>
+      <ul>
+        <li><a href="#概述">概述</a></li>
+        <li><a href="#模式的定义和删除">模式的定义和删除</a></li>
+        <li><a href="#数据类型定义值域">数据类型定义值域</a></li>
+        <li><a href="#索引的建立与删除">索引的建立与删除</a></li>
+        <li><a href="#数据查询">数据查询</a>
+          <ul>
+            <li><a href="#关键字">关键字</a></li>
+            <li><a href="#连接查询">连接查询</a></li>
+            <li><a href="#嵌套查询">嵌套查询</a></li>
+            <li><a href="#集合查询">集合查询</a></li>
+            <li><a href="#基于派生表的查询">基于派生表的查询</a></li>
+          </ul>
+        </li>
+        <li><a href="#数据更新">数据更新</a></li>
+        <li><a href="#视图">视图</a></li>
+      </ul>
+    </li>
+    <li><a href="#数据库安全性">数据库安全性</a>
+      <ul>
+        <li><a href="#概述-1">概述</a></li>
+        <li><a href="#安全控制">安全控制</a></li>
+        <li><a href="#视图机制">视图机制</a></li>
+        <li><a href="#审计">审计</a></li>
+        <li><a href="#数据加密">数据加密</a></li>
+      </ul>
+    </li>
+    <li><a href="#数据库完整性">数据库完整性</a>
+      <ul>
+        <li><a href="#实体完整性">实体完整性</a></li>
+        <li><a href="#参照完整性">参照完整性</a></li>
+        <li><a href="#用户定义完整性">用户定义完整性</a>
+          <ul>
+            <li><a href="#属性上的约束条件的定义">属性上的约束条件的定义</a></li>
+            <li><a href="#元组上的约束条件的定义">元组上的约束条件的定义</a></li>
+          </ul>
+        </li>
+        <li><a href="#完整性约束子句">完整性约束子句</a></li>
+        <li><a href="#断言">断言</a></li>
+        <li><a href="#触发器">触发器</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">数据库系统绪论
+    <div id="数据库系统绪论" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f%e7%bb%aa%e8%ae%ba" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>数据库原理</p>
+<ul>
+<li>使用DBMS开发应用软件</li>
+<li>开发DBMS的关键技术</li>
+</ul>
+
+<h3 class="relative group">数据库系统概述
+    <div id="数据库系统概述" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f%e6%a6%82%e8%bf%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">四个基本概念
+    <div id="四个基本概念" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%9b%9b%e4%b8%aa%e5%9f%ba%e6%9c%ac%e6%a6%82%e5%bf%b5" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>数据（Data）：存储的基本对象</p>
+<p>数据库（Data Base）：数据的集合（本地文件）</p>
+<p>数据库管理系统（DBMS）：位于用户和操作系统之间的一层数据管理软件（如MySQL），属于基础软件</p>
+<p>DBMS的结构从外到内分别为</p>
+<ul>
+<li>应用层：处理数据库应用，与用户交互</li>
+<li>语言翻译处理层：处理SQL语言</li>
+<li>数据存取层：处理单个元组，把集合操作转化为单记录操作并执行</li>
+<li>数据存储层：处理数据页和系统缓冲区</li>
+</ul>
+<p>DBMS直接与操作系统打交道，由操作系统读写本地文件（数据库）返回给数据库管理系统</p>
+<p>数据库管理系统和数据库并不直接通信，而是通过操作系统连接</p>
+<p>DBMS的主要功能</p>
+<ul>
+<li>数据定义（DDL）：定义数据对象</li>
+<li>数据组织、存储和管理：建立数据联系，确定存取方式等</li>
+<li>数据操纵（DML）：数据的增删改查</li>
+<li>数据库的事务管理和运行管理：并发、安全性、修复等</li>
+<li>数据库的建立和维护</li>
+</ul>
+<p>数据库系统：和操作系统位于同一架构平台，由以下部分组成</p>
+<ul>
+<li>数据库</li>
+<li>数据库管理系统</li>
+<li>应用系统、用户</li>
+<li>数据库管理员</li>
+</ul>
+
+<h4 class="relative group">数据管理技术的产生和发展
+    <div id="数据管理技术的产生和发展" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e7%ae%a1%e7%90%86%e6%8a%80%e6%9c%af%e7%9a%84%e4%ba%a7%e7%94%9f%e5%92%8c%e5%8f%91%e5%b1%95" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>数据管理：对数据进行分类、组织、编码、存储、检索和维护</p>
+<p>发展过程：</p>
+<ul>
+<li>人工管理阶段</li>
+<li>文件系统阶段</li>
+<li>数据库系统阶段</li>
+</ul>
+
+<h4 class="relative group">数据库系统特点
+    <div id="数据库系统特点" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f%e7%89%b9%e7%82%b9" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>数据结构化</p>
+<p>数据的共享性高，冗余度低，易扩充</p>
+<p>数据独立性高</p>
+<ul>
+<li>物理独立性</li>
+<li>逻辑独立性</li>
+</ul>
+<p>数据由DBMS统一管理和控制</p>
+<ul>
+<li>安全性保护（security）</li>
+<li>完整性检查（integrity）</li>
+<li>并发控制（concurrency）</li>
+<li>数据库恢复（recovery）</li>
+</ul>
+
+<h3 class="relative group">数据模型
+    <div id="数据模型" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e6%a8%a1%e5%9e%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">两大类数据模型
+    <div id="两大类数据模型" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%a4%e5%a4%a7%e7%b1%bb%e6%95%b0%e6%8d%ae%e6%a8%a1%e5%9e%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>两大数据模型：</p>
+<ul>
+<li>
+<p>概念模型</p>
+<ul>
+<li>又称信息模型，按需求对信息建模，用于数据库设计</li>
+</ul>
+</li>
+<li>
+<p>逻辑模型和物理模型</p>
+<ul>
+<li>
+<p>逻辑模型主要包括网状、层次、关系模型</p>
+</li>
+<li>
+<p>物理模型是对数据最底层的抽象，即数据结构，由DBMS实现</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>数据库设计的两步抽象：</p>
+<ul>
+<li>将现实逻辑关系抽象为<code>E-R</code>图</li>
+<li>将<code>E-R</code>图转化为关系表</li>
+</ul>
+
+<h4 class="relative group">概念模型
+    <div id="概念模型" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%a6%82%e5%bf%b5%e6%a8%a1%e5%9e%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<ul>
+<li>实体：学生</li>
+<li>属性：年龄等</li>
+<li>码：学号</li>
+<li>值域：属性的取值</li>
+<li>实体型：实体+属性</li>
+<li>实体集：同类型实体的集合</li>
+<li>联系：逻辑联系</li>
+</ul>
+<p>E-R图中，联系用菱形表示用于连接矩形的实体型，实体型由实体和属性构成，属性由椭圆形表示</p>
+<p>有一对一联系、一对多联系、多对多联系</p>
+
+<h4 class="relative group">数据模型组成
+    <div id="数据模型组成" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e6%a8%a1%e5%9e%8b%e7%bb%84%e6%88%90" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>数据模型由以下三部分组成</p>
+<ul>
+<li>数据结构</li>
+<li>数据操作</li>
+<li>完整性约束条件</li>
+</ul>
+<p>数据结构：就是指数据的属性、联系等特征</p>
+<p>数据操作：如增删改查，这里强调数据被允许的操作</p>
+<p>完整性约束条件：如某一属性非空，如有外键</p>
+
+<h4 class="relative group">最常用的逻辑数据模型
+    <div id="最常用的逻辑数据模型" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%9c%80%e5%b8%b8%e7%94%a8%e7%9a%84%e9%80%bb%e8%be%91%e6%95%b0%e6%8d%ae%e6%a8%a1%e5%9e%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<ul>
+<li>层次模型</li>
+<li>网状模型</li>
+<li>关系模型</li>
+<li>面向对象数据模型</li>
+<li>对象关系数据模型</li>
+<li>半结构化数据模型</li>
+</ul>
+
+<h4 class="relative group">层次模型
+    <div id="层次模型" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%b1%82%e6%ac%a1%e6%a8%a1%e5%9e%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>树形结构</p>
+<p>存储方法：</p>
+<ul>
+<li>邻接法</li>
+<li>子女-兄弟链接法</li>
+</ul>
+<p>优点：</p>
+<ul>
+<li>数据结构简单清晰</li>
+<li>查询效率高，优于关系模型，不低于网状模型</li>
+<li>良好的完整性支持</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>多对多不好表示</li>
+<li>插入删除不方便</li>
+<li>查询子女必须通过双亲</li>
+<li>结构严密导致层次命令趋于程序化</li>
+</ul>
+
+<h4 class="relative group">网状模型
+    <div id="网状模型" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%bd%91%e7%8a%b6%e6%a8%a1%e5%9e%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>在树形结构的基础上</p>
+<ul>
+<li>允许一个以上的节点无双亲</li>
+<li>一个节点可以有多于一个双亲</li>
+<li>允许两个节点之间有多种联系（双亲多了）</li>
+<li>更直接地描述现实世界，多对多更加自然</li>
+<li>层次模型是网状模型地一个特例</li>
+</ul>
+
+<h4 class="relative group">关系模型
+    <div id="关系模型" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e6%a8%a1%e5%9e%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>现在常用的二维表形式</p>
+<ul>
+<li>关系：一个关系对应一张表</li>
+<li>元组：一行</li>
+<li>属性：一列</li>
+<li>主码：主键，唯一确定</li>
+<li>域：属性取值范围</li>
+<li>分量：元组中一个属性值</li>
+<li>关系模式：对关系的描述（实体型，关系名+属性）</li>
+</ul>
+<p>优点：</p>
+<ul>
+<li>有严格的数学概念基础</li>
+<li>概念单一</li>
+<li>存取路径对用户透明</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>存取路径透明导致查询效率降低</li>
+<li>为了提高效率必须优化用户的查询语句，提高DBMS开发难度</li>
+</ul>
+
+<h3 class="relative group">数据库系统结构
+    <div id="数据库系统结构" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f%e7%bb%93%e6%9e%84" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>基本概念：</p>
+<ul>
+<li>型与值：类和对象的关系</li>
+<li>模式：类</li>
+<li>实例：对象</li>
+</ul>
+<p>从开发者角度，数据库通常为<strong>三级模式结构</strong>，是数据库系统内部的系统结构，分为</p>
+<ul>
+<li>模式：逻辑模式，公共数据视图（一个数据库只有一个模式）</li>
+<li>外模式：用户的数据视图</li>
+<li>内模式：存储模式，物理结构和存储方式的描述</li>
+</ul>
+<p>三种模式这样连接：</p>
+<ul>
+<li>应用(n) - 外模式(n) - 模式(1) - 内模式(1) - 数据库(1)</li>
+</ul>
+<p>二级映像：实现三个模式的联系和转换</p>
+<ul>
+<li>外模式/模式映像：保证数据逻辑独立性</li>
+<li>模式/内模式映像：保证数据物理独立性</li>
+</ul>
+<p>从用户角度，数据库常分为以下结构</p>
+<ul>
+<li>单用户结构</li>
+<li>主从式结构</li>
+<li>分布式结构</li>
+<li>客户/服务器</li>
+<li>浏览器/应用服务器/数据库服务器多层结构等</li>
+</ul>
+
+<h3 class="relative group">数据库系统组成
+    <div id="数据库系统组成" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f%e7%bb%84%e6%88%90" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<ul>
+<li>硬件平台及数据库</li>
+<li>软件</li>
+<li>人员</li>
+</ul>
+
+<h2 class="relative group">关系数据库
+    <div id="关系数据库" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e6%95%b0%e6%8d%ae%e5%ba%93" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">关系数据结构和形式化定义
+    <div id="关系数据结构和形式化定义" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e6%95%b0%e6%8d%ae%e7%bb%93%e6%9e%84%e5%92%8c%e5%bd%a2%e5%bc%8f%e5%8c%96%e5%ae%9a%e4%b9%89" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">关系
+    <div id="关系" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>概念</p>
+<ul>
+<li>关系：表示现实世界的实体和实体间的联系</li>
+<li>二维表：在关系模型中，用二维表表示逻辑结构</li>
+<li>建立在集合代数基础上</li>
+<li>域：就是一个集合，值的集合，如<code>D={1,2}</code></li>
+</ul>
+<p>笛卡尔积：域之间相乘，如<code>D1=(1,2),D2=(3,4)</code>，则<code>D1xD2=({1,3},{1,4},{2,3},{2,4})</code>，就是从每个域中取一个值构成一系列值的集合，笛卡尔积为值的集合的集合</p>
+<ul>
+<li>元组：笛卡尔积中的一组值</li>
+<li>分量：笛卡尔积一组值中的某个值</li>
+</ul>
+<p>笛卡尔积对应二维表：</p>
+<ul>
+<li>每行对应一个元组（一条记录）</li>
+<li>每列对应一个域（某个属性）</li>
+</ul>
+<p>关系是笛卡尔积的子集（笛卡尔积包含了所有情况，而关系是现实的映射，并不全面）</p>
+<ul>
+<li>元组：关系中的每个元素</li>
+<li>属性数为1，称为单元关系，属性数为2，称为二元关系，n目关系对应n个属性</li>
+<li>关系同样是一个二维表</li>
+<li>码：唯一标识符，可以是单个属性，可以是属性组（候选码）</li>
+<li>全码：最极端的情况，全部属性都是候选码</li>
+</ul>
+<p>三类关系</p>
+<ul>
+<li>基本关系：存储的表</li>
+<li>查询表：结果表</li>
+<li>视图表：虚表</li>
+</ul>
+<p>注意：分量必须是原子值，即不可拆分</p>
+
+<h4 class="relative group">关系模式
+    <div id="关系模式" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e6%a8%a1%e5%bc%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>关系模式是型，建表的时候规定的属性参数，而关系是插入的具体值</p>
+
+<h4 class="relative group">关系数据库
+    <div id="关系数据库-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e6%95%b0%e6%8d%ae%e5%ba%93-1" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>在给定的应用领域中，关系的集合构成一个关系数据库</p>
+
+<h4 class="relative group">关系模型的存储结构
+    <div id="关系模型的存储结构" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e6%a8%a1%e5%9e%8b%e7%9a%84%e5%ad%98%e5%82%a8%e7%bb%93%e6%9e%84" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>物理组织</p>
+<ul>
+<li>有的一个表对应一个操作系统文件，将物理数据组织交给操作系统完成</li>
+<li>有的从操作系统申请若干大空间，自己划分文件空间、组织表、索引等</li>
+</ul>
+
+<h3 class="relative group">关系操作
+    <div id="关系操作" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e6%93%8d%e4%bd%9c" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>常见关系操作</p>
+<ul>
+<li>查询：选择、投影、连接、除、并、交、差、笛卡尔积
+<ul>
+<li>5种基本操作：选择、投影、并、差、笛卡尔积</li>
+</ul>
+</li>
+<li>数据更新：插入、删除、修改</li>
+</ul>
+<p>关系操作特点：对象和结果都是集合</p>
+<p>数据库语言分类</p>
+<ul>
+<li>关系代数语言：<code>ISBL</code></li>
+<li>关系演算语言
+<ul>
+<li>元组关系演算语言：<code>APLHA</code></li>
+<li>域关系演算语言：<code>QBE</code></li>
+</ul>
+</li>
+<li>具有关系代数和关系演算双重特点的语言：<code>SQL</code></li>
+</ul>
+
+<h3 class="relative group">关系的完整性
+    <div id="关系的完整性" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e7%9a%84%e5%ae%8c%e6%95%b4%e6%80%a7" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>实体完整性</p>
+<ul>
+<li>主属性（候选码属性）不为空</li>
+</ul>
+<p>参照完整性</p>
+<ul>
+<li>外键要么为空，要么为其他关系的主键值</li>
+</ul>
+<p>用户定义完整性</p>
+<ul>
+<li>用户应该自定义一些规则，而不应全由数据库承担筛选的功能</li>
+</ul>
+
+<h3 class="relative group">关系代数
+    <div id="关系代数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e4%bb%a3%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<img src="./image-20220608143439388.png">
+<p>关系的并：不是连接，针对结构完全相同的两张表，合并成一张不含重复行的大表</p>
+<p>关系的差：同样作用于结构相同的两张表，<code>R-S</code>表示在<code>R</code>中减去与<code>S</code>相同的行构成的集合，<code>S-R</code>表示在<code>S</code>中减去与<code>R</code>相同的行构成的集合</p>
+<p>关系的交：取两个关系相同的行组成新的集合</p>
+<p>笛卡尔积：如图，莽夫连接</p>
+<img src="./image-20220608143903449.png">
+<p>引入几个记号：</p>
+<p>设有<code>m</code>目关系<code>R</code>，元组<code>t∈R</code>，<code>R</code>的关系模式为<code>R(A1,A2,...,An)</code></p>
+<ul>
+<li><code>t[Ai]</code>表示元组<code>t</code>在属性<code>Ai</code>上的分量</li>
+</ul>
+<p>设有另一<code>n</code>目关系<code>S</code>，<code>t1∈S</code></p>
+<ul>
+<li><code>tt1（上弧连接）</code>称为元组的连接，构成新的<code>m+n</code>目元组</li>
+</ul>
+<p>象集：在某一关系中固定某一属性，其余属性值构成的集合的集，如对于以下关系</p>
+<table>
+	<thead>
+			<tr>
+					<th>X</th>
+					<th>Z</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>x1</code></td>
+					<td><code>z1</code></td>
+			</tr>
+			<tr>
+					<td><code>x1</code></td>
+					<td><code>z2</code></td>
+			</tr>
+			<tr>
+					<td><code>x2</code></td>
+					<td><code>z1</code></td>
+			</tr>
+	</tbody>
+</table>
+<p><code>x1</code>的象集为<code>{z1,z2}</code>，<code>x2</code>的象集为<code>{z1}</code></p>
+<p>选择运算：就是带条件查询语句，条件可以是大于等于小于等等</p>
+<p>投影运算：从原关系<code>R</code>中选出若干属性列构成新的关系，从列的角度进行运算，新的关系中可能会删除某些重复元组</p>
+<p>连接运算：从行的角度进行运算</p>
+<ul>
+<li>
+<p>一般连接：关系连接时附带某种条件，如<code>R</code>中的<code>E</code>属性大于<code>S</code>中的<code>F</code>属性，在连接时不合并相同的属性，如<code>R.B</code>和<code>S.B</code>要分开</p>
+</li>
+<li>
+<p>等值连接：一般连接的条件为等于，此时为等值连接</p>
+</li>
+<li>
+<p><strong>自然连接</strong>：对公共列的相同值进行融合（<code>mysql</code>中的连接）</p>
+<p>这样肯定会摒弃掉一些行，即<code>S,R</code>中公共列不匹配的值，这样的行称为<strong>悬浮元组</strong></p>
+<img src="./image-20220608150704308.png">
+</li>
+</ul>
+<p>自然连接根据悬浮元组的处理方式分为以下三种</p>
+<ul>
+<li>外连接：保留所有悬浮元组，在不存在的属性上用NULL填充</li>
+<li>左外连接：保留左边关系的悬浮元组，而摒弃右边关系的</li>
+<li>右外连接：保留右边关系的悬浮元组，同样用NULL填充</li>
+</ul>
+<p>什么外连接就保留什么的悬浮元组</p>
+<p>关系的除运算：<code>R➗S</code>包含所有在<code>R</code>但不在<code>S</code>中的属性及其值</p>
+<ul>
+<li>差运算作用于结构相同的关系，在被减关系中去掉相同的行，即保留在被减关系但不在减关系中的行</li>
+</ul>
+<p>用象集表示除运算</p>
+
+<h3 class="relative group">关系演算
+    <div id="关系演算" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e6%bc%94%e7%ae%97" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>略</p>
+
+<h2 class="relative group">关系数据库标准语言
+    <div id="关系数据库标准语言" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e7%b3%bb%e6%95%b0%e6%8d%ae%e5%ba%93%e6%a0%87%e5%87%86%e8%af%ad%e8%a8%80" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>Structured Query Language</p>
+</blockquote>
+<h3 class="relative group">概述
+    <div id="概述" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%a6%82%e8%bf%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>86 年 IBM 公司提出，没有一个数据库能支持SQL标准的所有概念和特性</p>
+<p>特点：</p>
+<ul>
+<li>综合统一</li>
+<li>高度非过程化</li>
+<li>面向集合的操作方式</li>
+<li>以同一种语法结构提供多种使用方式</li>
+<li>简单易学</li>
+</ul>
+<p>支持三级模式结构（外模式、模式、内模式）</p>
+<ul>
+<li>基本表</li>
+<li>存储文件</li>
+<li>视图</li>
+</ul>
+
+<h3 class="relative group">模式的定义和删除
+    <div id="模式的定义和删除" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%a8%a1%e5%bc%8f%e7%9a%84%e5%ae%9a%e4%b9%89%e5%92%8c%e5%88%a0%e9%99%a4" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>模式（schema）是数据库体系结构中的一个节点，是为用户创建一个架构（命名空间）是用于在一个大项目中的各个小项目。每个小项目的表，放在各自的模式（schema） 下面。这样，遇到小项目里面有相同名字的表的话, 不会发生冲突</p>
+<p>对于 SQL Server 数据库来说。访问具体的一个表，可以由 4个部分组成，分别为 服务器名， 数据库名，模式名，表名</p>
+</blockquote><p>每个基本表都属于某一个模式，一个模式包含多个基本表</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="o">#</span><span class="err">为用户</span><span class="n">ZHANG创建了一个模式TEST</span><span class="err">，并在其中定义了一个表</span><span class="n">TAB1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">TEST</span><span class="w"> </span><span class="k">AUTHORIZATION</span><span class="w"> </span><span class="n">ZHANG</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">TAB1</span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">COL1</span><span class="w"> </span><span class="nb">SMALLINT</span><span class="err">，</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">COL2</span><span class="w"> </span><span class="nb">INT</span><span class="err">，</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">COL3</span><span class="w"> </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="err">，</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">COL4</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="err">，</span><span class="mi">3</span><span class="p">)</span><span class="err">，</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">COL5</span><span class="w"> </span><span class="nb">DECIMAL</span><span class="p">(</span><span class="mi">5</span><span class="err">，</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="k">CASCADE</span><span class="p">(</span><span class="err">级联</span><span class="p">)</span><span class="err">删除模式的同时把该模式中所有的数据库对象全部删除</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="k">RESTRICT</span><span class="p">(</span><span class="err">限制</span><span class="p">)</span><span class="err">如果该模式中定义了下属的数据库对象（如表、视图等），则拒绝该删除语句的执行。当该模式中没有任何下属的对象时</span><span class="w"> </span><span class="err">才能执行。</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">drop</span><span class="w"> </span><span class="k">schema</span><span class="w"> </span><span class="o">&lt;</span><span class="err">模式名</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&lt;</span><span class="k">cascade</span><span class="o">|</span><span class="k">restrict</span><span class="o">&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="err">在某个模式下创建表</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">Create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="err">“</span><span class="n">S</span><span class="o">-</span><span class="n">T</span><span class="err">”</span><span class="p">.</span><span class="n">Student</span><span class="p">(......);</span><span class="w">   </span><span class="cm">/*模式名为 S-T*/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">Create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="err">“</span><span class="n">S</span><span class="o">-</span><span class="n">T</span><span class="err">”</span><span class="p">.</span><span class="n">Cource</span><span class="p">(......);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">Create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="err">“</span><span class="n">S</span><span class="o">-</span><span class="n">T</span><span class="err">”</span><span class="p">.</span><span class="n">SC</span><span class="p">(......);</span><span class="w"> </span></span></span></code></pre></div></div>
+
+<h3 class="relative group">数据类型定义值域
+    <div id="数据类型定义值域" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e7%b1%bb%e5%9e%8b%e5%ae%9a%e4%b9%89%e5%80%bc%e5%9f%9f" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>域：即属性的取值范围</p>
+<table>
+	<thead>
+			<tr>
+					<th>数据类型</th>
+					<th>含义</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>char(n)</code></td>
+					<td>长度为n的定长字符串</td>
+			</tr>
+			<tr>
+					<td><code>varchar(n)</code></td>
+					<td>最大长度为n的变长字符串</td>
+			</tr>
+			<tr>
+					<td>int</td>
+					<td>长整数</td>
+			</tr>
+			<tr>
+					<td><code>smallint</code></td>
+					<td>短整数</td>
+			</tr>
+			<tr>
+					<td><code>numeric(p,d)</code></td>
+					<td>定点数，p位整数，d位小数</td>
+			</tr>
+			<tr>
+					<td>real</td>
+					<td>浮点数，精度取决于机器精度</td>
+			</tr>
+			<tr>
+					<td><code>double precision</code></td>
+					<td>双精度浮点数，精度取决于机器精度</td>
+			</tr>
+			<tr>
+					<td><code>float(n)</code></td>
+					<td>精度位n位数字的浮点数</td>
+			</tr>
+			<tr>
+					<td><code>date</code></td>
+					<td>日期，包含年月日，格式：<code>YYYY-MM-DD</code></td>
+			</tr>
+			<tr>
+					<td><code>time</code></td>
+					<td>事件，时分秒，格式：<code>HH:MM:SS</code></td>
+			</tr>
+			<tr>
+					<td><code>clob</code></td>
+					<td>字符串大对象</td>
+			</tr>
+			<tr>
+					<td><code>blog</code></td>
+					<td>二进制大对象</td>
+			</tr>
+			<tr>
+					<td><code>timestamp</code></td>
+					<td>时间戳</td>
+			</tr>
+			<tr>
+					<td><code>interval</code></td>
+					<td>时间间隔</td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">索引的建立与删除
+    <div id="索引的建立与删除" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%b4%a2%e5%bc%95%e7%9a%84%e5%bb%ba%e7%ab%8b%e4%b8%8e%e5%88%a0%e9%99%a4" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>索引：字典目录</p>
+<p>通常，DBMS会自动在<code>primary key, unique</code>修饰的属性上建立索引</p>
+<p>索引一般采用B+树或HASH索引来实现</p>
+<ul>
+<li>B+树有动态平衡的特点</li>
+<li>HASH索引查找速度更快</li>
+<li>建立索引方式由<code>RDBMS(关系数据库管理系统)</code>决定</li>
+</ul>
+<p>在<code>Student</code>表的<code>sdept</code>属性上建立名叫<code>Stusdept</code>的聚簇索引</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">CLUSTER</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">Stusdept</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="n">Sdept</span><span class="p">);</span></span></span></code></pre></div></div>
+<p>在<code>Student</code>表的<code>score</code>属性上建立名叫<code>Stuscore</code>的唯一索引</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">unique</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">Stuscore</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="n">score</span><span class="p">);</span></span></span></code></pre></div></div>
+<p>注意：</p>
+<ul>
+<li>一个基本表最多只能建立一个聚簇索引</li>
+<li>经常更新的列不宜建立聚簇索引</li>
+<li>在最经常查询的列上建立聚簇索引可以提高查询效率</li>
+</ul>
+<p>修改索引：将索引名<code>SCno</code>改为<code>SCSno</code></p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">ALTER</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">SCno</span><span class="w"> </span><span class="k">RENAME</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">SCSno</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>删除索引：删除Student表的Stusdept索引</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">Stusdept</span><span class="p">;</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">数据查询
+    <div id="数据查询" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e6%9f%a5%e8%af%a2" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">关键字
+    <div id="关键字" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%b3%e9%94%ae%e5%ad%97" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<ul>
+<li>select：指定要查询的列或表达式</li>
+<li>from：指定查询对象</li>
+<li>where：指定查询条件</li>
+<li>group by：分组</li>
+<li>having：满足条件</li>
+<li>order by：排序</li>
+<li>distinct：去重</li>
+</ul>
+<p>空值处理：<code>is null/is not null</code></p>
+<p>确定范围：<code>between ... and .../not between ... and ...</code></p>
+<ul>
+<li>也可以用大于小于和<code>and</code>实现</li>
+</ul>
+<p>确定集合：<code>in/not in</code>，表示在集合中</p>
+<ul>
+<li>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Sname</span><span class="err">，</span><span class="n">Ssex</span><span class="w"> </span><span class="k">FROM</span><span class="w">  </span><span class="n">Student</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sdept</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="s1">&#39;IS&#39;</span><span class="err">，</span><span class="s1">&#39;MA&#39;</span><span class="err">，</span><span class="s1">&#39;CS&#39;</span><span class="w"> </span><span class="p">);</span></span></span></code></pre></div></div>
+</li>
+</ul>
+<p>字符匹配：<code>like '匹配串'</code>，匹配串中可包含通配符</p>
+<ul>
+<li>%：代表任意长度的字符串，如<code>'a%b'</code>表示a开头b结尾的任意长度字符串</li>
+<li>_：表示任意单个字符</li>
+</ul>
+<p>多重查询：<code>and/or</code>，用于连结条件</p>
+<ul>
+<li><code>and</code>优先级高于<code>or</code></li>
+</ul>
+<p>聚集函数</p>
+<ul>
+<li>count：计数</li>
+<li>sum：求和</li>
+<li>avg：求均值</li>
+<li>max：最大</li>
+<li>min：最小</li>
+</ul>
+
+<h4 class="relative group">连接查询
+    <div id="连接查询" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%bf%9e%e6%8e%a5%e6%9f%a5%e8%af%a2" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>等值连接：条件判断为等于</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w">  </span><span class="n">Student</span><span class="p">.</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="o">*</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">     </span><span class="n">Student</span><span class="p">,</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w">  </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Sno</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>自然连接：相同属性连接</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w">  </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="p">,</span><span class="n">Sname</span><span class="p">,</span><span class="n">Ssex</span><span class="p">,</span><span class="n">Sage</span><span class="p">,</span><span class="n">Sdept</span><span class="p">,</span><span class="n">Cno</span><span class="p">,</span><span class="n">Grade</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">     </span><span class="n">Student</span><span class="p">,</span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w">  </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Sno</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>非等值连接：条件判断不为等于</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="p">,</span><span class="w"> </span><span class="n">Sname</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">   </span><span class="n">Student</span><span class="p">,</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w">  </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="o">=</span><span class="n">SC</span><span class="p">.</span><span class="n">Sno</span><span class="w">  </span><span class="k">AND</span><span class="w">                     
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">SC</span><span class="p">.</span><span class="n">Cno</span><span class="o">=</span><span class="s1">&#39; 2 &#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Grade</span><span class="o">&gt;</span><span class="mi">90</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>自身连接：同一张表连接不同属性</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w">  </span><span class="k">FIRST</span><span class="p">.</span><span class="n">Cno</span><span class="err">，</span><span class="k">SECOND</span><span class="p">.</span><span class="n">Cpno</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">  </span><span class="n">Course</span><span class="w">  </span><span class="k">FIRST</span><span class="err">，</span><span class="n">Course</span><span class="w">  </span><span class="k">SECOND</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="k">FIRST</span><span class="p">.</span><span class="n">Cpno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">SECOND</span><span class="p">.</span><span class="n">Cno</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>外连接：就是和另一张表连接</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w">  </span><span class="n">Student</span><span class="p">.</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="o">*</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">    </span><span class="n">Student</span><span class="p">,</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w">   </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Sno</span><span class="p">;</span></span></span></code></pre></div></div>
+<ul>
+<li>左外连接：列出左边表的所有元组</li>
+<li>右外连接：列出右边</li>
+<li>全连接：列出左右所有满足的元组</li>
+</ul>
+<p>多表连接</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="p">,</span><span class="w"> </span><span class="n">Sname</span><span class="p">,</span><span class="w"> </span><span class="n">Cname</span><span class="p">,</span><span class="w"> </span><span class="n">Grade</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">   </span><span class="n">Student</span><span class="p">,</span><span class="w"> </span><span class="n">SC</span><span class="p">,</span><span class="w"> </span><span class="n">Course</span><span class="w">    </span><span class="cm">/*三个表连接*/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w">  </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Sno</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">AND</span><span class="w">    </span><span class="n">SC</span><span class="p">.</span><span class="n">Cno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Course</span><span class="p">.</span><span class="n">Cno</span><span class="p">;</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">嵌套查询
+    <div id="嵌套查询" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>一个<code>SELECT-FROM-WHERE</code>语句称为一个查询块</p>
+<p>将一个查询块嵌套在另一个查询块的<code>WHERE</code>子句或<code>HAVING</code>短语的条件中的查询称为嵌套查询</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Sname</span><span class="w">	    </span><span class="cm">/*外层查询/父查询*/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="n">Sno</span><span class="w"> </span><span class="k">IN</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">(</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="n">Sno</span><span class="w">        </span><span class="cm">/*内层查询/子查询*/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Cno</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39; 2 &#39;</span><span class="p">);</span></span></span></code></pre></div></div>
+<ul>
+<li>上层的查询块：外层查询、父查询</li>
+<li>下层：内层查询、子查询</li>
+<li>注意：子查询不能使用<code>ORDER BY</code>子句，<code>ORDER BY</code>子句只能对最终结果排序</li>
+</ul>
+<p>带谓词<code>IN</code>的子查询</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Sno</span><span class="err">，</span><span class="n">Sname</span><span class="w">            </span><span class="o">#</span><span class="err">最后在</span><span class="n">Student关系中</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">   </span><span class="n">Student</span><span class="w">               </span><span class="o">#</span><span class="err">取出</span><span class="n">Sno和Sname</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="n">Sno</span><span class="w">  </span><span class="k">IN</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">Sno</span><span class="w">              </span><span class="o">#</span><span class="err">然后在</span><span class="n">SC关系中找出选</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">     </span><span class="k">FROM</span><span class="w">    </span><span class="n">SC</span><span class="w">              </span><span class="o">#</span><span class="err">修了</span><span class="mi">3</span><span class="err">号课程的学生学号</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">     </span><span class="k">WHERE</span><span class="w">  </span><span class="n">Cno</span><span class="w"> </span><span class="k">IN</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">     	</span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">Cno</span><span class="w">         </span><span class="o">#</span><span class="err">首先在</span><span class="n">Course关系中找出</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">         </span><span class="k">FROM</span><span class="w"> </span><span class="n">Course</span><span class="w">     	</span><span class="o">#</span><span class="w"> </span><span class="err">“信息系统”的课程号，为</span><span class="mi">3</span><span class="err">号</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">         </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Cname</span><span class="o">=</span><span class="w"> </span><span class="err">‘信息系统’</span><span class="p">));</span></span></span></code></pre></div></div>
+<p>注意：当内层循环只返回一个值时，可以用<code>=</code>代替<code>in</code>，如</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Sno</span><span class="p">,</span><span class="n">Sname</span><span class="p">,</span><span class="n">Sdept</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">    </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="n">Sdept</span><span class="w"> </span><span class="o">=</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">Sdept</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">FROM</span><span class="w">   </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">WHERE</span><span class="w">  </span><span class="n">Sname</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;刘晨&#39;</span><span class="p">);</span><span class="w"> </span><span class="o">#</span><span class="err">名字唯一</span></span></span></code></pre></div></div>
+<p>带比较运算符的子查询</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Sno</span><span class="err">，</span><span class="w"> </span><span class="n">Cno</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">  </span><span class="n">SC</span><span class="w">  </span><span class="n">x</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="n">Grade</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w">  </span><span class="k">AVG</span><span class="p">(</span><span class="n">Grade</span><span class="p">)</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="k">FROM</span><span class="w">    </span><span class="n">SC</span><span class="w"> </span><span class="n">y</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="k">WHERE</span><span class="w">   </span><span class="n">y</span><span class="p">.</span><span class="n">Sno</span><span class="o">=</span><span class="n">x</span><span class="p">.</span><span class="n">Sno</span><span class="p">);</span></span></span></code></pre></div></div>
+<ul>
+<li>子查询返回单值时可以直接使用比较运算符</li>
+<li>当返回多值时必须用<code>ANY/ALL</code>修饰</li>
+</ul>
+<p>如：</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w">  </span><span class="n">Sname</span><span class="err">，</span><span class="n">Sage</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">    </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w">   </span><span class="n">Sage</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">ANY</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w">  </span><span class="n">Sage</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="k">FROM</span><span class="w">    </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sdept</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39; CS &#39;</span><span class="p">);</span></span></span></code></pre></div></div>
+<p>带<code>exists/not exists</code>的子查询：不返回任何数据，只返回真或假，即判断是否存在</p>
+<ul>
+<li>当为真，放入查询结果集</li>
+<li><code>exists</code>后的内容通常用<code>select *</code>因为只返回真假，查什么并不重要</li>
+</ul>
+<p>如：查询选了1号课的学生名字</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Sname</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="k">EXISTS</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">     </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">FROM</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sno</span><span class="o">=</span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">Cno</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39; 1 &#39;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">等价的连接查询</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Sname</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="p">,</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">WHERE</span><span class="w"> </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="o">=</span><span class="n">SC</span><span class="p">.</span><span class="n">Sno</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Cno</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;1&#39;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">等价的</span><span class="n">IN查询</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Sname</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="w">  </span><span class="k">IN</span><span class="err">（</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">SELECT</span><span class="w"> </span><span class="n">Sno</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">FROM</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">WHERE</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Cno</span><span class="o">=</span><span class="w"> </span><span class="err">‘</span><span class="mi">1</span><span class="err">’）；</span><span class="p">;</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">集合查询
+    <div id="集合查询" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%9b%86%e5%90%88%e6%9f%a5%e8%af%a2" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>并操作<code>union</code> ——&gt; <code>or</code></p>
+<p>交操作<code>intersect</code> ——&gt; <code>and</code></p>
+<p>差操作<code>except</code></p>
+<ul>
+<li>集合操作要求参与查询的集合的列属性相匹配，数量和类型必须相同</li>
+</ul>
+<p>查询CS系或年龄小于19的学生</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sdept</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;CS&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">UNION</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sage</span><span class="o">&lt;</span><span class="mi">19</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">等价于</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">         </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sdept</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;CS&#39;</span><span class="w">  </span><span class="k">OR</span><span class="w">  </span><span class="n">Sage</span><span class="o">&lt;=</span><span class="mi">19</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>查询CS系且年龄小于19的学生</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sdept</span><span class="o">=</span><span class="s1">&#39;CS&#39;</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">INTERSECT</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sage</span><span class="o">&lt;</span><span class="mi">19</span><span class="w"> </span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">等价于</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">         </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sdept</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;CS&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w">  </span><span class="n">Sage</span><span class="o">&lt;=</span><span class="mi">19</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>查询CS系且年龄<strong>不</strong>小于19的学生</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sdept</span><span class="o">=</span><span class="s1">&#39;CS&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">EXCEPT</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sage</span><span class="w"> </span><span class="o">&lt;=</span><span class="mi">19</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">等价于</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">         </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sdept</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;CS&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w">  </span><span class="n">Sage</span><span class="o">&gt;=</span><span class="mi">19</span><span class="p">;</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">基于派生表的查询
+    <div id="基于派生表的查询" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%9f%ba%e4%ba%8e%e6%b4%be%e7%94%9f%e8%a1%a8%e7%9a%84%e6%9f%a5%e8%af%a2" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>即在<code>from</code>后接的表中使用派生表</p>
+<p>如：查询每个学生超过自己选修课程平均成绩的课程号</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w">  </span><span class="n">Sno</span><span class="p">,</span><span class="w"> </span><span class="n">Cno</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">  </span><span class="n">SC</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">Sno</span><span class="p">,</span><span class="w"> </span><span class="k">Avg</span><span class="p">(</span><span class="n">Grade</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">SC</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w">  </span><span class="n">Sno</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">           </span><span class="k">AS</span><span class="w"> </span><span class="n">Avg_sc</span><span class="p">(</span><span class="n">avg_sno</span><span class="p">,</span><span class="w"> </span><span class="n">avg_grade</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Sno</span><span class="o">=</span><span class="n">Avg_sc</span><span class="p">.</span><span class="n">avg_sno</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Grade</span><span class="o">&gt;=</span><span class="n">Avg_sc</span><span class="p">.</span><span class="n">avg_grade</span><span class="p">;</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">数据更新
+    <div id="数据更新" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e6%9b%b4%e6%96%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>批量插入数据</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="n">student</span><span class="w"> </span><span class="p">(</span><span class="n">sno</span><span class="p">,</span><span class="n">sname</span><span class="p">,</span><span class="n">sage</span><span class="p">)</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">VALUES</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s1">&#39;张三&#39;</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="s1">&#39;李四&#39;</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="s1">&#39;王五&#39;</span><span class="p">,</span><span class="mi">3</span><span class="p">);</span></span></span></code></pre></div></div>
+<p>修改：将CS系学生成绩置零</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">UPDATE</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SET</span><span class="w">  </span><span class="n">Grade</span><span class="o">=</span><span class="mi">0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w">  </span><span class="s1">&#39;CS&#39;</span><span class="o">=</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">Sdept</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">FROM</span><span class="w">   </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">WHERE</span><span class="w">  </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SC</span><span class="p">.</span><span class="n">Sno</span><span class="p">);</span></span></span></code></pre></div></div>
+<p>删除：</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Sno</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;201215128&#39;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">SC</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">SC</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="s1">&#39;CS&#39;</span><span class="o">=</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="p">(</span><span class="n">SELETE</span><span class="w"> </span><span class="n">Sdept</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">FROM</span><span class="w"> </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Student</span><span class="p">.</span><span class="n">Sno</span><span class="o">=</span><span class="n">SC</span><span class="p">.</span><span class="n">Sno</span><span class="p">);</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">视图
+    <div id="视图" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%a7%86%e5%9b%be" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>视图的特点：</p>
+<ul>
+<li>虚表，是从一个或几个基本表（或视图）导出的表</li>
+<li>只存放视图的定义，不存放视图对应的数据</li>
+<li>基表中的数据发生变化，从视图中查询出的数据也随之改变</li>
+</ul>
+<p>建立视图</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">IS_Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">AS</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">Sno</span><span class="err">，</span><span class="n">Sname</span><span class="err">，</span><span class="n">Sage</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">FROM</span><span class="w">   </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">WHERE</span><span class="w">  </span><span class="n">Sdept</span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;IS&#39;</span><span class="p">;</span></span></span></code></pre></div></div>
+<p><code>WITH CHECK OPTION</code>选项：若建立视图时加入该语句，在对视图进行操作时，将自动加上建立时的条件，如上述例子会自动加上<code>Sdept='IS'</code>的条件</p>
+<ul>
+<li>修改操作：自动加上<code>Sdept= 'IS'</code>的条件</li>
+<li>删除操作：自动加上<code>Sdept= 'IS'</code>的条件</li>
+<li>插入操作：自动检查<code>Sdept</code>属性值是否为<code>'IS'</code></li>
+</ul>
+<p>删除视图：若视图导出了其他的视图，将不能直接删除，需要联级删除</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">DROP</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">IS_Student</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">联级删除</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">DROP</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">IS_S1</span><span class="w"> </span><span class="k">CASCADE</span></span></span></code></pre></div></div>
+<p>查询视图时，将视图视作基本表查询即可</p>
+
+<h2 class="relative group">数据库安全性
+    <div id="数据库安全性" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e5%ba%93%e5%ae%89%e5%85%a8%e6%80%a7" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">概述
+    <div id="概述-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%a6%82%e8%bf%b0-1" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>共享 ——&gt; 安全问题</p>
+<ul>
+<li>数据库恶意存取和破坏</li>
+<li>重要敏感数据泄露</li>
+<li>环境的安全性：硬件、操作系统、网络系统等</li>
+</ul>
+<p>安全标准</p>
+<ul>
+<li><code>TCSEC/TDI</code>标准：安全策略、责任、保证、文档
+<ul>
+<li>A级（<code>A1</code>）：验证设计</li>
+<li>B级（<code>B3,B2,B1</code>）：
+<ul>
+<li><code>B3</code>：安全域</li>
+<li><code>B2</code>：结构化保护</li>
+<li><code>B1</code>：标记安全保护</li>
+</ul>
+</li>
+<li>C级
+<ul>
+<li><code>C2</code>：安全产品最低档次</li>
+<li><code>C1</code>：初级的自主安全保护</li>
+</ul>
+</li>
+<li>D级（<code>D</code>）：一切不符合上述标准的系统，如DOS是安全标准为D的<code>OS</code></li>
+</ul>
+</li>
+<li><code>CC</code>标准：目前使用的标准，组成
+<ul>
+<li>简介和一般模型</li>
+<li>安全功能要求</li>
+<li>安全保证要求</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="relative group">安全控制
+    <div id="安全控制" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%ae%89%e5%85%a8%e6%8e%a7%e5%88%b6" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>安全措施是一层层的：用户 - DBMS - OS - DB</p>
+<ul>
+<li>合法用户进入系统</li>
+<li>DBMS规范用户合法操作</li>
+<li>操作系统自己的防护措施</li>
+<li>数据以密码的形式存于DB</li>
+</ul>
+<p>数据库安全性控制常用方法：</p>
+<ul>
+<li>用户标识和鉴定
+<ul>
+<li>静态口令</li>
+<li>动态口令</li>
+<li>生物特征</li>
+<li>智能卡：不可复制的硬件芯片</li>
+</ul>
+</li>
+<li>存取控制
+<ul>
+<li>定义用户权限</li>
+<li>合法权限检查</li>
+</ul>
+</li>
+<li>视图</li>
+<li>审计</li>
+<li>密码存储、数据加密</li>
+</ul>
+<p>定义用户存取权限：<code>grant/revoke</code></p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">赋予用户</span><span class="n">U1表student的查询权限</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">ON</span><span class="w">    </span><span class="k">TABLE</span><span class="w">   </span><span class="n">Student</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">TO</span><span class="w">    </span><span class="n">U1</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">赋予用户</span><span class="n">U2</span><span class="p">,</span><span class="n">U3表student</span><span class="err">、</span><span class="n">course的全部权限</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="n">PRIVILIGES</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">ON</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Student</span><span class="p">,</span><span class="w"> </span><span class="n">Course</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">TO</span><span class="w"> </span><span class="n">U2</span><span class="p">,</span><span class="w"> </span><span class="n">U3</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">赋予所有用户</span><span class="n">SC的查询权限</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">ON</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">SC</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">TO</span><span class="w"> </span><span class="k">PUBLIC</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">赋予用户</span><span class="n">U4表student属性Sno的修改权限</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">GRANT</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">(</span><span class="n">Sno</span><span class="p">),</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">ON</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Student</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">TO</span><span class="w"> </span><span class="n">U4</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">#</span><span class="w"> </span><span class="err">赋予</span><span class="n">U5表SC的插入权限</span><span class="err">，并且允许其将该权限赋予其他人</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">GRANT</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">ON</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">SC</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">TO</span><span class="w"> </span><span class="n">U5</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WITH</span><span class="w"> </span><span class="k">GRANT</span><span class="w"> </span><span class="k">OPTION</span><span class="p">;</span></span></span></code></pre></div></div>
+<ul>
+<li><code>with grant option</code>即赋予<code>赋予别人</code>的权限</li>
+<li>将<code>grant</code>换成<code>revoke</code>，将<code>to</code>换成<code>from</code>，即为收回权限</li>
+</ul>
+<p>创建角色并赋予权限</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w">  </span><span class="k">ROLE</span><span class="w">  </span><span class="n">R1</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="err">，</span><span class="k">UPDATE</span><span class="err">，</span><span class="k">INSERT</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">ON</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Student</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">TO</span><span class="w"> </span><span class="n">R1</span><span class="p">;</span></span></span></code></pre></div></div>
+<p>通过角色赋予、收回权限：将一次赋予、收回R1上的所有权限</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">GRANT</span><span class="w"> </span><span class="n">R1</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">U1</span><span class="p">,</span><span class="n">U2</span><span class="p">,</span><span class="n">U3</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">REVOKE</span><span class="w"> </span><span class="n">R1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">U1</span><span class="p">;</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">视图机制
+    <div id="视图机制" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%a7%86%e5%9b%be%e6%9c%ba%e5%88%b6" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>将基本表隐藏起来，只露出基本表的视图并只给予用户视图的权限</p>
+<ul>
+<li>提供数据独立性</li>
+</ul>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">CS_Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">AS</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w">  </span><span class="o">*</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w">   </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w">  </span><span class="n">Sdept</span><span class="o">=</span><span class="s1">&#39;CS&#39;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w">  </span><span class="n">CS_Student</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="err">王平</span><span class="w"> </span><span class="p">;</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">审计
+    <div id="审计" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%ae%a1%e8%ae%a1" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>审计即审计日志，<code>C2</code>以上安全级别的<code>DBMS</code>必须具有审计功能</p>
+<p><code>audit</code>语句：设置审计功能，如在表SC上设置修改和更改数据的审计</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="n">AUDIT</span><span class="w"> </span><span class="k">ALTER</span><span class="err">，</span><span class="k">UPDATE</span><span class="w"> </span><span class="k">ON</span><span class="w">  </span><span class="n">SC</span><span class="err">；</span></span></span></code></pre></div></div>
+<p><code>noaudit</code>语句：取消审计功能</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="n">NOAUDIT</span><span class="w"> </span><span class="k">ALTER</span><span class="err">，</span><span class="k">UPDATE</span><span class="w"> </span><span class="k">ON</span><span class="w">  </span><span class="n">SC</span><span class="err">；</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">数据加密
+    <div id="数据加密" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e5%8a%a0%e5%af%86" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>明文变换为不可直接识别的密文</p>
+<ul>
+<li>存储加密</li>
+<li>传输加密</li>
+</ul>
+<p>基于安全套接层协议<code>SSL</code>传输方案的实现思路：</p>
+<ol>
+<li>
+<p>确认通信双方端点的可靠性采用基于数字证书的服务器和客户端认证方式</p>
+<p>通信时均首先向对方提供己方证书，然后使用本地的CA 信任列表和证书撤销列表对接收到的对方证书进行验证</p>
+</li>
+<li>
+<p>协商加密算法和密钥</p>
+<p>确认双方端点的可靠性后，通信双方协商本次会话的加密算法与密钥</p>
+</li>
+<li>
+<p>可信数据传输</p>
+<p>业务数据在被发送之前将被用某一组特定的密钥进行加密和消息摘要计算，以密文形式在网络上传输</p>
+<p>当业务数据被接收的时候，需用相同一组特定的密钥进行解密和摘要计算</p>
+</li>
+</ol>
+
+<h2 class="relative group">数据库完整性
+    <div id="数据库完整性" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%95%b0%e6%8d%ae%e5%ba%93%e5%ae%8c%e6%95%b4%e6%80%a7" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>数据库的完整性：</p>
+<ul>
+<li>数据正确性：符合现实，反映实际情况</li>
+<li>数据的相容性：如学号唯一，性别只能是男女，课程必须是学校正式开设的</li>
+</ul>
+<p>和数据库的安全性是两个不同的概念</p>
+<ul>
+<li>完整性
+<ul>
+<li>防止数据库中存在不符合语义的数据，也就是防止数据库中存在不正确的数据</li>
+<li>防范对象：不合语义的、不正确的数据</li>
+</ul>
+</li>
+<li>数据的安全性
+<ul>
+<li>保护数据库 防止恶意的破坏和非法的存取</li>
+<li>防范对象：非法用户和非法操作</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="relative group">实体完整性
+    <div id="实体完整性" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%ae%9e%e4%bd%93%e5%ae%8c%e6%95%b4%e6%80%a7" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>实体完整性用<code>primary key</code>定义</p>
+<ul>
+<li>单属性的主键同时为列级和表级约束条件</li>
+<li>多属性的码只为表级的约束条件</li>
+</ul>
+<p>实体完整性的检查和处理</p>
+<ul>
+<li>检查主码值是否唯一**，**如果不唯一则拒绝插入或修改</li>
+<li>检查主码的各个属性是否为空，只要有一个为空就拒绝插入或修改</li>
+</ul>
+
+<h3 class="relative group">参照完整性
+    <div id="参照完整性" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%82%e7%85%a7%e5%ae%8c%e6%95%b4%e6%80%a7" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>参照完整性用<code>foreign key</code>定义，用<code>references</code>标明是哪张表的哪个属性</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">(</span><span class="w">     
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="n">Sno</span><span class="w">    </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w">  </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="n">Cno</span><span class="w">     </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w">  </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">  
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="n">Grade</span><span class="w">    </span><span class="nb">SMALLINT</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">Sno</span><span class="p">,</span><span class="w"> </span><span class="n">Cno</span><span class="p">),</span><span class="w">   </span><span class="cm">/*在表级定义实体完整性*/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">Sno</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="n">Sno</span><span class="p">),</span><span class="w">  
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="cm">/*在表级定义参照完整性*/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">Cno</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">Course</span><span class="p">(</span><span class="n">Cno</span><span class="p">)</span><span class="w">   
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="cm">/*在表级定义参照完整性*/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">);</span></span></span></code></pre></div></div>
+<ul>
+<li>SC为参照表，Student和Course为被参照表</li>
+</ul>
+<p>参照完整性的检查和处理</p>
+<table>
+	<thead>
+			<tr>
+					<th>被参照表</th>
+					<th>参照表</th>
+					<th>处理</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>可能破坏参照完整性</td>
+					<td>插入元组</td>
+					<td>拒绝</td>
+			</tr>
+			<tr>
+					<td>可能破坏参照完整性</td>
+					<td>修改外码值</td>
+					<td>拒绝</td>
+			</tr>
+			<tr>
+					<td>删除元组</td>
+					<td>可能破坏参照完整性</td>
+					<td>拒绝/联级删除/设为空值</td>
+			</tr>
+			<tr>
+					<td>修改主码值</td>
+					<td>可能破坏参照完整性</td>
+					<td>拒绝/联级删除/设为空值</td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">用户定义完整性
+    <div id="用户定义完整性" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%94%a8%e6%88%b7%e5%ae%9a%e4%b9%89%e5%ae%8c%e6%95%b4%e6%80%a7" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>针对某一具体应用的数据必须满足的语义要求</p>
+
+<h4 class="relative group">属性上的约束条件的定义
+    <div id="属性上的约束条件的定义" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%b1%9e%e6%80%a7%e4%b8%8a%e7%9a%84%e7%ba%a6%e6%9d%9f%e6%9d%a1%e4%bb%b6%e7%9a%84%e5%ae%9a%e4%b9%89" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>创建表时定义</p>
+<ul>
+<li>not null</li>
+<li>unique</li>
+<li>check：检查列值是否满足一个布尔表达式</li>
+</ul>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">(</span><span class="w">      </span><span class="n">Sno</span><span class="w">  </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Sname</span><span class="w"> </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">unique</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	  </span><span class="cm">/*性别属性Ssex只允许取&#39;男&#39;或&#39;女&#39; */</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Ssex</span><span class="w">  </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w">  </span><span class="k">check</span><span class="w"> </span><span class="p">(</span><span class="n">Ssex</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;男&#39;</span><span class="err">，</span><span class="s1">&#39;女&#39;</span><span class="p">)),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Sage</span><span class="w">  </span><span class="nb">SMALLINT</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Grade</span><span class="w">   </span><span class="nb">SMALLINT</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">Grade</span><span class="o">&gt;=</span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">Grade</span><span class="w"> </span><span class="o">&lt;=</span><span class="mi">100</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Sdept</span><span class="w">  </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">);</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">元组上的约束条件的定义
+    <div id="元组上的约束条件的定义" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%83%e7%bb%84%e4%b8%8a%e7%9a%84%e7%ba%a6%e6%9d%9f%e6%9d%a1%e4%bb%b6%e7%9a%84%e5%ae%9a%e4%b9%89" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>定义了元组中<code>Sname</code>和<code>Ssex</code>两个属性值之间的约束条件，只接受<code>Ssex</code>为女或<code>Sname</code>以<code>Ms</code>开头的元组</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">(</span><span class="w">      </span><span class="n">Sno</span><span class="w">    </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">9</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Sname</span><span class="w">  </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Ssex</span><span class="w">    </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">Ssex</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;男&#39;</span><span class="err">，</span><span class="s1">&#39;女&#39;</span><span class="p">)),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">Sno</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">Ssex</span><span class="o">=</span><span class="s1">&#39;女&#39;</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">Sname</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">&#39;Ms.%&#39;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">)</span><span class="err">；</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">完整性约束子句
+    <div id="完整性约束子句" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%ae%8c%e6%95%b4%e6%80%a7%e7%ba%a6%e6%9d%9f%e5%ad%90%e5%8f%a5" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>使用<code>constraint</code>定义约束条件</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Student</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">(</span><span class="w">	</span><span class="n">Sno</span><span class="w">  </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">C1</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">Sno</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">90000</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">99999</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Sname</span><span class="w">  </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">C2</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Sage</span><span class="w">  </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">C3</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">Sage</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">30</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Ssex</span><span class="w">  </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">C4</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">Ssex</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="s1">&#39;男&#39;</span><span class="err">，</span><span class="s1">&#39;女&#39;</span><span class="p">)),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">C5</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">(</span><span class="n">Sno</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">);</span></span></span></code></pre></div></div>
+<ul>
+<li>在<code>Student</code>表上建立了5个约束条件C1、C2、C3、C4、C5</li>
+</ul>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">TEACHER</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">(</span><span class="w">      </span><span class="n">Eno</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w">  </span><span class="k">PRIMARY</span><span class="w">  </span><span class="k">KEY</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Ename</span><span class="w"> </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Job</span><span class="w">  </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Sal</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Deduct</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">Deptno</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">CONSTRAINT</span><span class="w">  </span><span class="n">Eno</span><span class="w"> </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">Deptno</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">DEPT</span><span class="w"> </span><span class="p">(</span><span class="n">Deptno</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">C1</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">Sal</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Deduct</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3000</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">);</span></span></span></code></pre></div></div>
+<ul>
+<li>要求每个教师的应发工资不低于3000元：应发工资等于实发工资Sal与扣除项Deduct之和</li>
+</ul>
+
+<h3 class="relative group">断言
+    <div id="断言" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%96%ad%e8%a8%80" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>创建断言<code>assertion</code>要求一个学期一门课最多150人选修</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">ASSERTION</span><span class="w"> </span><span class="n">assertion1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">CHECK</span><span class="p">(</span><span class="mi">150</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w">                             		</span><span class="k">FROM</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	  </span><span class="k">GROUP</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">cno</span><span class="p">,</span><span class="n">TERM</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">);</span></span></span></code></pre></div></div>
+<ul>
+<li>根据课程号和学期分组，确定是<strong>一个学期一门课</strong></li>
+</ul>
+<p>删除断言</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">DROP</span><span class="w"> </span><span class="k">ASSERTION</span><span class="w"> </span><span class="n">assertion1</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">触发器
+    <div id="触发器" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%a7%a6%e5%8f%91%e5%99%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>触发器分为</p>
+<ul>
+<li>行级触发器</li>
+<li>语句级触发器</li>
+</ul>
+<p>其区别在于：假设在TEACHER表上创建一个AFTER UPDATE触发器，触发事件是UPDATE语句：UPDATE TEACHER SET Deptno=5;</p>
+<p>假设表TEACHER有1000行</p>
+<ul>
+<li>如果是语句级触发器，那么执行完该语句后，触发动作只发生一次</li>
+<li>如果是行级触发器，触发动作将执行1000次</li>
+</ul>
+<p>定义触发器</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">create</span><span class="w"> </span><span class="k">trigger</span><span class="w">  </span><span class="n">SC_T</span><span class="w">		
+</span></span></span><span class="line"><span class="cl"><span class="k">after</span><span class="w"> </span><span class="k">update</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="o">`</span><span class="n">Grade</span><span class="o">`</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">SC</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">referencing</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">OLD</span><span class="w"> </span><span class="k">row</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">OldTuple</span><span class="p">,</span><span class="w"> </span><span class="o">#</span><span class="err">声明老行的别名</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">NEW</span><span class="w"> </span><span class="k">row</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">NewTuple</span><span class="p">,</span><span class="w"> </span><span class="o">#</span><span class="err">声明新行的别名</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">for</span><span class="w"> </span><span class="k">each</span><span class="w"> </span><span class="k">row</span><span class="w"> 	
+</span></span></span><span class="line"><span class="cl"><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">NewTuple</span><span class="p">.</span><span class="n">Grade</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">.</span><span class="mi">1</span><span class="o">*</span><span class="n">OldTuple</span><span class="p">.</span><span class="n">Grade</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">insert</span><span class="w"> </span><span class="k">into</span><span class="w"> </span><span class="n">SC_U</span><span class="p">(</span><span class="n">Sno</span><span class="p">,</span><span class="n">Cno</span><span class="p">,</span><span class="n">OldGrade</span><span class="p">,</span><span class="n">NewGrade</span><span class="p">)</span><span class="w">  
+</span></span></span><span class="line"><span class="cl"><span class="k">values</span><span class="w"> </span><span class="p">(</span><span class="n">OldTuple</span><span class="p">.</span><span class="n">Sno</span><span class="p">,</span><span class="n">OldTuple</span><span class="p">.</span><span class="n">Cno</span><span class="p">,</span><span class="n">OldTuple</span><span class="p">.</span><span class="n">Grade</span><span class="p">,</span><span class="n">NewTuple</span><span class="p">.</span><span class="n">Grade</span><span class="p">);</span></span></span></code></pre></div></div>
+<ul>
+<li><code>update</code>后用<code>of 列名</code>来表明绑定修改的列</li>
+<li><code>after</code>申明触发在修改之后</li>
+<li><code>REFERENCING NEW|OLD ROW AS</code>声明新老行的名字</li>
+</ul>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">Student_Count</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">AFTER</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Student</span><span class="w">  </span><span class="cm">/*指明触发器激活的时间是在执行INSERT后*/</span><span class="w">     
+</span></span></span><span class="line"><span class="cl"><span class="k">REFERENCING</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">     </span><span class="k">NEW</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">DELTA</span><span class="w"> </span><span class="cm">/*声明新表的别名为DELTA*/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">FOR</span><span class="w"> </span><span class="k">EACH</span><span class="w"> </span><span class="k">STATEMENT</span><span class="w"> </span><span class="cm">/*语句级触发器, 即执行完INSERT语句后下面的触发动作体才执行一次*/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">StudentInsertLog</span><span class="w"> </span><span class="p">(</span><span class="n">Numbers</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">DELTA</span></span></span></code></pre></div></div>
+<p>激活触发器，一条语句被执行时，遵循以下顺序</p>
+<ul>
+<li>执行该表上的BEFORE触发器</li>
+<li>激活触发器的SQL语句</li>
+<li>执行该表上的AFTER触发器</li>
+</ul>
+<p>删除触发器：DROP TRIGGER &lt;触发器名&gt; ON &lt;表名&gt;</p>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fcs%2Fdata-algorithm%2Fdatabases%2Fdatabase-systems-overview%2F&amp;subject=%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%BF%B0"
+          title="通过电子邮件发送"
+          aria-label="通过电子邮件发送">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">相关文章</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="触发器和半导体存储电路"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          触发器和半导体存储电路
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-17T00:00:00&#43;08:00">2022-05-17</time><span class="px-2 text-primary-500">&middot;</span><span>6135 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">13 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数字电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Linear Algebra Done Right"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/sec/mathematics/linear-algebra/linear-algebra-done-right/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Linear Algebra Done Right
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>7950 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">16 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    线性代数
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="汇编语言基础"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/computer-systems/assembly-and-compilers/assembly-language-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          汇编语言基础
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>5428 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">11 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%B1%87%E7%BC%96%E4%B8%8E%E7%BC%96%E8%AF%91/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    汇编与编译
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="组合逻辑电路"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/digital-circuits/combinational-logic-circuits/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          组合逻辑电路
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-12T00:00:00&#43;08:00">2022-05-12</time><span class="px-2 text-primary-500">&middot;</span><span>5174 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">11 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数字电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="隐马尔科夫和机器学习"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/hmm-and-machine-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          隐马尔科夫和机器学习
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-09T00:00:00&#43;08:00">2022-05-09</time><span class="px-2 text-primary-500">&middot;</span><span>5404 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">11 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="不确定知识和概率推理"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          不确定知识和概率推理
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-27T00:00:00&#43;08:00">2022-04-27</time><span class="px-2 text-primary-500">&middot;</span><span>9314 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="马尔可夫决策和强化学习"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/mdp-and-reinforcement-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          马尔可夫决策和强化学习
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-24T00:00:00&#43;08:00">2022-04-24</time><span class="px-2 text-primary-500">&middot;</span><span>5559 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="逻辑代数基础和门电路"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          逻辑代数基础和门电路
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-15T00:00:00&#43;08:00">2022-04-15</time><span class="px-2 text-primary-500">&middot;</span><span>6143 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">13 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数字电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="搜索约束满足与博弈"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/search-constraint-satisfaction-and-games/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          搜索约束满足与博弈
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-12T00:00:00&#43;08:00">2022-04-12</time><span class="px-2 text-primary-500">&middot;</span><span>7659 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">16 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/cs/data-algorithm/databases/database-design-and-application/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;数据库设计与应用
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2022-06-08T00:00:00&#43;08:00">2022-06-08</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="返回顶部"
+    title="返回顶部">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/cs/"
+                title="">
+                
+                计算机科学
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/te/"
+                title="">
+                
+                技术工程
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/sec/"
+                title="">
+                
+                网络空间安全
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/blog/"
+                title="随笔">
+                
+                随笔
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/tags/"
+                title="Tags">
+                
+                标签
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/archives/"
+                title="文章">
+                
+                文章
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        由 <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Blowfish</a> 强力驱动
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="搜索"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="搜索"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="搜索"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="关闭 (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

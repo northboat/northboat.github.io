@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Infrastructure on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/en/tags/infrastructure/</link>
+    <description>Recent content in Infrastructure on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Tue, 07 Jul 2026 22:15:03 +0800</lastBuildDate><atom:link href="https://northboat.github.io/en/tags/infrastructure/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Linux Systems and Operations</title>
+      <link>https://northboat.github.io/en/te/system-design/infrastructure/linux-system-and-ops/</link>
+      <pubDate>Tue, 04 May 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/system-design/infrastructure/linux-system-and-ops/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Basic Commands&#xD;&#xA;    &lt;div id=&#34;basic-commands&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#basic-commands&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;Environment&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Local Manjaro: &lt;code&gt;6.1.12-1-MANJARO&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;Target machine Debian: &lt;code&gt;5.10.0-19-amd64&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;Cloud server: CentOS 7.6 (damn Alibaba)&lt;/li&gt;&#xA;&lt;li&gt;ssh: &lt;code&gt;OpenSSH_9.2p1, OpenSSL 3.0.8 7 Feb 2023&lt;/code&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Connecting to a Server&#xD;&#xA;    &lt;div id=&#34;connecting-to-a-server&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#connecting-to-a-server&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Local connection: use WinSCP and PuTTY to connect to the remote server&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>MySQL and Indexes</title>
+      <link>https://northboat.github.io/en/te/system-design/infrastructure/mysql-and-indexes/</link>
+      <pubDate>Sat, 01 May 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/system-design/infrastructure/mysql-and-indexes/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;Relational DB Fundamentals&#xD;&#xA;    &lt;div id=&#34;relational-db-fundamentals&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#relational-db-fundamentals&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;MySQL Initialization&#xD;&#xA;    &lt;div id=&#34;mysql-initialization&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#mysql-initialization&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Installing and initializing on Windows&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Docker and Image Building</title>
+      <link>https://northboat.github.io/en/te/system-design/infrastructure/docker-and-image-building/</link>
+      <pubDate>Sat, 08 May 2021 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/system-design/infrastructure/docker-and-image-building/</guid>
+      <description>&lt;p&gt;Orchestration is always the soul of container technology&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Docker Fundamentals&#xD;&#xA;    &lt;div id=&#34;docker-fundamentals&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#docker-fundamentals&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Docker Overview&#xD;&#xA;    &lt;div id=&#34;docker-overview&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#docker-overview&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Development is operations: releasing a project means packaging and shipping the jar + Redis + MySQL + ES together with the environment. Environment configuration is a real hassle — every machine needs the environment deployed on it, which is time-consuming and laborious&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Redis Caching and Distribution</title>
+      <link>https://northboat.github.io/en/te/system-design/infrastructure/redis-cache-and-distributed/</link>
+      <pubDate>Tue, 09 Sep 2025 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/system-design/infrastructure/redis-cache-and-distributed/</guid>
+      <description>&lt;h2 class=&#34;relative group&#34;&gt;NoSQL KV Databases&#xD;&#xA;    &lt;div id=&#34;nosql-kv-databases&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#nosql-kv-databases&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;Three main usage scenarios&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Data caching&lt;/li&gt;&#xA;&lt;li&gt;Distributed locks&lt;/li&gt;&#xA;&lt;li&gt;Message queues (simple publish-subscribe scenarios)&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Old-School Installation&#xD;&#xA;    &lt;div id=&#34;old-school-installation&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#old-school-installation&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;Upload the installation package to the server&amp;rsquo;s /opt directory and extract it&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>K8s Clusters and Operations</title>
+      <link>https://northboat.github.io/en/te/system-design/infrastructure/k8s-cluster-and-ops/</link>
+      <pubDate>Tue, 07 Jul 2026 22:15:03 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/system-design/infrastructure/k8s-cluster-and-ops/</guid>
+      <description>&lt;p&gt;&amp;ldquo;Orchestration&amp;rdquo; is always the soul of container cloud projects, and the Linux process model is profoundly significant to containers themselves&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Why can a container only run &amp;ldquo;one process&amp;rdquo;?&lt;/li&gt;&#xA;&lt;li&gt;Why does a JVM parameter I&amp;rsquo;ve always used stop working inside a container?&lt;/li&gt;&#xA;&lt;li&gt;Why can&amp;rsquo;t Kubernetes pin an IP address? And how do you debug when container networking fails?&lt;/li&gt;&#xA;&lt;li&gt;What exactly is the difference between StatefulSet and Operator in Kubernetes?&lt;/li&gt;&#xA;&lt;li&gt;How are concepts like PV and PVC actually used?&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Kubernetes Fundamentals&#xD;&#xA;    &lt;div id=&#34;kubernetes-fundamentals&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#kubernetes-fundamentals&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://github.com/kubernetes/kubernetes&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;opens in a new tab&#34;&gt;GitHub - kubernetes/kubernetes: Production-Grade Container Scheduling and Management · GitHub&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://k8s.sunnysfamily.hk/&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;opens in a new tab&#34;&gt;K8S Teaching and Training Platform&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Pod Concepts&#xD;&#xA;    &lt;div id=&#34;pod-concepts&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#pod-concepts&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;A few core concepts of pods&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

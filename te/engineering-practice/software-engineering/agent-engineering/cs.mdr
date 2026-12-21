@@ -1,0 +1,446 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+
+# Zulu 编码规范规则，基于百度Go编码规范v1.3 https://ku.baidu-int.com/knowledge/HFVrC7hq1Q/pKzJfZczuc/a1zD7CMpKX/AD4lVjdO8PfAC6
+
+## 命名规范
+1. 变量、常量、函数名使用驼峰法(camelCase)进行命名
+- 对于常见的缩写词，如 `ID`, `URL`, `IP`, `HTTP`, `UID`，在命名中保持全大写或全小写的一致性，推荐全大写(遵循导出规则时需要全小写)，例如 `userID`, `ipAddr`, `requestURL`。常用的缩写名单：`ACL`, `API`, `ASCII`, `CPU`, `CSS`,`DNS`, `EOF`, `GUID`, `HTML`, `HTTP`,`HTTPS`, `ID`, `IP`, `JSON`, `QPS`, `RAM`, `RPC`, `SLA`, `SMTP`, `SQL`,`SSH`, `TCP`, `TLS`, `TTL`, `UDP`,`UI`, `GID`, `UID`, `UUID`, `URI`, `URL`, `UTF8`, `VM`, `XML`, `XMPP`,`XSRF`, `XSS`, `SIP`, `RTP`, `AMQP`,`DB`, `TS`
+- **必须**常量首字母大写
+- 示例：
+```go
+const FileNotExistsCode = 404
+const DialTimeout = 1
+
+func ServeHTTP(rw ResponseWriter, req *Request) {
+}
+
+type serverHandler struct {
+    srv *Server
+}
+```
+
+2. error类型的顶级变量添加err活Err前缀
+- 需要导出的变量添加Err前缀，无需导出的变量，添加err前缀
+- 示例：
+```go
+var (
+    ErrDial      = errors.New("dial")
+    errNotFound  = errors.New("not found")
+)
+```
+
+3. **禁止**receiver使用self、this命名
+- 同一个 receiver 的名称应该简短且保持一致
+- 示例：
+```go
+type User struct{
+    id   int64
+    name string
+}
+
+// ID 返回用户ID
+func (u *User) ID() int64 {
+    return u.id
+}
+
+// Name 返回用户名
+func (u *User) Name() string {
+    return u.name
+}
+```
+
+4. 包名应该简短、全小写、并且不要使用下划线
+- **禁止**使用下划线、驼峰作为包名
+- **避免**和标准库的包名重名
+
+5. 包内类型不以包名为前缀
+- 对于包内的```func/struct/var/const```等不再添加包名作为前缀。
+- 示例：
+```go
+package net
+
+// Dial 拨号
+func Dial(network, address string) (Conn, error) {
+	var d Dialer
+	return d.Dial(network, address)
+}
+```
+- 包内可以包含与包名同名的类型
+- 示例：
+```go
+package message
+
+type Message struct{
+   Name string
+}
+```
+
+## 文件规范
+1. 文件名应使用小写字母，并以`.go`为后缀，满足正则`[a-z0-9_]+.go`
+2. 每行代码不超过160个字符
+3. 单测文件和代码文件放在同一个目录下，如代码文件为 hello.go，则单测文件为 hello_test.go
+4. 测试数据文件应放在单测文件`_test.go`同级目录下的`testdata`目录里
+5. **建议**单个文件不超过2000行
+6. 同一个struct的方法应在同一个文件里
+
+## 语言规范
+1. **禁止**在if、for中对bool类型进行等值判断
+- 示例：
+```go
+func foo() {
+	var ok bool
+	for ok {
+		println("true")
+	}
+    
+    if !ok{
+        println("false")
+    }
+}
+```
+
+2. 当函数以else结尾时，应删除else语句直接return
+- 示例：
+```go
+func checkID(id int) error {
+	if id > 0 {
+		return nil
+	}
+	return errors.New("i'm failed")
+}
+
+// checkValid verifies a b c is valid data.
+func checkValid(a,b,c int) error {
+    if a < 0 {
+        return fmt.Errorf("invalid a=%d", a)
+    }
+    if b < 0 {
+        return fmt.Errorf("invalid b=%d", b)
+    }
+    if c < 0 {
+        return fmt.Errorf("invalid c=%d", c)
+    }
+    return nil
+}
+```
+
+3. error类型始终放在返回参数末尾
+- 示例：
+```go
+// MissileFactory 火箭工厂实例
+func MissileFactory(name string) (*DF, error) {
+    switch name {
+    case "df21d":
+         return new(DF21D), nil
+    case "df17":
+         return new(DF17), nil 
+    }
+    return nil, errUnknownMissileName
+}
+```
+
+4. 函数返回值中的error必须处理，defer调用除外(defer 调用时的 error，可以打印到日志)，若要明确忽略错误，可采用将error赋值给`_`的方式。
+- 示例：
+```go
+num, _ := strconv.Atoi(req.GetQuery("num")) // 当参数 num 不存在是读取到空字符串
+//  num 参数无关紧要，传错了也没关系的时候，就可以这样处理
+if num > 0{
+    // do something
+}
+
+num2, err := strconv.Atoi(req.GetQuery("num2")) // 当参数 num2 不存在是读取到空字符串
+if err != nil{
+    // do something
+    return err
+}
+```
+
+5. 包装error时，应使用fmt.Errorf并配合%w，若有多层函数调用，建议对下层函数返回的error包装后在返回，包装的时候可以补充一些参数信息以方便排查。
+- 示例：
+```go
+fmt.Errorf("%w, id=%d", err, 1)
+```
+
+6. 当入参包含context.Context时，总是作为第一个参数
+- 示例：
+```go
+// Query 查询
+func Query(ctx context.Context, id int64) (*User, error){
+    // do something
+}
+```
+
+7. 如果receiver是struct，且包含sync.Mutex类型字段，则必须使用指针避免拷贝
+- 示例：
+```go
+package user
+
+import "sync"
+
+// User 用户结构体
+type User struct {
+	mux sync.Mutex
+}
+
+// Save 保存
+func Save(u *User) error {
+	// do something
+	return nil
+}
+```
+
+8. 如果receiver是map、函数或者chan类型，类型不可以是指针
+- 示例：
+```go
+// Data 详细数据
+type Data map[string]interface{}
+
+// String 序列化
+func (d Data) String() string {
+	bf, err := json.Marshal(d)
+	if err != nil {
+		return err.Error()
+	}
+	return string(bf)
+}
+```
+
+9. 如果receiver是slice，并且方法不会进行reslice或者重新分配slice，类型不可以是指针
+
+10. **禁止**在for循环中使用defer，若确实需要使用defer，可以将逻辑封装为一个独立函数或者使用闭包
+- 示例：
+```go
+func readFiles(files []string) {
+	for i:=0;i<len(files);i++{
+		readFile(files[i])
+	}
+}
+
+func readFile(name string){
+	f,err:=os.Open(name)
+	if err!=nil{
+		println(err.Error())
+		return
+	}
+	defer f.Close()
+	bf,err:=io.ReadAll(f)
+	if err!=nil{
+		println(err.Error())
+	}else{
+		println(string(bf))
+	}
+}
+```
+
+11. 函数的圈复杂度不得高于30
+
+12. 给struct赋值时，**禁止**省略字段名
+
+13. 如果receiver是struct/array，建议使用指针
+
+14. 申明slice时，建议使用var方式申明，若能预估大小，建议预分配大小
+- 示例：
+```go
+// 申明slice的例子
+var ids []int
+
+// 另一个例子：
+names := make([]string, 0, len(users))
+// 预分配，避免了扩容
+for i := 0; i < len(users); i++ {
+	if len(users[i].Name) > 2 {
+		names = append(names, users[i].Name)
+	}
+}
+```
+
+15. 一个struct定义内，最多embedding一个struct，且embedding只用于" is a "的语义下，不用于" has a "的语义下
+- 示例：
+```go
+// Animal 动物
+type Animal struct {
+    // Name 名字
+    Name string
+    // ...
+}
+
+// Eye 眼睛
+type Eye struct {
+    // ....
+}
+
+type Dog struct {
+    Animal  // 是 Animal    
+    eye Eye // 有  Eye   
+}
+```
+
+16. 函数参数不建议超过5个，**建议**大于5个时通过struct进行包装
+
+17. 函数返回值小于等于3个，**建议**大于3个时通过struct进行包装
+
+## 风格规范
+1. 所有导出类型（如常量、变量、函数、struct等）都需要添加注释
+
+2. 全局同一类型的常量和变量，应定义在同一个分组里
+- 示例：
+```go
+// StreamStatus 流状态
+type StreamStatus int64
+
+// stream 状态
+const (
+	// StreamStatusNeedShake 等待握手
+	StreamStatusNeedShake StreamStatus = iota
+
+	// StreamStatusReady 就绪
+	StreamStatusReady
+
+	// StreamStatusOnClose 准备关闭
+	StreamStatusOnClose
+)
+```
+
+3. 包的注释应以`Package`为前缀
+
+4. 函数之间应有1个空行
+- 示例：
+```go
+func hello() {
+   // do something
+}
+
+func world() {
+  // do something
+}
+```
+
+5. 类型定义之间应有1个空行
+- 示例：
+```go
+type (
+    // Connector 网络连接器
+	Connector interface {
+		// Pick 暴露 address picker 的 Pick 方法给 Request 使用
+		Pick(context.Context, ...interface{}) (net.Addr, error)
+
+		// Connect 创建一个新的网络连接
+		// 	应确保当返回 error==nil 时，conn 不为 nil
+		Connect(ctx context.Context, addr net.Addr) (net.Conn, error)
+	}
+
+	// HasStrategy 带有负载均衡策略的 Connector 的策略名称
+	HasStrategy interface {
+		Strategy() string
+	}
+)
+```
+
+6. 函数内不同的业务逻辑采用单个空行分隔
+
+7. 尽量不要在程序中直接写数组、特殊字符串，而是**推荐**用常量代替
+
+8. 在函数内部不使用分组方式定义常量和变量
+- 示例：
+```go
+func hello() {
+    var addr net.addr
+    var err error
+  
+   // do tomething
+}
+```
+
+## 编程实践
+1. switch使用时，类型断言的时候可以直接赋值，而不是到 case 语句里重新类型转换，如此代码更简洁
+- 示例：
+```go
+switch v := val.(type) {
+	case int:
+		return v, true
+	case string:
+	    num, err := strconv.Atoi(v)
+		return num, err==nil		
+}
+```
+
+2. 函数参数和返回值
+- 对于“逻辑判断型”函数，返回值的意义代表“真”或“假”，返回值类型定义为bool，这种函数取名建议使用前缀`Is`、`Has`等，入`IsPublic()`、`HasMoney()`
+- 对于“操作型”的函数，返回值的意义代表“成功”或“失败”，返回值类型定义为error，如果成功，则返回nil，如果失败，则返回对应的error值
+- 对于“获取数据型”的函数，返回值的意义代表“有数据”或“无数据/获取数据失败”，返回值类型定义为(data, error)，正常情况下，返回为：(data, nil)，异常情况下，返回为：(data, error)
+
+3. 避免在库代码或可被复用的模块中使用 panic，除非是不可恢复的程序错误，若函数有 panic 的可能，建议使用`MustXXX`的方式命名，如标准库的`regexp.MustCompile`
+
+4. 类型转换失败是会panic的，若值可能有多种类型，建议使用`val, ok := obj.(MyType)`
+- 示例：
+```go
+if _, ok := i.(string) ; !ok {
+	// handle the error gracefully
+}
+```
+
+5. 遵循防御性编码原则，当操作有多个层级的结构体时，需要对每个层级做空指针或者空数据判别，特别是在处理复杂的页面结构时
+- 示例：
+```go
+type section struct {
+    item   *sectionItem
+}
+
+type sectionItem struct {
+    path string
+}
+
+var errInvalidSection = errors.New("section or section.item is nil")
+func actionPath(section *section) (path string, err error) {
+    if section == nil || section.item == nil {
+        return "",errInvalidSection
+    }
+    
+    // ...
+}
+```
+
+6. 关于 Lock 的使用，如果锁的临界区内的逻辑较复杂，无法完全避免 panic 的发生，则应使用 defer 来调用 Unlock
+- 示例
+```go
+func doDemo() {
+    lock.Lock()
+    defer lock.Unlock()
+
+    // 访问临界区
+}
+
+// 若出现 panic，锁也会释放
+// panic 只影响了这一个请求
+```
+
+7. 使用正则表达式时，应对正则预编译，避免使用时候的临时编译
+- 示例
+```go
+var nameReg = regexp.MustCompile(`^hello\d+$`)
+
+func isNameMatchV1(name string) bool {
+	return nameReg.MatchString(name)
+}
+// 若正则编译失败，在程序启动阶段立马能发现
+```
+
+8. 字符串不区分大小写的比较可以使用`strings.EqualFold`、`bytes.EqualFold`，bytes 的对比可以使用`bytes.Equal`
+- 示例：
+```go
+var x, y string
+
+if strings.EqualFold(x, y) {
+    // do something
+}
+
+var x1, y1 []byte
+
+if bytes.Equal(x1, y1) {
+    // do something
+}
+```

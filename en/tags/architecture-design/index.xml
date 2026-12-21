@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Architecture Design on Northboat&#39;s Blog</title>
+    <link>https://northboat.github.io/en/tags/architecture-design/</link>
+    <description>Recent content in Architecture Design on Northboat&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <copyright>© 2020~2026 Northboat</copyright>
+    <lastBuildDate>Mon, 18 May 2026 22:17:19 +0800</lastBuildDate><atom:link href="https://northboat.github.io/en/tags/architecture-design/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Microservices and Monorepo</title>
+      <link>https://northboat.github.io/en/te/system-design/architecture-design/microservices-and-monorepo/</link>
+      <pubDate>Wed, 04 Feb 2026 22:17:19 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/system-design/architecture-design/microservices-and-monorepo/</guid>
+      <description>&lt;p&gt;People in the software industry love to do this — take a word and extend it to a host of subtle and mutually contradictory meanings, such as &amp;ldquo;architecture&amp;rdquo; — &lt;em&gt;Patterns of Enterprise Application Architecture&lt;/em&gt;&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Design Patterns and Domain-Driven Design</title>
+      <link>https://northboat.github.io/en/te/system-design/architecture-design/design-patterns-and-ddd/</link>
+      <pubDate>Mon, 18 May 2026 22:17:19 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/system-design/architecture-design/design-patterns-and-ddd/</guid>
+      <description>&lt;p&gt;DDD (Domain-Driven Design)&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://www.cnblogs.com/Microants/p/19069971&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;opens in a new tab&#34;&gt;Chapter 2: Fundamentals of Domain-Driven Design - Gao Hongshun - Blog Garden&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://bugstack.cn/md/develop/framework/ddd/2019-10-15-DDD%E4%B8%93%E9%A2%98%E6%A1%88%E4%BE%8B%E4%B8%80%E3%80%8A%E5%88%9D%E8%AF%86%E9%A2%86%E5%9F%9F%E9%A9%B1%E5%8A%A8%E8%AE%BE%E8%AE%A1DDD%E8%90%BD%E5%9C%B0%E3%80%8B.html&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34; data-new-tab-note=&#34;opens in a new tab&#34;&gt;DDD Case Study 1 &amp;ldquo;Getting to Know Domain-Driven Design (DDD) in Practice&amp;rdquo; | Xiao Fuge, bugstack Wormhole Stack&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The core goal of software design: high cohesion, low coupling&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>GenFlow Agent Architecture</title>
+      <link>https://northboat.github.io/en/te/system-design/architecture-design/genflow-agent-architecture/</link>
+      <pubDate>Fri, 17 Apr 2026 00:00:00 +0800</pubDate>
+      
+      <guid>https://northboat.github.io/en/te/system-design/architecture-design/genflow-agent-architecture/</guid>
+      <description>&lt;p&gt;The evolution of internet products in the AI era goes from fixed return values to high-quality probabilistic returns — that is the shape of large-model-driven products.&lt;/p&gt;&#xA;&#xD;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;GenFlow Product Architecture&#xD;&#xA;    &lt;div id=&#34;genflow-product-architecture&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#genflow-product-architecture&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h2&gt;&#xD;&#xA;&#xD;&#xA;&lt;h3 class=&#34;relative group&#34;&gt;Entropy Increase and Self-Evolution&#xD;&#xA;    &lt;div id=&#34;entropy-increase-and-self-evolution&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xD;&#xA;    &#xD;&#xA;    &lt;span&#xD;&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xD;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#entropy-increase-and-self-evolution&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xD;&#xA;    &lt;/span&gt;&#xD;&#xA;    &#xD;&#xA;&lt;/h3&gt;&#xD;&#xA;&lt;p&gt;ToC products and technology are two different things — neither completely separate nor strongly correlated. Good technology does not necessarily produce a good product, and a good product does not necessarily depend on absolutely superior technology. Adequate technology + user experience = a good product.&lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

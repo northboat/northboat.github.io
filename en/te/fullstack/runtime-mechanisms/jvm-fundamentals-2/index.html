@@ -1,0 +1,4251 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>JVM Fundamentals (Part 2) &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="JVM Fundamentals (Part 2) &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Garbage collection algorithms and collectors per generation, common JVM parameters and diagnostic tools, and features of each JDK version">
+  
+  
+    <meta name="keywords" content="Runtime Mechanisms,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="JVM Fundamentals (Part 2)">
+	<meta property="og:description" content="Garbage collection algorithms and collectors per generation, common JVM parameters and diagnostic tools, and features of each JDK version">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="te">
+		<meta property="article:published_time" content="2025-10-29T20:02:21+08:00">
+		<meta property="article:modified_time" content="2025-10-29T20:02:21+08:00">
+		<meta property="article:tag" content="Runtime Mechanisms">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="JVM Fundamentals (Part 2)">
+	<meta name="twitter:description" content="Garbage collection algorithms and collectors per generation, common JVM parameters and diagnostic tools, and features of each JDK version">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Technology Engineering",
+    "name": "JVM Fundamentals (Part 2)",
+    "headline": "JVM Fundamentals (Part 2)",
+    "description": "Garbage collection algorithms and collectors per generation, common JVM parameters and diagnostic tools, and features of each JDK version",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2025",
+    "dateCreated": "2025-10-29T20:02:21\u002b08:00",
+    "datePublished": "2025-10-29T20:02:21\u002b08:00",
+    
+    "dateModified": "2025-10-29T20:02:21\u002b08:00",
+    
+    "keywords": ["Runtime Mechanisms"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/",
+    "wordCount":  4368 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Runtime Mechanisms",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Full-Stack Development",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Technology Engineering",
+            "item": "https://northboat.github.io/en/te/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "JVM Fundamentals (Part 2)",
+        "item": "https://northboat.github.io/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="JVM Fundamentals (Part 2)">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="JVM Fundamentals (Part 2)">
+              English
+            </span>
+          </a>
+        
+          <a href="/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="JVM 基础（二）">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="JVM Fundamentals (Part 2)">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="JVM Fundamentals (Part 2)">
+              English
+            </span>
+          </a>
+        
+          <a href="/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="JVM 基础（二）">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/lavalamp.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/te/"
+      >Technology Engineering</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Full-Stack Development</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Runtime Mechanisms</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/"
+      >JVM Fundamentals (Part 2)</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        JVM Fundamentals (Part 2)
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-10-29T20:02:21&#43;08:00">2025-10-29</time><span class="px-2 text-primary-500">&middot;</span><span>4368 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/runtime-mechanisms/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Runtime Mechanisms
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#gc-garbage-collection">GC Garbage Collection</a>
+      <ul>
+        <li><a href="#garbage-collection-mechanism">Garbage Collection Mechanism</a></li>
+        <li><a href="#garbage-marking">Garbage Marking</a></li>
+        <li><a href="#garbage-collection-algorithms">Garbage Collection Algorithms</a></li>
+        <li><a href="#generational-collection-algorithm">Generational Collection Algorithm</a></li>
+      </ul>
+    </li>
+    <li><a href="#java-garbage-collectors">Java Garbage Collectors</a>
+      <ul>
+        <li><a href="#common-garbage-collectors">Common Garbage Collectors</a></li>
+        <li><a href="#serial-and-parallel-gc">Serial and Parallel GC</a></li>
+        <li><a href="#the-cms-garbage-collector">The CMS Garbage Collector</a></li>
+        <li><a href="#the-g1-garbage-collector">The G1 Garbage Collector</a></li>
+        <li><a href="#the-zgc-garbage-collector">The ZGC Garbage Collector</a></li>
+      </ul>
+    </li>
+    <li><a href="#common-jvm-parameters">Common JVM Parameters</a>
+      <ul>
+        <li><a href="#heap-memory-related">Heap Memory Related</a>
+          <ul>
+            <li><a href="#heap-memory-size">Heap Memory Size</a></li>
+            <li><a href="#young-generation-memory-size">Young Generation Memory Size</a></li>
+            <li><a href="#metaspace-memory-size">Metaspace Memory Size</a></li>
+          </ul>
+        </li>
+        <li><a href="#garbage-collection-related">Garbage Collection Related</a></li>
+        <li><a href="#handling-oom">Handling OOM</a></li>
+      </ul>
+    </li>
+    <li><a href="#jvm-testing-and-tools">JVM Testing and Tools</a>
+      <ul>
+        <li><a href="#jmh">JMH</a></li>
+        <li><a href="#gc-stress-test">gc-stress-test</a></li>
+        <li><a href="#jconsole">JConsole</a></li>
+      </ul>
+    </li>
+    <li><a href="#jdk-features-by-version">JDK Features by Version</a>
+      <ul>
+        <li><a href="#java-8">Java 8</a></li>
+        <li><a href="#java-9">Java 9</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#gc-garbage-collection">GC Garbage Collection</a>
+      <ul>
+        <li><a href="#garbage-collection-mechanism">Garbage Collection Mechanism</a></li>
+        <li><a href="#garbage-marking">Garbage Marking</a></li>
+        <li><a href="#garbage-collection-algorithms">Garbage Collection Algorithms</a></li>
+        <li><a href="#generational-collection-algorithm">Generational Collection Algorithm</a></li>
+      </ul>
+    </li>
+    <li><a href="#java-garbage-collectors">Java Garbage Collectors</a>
+      <ul>
+        <li><a href="#common-garbage-collectors">Common Garbage Collectors</a></li>
+        <li><a href="#serial-and-parallel-gc">Serial and Parallel GC</a></li>
+        <li><a href="#the-cms-garbage-collector">The CMS Garbage Collector</a></li>
+        <li><a href="#the-g1-garbage-collector">The G1 Garbage Collector</a></li>
+        <li><a href="#the-zgc-garbage-collector">The ZGC Garbage Collector</a></li>
+      </ul>
+    </li>
+    <li><a href="#common-jvm-parameters">Common JVM Parameters</a>
+      <ul>
+        <li><a href="#heap-memory-related">Heap Memory Related</a>
+          <ul>
+            <li><a href="#heap-memory-size">Heap Memory Size</a></li>
+            <li><a href="#young-generation-memory-size">Young Generation Memory Size</a></li>
+            <li><a href="#metaspace-memory-size">Metaspace Memory Size</a></li>
+          </ul>
+        </li>
+        <li><a href="#garbage-collection-related">Garbage Collection Related</a></li>
+        <li><a href="#handling-oom">Handling OOM</a></li>
+      </ul>
+    </li>
+    <li><a href="#jvm-testing-and-tools">JVM Testing and Tools</a>
+      <ul>
+        <li><a href="#jmh">JMH</a></li>
+        <li><a href="#gc-stress-test">gc-stress-test</a></li>
+        <li><a href="#jconsole">JConsole</a></li>
+      </ul>
+    </li>
+    <li><a href="#jdk-features-by-version">JDK Features by Version</a>
+      <ul>
+        <li><a href="#java-8">Java 8</a></li>
+        <li><a href="#java-9">Java 9</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          <p>References</p>
+<ul>
+<li><a href="https://juejin.cn/post/6844904048013869064"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Understanding the JVM in Plain Language - Juejin</a></li>
+<li><a href="https://www.bilibili.com/video/BV1he4y1e7nW/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">JVM Crash Course: Learn JVM in 2 Hours, the Shortest and Most Efficient Ever! - Bilibili</a></li>
+<li><a href="https://javaguide.cn/java/jvm/jvm-parameters-intro.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">The Most Important JVM Parameters Summarized | JavaGuide</a></li>
+<li><a href="https://javaguide.cn/java/jvm/jdk-monitoring-and-troubleshooting-tools.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">JDK Monitoring and Troubleshooting Tools Summarized | JavaGuide</a></li>
+<li><a href="https://javaguide.cn/java/jvm/jvm-in-action.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">JVM Online Problem Investigation and Performance Tuning Cases | JavaGuide</a></li>
+</ul>
+
+<h2 class="relative group">GC Garbage Collection
+    <div id="gc-garbage-collection" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#gc-garbage-collection" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>As mentioned earlier, the entire JVM includes the class loading subsystem, runtime data areas, and execution engine, where the execution engine includes</p>
+<ul>
+<li>Interpreter: the program that translates bytecode into machine code</li>
+<li>JIT compiler: the interpreter&rsquo;s &ldquo;cache&rdquo;, caching the machine code corresponding to high-frequency bytecode instructions</li>
+<li>Garbage collector: executes garbage collection algorithms, performing GC in the heap</li>
+</ul>
+<p>Garbage collection is a very important part of tuning</p>
+
+<h3 class="relative group">Garbage Collection Mechanism
+    <div id="garbage-collection-mechanism" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#garbage-collection-mechanism" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>GC (Garbage Collection)</p>
+</blockquote><p>The garbage collectors in the HotSpot VM and their applicable scenarios</p>
+<ul>
+<li>HotSpot VM is Sun&rsquo;s virtual machine for the Java platform, and was the default virtual machine for all Sun JDKs from JDK 1.3 onward. Of course, since Oracle acquired BEA and Sun, HotSpot VM is now Oracle&rsquo;s, which also owns JRockit VM</li>
+</ul>
+<p>GC classification</p>
+<ul>
+<li>Young GC / Minor GC: responsible for garbage collection in the young generation</li>
+<li>Old GC / Major GC: responsible for garbage collection in the old generation. Currently only the CMS collector reclaims the old generation alone; other collectors collect the old generation during whole-heap collection</li>
+<li>Full GC: whole-heap collection</li>
+</ul>
+<p>Why garbage collection? Heap memory is limited; if old garbage objects keep occupying space without doing anything, OOM will occur, so reclamation is necessary</p>
+<ul>
+<li>What is garbage: an object in the JVM with no references pointing to it</li>
+</ul>
+<p>Is garbage collection meant to solve the problem of memory leaks?</p>
+
+<h3 class="relative group">Garbage Marking
+    <div id="garbage-marking" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#garbage-marking" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Mark the garbage first, then reclaim it</p>
+</blockquote><p>The garbage marking phase: find garbage objects in the JVM (mainly in the heap), using the following two methods</p>
+<ul>
+<li>Reference counting</li>
+<li>Reachability analysis</li>
+</ul>
+<p>Reference counting: each object maintains a counter attribute recording how many times the current object is referenced</p>
+<ul>
+<li>Obviously, the implementation is simple: when the counter is 0, it is a garbage object</li>
+<li>Disadvantages: requires extra space and time overhead to store the reference count; <strong>cannot handle the circular reference problem</strong></li>
+</ul>
+<p>What does &ldquo;cannot handle circular references&rdquo; mean? For example, object A references B, while object B references A. If reference counting is used, both counters are 1, making it impossible to determine whether they are garbage (even if both are garbage objects), so this method is rarely used for garbage marking</p>
+<p>Reachability analysis (the most widely used marking method): traverses downward from the GC Root in a tree-like manner; if reachable, a reference exists, otherwise it is a garbage object</p>
+<p>GC Roots are a set of references, including</p>
+<ul>
+<li>Object references corresponding to method parameters and local variables in methods executing on the VM stack</li>
+<li>Object references corresponding to method parameters and local variables in methods executing on the native method stack</li>
+<li>Object references corresponding to static properties and constant properties in the class information stored in the method area</li>
+</ul>
+<p>For each Root, starting from a local variable as the root, references are traversed; if none of the Roots reach object A, then A is marked as a garbage object</p>
+
+<h3 class="relative group">Garbage Collection Algorithms
+    <div id="garbage-collection-algorithms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#garbage-collection-algorithms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p><strong>Mark-Sweep</strong>: traverse to mark reachable objects, then traverse to sweep unreachable objects</p>
+<img src="/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/image-20251020192901920.png">
+<ul>
+<li>Disadvantage: not efficient; produces memory fragmentation</li>
+<li>Advantage: simple idea</li>
+</ul>
+<p><strong>Copying</strong>: each time a reachable object is found, copy it into a contiguous free memory block, then delete the entire original memory block</p>
+<img src="/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/image-20251020193443943.png">
+<p>Advantages</p>
+<ol>
+<li>Higher efficiency: achievable with a single traversal. When a reachable object is found, it is copied directly (in mark-sweep, you must first traverse to find reachable objects, then traverse again to delete unreachable ones)</li>
+<li>No memory fragmentation</li>
+</ol>
+<p>Disadvantages</p>
+<ol>
+<li>If there are many reachable objects, unnecessary copying occurs, reducing performance → suitable for cases with many garbage objects</li>
+<li>Reference addresses in stack frames must be modified</li>
+</ol>
+<p>In the young generation, the flow among the Eden, S0, and S1 areas involves exactly this kind of copying, because the proportion of garbage objects in the young generation is relatively high, making this algorithm worthwhile</p>
+<p><strong>Mark-Compact</strong>: two pointers, compacting in place—essentially the problem <a href="https://leetcode.cn/problems/move-zeroes/description/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Move Zeroes</a>, arranging the non-zero elements (reachable objects) toward the front of the array. But note that mark-compact does not move while traversing; it first traverses, then traverses to move, and finally traverses to sweep</p>
+<img src="/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/image-20251020194232575.png">
+<ul>
+<li>Advantages: no memory fragmentation; no extra memory space needed</li>
+<li>Disadvantage: less efficient than mark-sweep, because the process amounts to mark-compact-sweep; like the copying algorithm, reference addresses in stack frames must be modified</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>Summary</th>
+					<th>Mark-Sweep</th>
+					<th>Mark-Compact</th>
+					<th>Copying</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Time efficiency</td>
+					<td>O(2n)</td>
+					<td>O(3n)</td>
+					<td>O(n)</td>
+			</tr>
+			<tr>
+					<td>Space overhead</td>
+					<td>O(1)</td>
+					<td>O(1)</td>
+					<td>O(n)</td>
+			</tr>
+			<tr>
+					<td>Memory fragmentation</td>
+					<td>Yes</td>
+					<td>No</td>
+					<td>No</td>
+			</tr>
+			<tr>
+					<td>Object moved (address change)</td>
+					<td>No</td>
+					<td>Yes</td>
+					<td>Yes</td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">Generational Collection Algorithm
+    <div id="generational-collection-algorithm" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#generational-collection-algorithm" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>A philosophy rather than a specific algorithm implementation</p>
+</blockquote><p>Almost all garbage collectors use the generational collection algorithm for garbage collection, determined by the differing properties of objects in the young and old generations: the young generation has many garbage objects while the old generation has few</p>
+<p>That is, the density of garbage objects determines which garbage collection algorithm is applied. For example, if there are many garbage objects, using the copying algorithm yields higher benefits; conversely, if there are many reachable objects, the copying algorithm causes unnecessary overhead. Hence garbage collection must be handled by generation</p>
+<ul>
+<li>In the young generation, the copying algorithm is used</li>
+<li>In the old generation, the copying algorithm is not suitable; mark-sweep or mark-compact can be used
+<ul>
+<li>The CMS collector uses the mark-sweep algorithm</li>
+<li>The Serial Old collector uses the mark-compact algorithm</li>
+</ul>
+</li>
+</ul>
+
+<h2 class="relative group">Java Garbage Collectors
+    <div id="java-garbage-collectors" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#java-garbage-collectors" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Common Garbage Collectors
+    <div id="common-garbage-collectors" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#common-garbage-collectors" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Collector</th>
+					<th>Serial/Parallel</th>
+					<th>Working mode</th>
+					<th>Applicable area</th>
+					<th>Algorithm</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Serial GC</td>
+					<td>Serial</td>
+					<td>Worker threads pause, one thread performs GC</td>
+					<td>Young generation</td>
+					<td>Copying</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Serial Old GC</td>
+					<td>Serial</td>
+					<td>Worker threads pause, one thread performs GC</td>
+					<td>Old generation</td>
+					<td>Mark-Compact</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>ParNew GC</td>
+					<td>Parallel</td>
+					<td>Worker threads pause, multiple threads perform GC</td>
+					<td>Young generation</td>
+					<td>Copying</td>
+					<td>Multi-threaded version of Serial GC</td>
+			</tr>
+			<tr>
+					<td>CMS GC</td>
+					<td>Parallel</td>
+					<td>User threads and GC threads execute simultaneously</td>
+					<td>Old generation</td>
+					<td>Mark-Sweep</td>
+					<td>Low pause</td>
+			</tr>
+			<tr>
+					<td>Parallel GC</td>
+					<td>Parallel</td>
+					<td>Worker threads pause, multiple threads perform GC</td>
+					<td>Young generation</td>
+					<td>Copying</td>
+					<td>Compared with ParNew, can dynamically adjust memory allocation; JDK 8 default</td>
+			</tr>
+			<tr>
+					<td>Parallel Old GC</td>
+					<td>Parallel</td>
+					<td>Worker threads pause, multiple threads perform GC</td>
+					<td>Old generation</td>
+					<td>Mark-Compact</td>
+					<td>Replaces the serial Serial Old GC</td>
+			</tr>
+			<tr>
+					<td>G1</td>
+					<td>Parallel</td>
+					<td>User threads and GC threads execute simultaneously</td>
+					<td>Whole heap</td>
+					<td>Region-based algorithm</td>
+					<td>Maximizes throughput with controllable latency; JDK 9 default</td>
+			</tr>
+			<tr>
+					<td>ZGC</td>
+					<td>Parallel</td>
+					<td>User threads and GC threads execute simultaneously</td>
+					<td>Whole heap</td>
+					<td>Page-based algorithm</td>
+					<td>STW time no more than 1 ms, and does not increase with heap size</td>
+			</tr>
+	</tbody>
+</table>
+<p>Among these, Serial / Serial Old GC is a very old pair of collectors (copying + mark-compact)</p>
+<ul>
+<li>Appeared very early</li>
+<li>Fully serial</li>
+<li>May still be used in some very old JDK 8 projects</li>
+</ul>
+<p>ParNew GC and CMS GC form a GC combination (copying + mark-sweep)</p>
+<ul>
+<li>Parallel collection</li>
+<li>The former pauses worker threads, while the latter runs user threads and GC threads simultaneously</li>
+</ul>
+<p>Likewise, Parallel / Parallel Old GC is also a GC combination (copying + mark-compact)</p>
+<ul>
+<li>Both are parallel</li>
+<li>Both pause worker threads, then perform multi-threaded garbage collection</li>
+<li>Is the default GC of JDK 8</li>
+</ul>
+<p>And the final G1 and ZGC both collect the whole heap, using region-based and page-based algorithms respectively. The former (G1) is the default GC of JDK 9, and in this version the CMS collector was deprecated</p>
+<p>Garbage collector parameters (specified when running the JVM)</p>
+<ul>
+<li>-XX: +PrintCommandLineFlags, view the garbage collector in use</li>
+<li>-XX: +UseSerialGC, specify the use of Serial GC and Serial Old GC</li>
+<li>-XX: +UseParNewGC, specify ParNew GC for the young generation; +UseConcMarkSweepGC, specify CMS GC for the old generation</li>
+<li>-XX: +UseParallelGC, specify Parallel GC for the young generation; +UseParallelOldGC, specify Parallel Old GC for the old generation (activating one of these two automatically activates the other)</li>
+</ul>
+<p>It can be seen that in generational collection, the collectors dedicated to the young generation all use the copying algorithm, while the old generation uses mark-compact or mark-sweep, which is consistent with the applicable scenarios of the algorithm properties mentioned earlier</p>
+
+<h3 class="relative group">Serial and Parallel GC
+    <div id="serial-and-parallel-gc" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#serial-and-parallel-gc" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Pronunciation: serial (siri), parallel (pie-rui-le)</p>
+</blockquote><p>Serial GC and Serial Old GC are both serial GCs, used in very early JDK versions. When performing garbage collection, they</p>
+<ul>
+<li>Both pause worker threads, <strong>that is, STW</strong> (Stop The World)</li>
+<li>Then start <strong>one thread</strong> (the meaning of serial here) to execute the garbage collection algorithm on their respective areas (copying algorithm / mark-compact algorithm)</li>
+</ul>
+<p>Because machines at that time generally had only one CPU, these were designed without too many considerations—one thread was enough</p>
+<p>Parallel GC and Parallel GC are like multi-threaded versions of Serial. They likewise perform STW, then start multiple threads to execute the garbage collection algorithm (copying algorithm / mark-compact algorithm)</p>
+<ul>
+<li>Why STW? What happens if collection runs concurrently with user threads? The answer is that it may cause missed marks and erroneous deletions of garbage objects</li>
+<li>Then why do some algorithms not need STW?</li>
+</ul>
+
+<h3 class="relative group">The CMS Garbage Collector
+    <div id="the-cms-garbage-collector" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-cms-garbage-collector" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>The CMS garbage collector was marked as deprecated in Java 9, that is, abandoned, and was removed in Java 14</p>
+</blockquote><p>A collector for the old generation, whose corresponding young-generation collection partner is ParNew GC</p>
+<p>CMS (ConcMarkSweep, concurrent mark sweep), whose main feature is &ldquo;low pause&rdquo;, that is, shorter STW time. This makes the garbage collection process longer, but this seems not to affect the user experience, because users do not perceive garbage collection; they just feel that STW is shorter and their tasks run faster. In reality, however, program throughput is lower (fewer user threads executed per unit of time), because concurrent garbage collection slows the program down</p>
+<img src="/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/image-20251030213357417.png">
+<p>Blue arrows are user threads, yellow arrows are garbage collection threads</p>
+<ul>
+<li>Initial mark phase: only marks objects reachable one level below the GC Roots. Although this process involves STW, it is very short</li>
+<li>Concurrent mark phase: the most time-consuming phase, using the <strong>tri-color algorithm</strong> to reduce misjudgments of garbage objects caused by concurrency, but errors cannot be completely avoided</li>
+<li>Remark phase: corrects errors produced during the concurrent mark phase. This requires STW, but is not very long; <strong>incremental update</strong> is used here</li>
+<li>Concurrent sweep phase: deletes garbage objects (mark-sweep algorithm). Since object positions do not need to be moved, this can also run concurrently with user threads, with no STW</li>
+</ul>
+<p>CMS problems</p>
+<ul>
+<li>Due to concurrent execution, a situation may arise where the old generation has not finished being cleaned, user threads keep running, and new objects produced need to enter the old generation, but there is not enough space there for the new objects, causing <code>concurrent mode failure</code>. At this point Serial Old is used to perform a garbage cleanup, which does a full STW</li>
+<li>During the concurrent sweep phase, new garbage may be produced (because an object was reachable before but became unreachable during this phase, its link broken, so the garbage object was mis-marked as reachable), called <strong>floating garbage</strong>, which can only be cleaned up in the next GC</li>
+<li>The mark-sweep algorithm used produces memory fragmentation. The parameter <code>-XX: +UseCMSCompactAtFullCollection</code> can make the JVM perform a compaction after mark-sweep, and <code>-XX: CMSFullGCsBeforeCompaction</code> can specify how many sweeps occur before a compaction, defaulting to 0, meaning a compaction is done after every sweep</li>
+</ul>
+<p>For example</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">-XX:+UseConcMarkSweepGC  <span class="c1"># 启用 CMS 收集器</span>
+</span></span><span class="line"><span class="cl">-XX:+UseCMSCompactAtFullCollection  <span class="c1"># 允许 Full GC 时压缩</span>
+</span></span><span class="line"><span class="cl">-XX:CMSFullGCsBeforeCompaction<span class="o">=</span><span class="m">2</span>  <span class="c1"># 每 2 次不压缩的 Full GC 后，执行 1 次带压缩的 Full GC</span></span></span></code></pre></div></div>
+<p>Of course, in higher JDK versions it is recommended to prefer modern collectors such as G1 and avoid relying on these CMS parameters</p>
+
+<h3 class="relative group">The G1 Garbage Collector
+    <div id="the-g1-garbage-collector" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-g1-garbage-collector" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Garbage-First GC</p>
+</blockquote><p>From Java 9 through Java 25 (released September 2025), G1 has consistently been the JDK&rsquo;s default garbage collector</p>
+<ul>
+<li>ZGC became production-ready in Java 15, but must be specified manually with <code>-XX: +UseZGC</code>. <strong>Suitable for low-latency, large-memory requirements</strong>, but due to compatibility and scenario adaptability, it has not replaced G1&rsquo;s default status</li>
+<li>Shenandoah became production-ready in Java 17 and, like ZGC, is a low-latency GC that must be specified manually with <code>-XX: +UseShenandoahGC</code>; it is likewise optimized for the specific scenario of low latency and large memory</li>
+</ul>
+<img src="/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/image-20251030222710372.png">
+<p>The G1 collector divides the heap into many regions, for example evenly partitioning heap memory into 2048 regions. It still distinguishes the Eden, S0, S1, and old-generation areas, except that the spaces of each area can be non-contiguous</p>
+<p>In addition, the Humongous area is used specifically to store large objects (a large object is one whose size exceeds 50% of a region), meaning that one H region stores only one object</p>
+<img src="/te/fullstack/runtime-mechanisms/jvm-fundamentals-2/image-20251030223814832.png">
+<p>STW occurs at both the initial mark and final mark, which is roughly the same as CMS so far, but the next phase is markedly different</p>
+<ul>
+<li>In ConcMarkSweep, after the second mark, concurrent sweep is performed, that is, sweeping while user threads run, which leads to floating garbage</li>
+<li>In Garbage First, this reclamation phase involves STW, which avoids the production of floating garbage, and here it is <strong>selective reclamation</strong></li>
+</ul>
+<p>Selective reclamation phase: the STW pause time for GC is specified via <code>-XX: MaxGCPauseMillis=?</code>, defaulting to 200 ms. That is, selective reclamation here only executes for 200 ms, and may well not reclaim all garbage objects; <strong>it uses some algorithms to select higher-value reclamation targets</strong> to reclaim first</p>
+<p>And it uses the copying algorithm, which produces no memory fragmentation; it copies the garbage objects in a region into other free regions (for example, adjacent regions)</p>
+<p>G1&rsquo;s region-based algorithm</p>
+<ul>
+<li>YoungGC (copying algorithm): when the Eden area is full, G1&rsquo;s YoungGC is triggered to collect the Eden area</li>
+<li>MixedGC (copying algorithm): when old-generation occupancy reaches the percentage specified by <code>-XX: InitiatingHeapOccupancyPercent=?</code>, all of the young generation, part of the old generation, and the large-object areas are reclaimed</li>
+<li>FullGC (mark-compact algorithm): during a MixedGC, because the copying algorithm is used, if memory is insufficient during copying, FullGC is triggered, which performs STW and uses a single-threaded mark-compact algorithm for GC, equivalent to one use of Serial GC</li>
+</ul>
+
+<h3 class="relative group">The ZGC Garbage Collector
+    <div id="the-zgc-garbage-collector" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-zgc-garbage-collector" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Suitable for specific business scenarios with low latency and large memory, such as financial trading and real-time services</p>
+
+<h2 class="relative group">Common JVM Parameters
+    <div id="common-jvm-parameters" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#common-jvm-parameters" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Heap Memory Related
+    <div id="heap-memory-related" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#heap-memory-related" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Heap Memory Size
+    <div id="heap-memory-size" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#heap-memory-size" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p><a href="https://javaguide.cn/java/jvm/jvm-parameters-intro.html#%E8%AE%BE%E7%BD%AE%E5%A0%86%E5%86%85%E5%AD%98%E5%A4%A7%E5%B0%8F-xms-%E5%92%8C-xmx"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Setting heap memory size (-Xms and -Xmx)</a>: set the initial and maximum heap sizes according to the actual needs of the application, one of the most common practices in performance tuning</p>
+<p><strong>It is recommended to set both parameters explicitly, and usually to set them to the same value</strong>, to avoid the performance overhead of dynamic heap resizing at runtime. For example, set both the initial and maximum heap to 4 GB</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">java -Xms4G -Xmx4G WebApplication.jar</span></span></code></pre></div></div>
+
+<h4 class="relative group">Young Generation Memory Size
+    <div id="young-generation-memory-size" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#young-generation-memory-size" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p><a href="https://javaguide.cn/java/jvm/jvm-parameters-intro.html#%E8%AE%BE%E7%BD%AE%E6%96%B0%E7%94%9F%E4%BB%A3%E5%86%85%E5%AD%98%E5%A4%A7%E5%B0%8F-young-generation"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Setting young generation memory size (Young Generation)</a>: according to <a href="https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/sizing.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">Oracle&rsquo;s official documentation</a>, after the total available heap memory is configured, the second-largest influencing factor is the proportion of the heap occupied by the <code>Young Generation</code></p>
+<p>By default, the minimum size of YG is <strong>1310 MB</strong> and the maximum size is <strong>unlimited</strong></p>
+<p><strong>1. Specify via <code>-XX:NewSize</code> and <code>-XX:MaxNewSize</code></strong></p>
+<p>Example: set the young generation minimum to 512 MB and maximum to 1024 MB</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">-XX:NewSize<span class="o">=</span>512m -XX:MaxNewSize<span class="o">=</span>1024m</span></span></code></pre></div></div>
+<p><strong>2. Specify via <code>-Xmn&lt;young size&gt;[unit]</code></strong></p>
+<p>Example: fix the young generation size at 512 MB</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">-Xmn512m</span></span></code></pre></div></div>
+<p>An important rule of thumb in GC tuning says</p>
+<blockquote><p>Try to have newly created objects allocated and reclaimed in the young generation, because the cost of Minor GC is usually far lower than that of Full GC. By analyzing GC logs, determine whether the young generation space allocation is reasonable. If a large number of new objects enter the old generation prematurely (Promotion), you can appropriately adjust the young generation size via <code>-Xmn</code> or -<code>XX:NewSize/-XX:MaxNewSize</code>, aiming to minimize the direct entry of objects into the old generation</p>
+</blockquote><p>In addition, you can use the <strong><code>-XX:NewRatio=&lt;int&gt;</code></strong> parameter to set the <strong>memory size ratio of the old generation to the young generation (excluding the Survivor areas)</strong></p>
+<p>For example, <code>-XX:NewRatio=2</code> (the default) means old generation : young generation = 2 : 1, that is, the young generation occupies 1/3 of the entire heap</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">-XX:NewRatio<span class="o">=</span><span class="m">2</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">Metaspace Memory Size
+    <div id="metaspace-memory-size" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#metaspace-memory-size" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>In JDK 7, there was a <strong>PermGen</strong> (permanent generation) in heap memory, an object storage area even more stubborn than the old generation. Starting from JDK 8, PermGen was removed and replaced by Metaspace, which uses native memory and is not in the heap, and likewise stores stubborn old objects</p>
+<p>Some common Metaspace parameters</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">-XX:MetaspaceSize<span class="o">=</span>N <span class="c1">#设置 Metaspace 的初始大小（是一个常见的误区，后面会解释）</span>
+</span></span><span class="line"><span class="cl">-XX:MaxMetaspaceSize<span class="o">=</span>N <span class="c1">#设置 Metaspace 的最大大小</span></span></span></code></pre></div></div>
+<blockquote><p><strong><code>-XX:MetaspaceSize</code> is not the initial capacity:</strong> the initial capacity of Metaspace is not set by <code>-XX:MetaspaceSize</code>. Regardless of the value configured for <code>-XX:MetaspaceSize</code>, for a 64-bit JVM the initial capacity of Metaspace is usually a small fixed value (Oracle docs mention roughly between 12 MB and 20 MB; observation shows about 20.8 MB)</p>
+<p><strong>Expansion and Full GC:</strong> when Metaspace usage grows and first reaches the threshold specified by <code>-XX:MetaspaceSize</code>, a Full GC is triggered. After that, the JVM dynamically adjusts this GC-triggering threshold. If Metaspace continues to grow, each time a new threshold is reached and expansion is needed, a Full GC may still be triggered (the specific behavior depends on the garbage collector and version)</p>
+<p><strong>The importance of <code>-XX:MaxMetaspaceSize</code>:</strong> if <code>-XX:MaxMetaspaceSize</code> is not explicitly set, the maximum size of Metaspace is theoretically limited only by available native memory. In extreme cases (such as class loader leaks causing classes to be continuously loaded), this can indeed <strong>possibly consume a large amount of native memory. Therefore, it is strongly recommended to set a reasonable <code>-XX:MaxMetaspaceSize</code> limit</strong> to avoid impacting the system</p>
+</blockquote>
+<h3 class="relative group">Garbage Collection Related
+    <div id="garbage-collection-related" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#garbage-collection-related" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Garbage collector selection</p>
+<ul>
+<li><code>-XX: +UseSerialGC</code></li>
+<li><code>-XX: +UseParallelGC</code></li>
+<li><code>-XX: +UseConcMarkSweepGC</code> (CMS only applies to the old generation)</li>
+<li><code>-XX: +UseG1GC</code></li>
+<li><code>-XX: +UseZGC</code></li>
+<li><code>-XX: +UseShenandoahGC</code></li>
+</ul>
+<p>Log printing, via Xlog</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">-Xlog:<span class="o">[</span>选择器<span class="o">][</span>:<span class="o">[</span>输出目标<span class="o">][</span>:<span class="o">[</span>日志格式<span class="o">][</span>:<span class="o">[</span>日志级别<span class="o">]]]]</span></span></span></code></pre></div></div>
+<p>GC log printing</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">java -Xlog:gc*<span class="o">=</span>info:file<span class="o">=</span>gc.log:time,level,tags -jar WebApplication.jar</span></span></code></pre></div></div>
+<ul>
+<li><code>gc*=info</code>: all GC-related logs (tags starting with <code>gc</code>), at <code>info</code> level</li>
+<li><code>file=gc.log</code>: logs are written to the <code>gc.log</code> file</li>
+<li><code>time,level,tags</code>: each log includes a timestamp, level, and tags (such as <code>gc,young</code>)</li>
+</ul>
+
+<h3 class="relative group">Handling OOM
+    <div id="handling-oom" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#handling-oom" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>OOM, that is, Out Of Memory (memory overflow)</p>
+<blockquote><p>For large applications, facing out-of-memory errors is very common, which in turn causes the application to crash. This is a very critical scenario, and it is difficult to solve the problem by copying</p>
+<p>This is why the JVM provides some parameters that dump heap memory to a physical file, which can later be used to find leaks</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 在发生 OOM 时生成堆转储文件</span>
+</span></span><span class="line"><span class="cl">-XX:+HeapDumpOnOutOfMemoryError
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 指定堆转储文件的输出路径。&lt;pid&gt; 会被替换为进程 ID</span>
+</span></span><span class="line"><span class="cl">-XX:HeapDumpPath<span class="o">=</span>/path/to/heapdump/java_pid&lt;pid&gt;.hprof
+</span></span><span class="line"><span class="cl"><span class="c1"># 示例：-XX:HeapDumpPath=/data/dumps/</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># (可选) 在发生 OOM 时执行指定的命令或脚本</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 例如，发送告警通知或尝试重启服务（需谨慎使用）</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># -XX:OnOutOfMemoryError=&#34;&lt;command&gt; &lt;args&gt;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 示例：-XX:OnOutOfMemoryError=&#34;sh /path/to/notify.sh&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># (可选) 启用 GC 开销限制检查</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 如果 GC 时间占总时间比例过高（默认 98%）且回收效果甚微（默认小于 2% 堆内存），</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 会提前抛出 OOM，防止应用长时间卡死在 GC 中。</span>
+</span></span><span class="line"><span class="cl">-XX:+UseGCOverheadLimit</span></span></code></pre></div></div>
+</blockquote>
+<h2 class="relative group">JVM Testing and Tools
+    <div id="jvm-testing-and-tools" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#jvm-testing-and-tools" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>JDK version: 17</p>
+
+<h3 class="relative group">JMH
+    <div id="jmh" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#jmh" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Java Microbenchmark Harness, micro-benchmarking (suitable for testing the impact of GC, memory allocation, JIT compilation, and other parameters), provided officially by OpenJDK, specifically for writing Java benchmarks. It can precisely control test conditions and output metrics such as throughput and latency</p>
+<p>Write a test class</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">org.openjdk.jmh.annotations.*</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.TimeUnit</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nd">@BenchmarkMode</span><span class="p">(</span><span class="n">Mode</span><span class="p">.</span><span class="na">Throughput</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nd">@OutputTimeUnit</span><span class="p">(</span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nd">@Warmup</span><span class="p">(</span><span class="n">iterations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">3</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nd">@Measurement</span><span class="p">(</span><span class="n">iterations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">5</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ObjectCreationBenchmark</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nd">@Benchmark</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="nf">testObjectCreation</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="p">();</span><span class="w"> </span><span class="c1">// 测试对象创建</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">org</span><span class="p">.</span><span class="na">openjdk</span><span class="p">.</span><span class="na">jmh</span><span class="p">.</span><span class="na">Main</span><span class="p">.</span><span class="na">main</span><span class="p">(</span><span class="n">args</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>Test the performance of different garbage collectors</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">java -XX:+UseParallelGC -Xms512m -Xmx512m ObjectCreationBenchmark
+</span></span><span class="line"><span class="cl">java -XX:+UseG1GC -Xms512m -Xmx512m ObjectCreationBenchmark
+</span></span><span class="line"><span class="cl">java -XX:+UseZGC -Xms512m -Xmx512m ObjectCreationBenchmark</span></span></code></pre></div></div>
+<p>G1 GC&rsquo;s performance on medium object creation</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># JMH version: 1.36</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># VM version: JDK 17, OpenJDK 64-Bit Server VM, 17+35-2724</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># VM invoker: C:\Users\admin\northboat\jdk\jdk-17\bin\java.exe</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># VM options: -javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2025.2.3\lib\idea_rt.jar=54768 -Dfile.encoding=UTF-8</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup: 3 iterations, 1 s each</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Measurement: 5 iterations, 1 s each</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Timeout: 10 min per iteration</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Threads: 1 thread, will synchronize iterations</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Benchmark mode: Throughput, ops/time</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Benchmark: com.jvmtest.ObjectCreationBenchmark.testMediumObject</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Run progress: 0.00% complete, ETA 00:02:00</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Fork: 1 of 5</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   1: 128506.889 ops/s</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   2: 231778.937 ops/s</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   3: 257013.084 ops/s</span>
+</span></span><span class="line"><span class="cl">Iteration   1: 262015.261 ops/s
+</span></span><span class="line"><span class="cl">Iteration   2: 260963.205 ops/s
+</span></span><span class="line"><span class="cl">Iteration   3: 250278.083 ops/s
+</span></span><span class="line"><span class="cl">Iteration   4: 248514.132 ops/s
+</span></span><span class="line"><span class="cl">Iteration   5: 191932.289 ops/s
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Run progress: 6.67% complete, ETA 00:02:08</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Fork: 2 of 5</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   1: 165034.815 ops/s</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   2: 217845.377 ops/s</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   3: 209609.211 ops/s</span>
+</span></span><span class="line"><span class="cl">Iteration   1: 113299.491 ops/s
+</span></span><span class="line"><span class="cl">Iteration   2: 177010.065 ops/s
+</span></span><span class="line"><span class="cl">Iteration   3: 197819.893 ops/s
+</span></span><span class="line"><span class="cl">Iteration   4: 247003.002 ops/s
+</span></span><span class="line"><span class="cl">Iteration   5: 252067.406 ops/s
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Run progress: 13.33% complete, ETA 00:01:59</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Fork: 3 of 5</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   1: 184069.545 ops/s</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   2: 229724.832 ops/s</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   3: 243329.659 ops/s</span>
+</span></span><span class="line"><span class="cl">Iteration   1: 242141.510 ops/s
+</span></span><span class="line"><span class="cl">Iteration   2: 244614.468 ops/s
+</span></span><span class="line"><span class="cl">Iteration   3: 252281.770 ops/s
+</span></span><span class="line"><span class="cl">Iteration   4: 251600.053 ops/s
+</span></span><span class="line"><span class="cl">Iteration   5: 240344.243 ops/s
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Run progress: 20.00% complete, ETA 00:01:49</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Fork: 4 of 5</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   1: 185508.215 ops/s</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   2: 234360.919 ops/s</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   3: 253436.667 ops/s</span>
+</span></span><span class="line"><span class="cl">Iteration   1: 241048.414 ops/s
+</span></span><span class="line"><span class="cl">Iteration   2: 252870.214 ops/s
+</span></span><span class="line"><span class="cl">Iteration   3: 215424.627 ops/s
+</span></span><span class="line"><span class="cl">Iteration   4: 220974.740 ops/s
+</span></span><span class="line"><span class="cl">Iteration   5: 233463.902 ops/s
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Run progress: 26.67% complete, ETA 00:01:40</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Fork: 5 of 5</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   1: 153859.383 ops/s</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   2: 229306.466 ops/s</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Warmup Iteration   3: 245920.780 ops/s</span>
+</span></span><span class="line"><span class="cl">Iteration   1: 246542.282 ops/s
+</span></span><span class="line"><span class="cl">Iteration   2: 179722.105 ops/s
+</span></span><span class="line"><span class="cl">Iteration   3: 174140.572 ops/s
+</span></span><span class="line"><span class="cl">Iteration   4: 195903.161 ops/s
+</span></span><span class="line"><span class="cl">Iteration   5: 212587.147 ops/s
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Result <span class="s2">&#34;com.jvmtest.ObjectCreationBenchmark.testMediumObject&#34;</span>:
+</span></span><span class="line"><span class="cl">  224182.481 ±<span class="o">(</span>99.9%<span class="o">)</span> 27072.846 ops/s <span class="o">[</span>Average<span class="o">]</span>
+</span></span><span class="line"><span class="cl">  <span class="o">(</span>min, avg, max<span class="o">)</span> <span class="o">=</span> <span class="o">(</span>113299.491, 224182.481, 262015.261<span class="o">)</span>, <span class="nv">stdev</span> <span class="o">=</span> 36141.475
+</span></span><span class="line"><span class="cl">  CI <span class="o">(</span>99.9%<span class="o">)</span>: <span class="o">[</span>197109.635, 251255.328<span class="o">]</span> <span class="o">(</span>assumes normal distribution<span class="o">)</span></span></span></code></pre></div></div>
+<p>Statistics for G1 GC&rsquo;s three object creation tests</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">Benchmark                                  Mode  Cnt          Score          Error  Units
+</span></span><span class="line"><span class="cl">ObjectCreationBenchmark.testMediumObject  thrpt   <span class="m">25</span>     224182.481 ±    27072.846  ops/s
+</span></span><span class="line"><span class="cl">ObjectCreationBenchmark.testPlainObject   thrpt   <span class="m">25</span>  514603949.340 ± 37591131.483  ops/s
+</span></span><span class="line"><span class="cl">ObjectCreationBenchmark.testSmallObject   thrpt   <span class="m">25</span>   12206739.477 ±   977756.319  ops/s</span></span></code></pre></div></div>
+<p>Focus on <code>Ops/s</code> (operations per second) in the output; a higher value indicates better performance</p>
+<p>By comparing the results of different GC collectors, you can observe</p>
+<ul>
+<li>Whether ZGC has lower latency when creating large objects?</li>
+<li>Whether G1&rsquo;s <code>MaxGCPauseMillis</code> parameter affects throughput?</li>
+</ul>
+
+<h3 class="relative group">gc-stress-test
+    <div id="gc-stress-test" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#gc-stress-test" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A simple Java program that forcibly triggers GC by creating large numbers of objects in a loop (with controllable object size and survival rate), specifically testing GC behavior (suitable for debugging GC parameters, observing memory fragmentation, GC logs, etc.)</p>
+<p>Test class</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">GCStressTest</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">InterruptedException</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="c1">// 创建一批对象（部分存活，部分垃圾）</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">Object</span><span class="o">[]</span><span class="w"> </span><span class="n">garbage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="o">[</span><span class="n">1000</span><span class="o">]</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">garbage</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="n">garbage</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">10</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">byte</span><span class="o">[</span><span class="n">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">10</span><span class="o">]</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w"> </span><span class="c1">// 10%存活率</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="n">10</span><span class="p">);</span><span class="w"> </span><span class="c1">// 控制创建频率</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+<p>After maven package, the class file is generated at <code>target/classes/com/jvmtest/GCStressTest.class</code></p>
+<p>Execution command</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">cd</span> C:<span class="se">\U</span>sers<span class="se">\a</span>dmin<span class="se">\D</span>esktop<span class="se">\R</span>epo<span class="se">\J</span>VMTest<span class="se">\t</span>arget<span class="se">\c</span>lasses
+</span></span><span class="line"><span class="cl">java -Xms1g -Xmx1g -XX:+UseG1GC -Xlog:gc*<span class="o">=</span>info:file<span class="o">=</span>g1_gc.log:time,level,tags com.jvmtest.GCStressTest</span></span></code></pre></div></div>
+<p>Switch to Parallel GC</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">java -Xms1g -Xmx1g -XX:+UseParallelGC -Xlog:gc*<span class="o">=</span>info:file<span class="o">=</span>paralle_gc.log:time,level,tags com.jvmtest.GCStressTest</span></span></code></pre></div></div>
+<p>Switch to ZGC</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">java -Xms1g -Xmx1g -XX:+UseZGC -Xlog:gc*<span class="o">=</span>info:file<span class="o">=</span>z_gc.log:time,level,tags com.jvmtest.GCStressTest</span></span></code></pre></div></div>
+<p>This command&rsquo;s parameters will generate <code>xx_gc.log</code> in the current directory</p>
+
+<h3 class="relative group">JConsole
+    <div id="jconsole" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#jconsole" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>JConsole is a JMX-based visual monitoring and management tool that can conveniently monitor memory usage of Java processes on local and remote servers</p>
+<p>You can start it by typing the <code>jconsole</code> command in the console, or find <code>jconsole.exe</code> in the bin directory of the JDK folder and double-click to start</p>
+</blockquote><p><a href="https://javaguide.cn/java/jvm/jvm-in-action.html"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">JVM Online Problem Investigation and Performance Tuning Cases | JavaGuide</a></p>
+
+<h2 class="relative group">JDK Features by Version
+    <div id="jdk-features-by-version" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#jdk-features-by-version" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>See <a href="https://javaguide.cn/java/new-features/"  target="_blank" rel="noreferrer" data-new-tab-note="opens in a new tab">New Features | JavaGuide</a></p>
+<ul>
+<li>record</li>
+<li><code>...</code> parameters</li>
+<li>var</li>
+<li>Virtual threads</li>
+</ul>
+
+<h3 class="relative group">Java 8
+    <div id="java-8" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#java-8" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Main changes</p>
+<ul>
+<li>The interface construct was introduced in this version</li>
+<li>Lambda expressions were introduced, making code more compact (stream programming) and supporting simple functional programming</li>
+<li>The stream type was introduced, allowing stream manipulation of Collection data</li>
+<li>In Java 8, the underlying data structure of HashMap was changed from an <code>链表数组</code> to an <code>链表/红黑树数组</code>, with head/root nodes stored in the array; the array index is found via a hash algorithm and then insertion occurs (a linked list is converted to a red-black tree when its length exceeds 8, and a red-black tree is converted back to a linked list when it has fewer than 6 nodes)</li>
+<li>The Optional class was introduced, handling NPE (NullPointerException) more elegantly</li>
+</ul>
+
+<h3 class="relative group">Java 9
+    <div id="java-9" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#java-9" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Main changes</p>
+<ul>
+<li>G1 became the default garbage collector. In Java 8, the default GC was Parallel / Parallel Old GC, and in Java 9 the CMS collector was deprecated</li>
+<li>String storage structure optimized: changed from <code>char[]</code> storage to <code>byte[]</code> storage, saving space</li>
+<li>Variable handles</li>
+</ul>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fte%2Ffullstack%2Fruntime-mechanisms%2Fjvm-fundamentals-2%2F&amp;subject=JVM&#43;Fundamentals&#43;%28Part&#43;2%29"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="JVM Fundamentals (Part 1)"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-1/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          JVM Fundamentals (Part 1)
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-10-09T03:58:00&#43;08:00">2025-10-09</time><span class="px-2 text-primary-500">&middot;</span><span>4535 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/runtime-mechanisms/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Runtime Mechanisms
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Agent Development"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/fullstack/backend-development/agent-development/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Agent Development
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-09-18T00:00:00&#43;08:00">2025-09-18</time><span class="px-2 text-primary-500">&middot;</span><span>3062 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/backend-development/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Backend Development
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Redis Caching and Distribution"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/te/system-design/infrastructure/redis-cache-and-distributed/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Redis Caching and Distribution
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-09-09T00:00:00&#43;08:00">2025-09-09</time><span class="px-2 text-primary-500">&middot;</span><span>6624 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/infrastructure/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Infrastructure
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Bar Dance"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/blog/jiubawu/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Bar Dance
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-07-06T22:59:01&#43;08:00">2025-07-06</time><span class="px-2 text-primary-500">&middot;</span><span>1433 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">3 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Table Tennis"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/blog/table-tennis/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Table Tennis
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-07-06T18:32:01&#43;08:00">2025-07-06</time><span class="px-2 text-primary-500">&middot;</span><span>869 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">5 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Login and Authentication"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/network-engineering/login-and-authentication/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Login and Authentication
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-06-22T00:00:00&#43;08:00">2025-06-22</time><span class="px-2 text-primary-500">&middot;</span><span>5055 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/network-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Network Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Advanced Database Technology (Part 2)"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/databases/advanced-database-technology-2/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Advanced Database Technology (Part 2)
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-06-20T00:00:00&#43;08:00">2025-06-20</time><span class="px-2 text-primary-500">&middot;</span><span>2737 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">13 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/databases/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Databases
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Advanced Database Technology (Part 1)"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/databases/advanced-database-technology-1/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Advanced Database Technology (Part 1)
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-05-14T00:00:00&#43;08:00">2025-05-14</time><span class="px-2 text-primary-500">&middot;</span><span>4014 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/databases/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Databases
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Signature Algorithms"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/network-security/cryptography-engineering/signature-algorithms/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Signature Algorithms
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2025-05-01T00:00:00&#43;08:00">2025-05-01</time><span class="px-2 text-primary-500">&middot;</span><span>3095 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/cryptography-engineering/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Cryptography Engineering
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/te/fullstack/runtime-mechanisms/ioc-container/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;IoC Container
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2025-11-10T22:17:19&#43;08:00">2025-11-10</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/te/fullstack/runtime-mechanisms/jvm-fundamentals-1/">
+              <span class="leading-6">
+                JVM Fundamentals (Part 1)&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2025-10-09T03:58:00&#43;08:00">2025-10-09</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

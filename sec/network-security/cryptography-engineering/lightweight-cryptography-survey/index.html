@@ -1,0 +1,4393 @@
+<!doctype html>
+<html
+  lang="zh-cn"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="zh-cn">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>轻量加密综述 &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="轻量加密综述 &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="RFID 认证协议的重量级、中量级与超轻量方案">
+  
+  
+    <meta name="keywords" content="密码工程,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="轻量加密综述">
+	<meta property="og:description" content="RFID 认证协议的重量级、中量级与超轻量方案">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="sec">
+		<meta property="article:published_time" content="2024-09-09T00:00:00+08:00">
+		<meta property="article:modified_time" content="2024-09-09T00:00:00+08:00">
+		<meta property="article:tag" content="密码工程">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="轻量加密综述">
+	<meta name="twitter:description" content="RFID 认证协议的重量级、中量级与超轻量方案">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"zh-cn","currentLanguageCode":"zh-cn","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="复制"
+      data-copied="已复制"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "网络空间安全",
+    "name": "轻量加密综述",
+    "headline": "轻量加密综述",
+    "description": "RFID 认证协议的重量级、中量级与超轻量方案",
+    "inLanguage": "zh-cn",
+    "url" : "https://northboat.github.io/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2024",
+    "dateCreated": "2024-09-09T00:00:00\u002b08:00",
+    "datePublished": "2024-09-09T00:00:00\u002b08:00",
+    
+    "dateModified": "2024-09-09T00:00:00\u002b08:00",
+    
+    "keywords": ["密码工程"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/",
+    "wordCount":  8827 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "密码工程",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "网络安全",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "网络空间安全",
+            "item": "https://northboat.github.io/sec/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "轻量加密综述",
+        "item": "https://northboat.github.io/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        跳过正文
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="计算机科学"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          计算机科学
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="技术工程"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          技术工程
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="网络空间安全"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          网络空间安全
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="随笔"
+      title="随笔">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          随笔
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="标签"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          标签
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="文章"
+      title="文章">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          文章
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (在新标签页中打开)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="轻量加密综述">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="A Survey of Lightweight Cryptography">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="轻量加密综述">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="切换为深色模式"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="切换为深色模式">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="搜索 (/)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="轻量加密综述">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="A Survey of Lightweight Cryptography">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="轻量加密综述">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="切换为深色模式"
+      title="切换为深色模式"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="搜索 (/)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label=""
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label=""
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only"></span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label=""
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/cs/"
+          aria-label="计算机科学"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            计算机科学
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/te/"
+          aria-label="技术工程"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            技术工程
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/sec/"
+          aria-label="网络空间安全"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            网络空间安全
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/blog/"
+          aria-label="随笔"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="随笔" class="text-2xl font-bold tracking-tight">
+            随笔
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/tags/"
+          aria-label="标签"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            标签
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/archives/"
+          aria-label="文章"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="文章" class="text-2xl font-bold tracking-tight">
+            文章
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (在新标签页中打开)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/waves.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/sec/"
+      >网络空间安全</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >网络安全</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >密码工程</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/"
+      >轻量加密综述</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        轻量加密综述
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-09-09T00:00:00&#43;08:00">2024-09-09</time><span class="px-2 text-primary-500">&middot;</span><span>8827 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">18 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="啟用阅读模式"
+    data-title-i18n-disable="啟用阅读模式"
+    data-title-i18n-enable="停用阅读模式">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%AF%86%E7%A0%81%E5%B7%A5%E7%A8%8B/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    密码工程
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="目录">
+  <ul>
+    <li><a href="#rfid-概述">RFID 概述</a>
+      <ul>
+        <li><a href="#rfid-协议分类">RFID 协议分类</a></li>
+        <li><a href="#针对-rfid-系统的攻击">针对 RFID 系统的攻击</a></li>
+      </ul>
+    </li>
+    <li><a href="#重量级协议">重量级协议</a>
+      <ul>
+        <li><a href="#基于-elgamal">基于 ElGamal</a></li>
+        <li><a href="#基于-ecc">基于 ECC</a>
+          <ul>
+            <li><a href="#schnorr-protocol">Schnorr Protocol</a></li>
+            <li><a href="#okamoto-protocol">Okamoto Protocol</a></li>
+            <li><a href="#ec-rac-protocol">EC-RAC Protocol</a></li>
+            <li><a href="#ecdlp-rk-protocol">ECDLP-RK Protocol</a></li>
+            <li><a href="#liao--hsiao-scheme">Liao &amp; Hsiao Scheme</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#中量级协议">中量级协议</a>
+      <ul>
+        <li><a href="#hash-lock">Hash Lock</a>
+          <ul>
+            <li><a href="#hash-lock-1">Hash-Lock</a></li>
+            <li><a href="#randomized-hash-lock">Randomized Hash-Lock</a></li>
+          </ul>
+        </li>
+        <li><a href="#hash-chain">Hash Chain</a></li>
+        <li><a href="#ya-trap-协议">YA-TRAP 协议</a></li>
+      </ul>
+    </li>
+    <li><a href="#超轻量协议">超轻量协议</a>
+      <ul>
+        <li><a href="#umap-协议族">UMAP 协议族</a>
+          <ul>
+            <li><a href="#lmap">LMAP</a></li>
+            <li><a href="#emap">EMAP</a></li>
+            <li><a href="#mmap">MMAP</a></li>
+          </ul>
+        </li>
+        <li><a href="#sasi-协议">SASI 协议</a></li>
+        <li><a href="#hb-协议族">HB 协议族</a>
+          <ul>
+            <li><a href="#lpn-问题">LPN 问题</a></li>
+            <li><a href="#hb-协议">HB+ 协议</a></li>
+            <li><a href="#grs-攻击">GRS 攻击</a></li>
+            <li><a href="#双向认证">双向认证</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#轻量级协议">轻量级协议</a>
+      <ul>
+        <li><a href="#epc-c1gen2-标准">EPC C1Gen2 标准</a></li>
+        <li><a href="#prng-和-crc">PRNG 和 CRC</a></li>
+        <li><a href="#cc-协议">CC 协议</a></li>
+      </ul>
+    </li>
+    <li><a href="#发展与展望">发展与展望</a></li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="目录">
+  <ul>
+    <li><a href="#rfid-概述">RFID 概述</a>
+      <ul>
+        <li><a href="#rfid-协议分类">RFID 协议分类</a></li>
+        <li><a href="#针对-rfid-系统的攻击">针对 RFID 系统的攻击</a></li>
+      </ul>
+    </li>
+    <li><a href="#重量级协议">重量级协议</a>
+      <ul>
+        <li><a href="#基于-elgamal">基于 ElGamal</a></li>
+        <li><a href="#基于-ecc">基于 ECC</a>
+          <ul>
+            <li><a href="#schnorr-protocol">Schnorr Protocol</a></li>
+            <li><a href="#okamoto-protocol">Okamoto Protocol</a></li>
+            <li><a href="#ec-rac-protocol">EC-RAC Protocol</a></li>
+            <li><a href="#ecdlp-rk-protocol">ECDLP-RK Protocol</a></li>
+            <li><a href="#liao--hsiao-scheme">Liao &amp; Hsiao Scheme</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#中量级协议">中量级协议</a>
+      <ul>
+        <li><a href="#hash-lock">Hash Lock</a>
+          <ul>
+            <li><a href="#hash-lock-1">Hash-Lock</a></li>
+            <li><a href="#randomized-hash-lock">Randomized Hash-Lock</a></li>
+          </ul>
+        </li>
+        <li><a href="#hash-chain">Hash Chain</a></li>
+        <li><a href="#ya-trap-协议">YA-TRAP 协议</a></li>
+      </ul>
+    </li>
+    <li><a href="#超轻量协议">超轻量协议</a>
+      <ul>
+        <li><a href="#umap-协议族">UMAP 协议族</a>
+          <ul>
+            <li><a href="#lmap">LMAP</a></li>
+            <li><a href="#emap">EMAP</a></li>
+            <li><a href="#mmap">MMAP</a></li>
+          </ul>
+        </li>
+        <li><a href="#sasi-协议">SASI 协议</a></li>
+        <li><a href="#hb-协议族">HB 协议族</a>
+          <ul>
+            <li><a href="#lpn-问题">LPN 问题</a></li>
+            <li><a href="#hb-协议">HB+ 协议</a></li>
+            <li><a href="#grs-攻击">GRS 攻击</a></li>
+            <li><a href="#双向认证">双向认证</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#轻量级协议">轻量级协议</a>
+      <ul>
+        <li><a href="#epc-c1gen2-标准">EPC C1Gen2 标准</a></li>
+        <li><a href="#prng-和-crc">PRNG 和 CRC</a></li>
+        <li><a href="#cc-协议">CC 协议</a></li>
+      </ul>
+    </li>
+    <li><a href="#发展与展望">发展与展望</a></li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">RFID 概述
+    <div id="rfid-概述" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rfid-%e6%a6%82%e8%bf%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>RFID 认证使用的都是交互式的协议，一般采用挑战-响应的工作模式</p>
+<ul>
+<li>CIA：<code>Confidentiality, Integrity, Availability</code></li>
+<li>密码学三大顶会：<code>Crypto, EUROCRYPT, ASIACRYPT</code></li>
+<li>信息安全四大顶会：<code>ACM CCS, NDSS, IEEE S&amp;P, USENIX Security</code></li>
+</ul>
+<p>射频识别，Radio Frequency Identification。RFID 系统由标签、读头和后端应用系统三部分组成</p>
+<img src="./rfid-system.png">
+<p>本质上这就是一次表单验证，只不过请求不走 HTTP 而走电磁波：商场防盗门、二代身份证、NFC（RFID 的子集）都是其典型应用。与常见登录验证一样，传输需要考虑加密，但标签存储空间通常只有几字节到几千字节，算力极为有限，因此密文不能过长、计算量不能过大</p>
+<p>其主要区别在于硬件资源严重受限，采用的加密算法和协议仅限于低成本实现。按认证协议的复杂度（存储与计算开销），安全协议被划分为完备、简单、轻量级和超级轻量级四类，前两类面向有源 RFID 系统，后两类面向无源系统</p>
+<ul>
+<li>完备协议：非对称以 ECC 为主流，对称以 AES、XTEA 为代表</li>
+<li>简单协议：轻量化密码算法并基于单向散列函数，研究的重点是双向认证</li>
+<li>轻量协议：主要依赖 CRC（Cyclic Redundancy Check）和 RNG（Random Number Generator）等硬件原语</li>
+<li>超轻量协议：如 LMAP、HB 协议族，多为按位运算</li>
+</ul>
+<p>类比常见的 HTTP 协议，我们的工作大概就是在其上再套一层 TLS 以实现加密场景下的传输；RFID 的特殊之处在于约束从带宽转移到了硬件成本</p>
+
+<h3 class="relative group">RFID 协议分类
+    <div id="rfid-协议分类" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rfid-%e5%8d%8f%e8%ae%ae%e5%88%86%e7%b1%bb" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>在 RFID 系统中，需要轻量化的对象贯穿全链路</p>
+<ol>
+<li>标签上的非易失性 RAM</li>
+<li>标签上的 ROM（代码和数据）</li>
+<li>标签计算</li>
+<li>阅读器-标签交互中的消息和轮数</li>
+<li>阅读器-标签交互中的消息大小</li>
+<li>服务器实时计算</li>
+<li>服务器存储</li>
+</ol>
+<p>其中前三项直接影响标签成本，较其余更为重要。据此可将 RFID 安全认证协议分为四个计算量级</p>
+<table>
+	<thead>
+			<tr>
+					<th>计算量级</th>
+					<th>搭载加密算法</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>超轻量算法</td>
+					<td>XOR、AND、OR 等</td>
+			</tr>
+			<tr>
+					<td>轻量级算法</td>
+					<td>RNG、CRC</td>
+			</tr>
+			<tr>
+					<td>中量级算法</td>
+					<td>one-way hash function、pseudo-random function</td>
+			</tr>
+			<tr>
+					<td>重量级算法</td>
+					<td>RSA、ElGamal、ECC</td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">针对 RFID 系统的攻击
+    <div id="针对-rfid-系统的攻击" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%92%88%e5%af%b9-rfid-%e7%b3%bb%e7%bb%9f%e7%9a%84%e6%94%bb%e5%87%bb" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>假冒和欺骗攻击：攻击者截获合法读写器与标签之间的访问消息，获得标签的身份信息并据此克隆，再利用这些非法的克隆标签伪装成合法标签访问系统；同理，攻击者也可通过窃听获取合法读写器的隐私信息，伪装成合法读写器进入 RFID 系统</p>
+<p>位置与跟踪攻击：RFID 系统要求标签在工作状态下必须对读写器的访问做出响应，又由于标签通信范围有限，攻击者从不同位置发送查询命令并根据返回的响应即可确定目标标签当前所处的位置。若不采取有效的安全措施，便可据此对合法标签实施非法的跟踪和定位</p>
+<p>密码破译攻击：系统普遍依赖加密保证机密性与完整性，针对算法本身的破译是最常见的攻击方式之一</p>
+<p>拒绝服务（DoS）攻击：通过阻断读写器读取标签信息发动</p>
+
+<h2 class="relative group">重量级协议
+    <div id="重量级协议" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%87%8d%e9%87%8f%e7%ba%a7%e5%8d%8f%e8%ae%ae" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>重量级安全认证协议也被部分文献命名为完备 RFID 安全认证协议，可分为对称与非对称两类</p>
+</blockquote><p>非对称方向主要沿用椭圆曲线密码体制（ECC）。相较 RSA，ECC 速度更快、体积更小、功耗更低，更适合 RFID 场景。多数研究表明，仅使用单个 ECC 算法的协议只能提供单向认证且易受攻击；引入第二个 ECC 算法后才达成双向认证，安全性显著提升，而耦合方式的不同也造成各协议在效率与安全性上的差异</p>
+<p>相关方案：<code>A secure ECC-based RFID authentication scheme integrated with ID-verifier transfer protocol</code>、<code>A secure RFID mutual authentication protocol for healthcare environments using elliptic curve cryptography</code>、<code>A provably secure RFID authentication protocol based on elliptic curve for healthcare environments</code></p>
+<p>但即便如此，ECC 用于资源受限的 RFID 仍显勉强，于是功耗与速度优势更明显的对称加密算法被引入，典型方案有</p>
+<ul>
+<li>基于 AES 的协议：<code>Strong authentication for RFID systems using the AES algorithm</code></li>
+<li>基于 XTEA 的协议：<code>Chai-tea, cryptographic hardware implementations of xtea</code></li>
+</ul>
+<p>公钥密码体系的横向对比</p>
+<table>
+	<thead>
+			<tr>
+					<th><strong>特性</strong></th>
+					<th><strong>RSA</strong></th>
+					<th><strong>ElGamal</strong></th>
+					<th><strong>ECC</strong></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>数学基础</strong></td>
+					<td>大整数分解问题</td>
+					<td>离散对数问题</td>
+					<td>椭圆曲线上的离散对数问题</td>
+			</tr>
+			<tr>
+					<td><strong>加密/解密原理</strong></td>
+					<td>指数和模运算</td>
+					<td>指数和模运算，增加随机性</td>
+					<td>椭圆曲线上的点加法和点乘</td>
+			</tr>
+			<tr>
+					<td><strong>密钥长度</strong></td>
+					<td>较长</td>
+					<td>较长</td>
+					<td>更短，同等安全性下需要的密钥长度更小</td>
+			</tr>
+			<tr>
+					<td><strong>效率</strong></td>
+					<td>加密慢、解密快（相较 ElGamal）</td>
+					<td>加密快、解密慢</td>
+					<td>加密和解密均快，适合低功耗设备</td>
+			</tr>
+			<tr>
+					<td><strong>随机性需求</strong></td>
+					<td>不需要随机数</td>
+					<td>需要随机数</td>
+					<td>需要随机数</td>
+			</tr>
+			<tr>
+					<td><strong>密文长度</strong></td>
+					<td>与密钥长度一致</td>
+					<td>密文长度较长</td>
+					<td>密文较短，更适合资源受限环境</td>
+			</tr>
+			<tr>
+					<td><strong>主要用途</strong></td>
+					<td>加密、签名、数字证书</td>
+					<td>加密、签名</td>
+					<td>加密、签名、密钥交换、区块链和物联网</td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">基于 ElGamal
+    <div id="基于-elgamal" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%9f%ba%e4%ba%8e-elgamal" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Universal re-encryption for mixnets</p>
+</blockquote><p>随机公钥密码系统由密钥生成、加密和解密三个算法构成：KG → (PK, SK)，E(m, r, PK) → C，D(SK, C) → m。语义安全要求无法从密文中学习明文的任何信息</p>
+<p>所谓重加密，是指在不知道明文的前提下对密文 C 重新加密，且不影响后续解密，即 Re(C, r, PK) → C&rsquo; 且 D(SK, C&rsquo;) = m</p>
+<p>该方案可基于任意合适代数群上的 ElGamal 实现：在标准密文后附加一个对单位元的密文，利用 ElGamal 的代数同态，用第二个密文改变第一个密文中的加密因子，从而在无需公钥知识的条件下完成重加密，效率与标准 ElGamal 相当</p>
+<p>推导过程如下</p>
+<p>1、密钥生成，取 x ∈ Z_q</p>
+$$
+(PK, SK)=(y=g^x, x)
+$$<p>2、加密，选随机 r = (k₀, k₁) ∈ Z_q²</p>
+$$
+C=[(\alpha_0,\beta_0),(\alpha_1,\beta_1)]=[(my^{k_0}, g^{k_0}),(y^{k_1}, g^{k_1})]
+$$<p>3、解密，校验 α、β 取值范围后计算 m₀ 与 m₁</p>
+$$
+m_0=\frac{\alpha_0}{\beta_0^x}\quad m_1=\frac{\alpha_1}{\beta_1^x}
+$$<p>若 m₁ = 1，则明文 m = m₀，否则认证失败</p>
+<p>4、重加密，选随机 r&rsquo; = (k₀&rsquo;, k₁&rsquo;) ∈ Z_q²</p>
+$$
+C'=[(\alpha_0',\beta_0'),(\alpha_1',\beta_1')]=[(\alpha_0\alpha_1^{k_0'},\beta_0\beta_1^{k_0'}),(\alpha_1^{k_1'}, \beta_1^{k_1'})]
+$$<p>显然重加密后仍有 m₁&rsquo; = 1 且 m₀&rsquo; = m</p>
+
+<h3 class="relative group">基于 ECC
+    <div id="基于-ecc" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%9f%ba%e4%ba%8e-ecc" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>Elliptic Curve Cryptography 是一种基于椭圆曲线数学结构的密码学体系</p>
+
+<h4 class="relative group">Schnorr Protocol
+    <div id="schnorr-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#schnorr-protocol" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>RFID-tags for anti-counterfeiting</p>
+</blockquote><p>单密钥的 ECC 认证变体</p>
+<img src="./image-20241113130344973.png">
+<p>攻击者可以使用 ZT 跟踪目标标签，即该方案易受位置跟踪攻击；此外攻击者还可获取特定标签的交换消息 {X, e, y} 与公钥 ZT</p>
+
+<h4 class="relative group">Okamoto Protocol
+    <div id="okamoto-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#okamoto-protocol" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Public-key cryptography for RFID tags</p>
+</blockquote><p>双密钥结构</p>
+<img src="./image-20241113130455425.png">
+<p>双密钥增强了安全性，但仍可推算出公钥 Zt，导致标签可追踪；同时该方案还存在可扩展性问题与缺乏前向保密的缺陷</p>
+
+<h4 class="relative group">EC-RAC Protocol
+    <div id="ec-rac-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ec-rac-protocol" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>EC-RAC (ECDLP Based Randomized Access Control): Provably Secure RFID Authentication Protocol</p>
+</blockquote><p>改进的双密钥结构</p>
+<img src="./image-20241113130837274.png">
+<p>由于响应可以是特定标签的固定值，攻击者仍可跟踪标签；若攻击者两次拦截同一标签，或被动窃听三次，即可冒充标签。此外该协议仅考虑标签到读写器的认证，缺少读写器到标签的认证，使标签易受恶意查询影响</p>
+
+<h4 class="relative group">ECDLP-RK Protocol
+    <div id="ecdlp-rk-protocol" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ecdlp-rk-protocol" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>An ECDLP-Based Randomized Key RFID Authentication Protocol</p>
+</blockquote><p>对 EC-RAC 的改进，多引入了一个随机数</p>
+<img src="./image-20241113131346350.png">
+<p>在该方案下，即便攻击者掌握 r3 与 xT&rsquo;P 也无法获得关于 xT 的信息，随机化后的 ZT&rsquo; 同样不可追踪。但随着认证更新写入数据库，后台服务器的消耗持续增加，会导致可扩展性下降；同时该方案同样缺乏双向认证</p>
+
+<h4 class="relative group">Liao &amp; Hsiao Scheme
+    <div id="liao--hsiao-scheme" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#liao--hsiao-scheme" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>A secure ECC-based RFID authentication scheme integrated with ID-verifier transfer protocol</p>
+</blockquote><img src="./image-20241113132314815.png">
+
+<h2 class="relative group">中量级协议
+    <div id="中量级协议" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%ad%e9%87%8f%e7%ba%a7%e5%8d%8f%e8%ae%ae" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>中量级协议采用部分轻量化的密码算法且基于单向散列函数，安全性高于轻/超轻量两级，双向认证是此类协议研究最明显的特征</p>
+</blockquote><p>经典方案包括基于单向散列函数的 Hash-Lock 协议、随机化 Hash-Lock 协议、Hash 链协议、图书馆协议以及抗追踪的 YA-TRAP 协议</p>
+<ul>
+<li><code>RFID systems and security and privacy implications</code></li>
+<li><code>Security and privacy aspects of low-cost radio frequency identification systems</code></li>
+<li><code>Hash-chain based forward-secure privacy protection scheme for lowcost RFID</code></li>
+<li><code>Privacy and security in library RFID: Issues, practices, and architectures</code></li>
+<li><code>YA-TRAP: Yet another trivial RFID authentication protocol</code></li>
+</ul>
+<p>上述前四种方案的安全性对比如下</p>
+<table>
+	<thead>
+			<tr>
+					<th>协议</th>
+					<th>可追踪性攻击</th>
+					<th>重放攻击</th>
+					<th>欺骗攻击</th>
+					<th>去同步攻击</th>
+					<th>双向认证</th>
+					<th>密钥更新</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Hash-Lock</td>
+					<td>×</td>
+					<td>×</td>
+					<td>×</td>
+					<td>×</td>
+					<td>√</td>
+					<td>×</td>
+			</tr>
+			<tr>
+					<td>随机化</td>
+					<td>√</td>
+					<td>×</td>
+					<td>×</td>
+					<td>×</td>
+					<td>√</td>
+					<td>×</td>
+			</tr>
+			<tr>
+					<td>Hash 链</td>
+					<td>√</td>
+					<td>√</td>
+					<td>√</td>
+					<td>√</td>
+					<td>×</td>
+					<td>√</td>
+			</tr>
+			<tr>
+					<td>图书馆</td>
+					<td>√</td>
+					<td>√</td>
+					<td>√</td>
+					<td>√</td>
+					<td>√</td>
+					<td>×</td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">Hash Lock
+    <div id="hash-lock" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hash-lock" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Hash-Lock
+    <div id="hash-lock-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hash-lock-1" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>RFID Systems and Security and Privacy Implications</p>
+</blockquote><p>一种基于哈希函数的访问控制协议，核心思想是用哈希值作为&quot;锁&quot;，用原始数据或其对应信息作为&quot;钥匙&quot;，在符合条件时解锁</p>
+<p>写入标签时，系统根据一个随机键生成哈希值并写入标签内存，作为该标签的锁</p>
+$$
+lock=Hash(key)
+$$<p>认证时读写器将凭证 k 发送给标签，标签计算 Hash(k) 与自身存储的 lock 比对，相同则通过</p>
+<img src="./image-20241117172508275.png">
+
+<h4 class="relative group">Randomized Hash-Lock
+    <div id="randomized-hash-lock" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#randomized-hash-lock" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Security and privacy aspects of low-cost radio frequency identification systems</p>
+</blockquote><p>简单 Hash-Lock 中固定的 meta ID 会导致追踪攻击，于是引入随机操作，并借此实现双向认证</p>
+<img src="./image-20241117173301301.png">
+<p>认证流程如下</p>
+<ul>
+<li>标签生成随机数 R，与标签 ID 联结后哈希得到 H，将 R 与 H 一同发给读写器</li>
+<li>后端遍历所有 ID&rsquo;，将其与 R 联结哈希得 H&rsquo;，若 H = H&rsquo;，则当前 ID&rsquo; 即为该标签的 ID</li>
+<li>读写器将 ID&rsquo; 回传，标签比对本地 ID，一致则本次认证通过</li>
+</ul>
+<p>联结并非唯一的混淆方式，文中另给出两种形式</p>
+$$
+(r,ID\oplus f_k(r))\quad (r,(ID||h(ID))\oplus f_k(r))
+$$<p>其中 fk 为伪随机函数（PRF），据种子生成 0/1 串，具有输入相同则输出确定、输入不同则输出不可预测的特性</p>
+<p>如此便实现了双向认证：只有数据库中已注册的 ID 才可能与标签的哈希值匹配，同时服务器回传的 ID 必须与标签本地一致，标签才认定读写器合法</p>
+<p>缺点也很明显</p>
+<ul>
+<li>ID 本身应属隐秘数据，简单联结并不安全，文中给出的补救是哈希后再异或以混淆 ID</li>
+<li>服务器匹配哈希值时必须穷举库中全部 ID 逐个哈希比对，当 ID 数量增长，该开销无法接受</li>
+</ul>
+
+<h3 class="relative group">Hash Chain
+    <div id="hash-chain" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hash-chain" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Cryptography Approach to &ldquo;Privacy-Friendly&rdquo; Tags</p>
+</blockquote><p>哈希链定义为</p>
+$$
+H^n(s)=\underbrace{H(H(...H(s)...))}_n
+$$<p>文中以哈希链更新密钥 s = H(s)，同时在每轮由密钥 s 生成相应认证值 a = G(s)</p>
+<img src="./image-20241118181252852.png">
+<p>其中 G 与 H 均为哈希函数。后端以键值对形式存储每个标签的初始密钥 (ID, s₁)，于是可根据认证轮次算出任意一轮的期望值</p>
+$$
+a_i'=G(H^i(s_1))
+$$<p>比较 aᵢ 与 aᵢ′，相等即认证成功，服务器将标签 ID 回传，标签校验 ID 后再进行密钥更新</p>
+<p>该方案具备不可分辨性与前向保密：攻击者即便拿到输出 a 也无法反推密钥 s，即便拿到当前密钥 s⁽ⁱ⁾ 也无法还原此前任意一轮的密钥，这均得益于单向散列函数的性质</p>
+
+<h3 class="relative group">YA-TRAP 协议
+    <div id="ya-trap-协议" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ya-trap-%e5%8d%8f%e8%ae%ae" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>YA-TRAP: Yet another trivial RFID authentication protocol</p>
+</blockquote><p>利用简单的哈希函数和伪随机数生成器实现标签与读写器的双向认证：通过哈希值验证标签合法性，通过随机数保证会话唯一性，从而抵抗重放攻击</p>
+<p>标签由三个变量初始化</p>
+<ul>
+<li>Ki：标签唯一标识，同时作为加密密钥（为满足 MAC 要求，实践中需 160 位）</li>
+<li>T0：标签初始时间戳，位宽取决于时间粒度与可认证次数</li>
+<li>Tmax：时间戳上限，用于限定标签的认证次数</li>
+</ul>
+<p>同时每个标签具备一个 PRNG</p>
+<img src="./image-20241118210536815.png">
+<p>这本质是一个基于时间戳的消息认证码：Tr 为当前时间戳，<code>PRNG_i^j</code> 表示标签 i 第 j 轮生成的随机数，首轮以 PRNGᵢ(Kᵢ) 即以密钥 Ki 为种子生成</p>
+<p>显然，只有合法读写器才能查询后台哈希表，这一结构天然完成了对 reader 的认证；而标签每次响应都以 Ki 对变化的时间戳 Tr 加密散列，保证了响应的安全性与动态性。整体思路与 TOTP 十分接近</p>
+
+<h2 class="relative group">超轻量协议
+    <div id="超轻量协议" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%b6%85%e8%bd%bb%e9%87%8f%e5%8d%8f%e8%ae%ae" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>主要涵盖早期的 UMAP 协议族、改进的 SASI 协议，以及面向后量子安全的 HB 协议族</p>
+<ul>
+<li><code>LMAP: A real lightweight mutual authentication protocol for low-cost RFID tags</code></li>
+<li><code>EMAP: An efficient mutual-authentication protocol for low-cost RFID tags</code></li>
+<li><code>M2AP: A minimalist mutual-authentication protocol for low-cost RFID tags</code></li>
+<li><code>SASI: A new ultralightweight RFID authentication protocol providing strong authentication and strong integrity</code></li>
+<li><code>Secure human identification protocols</code></li>
+<li><code>Authenticating pervasive devices with human protocols</code></li>
+<li><code>Active attack against HB+: a provably secure lightweight authentication protocol</code></li>
+<li><code>An Ultra-Lightweight Mutual Authentication Protocol Based on LPN Problem with Distance Fraud Resistant</code></li>
+</ul>
+
+<h3 class="relative group">UMAP 协议族
+    <div id="umap-协议族" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#umap-%e5%8d%8f%e8%ae%ae%e6%97%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Ultralightweight Mutual Authentication Protocol，由 Lopez 等人提出，包括 M²AP、LMAP 和 EMAP 三个协议</p>
+</blockquote><p>基于极简密码学（minimalist cryptography）的思想提升低成本 RFID 的安全性</p>
+
+<h4 class="relative group">LMAP
+    <div id="lmap" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#lmap" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>LMAP: A real lightweight mutual authentication protocol</p>
+</blockquote><p>HB 协议于 2001 年提出，本文在 2006 年的绪论中提到 HB 协议族：(HB, HB+) 的安全性与 LPN 噪声问题相关，是最具前途的协议方向，但其在随机实例上的困难性仍是悬而未决的问题</p>
+<p>LMAP 中标签维护一个 96 位 IDS 和一个 96 位密钥 K，K 均分为 K1~K4。为支持 IDS 与 K 的更新（新旧各一份）需 384 位，再加 96 位静态标识符 ID，标签共计需要 480 bit 存储</p>
+<p>随机数生成等高成本计算在读写器端执行，标签端仅需按位异或、逐位或、逐位并和有限模加法等简单操作。由于 IDS 的限制，只有拥有权限的读写器才能取到标签密钥 K</p>
+<img src="./image-20241011155745302.png">
+<p>认证分为两步</p>
+<ul>
+<li>标签识别：读写器向标签 say hello，标签回送 IDS，读写器合法方可获得标签密钥 K，这是第一次认证（标签认证读写器）</li>
+<li>双向认证
+<ol>
+<li>读写器生成随机数 n1、n2，结合 IDS 与 K 计算密文 A、B、C 发往标签</li>
+<li>标签用 IDS 与 K 解出 n1、n2，再用 n1、n2 计算密文 D 回送读写器</li>
+</ol>
+</li>
+</ul>
+<p>最后由读写器判断能否从 D 中解出静态标识符 ID 完成第二次认证。由于 n1、n2 与 IDS 的混淆，静态标识符是被安全传输的。需要注意的是，除读写器与标签外还有一个应用系统，合法的阅读器可通过 IDS 查询到标签的 K 和 ID，因此对读写器而言 ID 是已知的，D 中解出的 ID 可直接比对——EMAP 与 M²AP 的最后一步同理</p>
+<p>认证成功后 IDS 与密钥 K 同步更新，可有效防止中间人攻击</p>
+<img src="./image-20241011164221959.png">
+<p>至此完成一轮完整认证，即&quot;提交 → 明文加密 → 密文解密（标签一次认证）、再加密 → 解密（读写器二次认证）&ldquo;的过程</p>
+
+<h4 class="relative group">EMAP
+    <div id="emap" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#emap" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>EMAP: An Efficient Mutual-Authentication Protocol for Low-Cost RFID Tags</p>
+</blockquote><p>认证流程与 LMAP 基本一致，同为 96 位 IDS 加四分的 96 位密钥 K</p>
+<img src="./image-20241012142701252.png">
+<p>差异在于</p>
+<ul>
+<li>密文计算方法不同，EMAP 未采用模 2^m 加法</li>
+<li>标签响应分成 D 与 E 两部分：D 用于认证，读写器通过能否从中解出期望的 n2 判断响应是否合法；E 用于传递静态标识符 ID，经 IDS、n1、n2 与 K 混淆后安全传输</li>
+</ul>
+<p>IDS 更新策略</p>
+<img src="./image-20241012144151335.png">
+<p>密钥更新策略</p>
+<img src="./image-20241012144427539.png">
+<p>其中 Fp 为奇偶校验函数，KI 长 96 位，奇/偶位各 48 位</p>
+$$
+F_p(K3^{n}_{tag(i)}||F_p(K1^{n}_{tag(i)}||ID_{tag(i)}(49:96))
+$$<p>三个数以某种规则拼接为一个 96 位的数</p>
+
+<h4 class="relative group">MMAP
+    <div id="mmap" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#mmap" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>M²AP: A Minimalist Mutual-Authentication Protocol for Low-Cost RFID Tags</p>
+</blockquote><p>认证过程与 EMAP 类似，读写器发送 A、B、C，标签响应 D、E</p>
+<img src="./image-20241012151827460.png">
+<p>IDS 更新</p>
+<img src="./image-20241012152052738.png">
+<p>密钥更新</p>
+<img src="./image-20241012152115790.png">
+<p>M²AP 是三者中最精简的方案，进一步压缩了参与计算的变量与消息结构，而标签端的算子集合始终维持在有限的按位操作范围内</p>
+
+<h3 class="relative group">SASI 协议
+    <div id="sasi-协议" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#sasi-%e5%8d%8f%e8%ae%ae" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>SASI: A New Ultralightweight RFID Authentication Protocol Providing Strong Authentication and Strong Integrity</p>
+</blockquote><p>认证过程与 UMAP 协议族一样，合法读写器可通过标签 IDS 从可信系统 V 获取该标签的密钥 K 与静态标识符 ID</p>
+<img src="./image-20241012152328404.png">
+<p>与 UMAP 的显著差异是</p>
+<ul>
+<li>引入 Rot 运算，对密钥 K1、K2 进行旋转以实现加密和密钥更新</li>
+<li>使用 K1、K2 两个 96 位密钥，为抵抗去同步攻击，IDS、K1、K2 均需存储新旧两份，故标签容量为 96 × 3 × 2 + 96 = 672 位</li>
+</ul>
+<img src="./image-20241017170813948.png">
+<p>另有一类基于置换的安全认证协议可抵抗去同步攻击，而前述 UMAPs 与 SASI 均无法抵抗</p>
+<ul>
+<li>RCIA：Robust Confidentiality, Integrity, and Authentication</li>
+<li>RRAP：Reconstruction-based RFID Authentication Protocol</li>
+</ul>
+<p>所谓去同步攻击，指的是攻击者通过破坏服务器端与标签端密钥/伪名的一致性，使二者不再同步，进而让合法标签在后续会话中被判定为非法并永久拒绝提供服务。这也是 SASI 必须为 IDS、K1、K2 各保留新旧两份副本的原因——一旦更新失败或被打断，仍可回退到上一轮的旧值完成认证</p>
+
+<h3 class="relative group">HB 协议族
+    <div id="hb-协议族" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hb-%e5%8d%8f%e8%ae%ae%e6%97%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Secure human identification protocols</p>
+</blockquote><p>由 Hopper 和 Blum 于 2001 年提出，用于在 RFID 标签这类低计算资源设备中实现安全身份认证，以高效和简单的设计著称</p>
+<p>由于 HB 协议族基于 LPN 问题，其被普遍认为是抗量子的方向</p>
+
+<h4 class="relative group">LPN 问题
+    <div id="lpn-问题" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#lpn-%e9%97%ae%e9%a2%98" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>LPN（Learning Parity with Noise），噪声环境下的学习校验，属于基于格的密码学</p>
+</blockquote><p>LPN 的向量元素均为二进制，即整个系统是模 2 的，其轻量性正来源于此</p>
+<p>形式化描述</p>
+<ul>
+<li>设有秘密向量 s，和一组长度为 n 的随机向量 aᵢ</li>
+<li>计算二者内积 s · aᵢ，并在结果上加入噪声 eᵢ，其中 eᵢ 服从某个噪声分布（常为伯努利分布，通常以微小概率取 1）</li>
+</ul>
+<p>由此获得一组观测值</p>
+$$
+y_i=a_i\cdot s+e_i
+$$<p>其中 yᵢ 是一个比特值。执行 n 轮后，一组观测值蕴含的噪声将符合某种概率分布，而破解的目标就是通过观测值 yᵢ 恢复出秘密向量 s</p>
+
+<h4 class="relative group">HB+ 协议
+    <div id="hb-协议" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#hb-%e5%8d%8f%e8%ae%ae" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>Authenticating Pervasive Devices with Human Protocols</p>
+</blockquote><p>以 HB+ 为例，其采用<strong>提交-挑战-响应-认证</strong>的双密钥结构应用 LPN 问题</p>
+<ol>
+<li>初始化：双方共享两个密钥 X 和 Y（长为 k 的向量）</li>
+<li>提交：标签发送随机向量 b 给读写器</li>
+<li>挑战：读写器发送随机向量 a 给标签</li>
+<li>认证：标签根据概率模型生成独位的噪声 r
+<ul>
+<li>标签计算 <code>z = ax+by+r</code>，并将 z 发回读写器</li>
+<li>读写器解出 <code>r = ax+by+z</code>，该过程重复 k 轮，最后对 k 长的噪声向量 R 进行检验以判断标签是否合法</li>
+</ul>
+</li>
+</ol>
+<p>显然这是读写器对标签的单向认证，标签不具备识别合法读写器的能力；且标签需要能够生成随机向量，其资源是否足够受限需要打个问号</p>
+
+<h4 class="relative group">GRS 攻击
+    <div id="grs-攻击" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#grs-%e6%94%bb%e5%87%bb" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>An Active Attack Against HB+: A Provably Secure Lightweight Authentication Protocol</p>
+</blockquote><p>LPN 问题虽被证明抗量子，但其主要攻击面在于中间人攻击。因为多数 HB 协议族实现的是单边认证，标签阅读器通信总是被认为安全，只考虑 RFID 标签被模拟的可能性。然而物联网需要双向认证，使用两个独立的认证协议会导致中继攻击、重放攻击、非同步攻击和会话劫持的风险上升</p>
+<p>GRS 攻击的步骤</p>
+<ol>
+<li>被动监听：监听标签与读写器之间的认证交互，收集多个挑战向量 <code>a</code> 与响应值 <code>z</code></li>
+<li>主动篡改挑战向量：修改部分挑战向量并监听相应响应</li>
+<li>噪声消除：利用收集的数据做统计分析，逐步消除噪声 <code>r</code> 的影响，恢复出密钥 <code>x</code></li>
+</ol>
+<p>常见的抵抗方式是基于 HB 协议实现双向认证，并结合距离边界协议（DB 协议）</p>
+
+<h4 class="relative group">双向认证
+    <div id="双向认证" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%8c%e5%90%91%e8%ae%a4%e8%af%81" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>An Ultra-Lightweight Mutual Authentication Protocol Based on LPN Problem with Distance Fraud Resistant</p>
+</blockquote><p>21 年提出的一个基于 HB 协议族与 LPN 问题的双向认证方案，结合距离边界协议工作以抵抗 GRS 攻击</p>
+<ul>
+<li>对称密钥体系，共享密钥矩阵 X</li>
+<li>双向认证过程类似 TCP 三次握手，即在响应的同时发起挑战</li>
+</ul>
+<p>整体是一个&quot;发起挑战 → 明文加密并发起挑战 → 解密密文（读写器一次认证）、明文加密 → 解密密文（标签二次认证）&ldquo;的过程</p>
+
+<h2 class="relative group">轻量级协议
+    <div id="轻量级协议" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%bd%bb%e9%87%8f%e7%ba%a7%e5%8d%8f%e8%ae%ae" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>多数轻量级安全认证协议是为满足 ISO/IEC18000（EPC C1Gen2）标准而提出的，该类型协议多使用符合标准的简单加密手段，主要包括 CRC 与 RNG</p>
+<ul>
+<li><code>Strengthening EPC tags against cloning</code></li>
+<li><code>Enhancing security of EPCglobal gen-2 RFID tag against traceability and cloning</code></li>
+<li><code>Mutual authentication protocol for RFID conforming to EPC Class 1 Generation 2 standards</code></li>
+<li><code>An efficient mutual authentication scheme for EPCglobal class-1 generation-2 RFID system</code></li>
+<li><code>Cryptanalysis of a novel authentication protocol conforming to EPC-C1G2 standard</code></li>
+<li><code>Securing RFID systems conforming to EPC Class 1 Generation 2 standard</code></li>
+</ul>
+
+<h3 class="relative group">EPC C1Gen2 标准
+    <div id="epc-c1gen2-标准" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#epc-c1gen2-%e6%a0%87%e5%87%86" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Strengthening EPC tags against cloning</p>
+</blockquote><p>EPC，Electronic Product Code，专注于产品的唯一识别与追踪，最早的轻量协议即用于此类设备。EPCGlobal Class1 Generation2 UHF 标准（简称 C1Gen2 或 EPCglobal）由 GS1 与 EPC global 发布，定义了超高频 RFID 标签与读写器之间的通信协议，广泛应用于供应链、仓储、物流和零售</p>
+<p>其主要特征</p>
+<ul>
+<li>Gen-2 标签是被动的，电力来自读写器发射的电磁场</li>
+<li>工作于 UHF 频段（800–960 MHz），通信范围可达 2~10 m</li>
+<li>支持片上 PRNG 与 CRC 计算</li>
+<li>一旦标签接收到带有有效 32 位杀伤 PIN 的命令可使标签永久失效</li>
+<li>仅在接收到有效 32 位访问 PIN 后才允许读写标签内存</li>
+</ul>
+<p>但需要注意，读写器无法单独判断标签是否合法，通常只能查询标识符是否在系统中，如下是一个简单认证</p>
+<img src="./image-20241027205749327.png">
+<p>问题在于读写器没有严格的时序划分：攻击者只要持续回送 1，读写器就会认为当前标签一直合法，从而失去正确性判断</p>
+<p>于是有修正的一版协议</p>
+<img src="./image-20241027210133878.png">
+<p>BasicTagAuth 引入伪造的 PIN 码（spurious PINs）去试探标签：读写器发送一组 PIN，其中仅下标 j 的那个为标签对应的合法 PIN，标签合法当且仅当对 P[j] 响应 1 而对其余均响应 0。这在一定程度上增强了读写器对标签的认证，抵抗克隆攻击</p>
+<p>文中还提出一种加强方案，将 32 位 PIN 二分为 16 位的 A 和 K，分两步完成认证</p>
+<img src="./image-20241027220010680.png">
+<p>由于读写器并不总是可信（存在中间人攻击），作者引入第三方可信系统 V 存储 PIN 码，读写器 R 仅作为传输者，其余思路与 BasicTagAuth 基本一致</p>
+<ul>
+<li>缺乏安全的身份验证会导致 EPC 泄露给恶意读写器，此即略读攻击（skimming attack）</li>
+</ul>
+<img src="./image-20241027220649841.png">
+<p>引入 V 后还可检测 R 的合法性：V 可判断该读写器是否具备对 T 的访问权限，再决定是否继续认证</p>
+<ul>
+<li>基于上述协议还衍生出一种分布式 RFID 认证方案 FCPD（Fulfillment-Conditional PIN Distribution），即令可信中心 V 作为结点，读写器作为分布设备向其请求服务以完成对 T 的认证</li>
+</ul>
+<p>但此类方案并未考虑窃听与隐私问题，缺少对隐私入侵和秘密泄露的防护</p>
+
+<h3 class="relative group">PRNG 和 CRC
+    <div id="prng-和-crc" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#prng-%e5%92%8c-crc" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Enhancing security of EPCglobal gen-2 RFID tag against traceability and cloning</p>
+</blockquote><p>EPCGlobal C1Gen2 标签仅支持简单密码原语，本文基于伪随机数生成器、循环冗余校验以及伪名，提出一种抗克隆、防滥用的协议</p>
+<p>作者的假设是读写器永远不应被完全信任，系统中唯一可信的是后端服务器，所有秘密仅保存在标签与后端数据库中，读写器通过标签的 meta-ID 获取更多信息</p>
+<ul>
+<li>这与 UMAPs 协议族中的 IDS 扮演同样的角色：读写器通过它查询标签的 K 和 ID</li>
+</ul>
+<p>这样的好处是</p>
+<ul>
+<li>问责与访问控制：后端负责查找对象信息，因此可决定谁能获得哪些信息，并保留统计能力</li>
+<li>读写器到标签的认证：标签查询最为频繁，而读写器必须接触后端才能获知对象信息，因此在此路径上无需额外验证读写器身份，只需在发送 meta-ID 前要求后端对读写器做一次认证</li>
+</ul>
+<p>安全协议中的变量通常要满足两点：一个值不应被重复使用，且一个值不应可预测</p>
+<p>保护标签与读写器之间传输的数据以防窃听，最显而易见的办法是使用加密函数，而最简单的加密函数就是流密码中广泛使用的异或。这样做问题随即转化为密钥管理，即确保每个会话都使用新的加密密钥。文中采用伪随机数生成器实现密钥更新：除首轮 seed 外，之后每轮密钥均基于上一轮会话密钥生成</p>
+<img src="./image-20241028165622900.png">
+<p>该更新需在标签与服务器之间保持同步，后续所有通信均基于同步后的会话密钥。由于读写器不可信，它只能作为传输者接收加密形式的 EPC（即前述 meta-ID）</p>
+<p>认证分为三个子协议</p>
+<ol>
+<li>Tag querying protocol</li>
+<li>Tag access protocol</li>
+<li>Key updating protocol</li>
+</ol>
+<p>Tag querying protocol</p>
+<img src="./image-20241028172832082.png">
+<ol>
+<li>读写器发起查询，携带随机数 r'</li>
+<li>标签将自身标识码 EPC 与 r、r&rsquo; 异或（不足位以 1 填充），再做 CRC 编码并与会话密钥 Ki 异或得到密文 M1，连同自己生成的随机数 r 发给读写器</li>
+<li>读写器与服务器之间完成双向认证：服务器用共享的 Ki 解出 CRC 编码 M1&rsquo;，再依据该标签的 EPC 与 r、r&rsquo; 计算正确的 CRC 进行校验，并将反馈 info 返回给读写器</li>
+</ol>
+<p>Tag access protocol：由于读写器不可信，info 也需加密传输。这一步实现标签对服务器的验证，即对 PIN 码的认证</p>
+<ol>
+<li>S → R: M2 = CRC(1 || EPC || PIN || r) ⊕ Ki</li>
+<li>R → T: 转发认证令牌 M2</li>
+<li>T: 验证 M2 ⊕ Ki = CRC(1 || EPC || PIN || r) ?</li>
+</ol>
+<p>实质上是把第一步中读写器生成的随机数 r&rsquo; 替换成了 PIN</p>
+<p>Key updating protocol：一轮认证后标签与服务器同步更新密钥，指令由读写器下达（f 为伪随机数生成函数）</p>
+<ol>
+<li>R → T, S: &lsquo;End Session&rsquo;</li>
+<li>T: Kᵢ₊₁ = f(Kᵢ)</li>
+<li>S: Kᵢ₊₁ = f(Kᵢ)</li>
+</ol>
+<p>该协议与 Juels 方案的对比（后者基本未考虑加密传输，仅是提出一个模型）</p>
+<img src="./image-20241028175219751.png">
+
+<h3 class="relative group">CC 协议
+    <div id="cc-协议" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#cc-%e5%8d%8f%e8%ae%ae" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>Mutual authentication protocol for RFID conforming to EPC Class 1 Generation 2 standards</p>
+</blockquote><p>文中先分析了两种前人的方案。其一是 Karthikeyan–Nesterenko 的方案</p>
+<ul>
+<li><code>RFID security without extensive cryptography</code></li>
+</ul>
+<img src="./image-20241028202904339.png">
+<p>该方案无法抵抗 DoS、重放和个人跟踪攻击：标签更新密钥时不校验收到的值 Z，攻击者可用旧值 Z&rsquo; 或任意随机值 Z* 替换而不被察觉，导致标签将密钥误更新为 K* = Z*(M₂)⁻¹，此后合法读写器与标签再也无法互相验证，DoS 达成；若攻击者用旧的 Z~ 替换，则可在后续会话中重放 Y~ 欺骗标签，甚至可记录多个会话的数据反复发起攻击以持续访问标签（即实现追踪），违背了匿名属性</p>
+<p>所谓匿名属性，是指标签 ID 不可被人为标记或与某个特定值 Z~ 相关联，即参与者的身份信息受到保护，无法通过常规手段被追踪或关联到特定用户</p>
+<p>其二是 Duc 等人的方案，即上一小节的 PRNG + CRC 方案</p>
+<img src="./image-20241028204029402.png">
+<p>其不足是不能抵抗针对标签和读写器的 DoS 攻击，无法检测标签伪装，且不提供前向保密</p>
+<p>前向保密（Forward Secrecy）指即使长期密钥泄露也无法解密过去的会话数据，这一特性旨在防止攻击者在获取密钥后回溯解密此前的通信内容</p>
+<p>最后作者提出本文建议的协议，即 CC 协议</p>
+<img src="./image-20241028204649988.png">
+<p>与一些同类型协议的比较</p>
+<img src="./image-20241028204742609.png">
+
+<h2 class="relative group">发展与展望
+    <div id="发展与展望" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%91%e5%b1%95%e4%b8%8e%e5%b1%95%e6%9c%9b" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>轻量协议的安全性评价维度基本固定，通常从以下几点展开：机密性（数据加密传输）、匿名性/抗追踪（是否引入随机数产生响应）、抗欺骗（能否以历史数据伪造标签）、抗重放、可扩展性（服务器密钥搜索开销）、抗中间人（多见于单向认证，含恶意查询）、抗 DoS、抗去同步（属 DoS 的一种，通过使两端密钥不同步让标签拒绝服务）、是否双向认证、是否前向保密（有无密钥更新策略、更新是否单向）</p>
+<p>未来的方向主要有二类</p>
+<ul>
+<li>后量子轻量加密：在格上的轻量加密，如 LPN 问题、LWE 问题、同态加密等</li>
+<li>与区块链技术结合，借鉴去中心化思想和哈希链的加密方式</li>
+</ul>
+<p>此外还可考虑矩阵上的轻量加密</p>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fsec%2Fnetwork-security%2Fcryptography-engineering%2Flightweight-cryptography-survey%2F&amp;subject=%E8%BD%BB%E9%87%8F%E5%8A%A0%E5%AF%86%E7%BB%BC%E8%BF%B0"
+          title="通过电子邮件发送"
+          aria-label="通过电子邮件发送">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">相关文章</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="可搜索加密"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/sec/network-security/cryptography-engineering/searchable-encryption/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          可搜索加密
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-07-23T00:00:00&#43;08:00">2024-07-23</time><span class="px-2 text-primary-500">&middot;</span><span>7860 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">16 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%AF%86%E7%A0%81%E5%B7%A5%E7%A8%8B/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    密码工程
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="非对称加密"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/sec/network-security/cryptography-engineering/asymmetric-encryption/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          非对称加密
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-08-21T00:00:00&#43;08:00">2023-08-21</time><span class="px-2 text-primary-500">&middot;</span><span>4379 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">9 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%AF%86%E7%A0%81%E5%B7%A5%E7%A8%8B/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    密码工程
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="对称加密"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/sec/network-security/cryptography-engineering/symmetric-encryption/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          对称加密
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-04-26T00:00:00&#43;08:00">2023-04-26</time><span class="px-2 text-primary-500">&middot;</span><span>4596 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">10 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%AF%86%E7%A0%81%E5%B7%A5%E7%A8%8B/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    密码工程
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="React 基础"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/fullstack/frontend-development/react-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          React 基础
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-05-29T00:00:00&#43;08:00">2024-05-29</time><span class="px-2 text-primary-500">&middot;</span><span>11328 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">23 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    前端开发
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="离散数学基础"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/sec/network-security/number-theory/discrete-mathematics-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          离散数学基础
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2024-01-04T00:00:00&#43;08:00">2024-01-04</time><span class="px-2 text-primary-500">&middot;</span><span>6535 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">14 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E8%AE%BA/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数论
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="毛选"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/sec/social-engineering/selected-works/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          毛选
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-12-10T00:00:00&#43;08:00">2023-12-10</time><span class="px-2 text-primary-500">&middot;</span><span>4298 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">9 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    社会工程
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="软工原理与应用"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/te/engineering-practice/software-engineering/software-engineering-principles/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          软工原理与应用
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-07-08T00:00:00&#43;08:00">2023-07-08</time><span class="px-2 text-primary-500">&middot;</span><span>4330 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">9 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    软件工程
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="计算机体系结构基础"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/integrated-circuits/computer-architecture-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          计算机体系结构基础
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-07-02T00:00:00&#43;08:00">2023-07-02</time><span class="px-2 text-primary-500">&middot;</span><span>4594 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">10 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E9%9B%86%E6%88%90%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    集成电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="IP 与传输应用"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/computer-systems/computer-networks/ip-and-transport-applications/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          IP 与传输应用
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-06-25T00:00:00&#43;08:00">2023-06-25</time><span class="px-2 text-primary-500">&middot;</span><span>5968 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    计算机网络
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;前沿密码研讨
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2024-12-16T00:00:00&#43;08:00">2024-12-16</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/sec/network-security/cryptography-engineering/signature-algorithms/">
+              <span class="leading-6">
+                签名算法&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2025-05-01T00:00:00&#43;08:00">2025-05-01</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="返回顶部"
+    title="返回顶部">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/cs/"
+                title="">
+                
+                计算机科学
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/te/"
+                title="">
+                
+                技术工程
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/sec/"
+                title="">
+                
+                网络空间安全
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/blog/"
+                title="随笔">
+                
+                随笔
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/tags/"
+                title="Tags">
+                
+                标签
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/archives/"
+                title="文章">
+                
+                文章
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        由 <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Blowfish</a> 强力驱动
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="搜索"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="搜索"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="搜索"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="关闭 (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

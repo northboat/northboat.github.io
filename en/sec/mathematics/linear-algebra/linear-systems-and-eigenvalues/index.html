@@ -1,0 +1,4656 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>Systems of Linear Equations and Eigenvalues &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="Systems of Linear Equations and Eigenvalues &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Solution structure of linear systems, eigenvalues and similar matrices, and the standardization of quadratic forms">
+  
+  
+    <meta name="keywords" content="Linear Algebra,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="Systems of Linear Equations and Eigenvalues">
+	<meta property="og:description" content="Solution structure of linear systems, eigenvalues and similar matrices, and the standardization of quadratic forms">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="sec">
+		<meta property="article:published_time" content="2023-04-06T00:00:00+08:00">
+		<meta property="article:modified_time" content="2023-04-06T00:00:00+08:00">
+		<meta property="article:tag" content="Linear Algebra">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Systems of Linear Equations and Eigenvalues">
+	<meta name="twitter:description" content="Solution structure of linear systems, eigenvalues and similar matrices, and the standardization of quadratic forms">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"en","currentLanguageCode":"en","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "Cybersecurity",
+    "name": "Systems of Linear Equations and Eigenvalues",
+    "headline": "Systems of Linear Equations and Eigenvalues",
+    "description": "Solution structure of linear systems, eigenvalues and similar matrices, and the standardization of quadratic forms",
+    "inLanguage": "en",
+    "url" : "https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2023",
+    "dateCreated": "2023-04-06T00:00:00\u002b08:00",
+    "datePublished": "2023-04-06T00:00:00\u002b08:00",
+    
+    "dateModified": "2023-04-06T00:00:00\u002b08:00",
+    
+    "keywords": ["Linear Algebra"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/",
+    "wordCount":  4506 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Linear Algebra",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Mathematics",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Cybersecurity",
+            "item": "https://northboat.github.io/en/sec/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "Systems of Linear Equations and Eigenvalues",
+        "item": "https://northboat.github.io/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/en/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/en/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/en/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Computer Science"
+      title="Computer Science">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Computer Science
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Technology"
+      title="Technology Engineering">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Technology
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Cybersecurity"
+      title="Cybersecurity">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Cybersecurity
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Essays"
+      title="Essays">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Essays
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Tags"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Tags
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/en/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Posts"
+      title="Posts">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Posts
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (opens in a new tab)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Systems of Linear Equations and Eigenvalues">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Systems of Linear Equations and Eigenvalues">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="线性方程组与特征值">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="Switch to dark appearance"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="Switch to dark appearance">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="Systems of Linear Equations and Eigenvalues">EN</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Systems of Linear Equations and Eigenvalues">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="线性方程组与特征值">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="Switch to dark appearance"
+      title="Switch to dark appearance"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="Search (/ or ⌘K)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="Search (/ or ⌘K)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/cs/"
+          aria-label="Computer Science"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Computer Science" class="text-2xl font-bold tracking-tight">
+            Computer Science
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/te/"
+          aria-label="Technology"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Technology Engineering" class="text-2xl font-bold tracking-tight">
+            Technology
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/sec/"
+          aria-label="Cybersecurity"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Cybersecurity" class="text-2xl font-bold tracking-tight">
+            Cybersecurity
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/blog/"
+          aria-label="Essays"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Essays" class="text-2xl font-bold tracking-tight">
+            Essays
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/tags/"
+          aria-label="Tags"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            Tags
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/en/archives/"
+          aria-label="Posts"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Posts" class="text-2xl font-bold tracking-tight">
+            Posts
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (opens in a new tab)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/featured.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/sec/"
+      >Cybersecurity</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Mathematics</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >Linear Algebra</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/en/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/"
+      >Systems of Linear Equations and Eigenvalues</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        Systems of Linear Equations and Eigenvalues
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-04-06T00:00:00&#43;08:00">2023-04-06</time><span class="px-2 text-primary-500">&middot;</span><span>4506 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">10 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="Enable zen mode"
+    data-title-i18n-disable="Enable zen mode"
+    data-title-i18n-enable="Disable zen mode">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/linear-algebra/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Linear Algebra
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#systems-of-linear-equations">Systems of Linear Equations</a>
+      <ul>
+        <li><a href="#steps-for-solving-a-system-of-equations">Steps for Solving a System of Equations</a></li>
+        <li><a href="#homogeneous-linear-systems">Homogeneous Linear Systems</a>
+          <ul>
+            <li><a href="#fundamental-solution-sets-and-general-solutions">Fundamental Solution Sets and General Solutions</a></li>
+            <li><a href="#solving-a-homogeneous-linear-system">Solving a Homogeneous Linear System</a></li>
+          </ul>
+        </li>
+        <li><a href="#non-homogeneous-linear-systems">Non-Homogeneous Linear Systems</a>
+          <ul>
+            <li><a href="#augmented-matrices-and-derived-systems">Augmented Matrices and Derived Systems</a></li>
+            <li><a href="#solving-a-non-homogeneous-linear-system">Solving a Non-Homogeneous Linear System</a></li>
+          </ul>
+        </li>
+        <li><a href="#applications-of-systems-of-equations">Applications of Systems of Equations</a>
+          <ul>
+            <li><a href="#commuting-matrices">Commuting Matrices</a></li>
+            <li><a href="#solving-matrix-equations">Solving Matrix Equations</a></li>
+            <li><a href="#linear-dependence-and-linear-combination">Linear Dependence and Linear Combination</a></li>
+            <li><a href="#finding-the-system-from-a-known-solution-set">Finding the System from a Known Solution Set</a></li>
+          </ul>
+        </li>
+        <li><a href="#vectors-and-sets-of-vectors">Vectors and Sets of Vectors</a></li>
+      </ul>
+    </li>
+    <li><a href="#linear-combinations-and-dependence">Linear Combinations and Dependence</a>
+      <ul>
+        <li><a href="#definitions-of-linear-combination-and-dependence">Definitions of Linear Combination and Dependence</a></li>
+        <li><a href="#linear-combinations-and-non-homogeneous-systems">Linear Combinations and Non-Homogeneous Systems</a></li>
+        <li><a href="#linear-dependence-and-homogeneous-systems">Linear Dependence and Homogeneous Systems</a></li>
+      </ul>
+    </li>
+    <li><a href="#orthogonal-normalization">Orthogonal Normalization</a>
+      <ul>
+        <li><a href="#the-rank-of-sets-of-vectors-and-of-matrices">The Rank of Sets of Vectors and of Matrices</a></li>
+        <li><a href="#inner-products-norms-and-orthogonality">Inner Products, Norms, and Orthogonality</a></li>
+        <li><a href="#gram-schmidt-orthogonalization">Gram-Schmidt Orthogonalization</a></li>
+        <li><a href="#orthogonal-matrices">Orthogonal Matrices</a></li>
+      </ul>
+    </li>
+    <li><a href="#eigenvalues-and-eigenvectors">Eigenvalues and Eigenvectors</a>
+      <ul>
+        <li><a href="#definitions-of-eigenvalues-and-eigenvectors">Definitions of Eigenvalues and Eigenvectors</a></li>
+        <li><a href="#finding-eigenvalues-and-eigenvectors">Finding Eigenvalues and Eigenvectors</a></li>
+      </ul>
+    </li>
+    <li><a href="#similar-matrices">Similar Matrices</a>
+      <ul>
+        <li><a href="#concepts-and-properties-of-similar-matrices">Concepts and Properties of Similar Matrices</a></li>
+        <li><a href="#similarity-diagonalization">Similarity Diagonalization</a></li>
+      </ul>
+    </li>
+    <li><a href="#real-symmetric-matrices">Real Symmetric Matrices</a></li>
+    <li><a href="#quadratic-forms-and-their-standard-forms">Quadratic Forms and Their Standard Forms</a>
+      <ul>
+        <li><a href="#quadratic-forms">Quadratic Forms</a></li>
+        <li><a href="#corresponding-matrices-and-standard-forms">Corresponding Matrices and Standard Forms</a></li>
+        <li><a href="#inertia-indices-and-the-rank-of-a-quadratic-form">Inertia Indices and the Rank of a Quadratic Form</a></li>
+        <li><a href="#congruent-matrices-and-coordinate-transformations">Congruent Matrices and Coordinate Transformations</a></li>
+        <li><a href="#finding-the-standard-form-of-a-quadratic-form-and-the-coordinate-transformation">Finding the Standard Form of a Quadratic Form and the Coordinate Transformation</a>
+          <ul>
+            <li><a href="#the-orthogonal-transformation-method">The Orthogonal Transformation Method</a></li>
+            <li><a href="#the-method-of-completing-the-square">The Method of Completing the Square</a></li>
+          </ul>
+        </li>
+        <li><a href="#finding-the-canonical-form">Finding the Canonical Form</a></li>
+      </ul>
+    </li>
+    <li><a href="#positive-definite-quadratic-forms">Positive Definite Quadratic Forms</a>
+      <ul>
+        <li><a href="#definition-of-a-positive-definite-quadratic-form">Definition of a Positive Definite Quadratic Form</a></li>
+        <li><a href="#determining-positive-definiteness">Determining Positive Definiteness</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    Table of Contents
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#systems-of-linear-equations">Systems of Linear Equations</a>
+      <ul>
+        <li><a href="#steps-for-solving-a-system-of-equations">Steps for Solving a System of Equations</a></li>
+        <li><a href="#homogeneous-linear-systems">Homogeneous Linear Systems</a>
+          <ul>
+            <li><a href="#fundamental-solution-sets-and-general-solutions">Fundamental Solution Sets and General Solutions</a></li>
+            <li><a href="#solving-a-homogeneous-linear-system">Solving a Homogeneous Linear System</a></li>
+          </ul>
+        </li>
+        <li><a href="#non-homogeneous-linear-systems">Non-Homogeneous Linear Systems</a>
+          <ul>
+            <li><a href="#augmented-matrices-and-derived-systems">Augmented Matrices and Derived Systems</a></li>
+            <li><a href="#solving-a-non-homogeneous-linear-system">Solving a Non-Homogeneous Linear System</a></li>
+          </ul>
+        </li>
+        <li><a href="#applications-of-systems-of-equations">Applications of Systems of Equations</a>
+          <ul>
+            <li><a href="#commuting-matrices">Commuting Matrices</a></li>
+            <li><a href="#solving-matrix-equations">Solving Matrix Equations</a></li>
+            <li><a href="#linear-dependence-and-linear-combination">Linear Dependence and Linear Combination</a></li>
+            <li><a href="#finding-the-system-from-a-known-solution-set">Finding the System from a Known Solution Set</a></li>
+          </ul>
+        </li>
+        <li><a href="#vectors-and-sets-of-vectors">Vectors and Sets of Vectors</a></li>
+      </ul>
+    </li>
+    <li><a href="#linear-combinations-and-dependence">Linear Combinations and Dependence</a>
+      <ul>
+        <li><a href="#definitions-of-linear-combination-and-dependence">Definitions of Linear Combination and Dependence</a></li>
+        <li><a href="#linear-combinations-and-non-homogeneous-systems">Linear Combinations and Non-Homogeneous Systems</a></li>
+        <li><a href="#linear-dependence-and-homogeneous-systems">Linear Dependence and Homogeneous Systems</a></li>
+      </ul>
+    </li>
+    <li><a href="#orthogonal-normalization">Orthogonal Normalization</a>
+      <ul>
+        <li><a href="#the-rank-of-sets-of-vectors-and-of-matrices">The Rank of Sets of Vectors and of Matrices</a></li>
+        <li><a href="#inner-products-norms-and-orthogonality">Inner Products, Norms, and Orthogonality</a></li>
+        <li><a href="#gram-schmidt-orthogonalization">Gram-Schmidt Orthogonalization</a></li>
+        <li><a href="#orthogonal-matrices">Orthogonal Matrices</a></li>
+      </ul>
+    </li>
+    <li><a href="#eigenvalues-and-eigenvectors">Eigenvalues and Eigenvectors</a>
+      <ul>
+        <li><a href="#definitions-of-eigenvalues-and-eigenvectors">Definitions of Eigenvalues and Eigenvectors</a></li>
+        <li><a href="#finding-eigenvalues-and-eigenvectors">Finding Eigenvalues and Eigenvectors</a></li>
+      </ul>
+    </li>
+    <li><a href="#similar-matrices">Similar Matrices</a>
+      <ul>
+        <li><a href="#concepts-and-properties-of-similar-matrices">Concepts and Properties of Similar Matrices</a></li>
+        <li><a href="#similarity-diagonalization">Similarity Diagonalization</a></li>
+      </ul>
+    </li>
+    <li><a href="#real-symmetric-matrices">Real Symmetric Matrices</a></li>
+    <li><a href="#quadratic-forms-and-their-standard-forms">Quadratic Forms and Their Standard Forms</a>
+      <ul>
+        <li><a href="#quadratic-forms">Quadratic Forms</a></li>
+        <li><a href="#corresponding-matrices-and-standard-forms">Corresponding Matrices and Standard Forms</a></li>
+        <li><a href="#inertia-indices-and-the-rank-of-a-quadratic-form">Inertia Indices and the Rank of a Quadratic Form</a></li>
+        <li><a href="#congruent-matrices-and-coordinate-transformations">Congruent Matrices and Coordinate Transformations</a></li>
+        <li><a href="#finding-the-standard-form-of-a-quadratic-form-and-the-coordinate-transformation">Finding the Standard Form of a Quadratic Form and the Coordinate Transformation</a>
+          <ul>
+            <li><a href="#the-orthogonal-transformation-method">The Orthogonal Transformation Method</a></li>
+            <li><a href="#the-method-of-completing-the-square">The Method of Completing the Square</a></li>
+          </ul>
+        </li>
+        <li><a href="#finding-the-canonical-form">Finding the Canonical Form</a></li>
+      </ul>
+    </li>
+    <li><a href="#positive-definite-quadratic-forms">Positive Definite Quadratic Forms</a>
+      <ul>
+        <li><a href="#definition-of-a-positive-definite-quadratic-form">Definition of a Positive Definite Quadratic Form</a></li>
+        <li><a href="#determining-positive-definiteness">Determining Positive Definiteness</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Systems of Linear Equations
+    <div id="systems-of-linear-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#systems-of-linear-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Steps for Solving a System of Equations
+    <div id="steps-for-solving-a-system-of-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#steps-for-solving-a-system-of-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A system of linear equations is a system of first-degree equations in several variables, such as the following system
+</p>
+$$
+\begin{cases}
+a_{11}x_1+...+a_{1n}x_n = b1\\
+a_{21}x_1+...+a_{2n}x_n = b2\\
+...\\
+a_{n1}x_1+...+a_{nn}x_n = bn\\
+\end{cases}
+$$<p>
+written in the form of vector (matrix) multiplication
+</p>
+$$
+Ax = b
+$$<p>
+When <code>b</code> is the zero vector, it is a homogeneous linear system; otherwise, it is a non-homogeneous linear system.</p>
+<p>For any non-homogeneous system, setting its <code>b</code> vector to the zero vector yields the corresponding homogeneous system, also called the derived system of the non-homogeneous system.</p>
+<p>The rank of the coefficient matrix <code>A</code> is actually the number of <strong>effective equations</strong> in the system. As is well known, for a system of two first-degree equations in two variables, two distinct equations determine a unique solution; the same holds here. When <code>r(A) = n</code>, <strong>the solution of the system is uniquely determined</strong>.</p>
+<ul>
+<li>If it is a homogeneous system, then the system has only a single, all-zero solution</li>
+<li>If it is a non-homogeneous system, then the general solution consists only of a single particular solution</li>
+</ul>
+<p>Steps for solving a system of equations</p>
+<ol>
+<li>Simplify the matrix: elementary row transformations, coefficient matrix, augmented matrix</li>
+<li>Determine the form of the solution: judge the situation of the solution based on the rank of the matrix and the number of unknowns
+<ul>
+<li>Homogeneous, full rank: unique zero solution</li>
+<li>Homogeneous, not full rank: the fundamental solution set contains <code>n-r</code> vectors</li>
+<li>Non-homogeneous, full rank: unique particular solution</li>
+<li>Non-homogeneous, not full rank: there is a particular solution and a general solution formed from <code>n-r</code> vectors of the corresponding homogeneous system; together the two form the general solution of the non-homogeneous system</li>
+</ul>
+</li>
+<li>Solve the equations: normally determine the free variables via an orthogonal approach, fix the values of the <code>n-r</code> free variables, solve the system, and obtain the general solution</li>
+</ol>
+
+<h3 class="relative group">Homogeneous Linear Systems
+    <div id="homogeneous-linear-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#homogeneous-linear-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Fundamental Solution Sets and General Solutions
+    <div id="fundamental-solution-sets-and-general-solutions" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#fundamental-solution-sets-and-general-solutions" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>For a homogeneous linear system, when <code>r(A) &lt; n</code>, the system has infinitely many solutions (because there must exist <code>n-r(A)</code> variables that are not fixed by constraints, which I call free variables). <strong>By assigning linearly independent values to the free variables, one can solve for <code>n-r(A)</code> distinct solution vectors</strong>. These solution vectors together form the <strong>fundamental solution set</strong> of the original system, and the general solution of the homogeneous linear system is <strong>any linear combination of the fundamental solution set</strong>.</p>
+<p>Simply put, the rank represents the number of effective equations: r effective equations constrain r variables, and the remaining n-r variables are free. Through linearly independent arrangements, any vector combination satisfying the system can be expressed.</p>
+
+<h4 class="relative group">Solving a Homogeneous Linear System
+    <div id="solving-a-homogeneous-linear-system" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#solving-a-homogeneous-linear-system" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>To solve a homogeneous system</p>
+<ul>
+<li>First, reduce the coefficient matrix to reduced row echelon form</li>
+<li>Second, determine the free variables</li>
+<li>Third, solve the system to obtain the fundamental solution set</li>
+<li>Finally, add the constant coefficients <code>k</code> to obtain the general solution</li>
+</ul>
+<p>Here are two examples</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425012156384.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425012214837.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425012247879.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425012256050.png">
+<p>You can see that the steps for solving a homogeneous linear system are actually quite fixed.</p>
+<p>Regarding the structure of the solution, remember that <code>n-r(A)</code> is the number of free variables, which is also the number of vectors in the fundamental solution set</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425012420890.png">
+
+<h3 class="relative group">Non-Homogeneous Linear Systems
+    <div id="non-homogeneous-linear-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#non-homogeneous-linear-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Augmented Matrices and Derived Systems
+    <div id="augmented-matrices-and-derived-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#augmented-matrices-and-derived-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>For a non-homogeneous system
+</p>
+$$
+Ax = b
+$$<p>
+its corresponding <strong>augmented matrix</strong> is as follows
+</p>
+$$
+\overline{A} = (A|b)
+$$<p>
+Only when
+</p>
+$$
+r(A) = r(\overline{A})
+$$<p>
+does the non-homogeneous system have a valid solution</p>
+<p>The <strong>derived system</strong> corresponding to the above non-homogeneous system (the homogeneous linear system) is
+</p>
+$$
+Ax = 0
+$$<p>
+When the rank of the coefficient matrix equals the rank of the augmented matrix, the non-homogeneous system is confirmed to have a solution. By comparing <code>r(A)</code> with the number of unknowns <code>n</code>, we can determine the structure of the general solution</p>
+<ul>
+<li>When <code>r(A) = n</code>, the original system has a unique particular solution</li>
+<li>When <code>r(A) &lt; n</code>, the general solution of the original system consists of <code>非齐次特解 + 对应齐次通解</code></li>
+</ul>
+
+<h4 class="relative group">Solving a Non-Homogeneous Linear System
+    <div id="solving-a-non-homogeneous-linear-system" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#solving-a-non-homogeneous-linear-system" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The solution process roughly falls into two steps, each of which involves simplifying the matrix, determining the form of the solution, and solving the equations</p>
+<ul>
+<li>Find a particular solution</li>
+<li>Find the general solution of the derived system</li>
+</ul>
+<p>Here are two more examples</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425012857232.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425012933046.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425013013504.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425013022950.png">
+<p>Again you can see that the method for solving a non-homogeneous system is also quite fixed: simplify the augmented matrix, determine the rank to fix the number of free variables, find a particular solution, solve the corresponding homogeneous system for its general solution, and then combine them to obtain the general solution of the original system</p>
+<p>Note that the simplification method here involves the elementary row transformations discussed earlier; be flexible, and the general solution is usually not unique</p>
+<p>The relationship between the number of solutions and the rank of the augmented matrix</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425013241785.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425013308640.png">
+<p>The relationship between the general solution of a non-homogeneous linear system and that of its corresponding derived system</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425013349862.png">
+
+<h3 class="relative group">Applications of Systems of Equations
+    <div id="applications-of-systems-of-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#applications-of-systems-of-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">Commuting Matrices
+    <div id="commuting-matrices" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#commuting-matrices" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The concept of commutability: for matrix multiplication, if
+</p>
+$$
+AB = BA
+$$<p>
+then matrices <code>A</code> and <code>B</code> are said to commute</p>
+<p>Finding commuting matrices by solving a linear system</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425014002242.png">
+<p>Simply multiply out the elements at each position of the matrices, set up equations, combine them into a system, and solve the system to obtain the concrete values (the general solution) of the elements at each position</p>
+
+<h4 class="relative group">Solving Matrix Equations
+    <div id="solving-matrix-equations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#solving-matrix-equations" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Solving a matrix equation by means of a linear system</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425014138558.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425014153961.png">
+<p>Here the traditional method of taking inverses cannot be used to solve the matrix multiplication equation (clearly the matrices here are all non-invertible); one can only solve for the value of each position&rsquo;s element in the form of the general solution of a linear system</p>
+
+<h4 class="relative group">Linear Dependence and Linear Combination
+    <div id="linear-dependence-and-linear-combination" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#linear-dependence-and-linear-combination" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>The relationship between linear dependence, linear combination, and the general solution of a linear system</p>
+<p>The connection between linear dependence and the situation of the solution</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425014321763.png">
+<p>Treat the coefficients in the linear combination as unknowns, set up a simultaneous linear system, solve for the coefficients, and thereby express a definite linear combination</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425014606589.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425014626605.png">
+
+<h4 class="relative group">Finding the System from a Known Solution Set
+    <div id="finding-the-system-from-a-known-solution-set" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#finding-the-system-from-a-known-solution-set" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<p>Amazing.</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230425014659311.png">
+
+<h3 class="relative group">Vectors and Sets of Vectors
+    <div id="vectors-and-sets-of-vectors" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#vectors-and-sets-of-vectors" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Column vectors and row vectors; each element of a vector is called a <strong>component</strong></p>
+<p>Operations on vectors are exactly the same as for matrices, corresponding to a <code>1xn</code> or <code>mx1</code> matrix</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230406010623836.png">
+<p>A set of vectors: a collection of several vectors of the same dimension is called a set of vectors (can I call it a matrix 😀)</p>
+<ul>
+<li>Partial sets and whole sets, expanded horizontally</li>
+<li>Extended sets and shortened sets, expanded vertically</li>
+</ul>
+<p>The old topic of linear dependence</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230406010340348.png">
+
+<h2 class="relative group">Linear Combinations and Dependence
+    <div id="linear-combinations-and-dependence" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#linear-combinations-and-dependence" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Definitions of Linear Combination and Dependence
+    <div id="definitions-of-linear-combination-and-dependence" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#definitions-of-linear-combination-and-dependence" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>For a set of vectors <code>α</code>
+</p>
+$$
+k_1\alpha_1+k_2\alpha_2+...+k_n\alpha_n
+$$<p>
+is one <strong>linear combination</strong> of it.</p>
+<p>If a vector <code>β</code> can be expressed by some linear combination of <code>α</code>, that is
+</p>
+$$
+\beta = k_1\alpha_1+k_2\alpha_2+...+k_n\alpha_n
+$$<p>
+then <code>β</code> is said to be <strong>linearly expressible by</strong> <code>α</code>.</p>
+<p>For a homogeneous linear system
+</p>
+$$
+k_1\alpha_1+k_2\alpha_2+...+k_n\alpha_n = 0
+$$<p>
+If the coefficients <code>k</code> here can be not all zero, then the set of vectors <code>α</code> is said to be <strong>linearly dependent</strong> (meaning that some vector is an integer multiple of another); if the equation holds only when all coefficients <code>k</code> are 0, then the set of vectors <code>α</code> is <strong>linearly independent</strong></p>
+<p>Various ways of stating linear dependence/independence</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230407235228266.png">
+<p>An important theorem connecting <strong>non-homogeneous systems - vector multiplication - linear combination - rank</strong></p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408001649878.png">
+<p>Another important theorem connecting <strong>homogeneous systems and linear dependence</strong></p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408001745758.png">
+<p>Theorems about <strong>whole sets, partial sets, extended sets, and shortened sets</strong></p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408001845117.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408001913621.png">
+<p>Some other theorems — too long, can&rsquo;t be bothered to read them</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408002011139.png">
+
+<h3 class="relative group">Linear Combinations and Non-Homogeneous Systems
+    <div id="linear-combinations-and-non-homogeneous-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#linear-combinations-and-non-homogeneous-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>To determine whether a vector can be linearly expressed by a set of vectors, use the corresponding non-homogeneous linear system of equations</p>
+</blockquote><p>The non-homogeneous linear system corresponding to a linear-combination expression
+</p>
+$$
+\beta = k_1\alpha_1+k_2\alpha_2+...+k_n\alpha_n
+$$<p>
+The corresponding system is
+</p>
+$$
+\begin{cases}
+a_{11}x_1+...+a_{1n}x_n = b_1\\
+a_{21}x_1+...+a_{2n}x_n = b_2\\
+...\\
+a_{n1}x_1+...+a_{nn}x_n = b_n\\
+\end{cases}
+$$<p>
+where
+</p>
+$$
+\alpha_1 = [a_{11},...,a_{1n}]^T\quad \beta =[b_{1},...,b_{n}]^T
+$$<p>
+and so on for the others. When the system has a solution — that is, when there are meaningful <code>x1,x2,...,xn</code> that make the system hold — we say that the vector <code>β</code> can be linearly expressed by the set of vectors <code>α</code> (note that here we cannot determine whether <code>α</code> is linearly dependent; that is the business of homogeneous systems)</p>
+<p>That the vector <code>β</code> can be linearly expressed by the set of vectors <code>α</code> means the corresponding non-homogeneous linear system has a solution, which means the coefficient matrix <code>α</code> of the corresponding system and the matrix <code>(α|β)</code> have the same rank</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408002822987.png">
+<p>Another example</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408003116763.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408003132862.png">
+<p>The key point of linear combination is actually whether the coefficients in front of the set of vectors exist; if they exist, the vector can be expressed</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408003240140.png">
+
+<h3 class="relative group">Linear Dependence and Homogeneous Systems
+    <div id="linear-dependence-and-homogeneous-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#linear-dependence-and-homogeneous-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>To determine whether a set of vectors is internally linearly dependent, use the corresponding homogeneous linear system. Linear dependence is an internal matter of the set of vectors, while linear combination concerns the set as a whole; be sure to distinguish the two.</p>
+</blockquote><p>Given a set of vectors <code>α</code>
+</p>
+$$
+\alpha = [\alpha_1,\alpha_2,...,\alpha_n]
+$$<p>
+the homogeneous linear system corresponding to the set of vectors <code>α</code> is
+</p>
+$$
+\begin{cases}
+a_{11}x_1+...+a_{1n}x_n = 0\\
+a_{21}x_1+...+a_{2n}x_n = 0\\
+...\\
+a_{n1}x_1+...+a_{nn}x_n = 0\\
+\end{cases}
+$$<p>
+Naturally we can obtain the coefficient matrix of this system, denoted <code>A</code>
+</p>
+$$
+\left |
+\begin{matrix}
+a_{11}&a_{12}&...&a_{1n}\\
+a_{21}&a_{22}&...&a_{2n}\\
+...\\
+a_{n1}&a_{n2}&...&a_{nn}
+\end{matrix}
+\right |
+$$<p>
+Methods for determining whether the set of vectors <code>α</code> is linearly dependent</p>
+<ul>
+<li>If <code>A</code> is a square matrix, compute its corresponding determinant <code>|A|</code>. <strong>If <code>|A| = 0</code>, then the determinant must have two rows that are multiples of each other</strong>, meaning the matrix <code>A</code> is linearly dependent (the set of vectors <code>α</code> is linearly dependent); conversely, if <code>|A|</code> is nonzero, the set of vectors <code>α</code> is linearly independent</li>
+<li>Transform <code>A</code> by elementary operations into a row echelon matrix <code>B</code>; the rank of <code>B</code>, hence of <code>A</code>, can be easily read off. <strong>When <code>r(A) &lt; n</code> (here <code>n</code> is the number of vectors in the set, which is also the number of unknowns <code>x</code> in the corresponding system), there is an all-zero row</strong>. By the properties of elementary transformations, this means there are two rows that are integer multiples of each other, which naturally satisfies the definition of linear dependence</li>
+</ul>
+<p>Determining whether a set of vectors is linearly dependent from the rank</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408004240157.png">
+<p>Determining whether a set of vectors is linearly dependent from whether its corresponding determinant is 0</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408004335419.png">
+<p>For a set of vectors containing unknowns, the discussion of linear dependence is judged according to the rank. Be sure to check whether a common factor is zero when cancelling it (you cannot divide by 0)</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408004515586.png">
+<p>Flexibly combine <strong>matrix multiplication and the properties of linear dependence</strong> (determinant equal to 0) to draw conclusions</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408004622769.png">
+<p>The following three proof problems are utterly brutal and require repeated mourning.</p>
+<p>Proofs concerning linear dependence and the uniqueness of representation</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408004657282.png">
+<p><strong>A set of vectors is linearly dependent &lt;=&gt; some vector within the set can be linearly expressed by the remaining vectors</strong></p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408004751076.png">
+<p>The extensibility of linear independence</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230408004924722.png">
+
+<h2 class="relative group">Orthogonal Normalization
+    <div id="orthogonal-normalization" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#orthogonal-normalization" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">The Rank of Sets of Vectors and of Matrices
+    <div id="the-rank-of-sets-of-vectors-and-of-matrices" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-rank-of-sets-of-vectors-and-of-matrices" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>A set of vectors and a matrix seem to be no different; a set of vectors places more emphasis on the notion of columns</p>
+<p>A matrix: something that describes a transformation</p>
+</blockquote><p>Maximal linearly independent set: add even one more vector and it blows up (becomes dependent)</p>
+<p>The official definition of rank: the number of vectors in a maximal linearly independent set is the rank of the set of vectors</p>
+<p>Methods for finding the rank</p>
+<ul>
+<li>Reduce to a row echelon matrix; the number of nonzero rows is the rank of the set of vectors</li>
+<li>If the set of vectors forms a square matrix, then when the corresponding determinant is nonzero, its rank equals the order n of the square matrix</li>
+</ul>
+<p>Method for finding a maximal linearly independent set: reduce the set of vectors to a row echelon matrix; the set of original column vectors corresponding to the column indices of the pivots forms a maximal linearly independent set of the original set (note that often there is more than one maximal linearly independent set, which may depend on your elementary transformation process)</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230410174404292.png">
+<p>Equivalence of sets of vectors: if every vector in the set α can be linearly expressed by β, and the converse also holds, then α is said to be equivalent to β</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230410174454077.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230410174510763.png">
+<p>The rank of a matrix: for now I treat a matrix as a set of vectors and a set of vectors as a matrix, without separating them</p>
+<p>Formulas for the rank of a matrix</p>
+<p>Transpose and scalar multiplication: transpose and scalar multiplication do not affect the rank of a matrix
+</p>
+$$
+r(A) = r(A^T) \quad r(kA) = r(A)
+$$<p>
+Matrix multiplication: multiplication by the transpose does not affect the rank; the rank of a product is the smallest rank among the factors
+</p>
+$$
+r(A^TA)=r(A)\quad
+r(AB) \leq min\{r(A),r(B)\}
+$$<p>
+Invertibility: multiplying a matrix by an invertible matrix leaves its rank unchanged (if a matrix is invertible, its rank must be n)
+</p>
+$$
+∃A^{-1}\Rightarrow r(AB) = r(B) = r(BA)
+$$<p>
+Block matrices
+</p>
+$$
+r\left (
+\begin{matrix}
+A&0\\
+0&B\\
+\end{matrix}
+\right ) =
+r(A) + r(B)
+$$<p>
+Extension of matrices
+</p>
+$$
+max\{r(A),r(B)\} \leq r(A,B) \leq r(A)+r(B)
+$$<p>
+The three ranks are equal: the <strong>rank of a matrix</strong> equals its <strong>column rank</strong> equals its <strong>row rank</strong> (the column rank of a matrix can be regarded as the rank of the corresponding set of vectors)</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230410175540901.png">
+<p>Solving for unknowns from the size of the rank means expressing the rank and then setting up equations to compute the unknowns</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230410175623745.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230410175646836.png">
+<p>The answers to the multiple-choice questions are <code>B,A</code></p>
+
+<h3 class="relative group">Inner Products, Norms, and Orthogonality
+    <div id="inner-products-norms-and-orthogonality" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#inner-products-norms-and-orthogonality" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The inner product of vectors: for two n-dimensional vectors, choosing an appropriate order of multiplication yields a one-dimensional vector, that is, a number; we call this one-dimensional vector the inner product of the vectors. For example
+</p>
+$$
+([1,2,3],[4,5,6]^T) = 1\times4+2\times5+3\times6 = 32
+$$<p>
+The norm of a vector is the square root of its inner product with itself. For example, let <code>a = [1,2,3]</code>; its norm is written <code>|a|</code>
+</p>
+$$
+|a| = \sqrt{(a,a)} = \sqrt{[1,2,3][1,2,3]^T} = \sqrt{19}
+$$<p>
+The notation here is distinct from the determinant corresponding to a matrix: a vector is <code>1xn</code>, while a determinant is <code>nxn</code></p>
+<p>When <code>|a| = 1</code>, we call the vector <code>a</code> a unit vector</p>
+<p>Define the cosine of the angle between two vectors as
+</p>
+$$
+cos<\alpha,\beta> = \frac{(\alpha, \beta)}{|\alpha|\,|\beta|}
+$$<p>
+When the cosine is 0, the two vectors are naturally perpendicular, that is, orthogonal; in this case the vectors α and β are said to be orthogonal</p>
+
+<h3 class="relative group">Gram-Schmidt Orthogonalization
+    <div id="gram-schmidt-orthogonalization" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#gram-schmidt-orthogonalization" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230410180432312.png">
+
+<h3 class="relative group">Orthogonal Matrices
+    <div id="orthogonal-matrices" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#orthogonal-matrices" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p><strong>Remember, a matrix describes a transformation</strong></p>
+</blockquote><p>A matrix A is orthogonal when the following holds
+</p>
+$$
+AA^T = E
+$$<p>
+equivalently
+</p>
+$$
+A^T = A^{-1}
+$$<p>
+In addition, when the <strong>row/column vectors of a matrix are pairwise orthogonal</strong> and <strong>are all unit vectors</strong>, we say this matrix is an orthogonal matrix</p>
+<p>Finding orthogonal vectors</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230410180723758.png">
+<p>Orthogonal vectors are necessarily linearly independent; in a sense, orthogonality is the strongest form of linear independence</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230410180838372.png">
+
+<h2 class="relative group">Eigenvalues and Eigenvectors
+    <div id="eigenvalues-and-eigenvectors" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#eigenvalues-and-eigenvectors" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<blockquote><p>In my view, an eigenvalue is actually a certain mapping of a high-dimensional matrix onto a one-dimensional space, carrying some of its own characteristics, while an eigenvector is an explicit representation corresponding to the eigenvalue</p>
+</blockquote>
+<h3 class="relative group">Definitions of Eigenvalues and Eigenvectors
+    <div id="definitions-of-eigenvalues-and-eigenvectors" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#definitions-of-eigenvalues-and-eigenvectors" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>For a matrix <code>A</code>, if
+</p>
+$$
+A\alpha = \lambda\alpha
+$$<p>
+then λ is an eigenvalue of A, and α is an eigenvector corresponding to the eigenvalue λ</p>
+<p>The above equation is equivalent to
+</p>
+$$
+(A-\lambda E)\alpha = 0
+$$<p>
+We can see that this is actually a homogeneous linear system, with coefficient matrix <code>A-λE</code> and eigenvector α as the unknown. This system has a solution</p>
+<ul>
+<li>then the rank of the coefficient matrix is less than n</li>
+<li>the determinant corresponding to the coefficient matrix is 0</li>
+</ul>
+<p>Since the determinant is 0, and A is known, it is clearly possible to solve for the only unknown λ in the determinant, thereby resolving the problem of eigenvalues and eigenvectors</p>
+<p>We call <code>|A-λE|</code> the characteristic polynomial of A, and <code>|A-λE| = 0</code> the characteristic equation of A</p>
+
+<h3 class="relative group">Finding Eigenvalues and Eigenvectors
+    <div id="finding-eigenvalues-and-eigenvectors" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#finding-eigenvalues-and-eigenvectors" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>In general, the method for finding eigenvalues and eigenvectors is:</p>
+<ul>
+<li>Introduce λ, write out the characteristic equation, and solve for λ</li>
+<li>Substitute λ to obtain the coefficient matrix <code>A-λE</code> of the homogeneous linear system, solve the system, and obtain the fundamental solution set</li>
+<li>The general solution of the system gives the eigenvectors corresponding to the eigenvalue; simply list them one by one</li>
+</ul>
+<p>Some properties of eigenvalues (<code>tr(A)</code> is the trace of matrix A, the sum of the elements on the main diagonal)
+</p>
+$$
+\sum\lambda_i = \sum_{i=1}^n a_{ii} = tr(A)\quad \Pi\lambda_i = |A|\\
+$$<p>
+Operations on eigenvalues
+</p>
+$$
+A^{-1}\Rightarrow\frac{1}{\lambda}\quad A^*\Rightarrow |A|\frac{1}{\lambda}\quad 3A+2E\Rightarrow3\lambda+2\quad A^2\Rightarrow\lambda^2
+$$<p>
+When solving for the eigenvectors of an eigenvalue, one finds that a repeated-root eigenvalue may have one or two corresponding eigenvectors, depending on the rank of <code>A-λE</code></p>
+
+<h2 class="relative group">Similar Matrices
+    <div id="similar-matrices" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#similar-matrices" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Concepts and Properties of Similar Matrices
+    <div id="concepts-and-properties-of-similar-matrices" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#concepts-and-properties-of-similar-matrices" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>If, for a matrix <code>A</code>, there exists an invertible matrix <code>P</code> such that
+</p>
+$$
+P^{-1}AP = B
+$$<p>
+then A and B are similar, written
+</p>
+$$
+A\sim B
+$$<p>
+Properties of similar matrices: reflexivity, symmetry, transitivity</p>
+<p>Equal characteristic polynomials
+</p>
+$$
+|A-\lambda E| = |B-\lambda E|\\
+$$<p>
+Equal eigenvalues
+</p>
+$$
+\lambda_A = \lambda_B\Rightarrow |A|=|B|=\Pi\lambda\quad\sum_{i=1}^na_ii=\sum_{i=1}^nb_ii=\sum\lambda
+$$<p>
+A and B have the same rank
+</p>
+$$
+r(A) = r(B)
+$$<p>
+Some corollaries: when A and B are similar, we have
+</p>
+$$
+A^n \sim B^n\quad A^{-1}\sim B^{-1}\quad A+kE\sim B+kE
+$$
+<h3 class="relative group">Similarity Diagonalization
+    <div id="similarity-diagonalization" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#similarity-diagonalization" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>An advanced form of solving for eigenvalues and eigenvectors</p>
+</blockquote><p>When <code>A~B</code> and B is a diagonal matrix (all entries except those on the main diagonal are 0), we say that A can be diagonalized by similarity, and B is the similar diagonal form of A</p>
+<p>Necessary and sufficient conditions for A to be diagonalizable by similarity</p>
+<ul>
+<li>The square matrix A has n distinct eigenvalues</li>
+<li>The multiplicity of each eigenvalue of matrix A equals the number of components of its eigenvector; for example, a double root corresponds to two linearly independent eigenvectors</li>
+</ul>
+<p>Given a matrix A, find the similar diagonal matrix B and the transition matrix P
+</p>
+$$
+P^{-1}AP = B
+$$<p>
+First, be clear about one point: <strong>if a matrix can be diagonalized by similarity, the elements on the main diagonal of its similar diagonal form are all its eigenvalues</strong> (a repeated root occupies multiple positions), for example
+</p>
+$$
+B = \left [ \begin{matrix}
+\lambda_{1}&0\\
+0&\lambda_{2}
+\end{matrix} \right ]
+$$<p>Let the eigenvector of λ1 be α1 and the eigenvector of λ2 be α2; then we have
+</p>
+$$
+A\alpha_1 = \lambda_1\alpha_1\quad A\alpha_2 = \lambda_2\alpha_2
+$$<p>
+Let
+</p>
+$$
+P = (\alpha_1,\alpha_2)
+$$<p>
+then
+</p>
+$$
+AP = A(\alpha_1,\alpha_2) = (A\alpha_1,A\alpha_2) = (\lambda_1\alpha_1,\lambda_2\alpha_2)
+$$<p>
+By the properties of matrix multiplication
+</p>
+$$
+PB = (\alpha_1,\alpha_2)
+\left [ \begin{matrix}
+\lambda_{1}&0\\
+0&\lambda_{2}
+\end{matrix} \right ] =
+(\lambda_1\alpha_1,\lambda_2\alpha_2) = AP
+$$<p>
+Oh! Isn&rsquo;t this exactly the definition of similar matrices? Multiply both sides by <code>P^{-1}</code> to get
+</p>
+$$
+P^{-1}AP = B
+$$<p>
+Thus we find that the matrix formed by the eigenvectors corresponding to each eigenvalue (which I call the eigenvector matrix) is precisely the transition matrix from A to B that we were looking for</p>
+<p>Be sure to note that the positions of the eigenvalues must correspond one-to-one with the positions of their eigenvectors</p>
+<p>So the problem of similar matrices becomes again</p>
+<ul>
+<li>Find the eigenvalues to obtain the similar diagonal form</li>
+<li>Solve for the eigenvectors corresponding to the eigenvalues</li>
+<li>Combine the eigenvectors into the eigenvector matrix</li>
+</ul>
+
+<h2 class="relative group">Real Symmetric Matrices
+    <div id="real-symmetric-matrices" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#real-symmetric-matrices" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Going a step further than similar diagonal matrices, a real symmetric matrix requires all its eigenvectors to be <strong>pairwise orthogonal and unit vectors</strong></p>
+<ul>
+<li>Pairwise orthogonal: the scalar product is 0 (multiply corresponding components and sum)</li>
+<li>Unit vector: norm 1, the square root of the sum of the squares of the components</li>
+</ul>
+<p>Here Gram-Schmidt orthogonalization is needed</p>
+<p>Also note that the orthogonality of eigenvectors is extremely useful information: through this condition one can use one eigenvector to find another. For example, given a three-dimensional real symmetric matrix A with an eigenvalue a corresponding to eigenvector α, and another known eigenvalue b
+</p>
+$$
+\alpha = (1,0,1)^T
+$$<p>
+Let the other eigenvector be β
+</p>
+$$
+\beta = (x_1,x_2,x_3)
+$$<p>
+then
+</p>
+$$
+\alpha\beta = x_1+x_3 = 0
+$$<p>
+Let
+</p>
+$$
+(x_1,x_2)=(0,1)\Rightarrow\beta_1 = (0,1,0)^T
+$$<p>
+</p>
+$$
+(x_1,x_2)=(1,0)\Rightarrow\beta_2 = (1,0,-1)^T
+$$<p>Thus we obtain the three eigenvectors α, β1, β2 of the real symmetric matrix A
+</p>
+$$
+P = (α,β_1,\beta_2) \rightarrow B =
+\left [ \begin{matrix}
+a&0&0\\
+0&b&0\\
+0&0&b
+\end{matrix} \right ]
+$$
+<h2 class="relative group">Quadratic Forms and Their Standard Forms
+    <div id="quadratic-forms-and-their-standard-forms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#quadratic-forms-and-their-standard-forms" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Quadratic Forms
+    <div id="quadratic-forms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#quadratic-forms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>A <strong>quadratic homogeneous polynomial <code>f(x)</code> in n variables <code>x = (x1,x2,...,xn)</code> is the quadratic form of this n-dimensional vector x</strong>
+</p>
+$$
+\begin{aligned}
+f(x) = a_{11}x_1^2&+2a_{12}x_1x_2+...+2a_{1n}x_1x_n\\
+&+ a_{22}x_2^2+2a_{23}x_2x_3+...+2a_{2n}x_2x_n\\
+&+ {...}\\
+&+ a_{nn}a_n^2
+\end{aligned}
+$$<p>
+where <strong>the coefficients of the non-square terms are even</strong></p>
+
+<h3 class="relative group">Corresponding Matrices and Standard Forms
+    <div id="corresponding-matrices-and-standard-forms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#corresponding-matrices-and-standard-forms" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>The polynomial expression of a quadratic form can be represented by matrix multiplication
+</p>
+$$
+f(x) = x^T Ax\quad\quad A =
+\left [ \begin{matrix}
+a_{11}&a_{12}&...&a_{1n}\\
+a_{21}&a_{22}&...&a_{2n}\\
+...\\
+a_{n1}&a_{n2}&...&a_{nn}
+\end{matrix} \right ]
+$$<p>
+In the matrix multiplication above, A is called the corresponding matrix of the quadratic form f</p>
+<p>Of course, A must be a real symmetric matrix, that is, <code>a12 = a21</code>, so that after multiplication the non-square terms combine and their coefficient is 2 (even)</p>
+<ul>
+<li>When A is a <strong>diagonal matrix</strong>, the quadratic form f is called a standard form (also called a sum of squares). Naturally, by definition, <strong>in this case the quadratic homogeneous polynomial has only square terms</strong></li>
+<li>Further, on the basis of a standard form, when the diagonal elements of the corresponding matrix A of the quadratic form are <strong>all 1, -1, or 0</strong>, the quadratic form f is called a <strong>canonical form</strong></li>
+</ul>
+<p>The key to quadratic forms, standard forms, and canonical forms actually lies in their corresponding matrix A</p>
+
+<h3 class="relative group">Inertia Indices and the Rank of a Quadratic Form
+    <div id="inertia-indices-and-the-rank-of-a-quadratic-form" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#inertia-indices-and-the-rank-of-a-quadratic-form" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>In the standard form f&rsquo; corresponding to f, the number of positive entries on the diagonal is the positive inertia index, and the number of negative entries is the negative inertia index. Note that the inertia indices of f and f&rsquo; remain the same</p>
+<p>The rank r(A) of the matrix A corresponding to the quadratic form f is the rank of the quadratic form f</p>
+
+<h3 class="relative group">Congruent Matrices and Coordinate Transformations
+    <div id="congruent-matrices-and-coordinate-transformations" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#congruent-matrices-and-coordinate-transformations" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>When there exists an invertible matrix C such that matrix A satisfies the following
+</p>
+$$
+C^TAC = B
+$$<p>
+then we say that matrices A and B are congruent (reflexivity, symmetry, transitivity)</p>
+<p>For a quadratic form f
+</p>
+$$
+x^TAx
+$$<p>
+we perform a coordinate transformation of the variable x, letting
+</p>
+$$
+y = Cx
+$$<p>
+C is the <strong>coordinate transformation</strong> from x to y. Substituting into the quadratic form f, we have
+</p>
+$$
+f(y) = y^TC^TACy = y^TBy
+$$<p>
+This new matrix B is then the corresponding matrix of the quadratic form f in the new coordinates y</p>
+<p>Clearly, since
+</p>
+$$
+B = C^TAC
+$$<p>
+the corresponding matrices of the quadratic form in the new and old coordinates are congruent</p>
+
+<h3 class="relative group">Finding the Standard Form of a Quadratic Form and the Coordinate Transformation
+    <div id="finding-the-standard-form-of-a-quadratic-form-and-the-coordinate-transformation" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#finding-the-standard-form-of-a-quadratic-form-and-the-coordinate-transformation" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">The Orthogonal Transformation Method
+    <div id="the-orthogonal-transformation-method" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-orthogonal-transformation-method" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230509013209621.png">
+<p>Simply put, this means finding a real symmetric matrix (orthogonally diagonalized by similarity). Because during real symmetric diagonalization the transformation matrix <code>C</code> is orthonormal, we must have
+</p>
+$$
+C^T = C^{-1}
+$$<p>
+so we have
+</p>
+$$
+C^TAC = C^{-1}AC = B =
+\left [ \begin{matrix}
+\lambda{1}&0&...&0\\
+0&\lambda{2}&...&0\\
+...\\
+0&0&...&\lambda{n}
+\end{matrix} \right ]
+$$<p>
+This transformation matrix was already proved in the previous chapter to be the matrix formed by the eigenvectors of matrix <code>A</code> (after orthonormalization). Naturally, this involves the use of <strong>Gram-Schmidt orthogonalization</strong></p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230410180432312.png">
+<p>Thus <strong>finding the coordinate transformation for the standard form again becomes a problem of finding orthonormal eigenvectors</strong></p>
+<p>The relationship between the standard form and the eigenvalues of the corresponding matrix of the quadratic form</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002013066.png">
+<p>Under an orthogonal transformation, solve for the eigenvectors according to the <strong>orthogonal property</strong> of the coordinate transformation</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002100267.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002236578.png">
+<p>Solving a quadratic form and the coordinate transformation by orthogonal transformation</p>
+<p>Example 1</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002345767.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002410546.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002442990.png">
+<p>Example 2</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002535763.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002639490.png">
+
+<h4 class="relative group">The Method of Completing the Square
+    <div id="the-method-of-completing-the-square" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#the-method-of-completing-the-square" aria-label="Anchor">#</a>
+    </span>
+    
+</h4>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230509013237547.png">
+<p>We&rsquo;ll learn this later: reducing a quadratic form by completing the square</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512001937731.png">
+
+<h3 class="relative group">Finding the Canonical Form
+    <div id="finding-the-canonical-form" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#finding-the-canonical-form" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Sylvester&rsquo;s law of inertia: after any coordinate transformation of a quadratic form, the positive and negative inertia indices of its standard form are uniquely determined (a coordinate transformation does not change the inertia indices of a quadratic form)</p>
+<p>The canonical form can be found through the law of inertia. The reasoning is simple: since a canonical form contains only <code>1,-1,0</code> and, by the law of inertia, the inertia indices are unchanged, we have for example
+</p>
+$$
+\left [ \begin{matrix}
+4&0&0\\
+0&0&0\\
+0&0&-9
+\end{matrix} \right ]
+\rightarrow
+\left [ \begin{matrix}
+1&0&0\\
+0&0&0\\
+0&0&-1
+\end{matrix} \right ]
+$$<p>
+that is, on the basis of the standard form, fill in the positive inertia index with 1s, the negative inertia index with -1s, and 0 with 0s to obtain the diagonal matrix</p>
+<p>Finding the inertia indices means finding the eigenvalues of the corresponding matrix and then counting them</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002823742.png">
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002844235.png">
+<p>The corresponding matrix is certainly congruent to the standard form, and the standard form is certainly congruent to the canonical form</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512002912643.png">
+<p>Finding the canonical form</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512003538241.png">
+<p>As long as the inertia indices are the same, simply use 1, 0, -1 as the coefficients
+</p>
+$$
+y_1^2+y_2^2-y_3^2
+$$
+<h2 class="relative group">Positive Definite Quadratic Forms
+    <div id="positive-definite-quadratic-forms" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#positive-definite-quadratic-forms" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">Definition of a Positive Definite Quadratic Form
+    <div id="definition-of-a-positive-definite-quadratic-form" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#definition-of-a-positive-definite-quadratic-form" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>When a quadratic form f satisfies the following identically
+</p>
+$$
+f(x) = x^TAx > 0
+$$<p>
+then the quadratic form f is called a <strong>positive definite quadratic form</strong>, and its corresponding matrix A is called a <strong>positive definite matrix</strong></p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230509012917981.png">
+
+<h3 class="relative group">Determining Positive Definiteness
+    <div id="determining-positive-definiteness" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#determining-positive-definiteness" aria-label="Anchor">#</a>
+    </span>
+    
+</h3>
+<p>Determining positive definiteness</p>
+<ul>
+<li>All leading principal minors are greater than 0</li>
+<li>All eigenvalues are greater than 0</li>
+</ul>
+<p>Leading principal minors, for example
+</p>
+$$
+A = \left [ \begin{matrix}
+4&3&2\\
+1&2&3\\
+8&0&-9
+\end{matrix} \right ]
+$$<p>
+has the following leading principal minors
+</p>
+$$
+\triangle_1 = 4\quad \triangle_2 =
+\left | \begin{matrix}
+4&3\\
+1&2
+\end{matrix} \right | \quad
+\triangle_3 = |A|
+$$<p>
+In practice, one needs to judge the matrix: is it more convenient to compute the leading principal minors to determine the range, or to solve for the eigenvalues one by one to determine the range? Sometimes either works</p>
+<p>Judging by eigenvalues or leading principal minors</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512003024001.png">
+<p>Judging by leading principal minors</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512003326648.png">
+<p>Judging by eigenvalues</p>
+<img src="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/image-20230512003401794.png">
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fen%2Fsec%2Fmathematics%2Flinear-algebra%2Flinear-systems-and-eigenvalues%2F&amp;subject=Systems&#43;of&#43;Linear&#43;Equations&#43;and&#43;Eigenvalues"
+          title="Send via email"
+          aria-label="Send via email">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">Related</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Determinants and Matrices"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/linear-algebra/determinants-and-matrices/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Determinants and Matrices
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-03-22T00:00:00&#43;08:00">2023-03-22</time><span class="px-2 text-primary-500">&middot;</span><span>3117 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">15 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/linear-algebra/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Linear Algebra
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Linear Algebra Done Right"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/linear-algebra/linear-algebra-done-right/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Linear Algebra Done Right
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>5080 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/linear-algebra/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Linear Algebra
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Microcomputer Principles and Interfacing Technology"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/integrated-circuits/microcomputer-principles-and-interfacing/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Microcomputer Principles and Interfacing Technology
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-03-29T00:00:00&#43;08:00">2023-03-29</time><span class="px-2 text-primary-500">&middot;</span><span>3332 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/integrated-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Integrated Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="Multivariable Calculus and Differential Equations"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Multivariable Calculus and Differential Equations
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-03-09T00:00:00&#43;08:00">2023-03-09</time><span class="px-2 text-primary-500">&middot;</span><span>4274 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">21 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/advanced-mathematics/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Advanced Mathematics
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="Single-Variable Calculus"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/advanced-mathematics/single-variable-calculus/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Single-Variable Calculus
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-19T00:00:00&#43;08:00">2023-01-19</time><span class="px-2 text-primary-500">&middot;</span><span>4069 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">9 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/advanced-mathematics/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Advanced Mathematics
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="Functions, Limits, and Continuity"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/sec/mathematics/advanced-mathematics/functions-limits-and-continuity/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Functions, Limits, and Continuity
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-14T00:00:00&#43;08:00">2023-01-14</time><span class="px-2 text-primary-500">&middot;</span><span>3034 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">7 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/advanced-mathematics/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Advanced Mathematics
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="Dynamic Programming"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/data-structure/dynamic-programming/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Dynamic Programming
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-12T00:00:00&#43;08:00">2023-01-12</time><span class="px-2 text-primary-500">&middot;</span><span>3832 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">8 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-structures/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Structures
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="Recursion, Divide and Conquer, and Greedy Algorithms"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/data-algorithm/data-structure/recursion-divide-and-conquer-greedy/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Recursion, Divide and Conquer, and Greedy Algorithms
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-12T00:00:00&#43;08:00">2023-01-12</time><span class="px-2 text-primary-500">&middot;</span><span>5087 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">11 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/data-structures/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Data Structures
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="Five-Stage Pipelined CPU Design and Implementation"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/en/cs/hardware-architecture/integrated-circuits/five-stage-pipeline-cpu-design/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Five-Stage Pipelined CPU Design and Implementation
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2023-01-02T00:00:00&#43;08:00">2023-01-02</time><span class="px-2 text-primary-500">&middot;</span><span>6540 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/en/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/en/tags/integrated-circuits/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Integrated Circuits
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/en/sec/mathematics/linear-algebra/determinants-and-matrices/">
+              <span class="leading-6">
+                Determinants and Matrices&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-03-22T00:00:00&#43;08:00">2023-03-22</time>
+              </span>
+            
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="Footer menu" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/cs/"
+                title="Computer Science">
+                
+                Computer Science
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/te/"
+                title="Technology Engineering">
+                
+                Technology
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/sec/"
+                title="Cybersecurity">
+                
+                Cybersecurity
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/blog/"
+                title="Essays">
+                
+                Essays
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/tags/"
+                title="Tags">
+                
+                Tags
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/en/archives/"
+                title="Posts">
+                
+                Posts
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        Powered by <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="opens in a new tab">Blowfish</a>
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/en/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="Search"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="Search"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="Close (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

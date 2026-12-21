@@ -1,0 +1,4733 @@
+<!doctype html>
+<html
+  lang="zh-cn"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="dark"
+  data-auto-appearance="true"><head>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="zh-cn">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    
+    
+      <title>随机变量及其概率分布 &middot; Northboat&#39;s Blog</title>
+      <meta name="title" content="随机变量及其概率分布 &middot; Northboat&#39;s Blog">
+    
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="随机事件与概率，一维和二维随机变量的分布及其函数分布">
+  
+  
+    <meta name="keywords" content="概率论,">
+  
+  
+  
+  <link rel="canonical" href="https://northboat.github.io/sec/mathematics/probability-theory/random-variables-and-distributions/">
+  
+    
+      
+      
+        <link rel="alternate" hreflang="en" href="https://northboat.github.io/en/sec/mathematics/probability-theory/random-variables-and-distributions/">
+      
+    
+      
+      
+        <link rel="alternate" hreflang="zh-cn" href="https://northboat.github.io/sec/mathematics/probability-theory/random-variables-and-distributions/">
+      
+    
+  
+  
+  
+
+  
+  
+    <meta name="author" content="Northboat">
+  
+  
+    
+      
+        
+          <link href="https://github.com/northboat" rel="me">
+        
+      
+    
+      
+        
+          <link href="northboat@163.com" rel="me">
+        
+      
+    
+  
+
+  
+  <meta property="og:url" content="https://northboat.github.io/sec/mathematics/probability-theory/random-variables-and-distributions/">
+	<meta property="og:site_name" content="Northboat&#39;s Blog">
+	<meta property="og:title" content="随机变量及其概率分布">
+	<meta property="og:description" content="随机事件与概率，一维和二维随机变量的分布及其函数分布">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="sec">
+		<meta property="article:published_time" content="2022-06-01T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-06-01T00:00:00+08:00">
+		<meta property="article:tag" content="概率论">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="随机变量及其概率分布">
+	<meta name="twitter:description" content="随机事件与概率，一维和二维随机变量的分布及其函数分布">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="/css/main.bundle.min.7af6a707f5b0990e6e45b95a906e45b8fb9eeb8583f5c58610700b830c8e3f261eb75dd400d56c9ae8db3fda161ad490c316fb6b94180da2040ea4e14baa148a.css"
+    integrity="sha512-evanB/WwmQ5uRblakG5FuPue64WD9cWGEHALgwyOPyYet13UANVsmujbP9oWGtSQwxb7a5QYDaIEDqThS6oUig==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+  
+  
+    
+  
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  <script>
+    window.BlowfishLanguageRedirectConfig = {"browserRedirectHomeOnly":true,"currentLanguage":"zh-cn","currentLanguageCode":"zh-cn","enabled":true,"fallbackLanguage":"zh-cn","isHome":false,"storageKey":"blowfish_preferred_language","storedLanguageRedirect":true,"translations":[{"lang":"en","languageCode":"en","url":"/en/sec/mathematics/probability-theory/random-variables-and-distributions/"},{"lang":"zh-cn","languageCode":"zh-cn","url":"/sec/mathematics/probability-theory/random-variables-and-distributions/"}]};
+  </script>
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/language-redirect.min.b3ca9c491b561815f9392c3509d2288e339ce6dc071b5afeaab4ab1d96a36e87332aeeba1c61b4a6865f16fd840512e5eb0c96ddff4962b46c293b8c627ba0d0.js"
+      integrity="sha512-s8qcSRtWGBX5OSw1CdIojjOc5twHG1r&#43;qrSrHZajboczKu66HGG0poZfFv2EBRLl6wyW3f9JYrRsKTuMYnug0A=="></script>
+  
+
+
+  
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js"
+      integrity="sha512-mBTe6WFNMq61YjnRGO3&#43;IKzWIxQk&#43;bGcLdSINQOEFBMKXpRsDRyQh9YOYOMYQMm6v9IX49S5VkPcjWUacczfSg=="></script>
+  
+  
+    
+    <script defer src="/lib/zoom/zoom.min.umd.f87fb415ef61d3c7919745cd267c07552b445586d22c9ebc7817329042b54f9e37dc4ac7d19f547f310c30916757575433f00a224b4aed861657cf4542125538.js" integrity="sha512-&#43;H&#43;0Fe9h08eRl0XNJnwHVStEVYbSLJ68eBcykEK1T5433ErH0Z9UfzEMMJFnV1dUM/AKIktK7YYWV89FQhJVOA=="></script>
+    
+    <script defer src="/js/medium-zoom.7f76d937fbb793f3703fedc60ee1e6345259cf2ada403d1876b806fffeaeb2ba6fc594eaccad75c96d5d2425e9fb833748bf1221b4d90d3cf78cf073e104f814.js" integrity="sha512-f3bZN/u3k/NwP&#43;3GDuHmNFJZzyraQD0YdrgG//6usrpvxZTqzK11yW1dJCXp&#43;4M3SL8SIbTZDTz3jPBz4QT4FA=="></script>
+  
+  
+  
+  
+    
+    <script
+      type="text/javascript"
+      src="/js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js"
+      integrity="sha512-XYRXeJii3A4e02uvKstQjpTgwPWaf97vZ8GqJkAp2aF8yv9HGCQRsZ2d4u7C1qxn9hD2G9k4qhivF37WYDDP8Q=="></script>
+  
+
+  
+  
+  
+    
+  
+  
+    
+    
+    
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="/js/main.bundle.min.496c6c7fe41b8976bf4e9eecb8093edc57074c4105151acfe69a8aa4b412bd73844036120937e3c950edc4199c6ea87296550c09cea5b365f545c45ef6e1d87f.js"
+      integrity="sha512-SWxsf&#43;QbiXa/Tp7suAk&#43;3FcHTEEFFRrP5pqKpLQSvXOEQDYSCTfjyVDtxBmcbqhyllUMCc6ls2X1RcRe9uHYfw=="
+      data-copy="复制"
+      data-copied="已复制"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "网络空间安全",
+    "name": "随机变量及其概率分布",
+    "headline": "随机变量及其概率分布",
+    "description": "随机事件与概率，一维和二维随机变量的分布及其函数分布",
+    "inLanguage": "zh-cn",
+    "url" : "https://northboat.github.io/sec/mathematics/probability-theory/random-variables-and-distributions/",
+    "author" : {
+      "@type": "Person",
+      "name": "Northboat",
+      "image": "https://northboat.github.io/img/avatar.jpg",
+      "sameAs": ["https://github.com/northboat", "northboat@163.com"]
+    },
+    "copyrightYear": "2022",
+    "dateCreated": "2022-06-01T00:00:00\u002b08:00",
+    "datePublished": "2022-06-01T00:00:00\u002b08:00",
+    
+    "dateModified": "2022-06-01T00:00:00\u002b08:00",
+    
+    "keywords": ["概率论"],
+    
+    "mainEntityOfPage": "https://northboat.github.io/sec/mathematics/probability-theory/random-variables-and-distributions/",
+    "wordCount":  5752 
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "概率论",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "数学",
+            "item": ""
+          },{
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "网络空间安全",
+            "item": "https://northboat.github.io/sec/"
+          },{
+        "@type": "ListItem",
+        "position":  4 ,
+        "name": "随机变量及其概率分布",
+        "item": "https://northboat.github.io/sec/mathematics/probability-theory/random-variables-and-distributions/"
+      }
+    ]
+  }]
+  </script>
+
+
+
+  
+  
+    
+
+
+
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        跳过正文
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="min-h-32"></div>
+<div class="fixed inset-x-0 top-3 z-100 px-3 sm:top-5 sm:px-6">
+  <div
+    class="relative mx-auto max-w-7xl rounded-2xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80 [&_img.logo]:max-h-10 [&_img.logo]:max-w-10">
+    <div class="absolute inset-0 -z-10 rounded-2xl bg-neutral/60 backdrop-blur-xl dark:bg-neutral-800/60"></div>
+    <div class="px-3">
+      <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="/" class="flex">
+          <span class="sr-only">Northboat&rsquo;s Blog</span>
+          
+            <img
+              src="/img/logo.png"
+              width="1024"
+              height="944"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="/" class="text-base font-medium truncate min-w-0 shrink">
+      Northboat&rsquo;s Blog
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    
+    
+    <a
+      href="/cs/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="计算机科学"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          计算机科学
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/te/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="技术工程"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          技术工程
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/sec/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="网络空间安全"
+      title="">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          网络空间安全
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/blog/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="随笔"
+      title="随笔">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          随笔
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/tags/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="标签"
+      title="Tags">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          标签
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="/archives/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="文章"
+      title="文章">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          文章
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    
+    
+    <a
+      href="https://github.com/northboat"
+      target="_blank"
+      class="flex items-center bf-icon-color-hover"
+      aria-label="github (在新标签页中打开)"
+      title="">
+      
+        <span >
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+        </span>
+      
+      
+    </a>
+  
+
+    
+  
+
+  
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="随机变量及其概率分布">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/probability-theory/random-variables-and-distributions/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Random Variables and Their Probability Distributions">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/probability-theory/random-variables-and-distributions/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="随机变量及其概率分布">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <div class="flex items-center">
+      <button
+        id="appearance-switcher"
+        aria-label="切换为深色模式"
+        type="button"
+        class="text-sm bf-icon-color-hover"
+        title="切换为深色模式">
+        <div class="flex items-center justify-center dark:hidden">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+        </div>
+        <div class="items-center justify-center hidden dark:flex">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+        </div>
+      </button>
+    </div>
+  
+
+  
+    <button
+      id="search-button"
+      aria-label="搜索 (/)"
+      class="flex items-center gap-2 rounded-lg border bf-border-color bf-border-color-hover bg-neutral-100/50 px-2 py-1 text-sm text-neutral-500 transition-colors hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral-400 dark:hover:text-primary-400"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+      <kbd
+        id="search-shortcut-hint"
+        class="pointer-events-none font-sans text-xs text-neutral-500 dark:text-neutral-400"
+        aria-hidden="true">
+        ⌘K
+      </kbd>
+    </button>
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+    
+  <div class="translation nested-menu">
+    <button class="cursor-pointer flex items-center">
+      <span class="me-1">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+    <path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H256h48 16H576c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H320 304 256 64c-35.3 0-64-28.7-64-64V128zm320 0V384H576V128H320zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1h73.6l8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276H141l19-42.8zM448 164c11 0 20 9 20 20v4h44 16c11 0 20 9 20 20s-9 20-20 20h-2l-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45H448 376c-11 0-20-9-20-20s9-20 20-20h52v-4c0-11 9-20 20-20z"/></svg></span>
+      </span>
+      <span class="text-sm font-medium bf-icon-color-hover" title="随机变量及其概率分布">简体中文</span>
+    </button>
+    <ul class="menuhide">
+      <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
+        
+          <a href="/en/sec/mathematics/probability-theory/random-variables-and-distributions/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="Random Variables and Their Probability Distributions">
+              English
+            </span>
+          </a>
+        
+          <a href="/sec/mathematics/probability-theory/random-variables-and-distributions/" class="flex items-center bf-icon-color-hover px-3 py-1">
+            <span class="text-sm font-sm" title="随机变量及其概率分布">
+              简体中文
+            </span>
+          </a>
+        
+      </li>
+    </ul>
+  </div>
+
+
+  
+
+  
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="切换为深色模式"
+      title="切换为深色模式"
+      class="flex items-center justify-center text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="dark:hidden">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></svg>
+</span>
+      </div>
+      <div class="hidden dark:block">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 159.1c-53.02 0-95.1 42.98-95.1 95.1S202.1 351.1 256 351.1s95.1-42.98 95.1-95.1S309 159.1 256 159.1zM509.3 347L446.1 255.1l63.15-91.01c6.332-9.125 1.104-21.74-9.826-23.72l-109-19.7l-19.7-109c-1.975-10.93-14.59-16.16-23.72-9.824L256 65.89L164.1 2.736c-9.125-6.332-21.74-1.107-23.72 9.824L121.6 121.6L12.56 141.3C1.633 143.2-3.596 155.9 2.736 164.1L65.89 256l-63.15 91.01c-6.332 9.125-1.105 21.74 9.824 23.72l109 19.7l19.7 109c1.975 10.93 14.59 16.16 23.72 9.824L256 446.1l91.01 63.15c9.127 6.334 21.75 1.107 23.72-9.822l19.7-109l109-19.7C510.4 368.8 515.6 356.1 509.3 347zM256 383.1c-70.69 0-127.1-57.31-127.1-127.1c0-70.69 57.31-127.1 127.1-127.1s127.1 57.3 127.1 127.1C383.1 326.7 326.7 383.1 256 383.1z"/></svg>
+</span>
+      </div>
+    </button>
+  
+
+  
+    <button
+      id="search-button-mobile"
+      aria-label="搜索 (/)"
+      class="flex items-center justify-center bf-icon-color-hover"
+      title="搜索 (/)">
+      <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+    </button>
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label=""
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label=""
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        mobile-menu-style-dropdown absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200/80 bg-neutral/95 p-5 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="absolute end-3 top-3 h-10 w-10 rounded-xl flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only"></span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label=""
+        class="mt-10 space-y-3">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/cs/"
+          aria-label="计算机科学"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            计算机科学
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/te/"
+          aria-label="技术工程"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            技术工程
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/sec/"
+          aria-label="网络空间安全"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            网络空间安全
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/blog/"
+          aria-label="随笔"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="随笔" class="text-2xl font-bold tracking-tight">
+            随笔
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/tags/"
+          aria-label="标签"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Tags" class="text-2xl font-bold tracking-tight">
+            标签
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="/archives/"
+          aria-label="文章"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="文章" class="text-2xl font-bold tracking-tight">
+            文章
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        
+        
+        <a
+          href="https://github.com/northboat"
+          aria-label="github (在新标签页中打开)"
+          target="_blank"
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+            <span class="flex items-center justify-center h-8 w-8 text-2xl">
+              <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+</span>
+            </span>
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <script>
+    (function () {
+      var mainmenu = document.querySelector(".main-menu");
+      if (!mainmenu) return;
+
+      var path = window.location.pathname;
+      var links = mainmenu.querySelectorAll('a[href="' + path + '"]');
+
+      links.forEach(function (link) {
+        var targets = link.querySelectorAll("span");
+        targets.forEach(function (el) {
+          el.classList.add("active");
+        });
+      });
+    })();
+  </script>
+
+
+    </div>
+  </div>
+</div>
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+    <div
+  id="reading-progress"
+  class="fixed left-0 top-0 z-100 h-1 w-0 bg-primary-500 dark:bg-primary-400 print:hidden"
+  aria-hidden="true"></div>
+
+  
+  <article>
+    
+    
+      
+      
+      
+      
+        
+
+
+
+
+
+  
+    
+    
+      
+    
+  
+
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+
+
+
+
+
+  
+
+
+
+    <div id="hero" class="h-[150px] md:h-[200px]"></div>
+  
+  <div
+    id="hero-background"
+    class="hero-canvas-fade fixed inset-x-0 top-0 h-[800px] single_hero_background nozoom">
+    
+    
+    
+    <img
+      id="background-image"
+      src="/img/lavalamp.svg"
+      role="presentation"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover"
+       />
+    
+      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+    
+  </div>
+
+  
+    
+      
+      
+      <script
+        type="text/javascript"
+        src="/js/hero-scroll-fade.min.b0a2a23f4c45f0971fb042db738e81023bae5bb5972287dc8980505bad3e9f7ff460fad6f95599ee3888bb572cf70bdaa713e2418bd276c17460b4deaa109789.js"
+        integrity="sha512-sKKiP0xF8JcfsELbc46BAjuuW7WXIofciYBQW60&#43;n3/0YPrW&#43;VWZ7jiIu1cs9wvapxPiQYvSdsF0YLTeqhCXiQ=="
+        data-hero-id="hero-background"
+        data-fade-distance="500"></script>
+    
+  
+      
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+        <ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/"
+      >Northboat&#39;s Blog</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/sec/"
+      >网络空间安全</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >数学</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="inline">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href=""
+      >概率论</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+  
+  <li class="hidden">
+    <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/sec/mathematics/probability-theory/random-variables-and-distributions/"
+      >随机变量及其概率分布</a
+    ><span class="px-1 text-primary-500">/</span>
+  </li>
+
+</ol>
+
+
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        随机变量及其概率分布
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-06-01T00:00:00&#43;08:00">2022-06-01</time><span class="px-2 text-primary-500">&middot;</span><span>5752 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+  <span
+    id="zen-mode-button"
+    class="text-lg hover:text-primary-500"
+    title="啟用阅读模式"
+    data-title-i18n-disable="啟用阅读模式"
+    data-title-i18n-enable="停用阅读模式">
+    <span class="inline-block align-text-bottom"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50px" height="50px">
+    <path fill="currentColor" d="M 12.980469 4 C 9.1204688 4 5.9804688 7.14 5.9804688 11 L 6 26 L 9.9804688 26 L 9.9804688 11 C 9.9804688 9.35 11.320469 8 12.980469 8 L 40.019531 8 C 41.679531 8 43.019531 9.35 43.019531 11 L 43.019531 39 C 43.019531 40.65 41.679531 42 40.019531 42 L 29 42 C 29 43.54 28.420938 44.94 27.460938 46 L 40.019531 46 C 43.879531 46 47.019531 42.86 47.019531 39 L 47.019531 11 C 47.019531 7.14 43.879531 4 40.019531 4 L 12.980469 4 z M 7 28 C 4.794 28 3 29.794 3 32 L 3 42 C 3 44.206 4.794 46 7 46 L 23 46 C 25.206 46 27 44.206 27 42 L 27 32 C 27 29.794 25.206 28 23 28 L 7 28 z M 7 32 L 23 32 L 23.001953 42 L 7 42 L 7 32 z"/>
+</svg></span></span>
+  </span>
+</span>
+
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%A6%82%E7%8E%87%E8%AE%BA/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    概率论
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+      
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
+          <div class="toc ps-5 print:hidden lg:sticky lg:top-[140px]">
+            <details
+  open
+  id="TOCView"
+  class="toc-right mt-0 overflow-y-auto overscroll-contain bf-scrollbar rounded-lg -ms-5 ps-5 pe-2 hidden lg:block">
+  <summary
+    class="block py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContents" aria-label="目录">
+  <ul>
+    <li><a href="#随机事件和概率">随机事件和概率</a>
+      <ul>
+        <li><a href="#随机事件事件间的关系与运算">随机事件、事件间的关系与运算</a></li>
+        <li><a href="#概率及概率公式">概率及概率公式</a></li>
+        <li><a href="#古典概型与伯努利概型">古典概型与伯努利概型</a></li>
+      </ul>
+    </li>
+    <li><a href="#离散随机变量概述">离散随机变量概述</a>
+      <ul>
+        <li><a href="#一维离散随机分布">一维离散随机分布</a></li>
+        <li><a href="#二维离散随机分布">二维离散随机分布</a></li>
+        <li><a href="#联合分布列和边际分布列">联合分布列和边际分布列</a></li>
+        <li><a href="#离散随机变量的独立">离散随机变量的独立</a></li>
+      </ul>
+    </li>
+    <li><a href="#离散型随机变量函数的分布">离散型随机变量函数的分布</a>
+      <ul>
+        <li><a href="#随机变量函数的定义">随机变量函数的定义</a></li>
+        <li><a href="#离散随机变量函数">离散随机变量函数</a></li>
+      </ul>
+    </li>
+    <li><a href="#常见离散随机变量概率分布">常见离散随机变量概率分布</a>
+      <ul>
+        <li><a href="#二项分布">二项分布</a></li>
+        <li><a href="#0-1分布">0-1分布</a></li>
+        <li><a href="#泊松分布">泊松分布</a></li>
+        <li><a href="#几何分布">几何分布</a></li>
+      </ul>
+    </li>
+    <li><a href="#连续型随机变量概述">连续型随机变量概述</a>
+      <ul>
+        <li><a href="#连续型随机变量定义">连续型随机变量定义</a></li>
+        <li><a href="#分布函数和事件概率">分布函数和事件概率</a></li>
+      </ul>
+    </li>
+    <li><a href="#一维连续性随机变量性质">一维连续性随机变量性质</a>
+      <ul>
+        <li><a href="#概率密度">概率密度</a></li>
+        <li><a href="#分布函数">分布函数</a></li>
+      </ul>
+    </li>
+    <li><a href="#常见一维连续随机分布">常见一维连续随机分布</a>
+      <ul>
+        <li><a href="#均匀分布">均匀分布</a></li>
+        <li><a href="#指数分布">指数分布</a></li>
+        <li><a href="#正态分布">正态分布</a></li>
+        <li><a href="#标准正态分布">标准正态分布</a></li>
+      </ul>
+    </li>
+    <li><a href="#二维连续型随机变量性质">二维连续型随机变量性质</a>
+      <ul>
+        <li><a href="#联合分布函数">联合分布函数</a></li>
+        <li><a href="#联合概率密度">联合概率密度</a></li>
+        <li><a href="#边际分布函数">边际分布函数</a></li>
+        <li><a href="#边际概率密度">边际概率密度</a></li>
+        <li><a href="#二维连续随机变量的独立">二维连续随机变量的独立</a></li>
+      </ul>
+    </li>
+    <li><a href="#常见二维连续随机分布">常见二维连续随机分布</a>
+      <ul>
+        <li><a href="#二维均匀分布">二维均匀分布</a></li>
+        <li><a href="#二维正态分布">二维正态分布</a></li>
+      </ul>
+    </li>
+    <li><a href="#连续型随机变量函数及其分布">连续型随机变量函数及其分布</a>
+      <ul>
+        <li><a href="#分布函数法及公式法">分布函数法及公式法</a>
+          <ul>
+            <li><a href="#分布函数法">分布函数法</a></li>
+            <li><a href="#公式法">公式法</a></li>
+          </ul>
+        </li>
+        <li><a href="#和的分布卷积公式">和的分布、卷积公式</a></li>
+        <li><a href="#变量变换定理">变量变换定理</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+<details class="toc-inside mt-0 overflow-hidden rounded-lg -ms-5 ps-5 lg:hidden">
+  <summary
+    class="py-1 text-lg font-semibold cursor-pointer bg-neutral-100 text-neutral-800 -ms-5 ps-5 dark:bg-neutral-700 dark:text-neutral-100 lg:hidden">
+    目录
+  </summary>
+  <div
+    class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+    <nav id="TableOfContentsMobile" aria-label="目录">
+  <ul>
+    <li><a href="#随机事件和概率">随机事件和概率</a>
+      <ul>
+        <li><a href="#随机事件事件间的关系与运算">随机事件、事件间的关系与运算</a></li>
+        <li><a href="#概率及概率公式">概率及概率公式</a></li>
+        <li><a href="#古典概型与伯努利概型">古典概型与伯努利概型</a></li>
+      </ul>
+    </li>
+    <li><a href="#离散随机变量概述">离散随机变量概述</a>
+      <ul>
+        <li><a href="#一维离散随机分布">一维离散随机分布</a></li>
+        <li><a href="#二维离散随机分布">二维离散随机分布</a></li>
+        <li><a href="#联合分布列和边际分布列">联合分布列和边际分布列</a></li>
+        <li><a href="#离散随机变量的独立">离散随机变量的独立</a></li>
+      </ul>
+    </li>
+    <li><a href="#离散型随机变量函数的分布">离散型随机变量函数的分布</a>
+      <ul>
+        <li><a href="#随机变量函数的定义">随机变量函数的定义</a></li>
+        <li><a href="#离散随机变量函数">离散随机变量函数</a></li>
+      </ul>
+    </li>
+    <li><a href="#常见离散随机变量概率分布">常见离散随机变量概率分布</a>
+      <ul>
+        <li><a href="#二项分布">二项分布</a></li>
+        <li><a href="#0-1分布">0-1分布</a></li>
+        <li><a href="#泊松分布">泊松分布</a></li>
+        <li><a href="#几何分布">几何分布</a></li>
+      </ul>
+    </li>
+    <li><a href="#连续型随机变量概述">连续型随机变量概述</a>
+      <ul>
+        <li><a href="#连续型随机变量定义">连续型随机变量定义</a></li>
+        <li><a href="#分布函数和事件概率">分布函数和事件概率</a></li>
+      </ul>
+    </li>
+    <li><a href="#一维连续性随机变量性质">一维连续性随机变量性质</a>
+      <ul>
+        <li><a href="#概率密度">概率密度</a></li>
+        <li><a href="#分布函数">分布函数</a></li>
+      </ul>
+    </li>
+    <li><a href="#常见一维连续随机分布">常见一维连续随机分布</a>
+      <ul>
+        <li><a href="#均匀分布">均匀分布</a></li>
+        <li><a href="#指数分布">指数分布</a></li>
+        <li><a href="#正态分布">正态分布</a></li>
+        <li><a href="#标准正态分布">标准正态分布</a></li>
+      </ul>
+    </li>
+    <li><a href="#二维连续型随机变量性质">二维连续型随机变量性质</a>
+      <ul>
+        <li><a href="#联合分布函数">联合分布函数</a></li>
+        <li><a href="#联合概率密度">联合概率密度</a></li>
+        <li><a href="#边际分布函数">边际分布函数</a></li>
+        <li><a href="#边际概率密度">边际概率密度</a></li>
+        <li><a href="#二维连续随机变量的独立">二维连续随机变量的独立</a></li>
+      </ul>
+    </li>
+    <li><a href="#常见二维连续随机分布">常见二维连续随机分布</a>
+      <ul>
+        <li><a href="#二维均匀分布">二维均匀分布</a></li>
+        <li><a href="#二维正态分布">二维正态分布</a></li>
+      </ul>
+    </li>
+    <li><a href="#连续型随机变量函数及其分布">连续型随机变量函数及其分布</a>
+      <ul>
+        <li><a href="#分布函数法及公式法">分布函数法及公式法</a>
+          <ul>
+            <li><a href="#分布函数法">分布函数法</a></li>
+            <li><a href="#公式法">公式法</a></li>
+          </ul>
+        </li>
+        <li><a href="#和的分布卷积公式">和的分布、卷积公式</a></li>
+        <li><a href="#变量变换定理">变量变换定理</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</details>
+
+
+<script>
+  (function () {
+    'use strict'
+
+    const SCROLL_OFFSET_RATIO = 0.33
+    const TOC_SELECTOR = '#TableOfContents'
+    const ANCHOR_SELECTOR = '.anchor'
+    const TOC_LINK_SELECTOR = 'a[href^="#"]'
+    const NESTED_LIST_SELECTOR = 'li ul'
+    const ACTIVE_CLASS = 'active'
+    let isJumpingToAnchor = false
+
+    function getActiveAnchorId(anchors, offsetRatio) {
+      
+      
+      
+      
+      
+      
+      const canScroll =
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!canScroll) {
+        const fromHash = decodeURIComponent(window.location.hash.substring(1))
+        const known = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+          .map(link => decodeURIComponent(link.getAttribute('href').substring(1)))
+        if (fromHash && known.includes(fromHash)) return fromHash
+      }
+
+      const threshold = window.scrollY + window.innerHeight * offsetRatio
+      const tocLinks = [...document.querySelectorAll('#TableOfContents a[href^="#"]')]
+      const tocIds = new Set(tocLinks.map(link => link.getAttribute('href').substring(1)))
+
+      if (isJumpingToAnchor) {
+        for (let i = 0; i < anchors.length; i++) {
+          const anchor = anchors[i]
+          if (!tocIds.has(anchor.id)) continue
+          const top = anchor.getBoundingClientRect().top + window.scrollY
+          if (Math.abs(window.scrollY - top) < 100) {
+            return anchor.id
+          }
+        }
+      }
+
+      for (let i = anchors.length - 1; i >= 0; i--) {
+        const top = anchors[i].getBoundingClientRect().top + window.scrollY
+        if (top <= threshold && tocIds.has(anchors[i].id)) {
+          return anchors[i].id
+        }
+      }
+      return anchors.find(anchor => tocIds.has(anchor.id))?.id || ''
+    }
+
+    function updateTOC({ toc, anchors, links, scrollOffset, collapseInactive }) {
+      const activeId = getActiveAnchorId(anchors, scrollOffset)
+      if (!activeId) return
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${activeId}`
+        link.classList.toggle(ACTIVE_CLASS, isActive)
+
+        if (collapseInactive) {
+          const ul = link.closest('li')?.querySelector('ul')
+          if (ul) ul.style.display = isActive ? '' : 'none'
+        }
+      })
+
+      if (collapseInactive) {
+        const activeLink = toc.querySelector(`a[href="#${CSS.escape(activeId)}"]`)
+        let el = activeLink
+        while (el && el !== toc) {
+          if (el.tagName === 'UL') el.style.display = ''
+          if (el.tagName === 'LI') el.querySelector('ul')?.style.setProperty('display', '')
+          el = el.parentElement
+        }
+      }
+    }
+
+    function initTOC() {
+      const toc = document.querySelector(TOC_SELECTOR)
+      if (!toc) return
+
+      const collapseInactive = false
+      const anchors = [...document.querySelectorAll(ANCHOR_SELECTOR)]
+      const links = [...toc.querySelectorAll(TOC_LINK_SELECTOR)]
+
+      if (collapseInactive) {
+        toc.querySelectorAll(NESTED_LIST_SELECTOR).forEach(ul => ul.style.display = 'none')
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          isJumpingToAnchor = true
+        })
+      })
+
+      const config = {
+        toc,
+        anchors,
+        links,
+        scrollOffset: SCROLL_OFFSET_RATIO,
+        collapseInactive
+      }
+
+      window.addEventListener('scroll', () => updateTOC(config), { passive: true })
+      window.addEventListener('hashchange', () => updateTOC(config), { passive: true })
+
+      updateTOC(config)
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initTOC)
+      : initTOC()
+  })()
+</script>
+
+
+          </div>
+        </div>
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">随机事件和概率
+    <div id="随机事件和概率" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%9a%8f%e6%9c%ba%e4%ba%8b%e4%bb%b6%e5%92%8c%e6%a6%82%e7%8e%87" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">随机事件、事件间的关系与运算
+    <div id="随机事件事件间的关系与运算" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%9a%8f%e6%9c%ba%e4%ba%8b%e4%bb%b6%e4%ba%8b%e4%bb%b6%e9%97%b4%e7%9a%84%e5%85%b3%e7%b3%bb%e4%b8%8e%e8%bf%90%e7%ae%97" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>一些名词解释</p>
+<ul>
+<li>随机试验（试验）：可重复性</li>
+<li>样本点和样本空间：试验结果</li>
+<li>随机事件（事件）：样本空间子集</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>随机事件的关系</th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>包含</td>
+					<td>⊂ 箭头指向谁，谓语是谁，如 A ⊂ B 则 B 包含 A</td>
+			</tr>
+			<tr>
+					<td>相等</td>
+					<td>互相包含</td>
+			</tr>
+			<tr>
+					<td>互斥</td>
+					<td>不相容，不同时发生</td>
+			</tr>
+			<tr>
+					<td>对立</td>
+					<td>A 不发生 B 必发生</td>
+			</tr>
+			<tr>
+					<td>独立</td>
+					<td>P(AB) = P(A)P(B)</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>随机事件的运算</th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>交（积）</td>
+					<td>都发生，A ∩ B，AB</td>
+			</tr>
+			<tr>
+					<td>并（和）</td>
+					<td>至少一个发生，A∪B，或 A+B</td>
+			</tr>
+			<tr>
+					<td>差</td>
+					<td>A - B，A 发生 B 不发生</td>
+			</tr>
+	</tbody>
+</table>
+<p>独立的性质：若事件 A B 独立，则
+</p>
+$$
+P(AB) = P(A)P(B)
+$$<p>
+并的拆分
+</p>
+$$
+P(A+B) = P(A)+P(B)-P(AB)
+$$<p>
+</p>
+$$
+P(A+B+C) = P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC)
+$$<p>并运算的分配律
+</p>
+$$
+P[(A+B)(A+B)] = P(A)+2P(AB)+P(B)
+$$<p>
+其中
+</p>
+$$
+P(AA) = P(A)\quad P(AB) = P(BA)
+$$<p>
+总的来说求随机事件概率</p>
+<ul>
+<li>一是画图</li>
+<li>二是运算</li>
+</ul>
+<p>独立和不相容的区别</p>
+<ul>
+<li>不相容：<code>P(AB) = 0</code></li>
+<li>独立：<code>P(AB) = P(A)P(B)</code></li>
+</ul>
+
+<h3 class="relative group">概率及概率公式
+    <div id="概率及概率公式" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%a6%82%e7%8e%87%e5%8f%8a%e6%a6%82%e7%8e%87%e5%85%ac%e5%bc%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>和高中内容是否有些许重合</p>
+
+<h3 class="relative group">古典概型与伯努利概型
+    <div id="古典概型与伯努利概型" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%a4%e5%85%b8%e6%a6%82%e5%9e%8b%e4%b8%8e%e4%bc%af%e5%8a%aa%e5%88%a9%e6%a6%82%e5%9e%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>伯努利方程（一种一阶微分方程），将只相差 1 的两个 y 的幂用高次的微分代替，这样方程中将只含有一个关于 y 的幂，将这个 y 的幂设为新的未知函数 z，用公式法求解一阶线性微分方程得到 z，反代回去最终得到 y</p>
+
+<h2 class="relative group">离散随机变量概述
+    <div id="离散随机变量概述" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%a6%bb%e6%95%a3%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e6%a6%82%e8%bf%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>一维随机变量的分布、概率密度、数学期望以及方差</p>
+
+<h3 class="relative group">一维离散随机分布
+    <div id="一维离散随机分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%80%e7%bb%b4%e7%a6%bb%e6%95%a3%e9%9a%8f%e6%9c%ba%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>形如这样的分布即为一维离散随机分布</p>
+<table>
+	<thead>
+			<tr>
+					<th>X</th>
+					<th>0</th>
+					<th>1</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>P</strong></td>
+					<td>0.5</td>
+					<td>0.5</td>
+			</tr>
+	</tbody>
+</table>
+<p>很显然，这里的自变量只有 X 一个，即一个 X 对应一个概率，故为一维分布</p>
+
+<h3 class="relative group">二维离散随机分布
+    <div id="二维离散随机分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e7%bb%b4%e7%a6%bb%e6%95%a3%e9%9a%8f%e6%9c%ba%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>二位随机分布，其自变量为两个 X 和 Y，二者共同决定一个概率</p>
+<p>其实就是这样一个二维表</p>
+<table>
+	<thead>
+			<tr>
+					<th>X\Y</th>
+					<th>Y1</th>
+					<th>Y2</th>
+					<th>&hellip;</th>
+					<th>Yn</th>
+					<th>&hellip;</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>X1</strong></td>
+					<td><code>P11</code></td>
+					<td><code>P12</code></td>
+					<td></td>
+					<td><code>P1n</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><strong>X2</strong></td>
+					<td><code>P21</code></td>
+					<td><code>P22</code></td>
+					<td></td>
+					<td><code>P2n</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><strong>&hellip;</strong></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><strong>Xn</strong></td>
+					<td><code>Pn1</code></td>
+					<td><code>Pn2</code></td>
+					<td></td>
+					<td><code>Pnn</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><strong>&hellip;</strong></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<p>性质如下
+</p>
+$$
+0 \leq P_{ij} \leq 1 \quad\quad \sum P_{ij} = 1
+$$
+<h3 class="relative group">联合分布列和边际分布列
+    <div id="联合分布列和边际分布列" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%81%94%e5%90%88%e5%88%86%e5%b8%83%e5%88%97%e5%92%8c%e8%be%b9%e9%99%85%e5%88%86%e5%b8%83%e5%88%97" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>联合分布列，就是联合概率分布表</p>
+<p>边际分布列，就是单个变量的概率分布表，塌陷二维分布中其中一个变量便可以得到另一变量的边际分布</p>
+<table>
+	<thead>
+			<tr>
+					<th>X</th>
+					<th><code>x1</code></th>
+					<th><code>x2</code></th>
+					<th>&hellip;</th>
+					<th><code>xn</code></th>
+					<th>&hellip;</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>P</td>
+					<td><code>P1-</code></td>
+					<td><code>P2-</code></td>
+					<td></td>
+					<td><code>Pn-</code></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>Y</th>
+					<th><code>y1</code></th>
+					<th><code>y2</code></th>
+					<th>&hellip;</th>
+					<th><code>yn</code></th>
+					<th>&hellip;</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>P</td>
+					<td><code>P-1</code></td>
+					<td><code>P-2</code></td>
+					<td></td>
+					<td><code>P-n</code></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">离散随机变量的独立
+    <div id="离散随机变量的独立" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%a6%bb%e6%95%a3%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e7%9a%84%e7%8b%ac%e7%ab%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>事件独立：有事件<code>a,b</code>，若<code>P(a,b) = P(a)P(b)</code>，则事件<code>a,b</code>相互独立</p>
+<p>二维离散随机变量的独立：对于二维随机变量的联合分布表，每个概率<code>Pij</code>都为两个变量相应的边际分布概率相乘</p>
+<p>如 X/Y 有边际分布</p>
+<table>
+	<thead>
+			<tr>
+					<th>X</th>
+					<th>0</th>
+					<th>1</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>P</strong></td>
+					<td>0.4</td>
+					<td>0.6</td>
+			</tr>
+	</tbody>
+</table>
+<table>
+	<thead>
+			<tr>
+					<th>Y</th>
+					<th>0</th>
+					<th>1</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>P</strong></td>
+					<td>0.3</td>
+					<td>0.7</td>
+			</tr>
+	</tbody>
+</table>
+<p>其联合分布为</p>
+<table>
+	<thead>
+			<tr>
+					<th>X\Y</th>
+					<th>0</th>
+					<th>1</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>0</strong></td>
+					<td>0.12</td>
+					<td>0.28</td>
+			</tr>
+			<tr>
+					<td><strong>1</strong></td>
+					<td>0.18</td>
+					<td>0.42</td>
+			</tr>
+	</tbody>
+</table>
+<p>其中
+</p>
+$$
+\begin{cases}
+P_{00} = P_{x=0}\,P_{y=0} = 0.4\times0.3 = 0.12\\
+P_{01} = P_{x=0}\,P_{y=1} = 0.4\times0.7 = 0.28\\
+P_{10} = P_{x=1}\,P_{y=0} = 0.6\times0.3 = 0.18\\
+P_{11} = P_{x=1}\,P_{y=1} = 0.6\times0.7 = 0.42
+\end{cases}
+$$<p>
+此时我们说二维离散随机变量 X/Y 是独立的</p>
+
+<h2 class="relative group">离散型随机变量函数的分布
+    <div id="离散型随机变量函数的分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%a6%bb%e6%95%a3%e5%9e%8b%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e5%87%bd%e6%95%b0%e7%9a%84%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">随机变量函数的定义
+    <div id="随机变量函数的定义" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e5%87%bd%e6%95%b0%e7%9a%84%e5%ae%9a%e4%b9%89" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>随机变量函数：一个二元函数，自变量、因变量均为随机变量，函数映射的是他们的值，而不是概率</p>
+<ul>
+<li>概率由自变量传递给因变量</li>
+<li>相同值的概率是可以合并的</li>
+</ul>
+<p>对于下列一维离散随机变量</p>
+<img src="./image-20220604153731292.png">
+<p>实际上就是一个正常的二元函数，只不过每个自变量取值将其原有附带的概率也传递给了因变量（随机变量函数）</p>
+
+<h3 class="relative group">离散随机变量函数
+    <div id="离散随机变量函数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%a6%bb%e6%95%a3%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e5%87%bd%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>对于二维随机变量 X/Y 的分布表</p>
+<table>
+	<thead>
+			<tr>
+					<th>X\Y</th>
+					<th>0</th>
+					<th>1</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>1</strong></td>
+					<td>0.2</td>
+					<td>0.3</td>
+			</tr>
+			<tr>
+					<td><strong>2</strong></td>
+					<td>0.4</td>
+					<td>0.1</td>
+			</tr>
+	</tbody>
+</table>
+<p>现在有这样一个函数：<code>f = X+Y</code></p>
+<p>那么这个函数<code>f</code>实际上塌陷为一个一维随机变量，其相对应的概率分布表（一维）为</p>
+<table>
+	<thead>
+			<tr>
+					<th>f</th>
+					<th>1</th>
+					<th>2</th>
+					<th>3</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>P</strong></td>
+					<td>0.2</td>
+					<td>0.7</td>
+					<td>0.1</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>当<code>f = X + Y = 1 + 0 = 1</code>时，概率为<code>0.2</code></li>
+<li>当<code>f = X + Y = 2</code>时，有两种可能，一为<code>Y = 1, X = 1</code>，二为<code>Y = 0, X = 2</code>，所以<code>P(f=2)</code>为二者概率相加，即<code>0.3+0.4=0.7</code></li>
+<li>当<code>f = X+Y = 2+1 = 3</code>时，概率为<code>0.1</code></li>
+</ul>
+
+<h2 class="relative group">常见离散随机变量概率分布
+    <div id="常见离散随机变量概率分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%b8%b8%e8%a7%81%e7%a6%bb%e6%95%a3%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e6%a6%82%e7%8e%87%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">二项分布
+    <div id="二项分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e9%a1%b9%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>在n次独立重复的伯努利试验中，设每次试验中事件A发生的概率为p。用X表示n重伯努利试验中事件A发生的次数，则X的可能取值为<code>0，1，…，n</code>，且对每一个k（<code>0≤k≤n</code>）,事件<code>{X=k}</code>即为<code>n次试验中事件A恰好发生k次</code>，随机变量X的离散概率分布即为二项分布（Binomial Distribution）</p>
+<p>举个栗子：如抛硬币<code>n</code>次，花面次数<code>X</code>的概率分布（花面概率<code>p</code>始终为0.5）</p>
+<p>用符号<code>b</code>表示二项分布：<code>X ~ b(n,p)</code>表示进行次数为<code>n</code>，抛硬币 m 次画面次数 H 的二项分布表示为<code>H ~ (m,0.5)</code></p>
+<p>数学期望：每次独立事件发生概率均为<code>p</code>的二项分布<code>X</code>，其数学期望为<code>np</code></p>
+
+<h3 class="relative group">0-1分布
+    <div id="0-1分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#0-1%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>当二项分布<code>X ~ b(n,p)</code>中<code>n=1</code>时，即只进行一次实验，事件发生次数要么1次要么0次（如抛一次硬币），即为<strong>0-1分布</strong>，其数学期望为<code>p(n=1)</code></p>
+<p>其分布列为</p>
+<table>
+	<thead>
+			<tr>
+					<th>X</th>
+					<th>1</th>
+					<th>0</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>P</strong></td>
+					<td>0.5</td>
+					<td>0,5</td>
+			</tr>
+	</tbody>
+</table>
+
+<h3 class="relative group">泊松分布
+    <div id="泊松分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%b3%8a%e6%9d%be%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>泊松分布的概率函数，记为 P(λ)
+</p>
+$$
+P(x=k)=\frac{\lambda ^k}{k!}e^{-\lambda}
+$$<ul>
+<li><code>λ</code>为单位时间(或单位面积)内随机事件的平均发生次数，是泊松分布的唯一参数</li>
+<li>泊松分布适合于描述单位时间内随机事件发生的次数</li>
+</ul>
+<p>泊松分布的数学期望和方差均为<code>λ</code></p>
+
+<h3 class="relative group">几何分布
+    <div id="几何分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%87%a0%e4%bd%95%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>几何分布（Geometric distribution）。一种定义为：在<code>n</code>次伯努利试验中，试验<code>k</code>次才得到第一次成功的机率。详细地说，是：前<code>k-1</code>次皆失败，第 k 次成功的概率</p>
+<ul>
+<li>简单来说，就是抛硬币第<code>i</code>次首次抛到花面的概率分布</li>
+</ul>
+<p>几何分布表示为：<code>X ~ Ge(p)</code></p>
+<ul>
+<li>其中<code>p</code>为每次独立实验事件发生的概率</li>
+</ul>
+<p>其数学期望为<code>E(X) = 1/p</code></p>
+
+<h2 class="relative group">连续型随机变量概述
+    <div id="连续型随机变量概述" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%bf%9e%e7%bb%ad%e5%9e%8b%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e6%a6%82%e8%bf%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>一维、二维连续型随机变量及其函数的分布和概率密度</p>
+
+<h3 class="relative group">连续型随机变量定义
+    <div id="连续型随机变量定义" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%bf%9e%e7%bb%ad%e5%9e%8b%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e5%ae%9a%e4%b9%89" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>设有随机变量<code>f</code>，这是一个一维的实值随机变量函数，也可以是一个随机变量，定义这个随机变量的分布函数为：<code>F(x) = P(f &lt; x), x∈R</code></p>
+<ul>
+<li>分布函数是一个普通的函数（不携带概率），<code>x</code>是自变量，定义域为<code>R</code></li>
+<li><code>F(x)</code>是随机变量<code>f</code>取值不大于<code>x</code>的概率，值域为<code>[0,1]</code></li>
+<li>就像一根绳子随机砍断的几何分布</li>
+</ul>
+<p>通常来讲，随机变量的分布函数是分段函数，在小的区间内概率始终为0，经过一段概率逐渐上升的区间后，概率稳定为 1</p>
+
+<h3 class="relative group">分布函数和事件概率
+    <div id="分布函数和事件概率" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%88%86%e5%b8%83%e5%87%bd%e6%95%b0%e5%92%8c%e4%ba%8b%e4%bb%b6%e6%a6%82%e7%8e%87" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>对于离散型随机变量，其分布函数<code>F(x0)</code>的取值就是各个小于<code>x0</code>的概率相加，当<code>x和x0</code>取等时概率突变</p>
+<p>于是分布函数被<code>x</code>的取值分为不同的函数段，在图像上是一个右升的阶梯型曲线，在取等时垂直跳跃，在其他阶段是平行于<code>x</code>的直线</p>
+<ul>
+<li>离散型随机变量的概率密度始终为0</li>
+</ul>
+<p>分布函数性质：</p>
+<ul>
+<li>单调不减性：<code>F(x+a) &gt;= F(x), a&gt;0</code></li>
+<li><code>x -&gt; -∞</code>时取值为0，<code>x -&gt; +∞</code>时取值为1</li>
+<li>右连续：<code>F(x+0) = F(x)</code></li>
+</ul>
+<p>注意，在取等时，分布函数的值有可能发生突变，所以在进行概率求解时，只有<code>x</code>明确的小于<code>a</code>，才可以用<code>F(a)</code>，或者是明确的<code>x&gt;=a</code>，可以用<code>1-F(a)</code></p>
+<p>不同概率事件所对应的分布函数值</p>
+<table>
+	<thead>
+			<tr>
+					<th>事件</th>
+					<th>对应分布函数</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>P(f&lt;=a)</td>
+					<td>F(a)</td>
+			</tr>
+			<tr>
+					<td>P(f=a)</td>
+					<td>F(a) - F(a-0)</td>
+			</tr>
+			<tr>
+					<td>P(f&lt;a)</td>
+					<td>F(a-0)</td>
+			</tr>
+			<tr>
+					<td>P(f&gt;=a)</td>
+					<td>1 - F(a-0)</td>
+			</tr>
+			<tr>
+					<td>P(f&gt;a)</td>
+					<td>1 - F(a)</td>
+			</tr>
+			<tr>
+					<td>P(a&lt;f&lt;=b)</td>
+					<td>F(b) - F(a)</td>
+			</tr>
+	</tbody>
+</table>
+
+<h2 class="relative group">一维连续性随机变量性质
+    <div id="一维连续性随机变量性质" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%80%e7%bb%b4%e8%bf%9e%e7%bb%ad%e6%80%a7%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e6%80%a7%e8%b4%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">概率密度
+    <div id="概率密度" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%a6%82%e7%8e%87%e5%af%86%e5%ba%a6" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>对于随机变量<code>X</code>，其分布函数为<code>F</code>，概率密度即为<code>F</code>的导数，记为<code>p</code>或<code>f</code></p>
+<ul>
+<li>若能够求导，即原分布函数有导数，则 X 为连续性随机变量，<code>F</code>的导数<code>p</code>称为 X 的概率密度</li>
+</ul>
+<p>性质</p>
+<ul>
+<li><code>p(x) &gt;= 0</code>，因为<code>F</code>单调不减</li>
+<li>概率密度对整个实数区间积分，其结果必为 1</li>
+</ul>
+<p>但注意，概率密度不完全等于分布函数的导数，只有在<code>p(x)</code>的连续区间内，才有<code>F'(x) = p(x)</code>，分布函数不一定在整个实数区间都可导</p>
+<p>用概率密度表示事件发生概率
+</p>
+$$
+P(a<X\leq b)=\int_a^bp(x)dx
+$$<p>
+对于连续型随机变量，因为连续，所以有
+</p>
+$$
+F(x_0) = F(x_0-0) = F(x_0+0)
+$$<p>
+所以对于连续随机变量必有
+</p>
+$$
+P(X=x_0) = 0
+$$<p>
+注意，若<code>X = a</code>是不可能事件，必有<code>P(X=a) = 0</code>，但反之，若<code>P(X=a)=0</code>，<code>X = a</code>不一定是不可能事件（参考上述连续型随机变量某点概率去理解）</p>
+
+<h3 class="relative group">分布函数
+    <div id="分布函数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%88%86%e5%b8%83%e5%87%bd%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>和一维的分布函数有点类似，一维连续性随机变量的分布是连续的，我们经常考虑他的密度函数
+</p>
+$$
+F(x) = \int_{-\infty}^xf(x)dx
+$$<p>
+上述积分结果记为分布函数，注意当 f(x) 分段时，一定要一段一段处理</p>
+
+<h2 class="relative group">常见一维连续随机分布
+    <div id="常见一维连续随机分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%b8%b8%e8%a7%81%e4%b8%80%e7%bb%b4%e8%bf%9e%e7%bb%ad%e9%9a%8f%e6%9c%ba%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">均匀分布
+    <div id="均匀分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%9d%87%e5%8c%80%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>均匀分布的概率密度是一条横线，积分回去得到的分布函数为一个单调递增的一次函数，记作<code>X ~ U(a,b)</code></p>
+<p>其中<code>a,b</code>为横线的左右边界，由于面积（总概率）为 1，易得
+</p>
+$$
+\int_a^bp(x) = 1\quad p(x)=\frac{1}{b-a}
+$$<p>均匀分布和离散型几何分布没有半毛钱关系</p>
+
+<h3 class="relative group">指数分布
+    <div id="指数分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%8c%87%e6%95%b0%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>记为 X~E(λ)，概率密度为</p>
+$$
+p(x)=\begin{cases}
+0&x \leq 0\\
+\lambda e^{-\lambda x}&x>0
+\end{cases}
+$$<p>
+指数分布的分布函数
+</p>
+$$
+F(x) = 1-e^{\lambda x}\quad x>0
+$$<p>指数分布的重要性质：无记忆性，电路元件、动物的寿命等都服从指数分布</p>
+<p>指数分布期望：1/λ，方差：1/λ^2</p>
+
+<h3 class="relative group">正态分布
+    <div id="正态分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%ad%a3%e6%80%81%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>又叫高斯分布，记作：<code>X ~ N(μ,σ), μ,σ∈R</code></p>
+<p>其概率密度为
+</p>
+$$
+p(x)=\frac{1}{\sqrt{2\pi}σ}e^{\frac{(x-μ)^2}{2σ^2}}
+$$<p>
+<img src="./image-20220606164846353.png"></p>
+<p>正态分布的几何特征</p>
+<ul>
+<li>曲线关于 x = μ 对称</li>
+<li>在 x = u 时，p(x) 取最大值</li>
+<li>曲线在 x = u+v 和 x = u-v 处有拐点</li>
+<li>曲线以 x 轴为水平渐近线</li>
+<li>当固定 μ 时，改变 σ 的大小，p(x) 图形的形状不变，沿着 x 轴左右移动</li>
+<li>当固定 σ 时，改变 μ 的大小，图形的对称轴不变，但形状改变</li>
+</ul>
+<p>3σ 原则：对于正态分布<code>X ~ N(0,σ^2)</code>，有</p>
+<ul>
+<li>P(|X| &lt; σ) = 0.668</li>
+<li>P(|X| &lt; 2σ) = 0.955</li>
+<li>P(|X| &lt; 3σ) = 0.997</li>
+</ul>
+<p>上式说明<code>X</code>的取值大部分集中在<code>3v</code>内，而分布其外的很小，几乎不可能发生</p>
+
+<h3 class="relative group">标准正态分布
+    <div id="标准正态分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%a0%87%e5%87%86%e6%ad%a3%e6%80%81%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>当正态分布<code>X ~ N(u,v)</code>的<code>u=0,v=1</code>时，我们称这个正态分布为标准正态分布</p>
+<p>其概率密度为偶函数
+</p>
+$$
+p(x) = \frac{1}{\sqrt{2\pi}}e^{-\frac{x^2}{2}}
+$$<p>
+其分布函数<code>F(x)</code>的值可以查表查到，并且这个分布函数同样是一个偶函数，有以下性质</p>
+<ul>
+<li><code>F(-x) = 1-F(x)</code></li>
+<li><code>F(0) = 0.5</code></li>
+<li><code>P(a&lt;x0&lt;=b) = F(b)-F(a)</code></li>
+</ul>
+<p>标准正态分布和正态分布的关系</p>
+<img src="./image-20220606175912711.png">
+<p>若有正态分布<code>x ~ N(u,v^2)</code>，则<code>(x-u)/v</code>满足标准正态分布</p>
+<p>根据这一特性能够得到以下公式，设<code>x ~ N(u,v^2)</code></p>
+$$
+P(x<=c) = P(\frac{x-u}{v} <= c-\frac{u}{v}) = F(c-\frac{u}{v})
+$$<ul>
+<li>不等式同步加减乘除不影响未知数取值</li>
+<li>由于<code>(x-u)/v</code>满足标准正态分布，所以说等价于一个标准正态分布的<code>P(u &lt; (c-u)/v)</code>，自然等于其分布函数的<code>F((c-u)/v)</code></li>
+</ul>
+<p>同理有
+</p>
+$$
+P(a<x<=b) = F(\frac{b-u}{v}) - F(\frac{a-u}{v})
+$$
+<h2 class="relative group">二维连续型随机变量性质
+    <div id="二维连续型随机变量性质" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e7%bb%b4%e8%bf%9e%e7%bb%ad%e5%9e%8b%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e6%80%a7%e8%b4%a8" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">联合分布函数
+    <div id="联合分布函数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%81%94%e5%90%88%e5%88%86%e5%b8%83%e5%87%bd%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>对于二维随机变量<code>(u,v)</code>，其分布函数：<code>F(x,y) = P(u&lt;=x,v&lt;=y)</code>，称为<code>u,v</code>的联合分布函数</p>
+<p>性质</p>
+<ul>
+<li>单调不减</li>
+<li><code>F(-∞,y) = 0, F(x,-∞) = 0, F(+∞,+∞) = 1</code></li>
+<li><code>F(x,y)</code>对<code>x,y</code>均右连续</li>
+</ul>
+$$
+P(x_1<u<x_2,\,y_1<v<y_2) =F(x_2,y_2)+F(x_1,y_1)-F(x_2,y_1)-F(x_1,y_2)
+$$<p>其中<code>x1 &lt; x2, y1 &lt; y2</code></p>
+
+<h3 class="relative group">联合概率密度
+    <div id="联合概率密度" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%81%94%e5%90%88%e6%a6%82%e7%8e%87%e5%af%86%e5%ba%a6" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>若二维随机变量<code>(u,v)</code>的分布函数<code>F(x,y)</code>能够求一次全导，那么我们称他是连续型二维随机变量，他的一次全导<code>p(x,y)</code>为他的概率密度，也称联合概率密度</p>
+<p>联合概率密度性质</p>
+<ul>
+<li><code>p(x,y) &gt;= 0</code></li>
+<li><code>p(x,y)</code>从<code>-∞</code>到<code>+∞</code>对<code>x,y</code>的积分结果为1</li>
+<li>对任意二维区域<code>G</code>，点<code>(u,v)</code>落在<code>G</code>中的概率<code>P{(u,v)∈G} = ∬p(x,y)dxdy</code></li>
+<li>若<code>p(x,y)</code>在点<code>(x,y)</code>连续，则<code>p(x,y)</code>等于<code>F(x,y)</code>的全导</li>
+</ul>
+<p>平行或垂直二重积分</p>
+<p>垂直积分：给出<code>x</code>的取值范围<code>(a,b)</code>，给出<code>y</code>关于<code>x</code>的函数<code>y = g(x)</code>，<code>p(x,y)</code>先对<code>y</code>进行积分，上下限为<code>(g(a), g(b))</code>，再对<code>x</code>进行积分，上下限为<code>(a,b)</code></p>
+<ul>
+<li>从图像来看，是先从下到上积分（垂直），再从左往右积分，点-线-面的积分过程</li>
+</ul>
+<p>平行积分：给出<code>y</code>的取值范围<code>(c,d)</code>，给出<code>x</code>关于<code>y</code>的函数<code>x = h(y)</code>，<code>p(x,y)</code>先对<code>x</code>进行积分，上下限为<code>(h(c), h(d))</code>，再对<code>y</code>进行积分，上下限<code>(c,d)</code></p>
+<ul>
+<li>先从左往右积分，再从下往上积分</li>
+</ul>
+<p>举个栗子</p>
+<img src="./image-20220607141818567.png">
+
+<h3 class="relative group">边际分布函数
+    <div id="边际分布函数" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%be%b9%e9%99%85%e5%88%86%e5%b8%83%e5%87%bd%e6%95%b0" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>若二维随机变量<code>(u,v)</code>联合分布函数<code>F(x,y)</code>已知，则</p>
+<ul>
+<li>关于<code>x</code>的边际分布函数为：<code>Fu(x) = F(x,+∞)</code></li>
+<li>关于<code>y</code>的边际分布函数为：<code>Fv(y) = F(+∞,y)</code></li>
+</ul>
+<p>若已知联合密度函数<code>p(x,y)</code>，则
+</p>
+$$
+F_u(x) = ∫_{-∞}^x (∫_{-∞}^{+∞}p(u,y)dy)du
+$$$$
+F_v(y) = ∫_{-∞}^y (∫_{-∞}^{+∞}p(x,v)dx)dv
+$$
+<h3 class="relative group">边际概率密度
+    <div id="边际概率密度" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%be%b9%e9%99%85%e6%a6%82%e7%8e%87%e5%af%86%e5%ba%a6" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>举个栗子</p>
+<img src="./image-20220607141838199.png">
+<p>总结下来就是</p>
+<table>
+	<thead>
+			<tr>
+					<th>原函数</th>
+					<th>动作</th>
+					<th>目的函数</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>联合分布函数</td>
+					<td>求全导</td>
+					<td>联合密度函数</td>
+			</tr>
+			<tr>
+					<td>联合密度函数</td>
+					<td>对<code>(-∞,x),(-∞,y)</code>积分</td>
+					<td>联合分布函数</td>
+			</tr>
+			<tr>
+					<td>联合分布函数</td>
+					<td>固定某一变量为<code>+∞</code></td>
+					<td>边际分布函数</td>
+			</tr>
+			<tr>
+					<td>联合密度函数</td>
+					<td>对某一变量从<code>(-∞，+∞)</code>积分</td>
+					<td>边际密度函数</td>
+			</tr>
+			<tr>
+					<td>边际密度函数</td>
+					<td>对自变量<code>z</code>从<code>(-∞,z)</code>积分</td>
+					<td>边际分布函数</td>
+			</tr>
+			<tr>
+					<td>边际分布函数</td>
+					<td>求导</td>
+					<td>边际密度函数</td>
+			</tr>
+	</tbody>
+</table>
+<p>没有边际到联合的转换，联合到边际的过程是不可逆的，只能从联合到边际，联合到联合，边际到边际</p>
+
+<h3 class="relative group">二维连续随机变量的独立
+    <div id="二维连续随机变量的独立" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e7%bb%b4%e8%bf%9e%e7%bb%ad%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e7%9a%84%e7%8b%ac%e7%ab%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>现有二维随机变量<code>(u,v)</code>，若其联合分布函数处处等于其边际分布函数的乘积</p>
+$$
+F_{u,v}(x,y) = F_u(x)F_v(y)
+$$<p>
+随机变量<code>u,v</code>相互独立</p>
+<p>若其联合密度函数<code>p(x,y)</code>处处连续，若其联合密度函数处处等于其边际密度函数的乘积</p>
+$$
+p(x,y) = p_u(x)p_v(y)
+$$<p>
+<code>u,v</code>相互独立</p>
+
+<h2 class="relative group">常见二维连续随机分布
+    <div id="常见二维连续随机分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%b8%b8%e8%a7%81%e4%ba%8c%e7%bb%b4%e8%bf%9e%e7%bb%ad%e9%9a%8f%e6%9c%ba%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+
+<h3 class="relative group">二维均匀分布
+    <div id="二维均匀分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e7%bb%b4%e5%9d%87%e5%8c%80%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<p>二维随机变量<code>(u,v)</code>的联合概率密度函数<code>p(x,y)</code>为一个常数</p>
+$$
+\iint_G f(x,y)\,dxdy = 1
+$$<p>
+在一个有限的平面<code>G</code>中，设<code>G</code>的面积为<code>A</code>，概率密度即为<code>1/A</code></p>
+
+<h3 class="relative group">二维正态分布
+    <div id="二维正态分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%ba%8c%e7%bb%b4%e6%ad%a3%e6%80%81%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<img src="./image-20220607143119546.png">
+<p>二维正态分布的边际分布均为一维的正态分布，这里边际分布同样推不出对应的联合分布，因为存在参数<code>p</code></p>
+
+<h2 class="relative group">连续型随机变量函数及其分布
+    <div id="连续型随机变量函数及其分布" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%bf%9e%e7%bb%ad%e5%9e%8b%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f%e5%87%bd%e6%95%b0%e5%8f%8a%e5%85%b6%e5%88%86%e5%b8%83" aria-label="锚点">#</a>
+    </span>
+    
+</h2>
+<p>好难捏</p>
+
+<h3 class="relative group">分布函数法及公式法
+    <div id="分布函数法及公式法" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%88%86%e5%b8%83%e5%87%bd%e6%95%b0%e6%b3%95%e5%8f%8a%e5%85%ac%e5%bc%8f%e6%b3%95" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>一个一维变量经过变换 f 得到一个新的一维随机变量</p>
+</blockquote><p>这里考虑主要问题是，已知<code>X</code>的概率密度和转换函数<code>f</code>，求<code>Y</code>的概率密度</p>
+
+<h4 class="relative group">分布函数法
+    <div id="分布函数法" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%88%86%e5%b8%83%e5%87%bd%e6%95%b0%e6%b3%95" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>对于连续型随机变量的函数 η = f(ξ)，其分布函数 F 根据定义有
+</p>
+$$
+F_η(y) = P(\,η < y\,) = P[\,f(\xi)<y\,] = P[\,\xi\leq h(y)\,] = F_\xi[\,h(y)\,]
+$$<p>
+其中<code>x = h(y)</code>是<code>y = f(x)</code>的反函数，成功的将关于 η 的分布函数转化为一个关于 ξ 的分布函数（通过反函数反求）</p>
+<p>反函数如
+</p>
+$$
+y = sinx\quad arcsiny = x
+$$<p>
+</p>
+$$
+y=x+1\quad\quad x=y-1
+$$<p>再对这个关于 ξ 的分布函数求导（链式求导）即可求得连续性变量函数的密度（二者等价嘛）
+</p>
+$$
+\rho_g = F'_\eta(y) = F'_\xi[\,h(y)\,] = F'_z(y)\times h'(y)
+$$<p>
+举个栗子</p>
+<img src="./image-20220607172405118.png">
+<p>需要注意的是，用反函数对原自变量进行替换时，其取值范围也要相应变换</p>
+
+<h4 class="relative group">公式法
+    <div id="公式法" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%85%ac%e5%bc%8f%e6%b3%95" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>当函数<code>f(x) = y</code>严格单调且具有连续可导的反函数<code>h(y) = x</code>，那么这个函数可以作用于任意连续型随机变量并生成一个连续型随机变量</p>
+<p>若已知原随机变量的概率密度函数，那么我们就可以直接使用公式法求得函数的概率密度</p>
+$$
+ρ(y) = ρ[h(y)] \times h'(y)
+$$<p>
+这个所谓公式和上面那个其实是一样的</p>
+<p>举个栗子</p>
+<img src="./image-20220607173838439.png">
+<p>这个例题也得到一个关于正态分布的结论：当一维正态分布随机变量
+</p>
+$$
+X\sim N(u,v^2)
+$$<p>
+经由一个线性函数<code>y=f(x)=ax+b</code>作用后，将得到一个二维正态分布随机变量
+</p>
+$$
+Y\sim N(a,u+b,a^2,v^2)
+$$
+<h3 class="relative group">和的分布、卷积公式
+    <div id="和的分布卷积公式" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%92%8c%e7%9a%84%e5%88%86%e5%b8%83%e5%8d%b7%e7%a7%af%e5%85%ac%e5%bc%8f" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>两个一维变量组合变换为新的随机变量，显然这个新的随机变量有两个自变量（两个随机变量参与），自然是一个二维随机变量</p>
+</blockquote><p>在这里只考虑这样的连续型随机变量函数：<code>ζ  = ξ + η</code>，其中 ξ 和 η 是两个二维连续型随机变量</p>
+<p>卷积公式这一方法只针对<strong>相互独立</strong>的一组一维连续型随机变量<code>(ξ, η)</code>且<strong>已知这两个随机变量的概率密度函数</strong>的情况，可用于求解随机变量函数的密度函数</p>
+<p>卷积公式内容：对于 ζ  = ξ + η，其关于 z 的密度函数为
+</p>
+$$
+\rho_\zeta(z) = ∫_{-∞}^{+∞} \rho_\xi(x)\,\rho_\eta(z-x)dx
+$$<p>
+自然，其分布函数为
+</p>
+$$
+F_\zeta(z) = \int_{-\infty}^zdz∫_{-∞}^{+∞} \rho_\xi(x)\,\rho_\eta(z-x)dx
+$$<p>
+推导过程如下</p>
+<img src="./image-20220607190216689.png">
+<p>即：把其中一个概率密度函数的自变量由<code>y</code>换成<code>z-x</code>，消除<code>y</code>，再对<code>p(x,y)=p(x)p(y)</code>对<code>x</code>在<code>(-∞,+∞)</code>上一重积分，消除<code>x</code>，从而得到关于自变量<code>z</code>的分布函数<code>ρ</code></p>
+<p>举个栗子</p>
+<img src="./image-20220607190235118.png">
+<p>上述栗子也证明了正态分布的可加性：即正态分布相加，仍为一个正态分布，新的正态分布的参数为原正态分布参数之和</p>
+<ul>
+<li><code>u = u1+u2, v^2 = v1^2+v2^2</code></li>
+<li>并且这种可加是一直持续的，即可以无限加</li>
+</ul>
+
+<h3 class="relative group">变量变换定理
+    <div id="变量变换定理" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%98%e9%87%8f%e5%8f%98%e6%8d%a2%e5%ae%9a%e7%90%86" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>处理二维连续型随机变量函数的分布</p>
+</blockquote><p>难死爹了</p>
+<img src="./image-20220607193742173.png">
+<p>求解两个二维函数（其自变量为同一组二维连续型随机变量）的联合密度函数</p>
+<p>雅可比行列式：偏导数<code>11+22-12-21</code></p>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+  
+  
+  
+  
+  
+  <section class="flex flex-row flex-wrap justify-center pt-4 text-xl">
+    
+      
+        
+        
+        <a
+          class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
+          target="_blank"
+          href="mailto:?body=https%3A%2F%2Fnorthboat.github.io%2Fsec%2Fmathematics%2Fprobability-theory%2Frandom-variables-and-distributions%2F&amp;subject=%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83"
+          title="通过电子邮件发送"
+          aria-label="通过电子邮件发送">
+          <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M207.8 20.73c-93.45 18.32-168.7 93.66-187 187.1c-27.64 140.9 68.65 266.2 199.1 285.1c19.01 2.888 36.17-12.26 36.17-31.49l.0001-.6631c0-15.74-11.44-28.88-26.84-31.24c-84.35-12.98-149.2-86.13-149.2-174.2c0-102.9 88.61-185.5 193.4-175.4c91.54 8.869 158.6 91.25 158.6 183.2l0 16.16c0 22.09-17.94 40.05-40 40.05s-40.01-17.96-40.01-40.05v-120.1c0-8.847-7.161-16.02-16.01-16.02l-31.98 .0036c-7.299 0-13.2 4.992-15.12 11.68c-24.85-12.15-54.24-16.38-86.06-5.106c-38.75 13.73-68.12 48.91-73.72 89.64c-9.483 69.01 43.81 128 110.9 128c26.44 0 50.43-9.544 69.59-24.88c24 31.3 65.23 48.69 109.4 37.49C465.2 369.3 496 324.1 495.1 277.2V256.3C495.1 107.1 361.2-9.332 207.8 20.73zM239.1 304.3c-26.47 0-48-21.56-48-48.05s21.53-48.05 48-48.05s48 21.56 48 48.05S266.5 304.3 239.1 304.3z"/></svg>
+</span>
+        </a>
+      
+    
+  </section>
+
+
+        
+  
+  
+    <h2 class="mt-8 text-2xl font-extrabold mb-10">相关文章</h2>
+    <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/featured.svg"
+        alt="逻辑代数基础和门电路"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/digital-circuits/boolean-algebra-and-logic-gates/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          逻辑代数基础和门电路
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-15T00:00:00&#43;08:00">2022-04-15</time><span class="px-2 text-primary-500">&middot;</span><span>6143 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">13 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数字电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="Linear Algebra Done Right"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/sec/mathematics/linear-algebra/linear-algebra-done-right/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          Linear Algebra Done Right
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>7950 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">16 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    线性代数
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="数据库系统概述"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/databases/database-systems-overview/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          数据库系统概述
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>8905 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">18 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数据库
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/ripples.svg"
+        alt="汇编语言基础"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/computer-systems/assembly-and-compilers/assembly-language-fundamentals/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          汇编语言基础
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-27T00:00:00&#43;08:00">2022-05-27</time><span class="px-2 text-primary-500">&middot;</span><span>5428 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">11 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%B1%87%E7%BC%96%E4%B8%8E%E7%BC%96%E8%AF%91/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    汇编与编译
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/lavalamp.svg"
+        alt="触发器和半导体存储电路"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/digital-circuits/flip-flops-and-semiconductor-memory/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          触发器和半导体存储电路
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-17T00:00:00&#43;08:00">2022-05-17</time><span class="px-2 text-primary-500">&middot;</span><span>6135 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">13 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数字电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/fireflies.svg"
+        alt="组合逻辑电路"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/hardware-architecture/digital-circuits/combinational-logic-circuits/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          组合逻辑电路
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-12T00:00:00&#43;08:00">2022-05-12</time><span class="px-2 text-primary-500">&middot;</span><span>5174 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">11 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    数字电路
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/rain.svg"
+        alt="隐马尔科夫和机器学习"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/hmm-and-machine-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          隐马尔科夫和机器学习
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-05-09T00:00:00&#43;08:00">2022-05-09</time><span class="px-2 text-primary-500">&middot;</span><span>5404 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">11 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/waves.svg"
+        alt="不确定知识和概率推理"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/uncertainty-and-probabilistic-reasoning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          不确定知识和概率推理
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-27T00:00:00&#43;08:00">2022-04-27</time><span class="px-2 text-primary-500">&middot;</span><span>9314 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">19 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+      
+      
+        
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+      
+    
+  
+
+
+
+<article
+  class="article-link--related group relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  
+    <div
+      class="flex-none relative overflow-hidden thumbnail_card_related"
+      style="--thumbnail-aspect-ratio: 1.5">
+      <img
+        src="/img/traffic.svg"
+        alt="马尔可夫决策和强化学习"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] "
+         />
+    </div>
+  
+  
+  <div class="p-4">
+    <header>
+      <a
+        
+          href="/cs/data-algorithm/artificial-intelligence/mdp-and-reinforcement-learning/"
+        
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2>
+          马尔可夫决策和强化学习
+          
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+      <time datetime="2022-04-24T00:00:00&#43;08:00">2022-04-24</time><span class="px-2 text-primary-500">&middot;</span><span>5559 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">12 分钟</span>
+    
+
+    
+    
+  </div>
+
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              <a href="/authors/northboat/" class="relative">Northboat</a>
+            
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+
+  
+  
+    <div class="flex flex-row flex-wrap items-center">
+      
+        
+          
+            
+              
+              
+        
+      
+        
+      
+        
+      
+        
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    人工智能
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+        
+      
+    </div>
+  
+
+
+    </div>
+    
+  </div>
+  <div class="px-6 pt-4 pb-2"></div>
+</article>
+
+      
+    </section>
+  
+
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+  
+    
+    
+    
+    <div class="pt-8">
+      <hr class="border-dotted border-neutral-300 dark:border-neutral-600">
+      <div class="flex justify-between pt-3">
+        <span class="flex flex-col">
+          
+            <a
+              class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/sec/mathematics/probability-theory/numerical-characteristics-lln-and-clt/">
+              <span class="leading-6">
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;数字特征、大数定律和中心极限
+              </span>
+            </a>
+            
+              <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2023-06-19T00:00:00&#43;08:00">2023-06-19</time>
+              </span>
+            
+          
+        </span>
+        <span class="flex flex-col items-end">
+          
+        </span>
+      </div>
+    </div>
+  
+
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="返回顶部"
+    title="返回顶部">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+      
+      
+        
+          
+          
+      
+      
+      
+      <nav aria-label="" class="flex flex-row pb-4 text-base font-medium text-neutral-500 dark:text-neutral-400 ">
+        <ul class="flex list-none flex-col sm:flex-row">
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/cs/"
+                title="">
+                
+                计算机科学
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/te/"
+                title="">
+                
+                技术工程
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/sec/"
+                title="">
+                
+                网络空间安全
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/blog/"
+                title="随笔">
+                
+                随笔
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/tags/"
+                title="Tags">
+                
+                标签
+              </a>
+            </li>
+          
+            <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
+              <a
+                class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
+                href="/archives/"
+                title="文章">
+                
+                文章
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          © 2020~2026 Northboat
+      </p>
+    
+
+    
+    
+      <p class="text-xs text-neutral-500 dark:text-neutral-400">
+        
+        
+        由 <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Hugo</a> &amp; <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500"
+          href="https://blowfish.page/" target="_blank" rel="noopener noreferrer"
+          data-new-tab-note="在新标签页中打开">Blowfish</a> 强力驱动
+      </p>
+    
+  </div>
+  
+  
+</footer>
+<div
+  id="search-wrapper"
+  role="dialog"
+  aria-modal="true"
+  aria-label="搜索"
+  class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  data-url="/">
+  <div
+    id="search-modal"
+    class="flex flex-col w-full max-w-3xl min-h-0 mx-auto border rounded-md shadow-lg top-20 border-neutral-200 bg-neutral dark:border-neutral-700 dark:bg-neutral-800">
+    <header class="relative z-10 flex items-center justify-between flex-none px-2">
+      <form class="flex items-center flex-auto min-w-0">
+        <div class="flex items-center justify-center w-8 h-8 text-neutral-400">
+          <span class="relative block icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+</span>
+        </div>
+        <input
+          type="search"
+          id="search-query"
+          aria-label="搜索"
+          class="flex flex-auto h-12 mx-1 bg-transparent appearance-none focus:outline-dotted focus:outline-2 focus:outline-transparent"
+          placeholder="搜索"
+          tabindex="0">
+      </form>
+      <button
+        id="close-search-button"
+        class="flex items-center justify-center w-8 h-8 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+        title="关闭 (Esc)">
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </button>
+    </header>
+    <section class="flex-auto px-2 overflow-auto">
+      <ul id="search-results">
+        
+      </ul>
+    </section>
+  </div>
+</div>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>
