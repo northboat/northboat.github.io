@@ -1090,21 +1090,183 @@
   
 
   
-    
-      <h2 id="group-0" class="mt-12 mb-8 text-2xl font-extrabold text-neutral-900 dark:text-neutral">
-        数据与算法
-        <span class="ms-2 text-base font-normal text-neutral-500 dark:text-neutral-400">14</span>
-      </h2>
+    <style>
+      #docs-accordion { display: grid; gap: 1rem; }
+      #docs-accordion .docs-drawer {
+        position: relative;
+        scroll-margin-top: 7rem;
+        overflow: hidden;
+        border: 1px solid rgba(var(--color-neutral-300), 0.7);
+        border-radius: 1.25rem;
+        background: rgba(255, 255, 255, 0.58);
+        box-shadow: 0 2px 18px -14px rgba(var(--color-neutral-500), 0.35);
+        backdrop-filter: blur(20px);
+        transition: border-color 420ms ease, background-color 420ms ease, box-shadow 520ms cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      .dark #docs-accordion .docs-drawer {
+        border-color: rgba(var(--color-neutral-600), 0.7);
+        background: rgba(var(--color-neutral-900), 0.45);
+      }
+      #docs-accordion .docs-drawer:hover,
+      #docs-accordion .docs-drawer[data-open="true"] {
+        border-color: rgba(var(--color-primary-400), 0.55);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 14px 40px -28px rgba(var(--color-primary-400), 0.45);
+      }
+      .dark #docs-accordion .docs-drawer:hover,
+      .dark #docs-accordion .docs-drawer[data-open="true"] {
+        background: rgba(var(--color-neutral-800), 0.55);
+      }
+      #docs-accordion .docs-trigger {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+        cursor: pointer;
+        text-align: left;
+        border-radius: 1.25rem;
+        transition: padding-left 520ms cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      #docs-accordion .docs-trigger:hover,
+      #docs-accordion .docs-drawer[data-open="true"] .docs-trigger { padding-left: 1.75rem; }
+      #docs-accordion .docs-trigger:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 2px rgb(var(--color-primary-400));
+      }
+      #docs-accordion .docs-leading { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+      #docs-accordion .docs-index,
+      #docs-accordion .docs-count {
+        font-variant-numeric: tabular-nums;
+        color: rgb(var(--color-neutral-500));
+        transition: color 350ms ease, background-color 350ms ease;
+      }
+      #docs-accordion .docs-index {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.3rem 0.7rem;
+        border-radius: 9999px;
+        background: rgba(var(--color-neutral-400), 0.14);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+      }
+      #docs-accordion .docs-count {
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        background: rgba(var(--color-neutral-400), 0.12);
+        font-size: 0.8125rem;
+        font-weight: 500;
+      }
+      #docs-accordion .docs-trigger:hover .docs-index,
+      #docs-accordion .docs-trigger:hover .docs-count,
+      #docs-accordion .docs-drawer[data-open="true"] .docs-index,
+      #docs-accordion .docs-drawer[data-open="true"] .docs-count {
+        color: rgb(var(--color-primary-400));
+        background: rgba(var(--color-primary-400), 0.12);
+      }
+      #docs-accordion .docs-trailing { display: flex; align-items: center; gap: 0.875rem; flex-shrink: 0; }
+      #docs-accordion .docs-toggle {
+        position: relative;
+        display: inline-flex;
+        width: 2.25rem;
+        height: 2.25rem;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(var(--color-neutral-300), 0.9);
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.7);
+        transition: border-color 350ms ease, background-color 350ms ease, transform 520ms cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      .dark #docs-accordion .docs-toggle {
+        border-color: rgba(var(--color-neutral-600), 0.9);
+        background: rgba(var(--color-neutral-800), 0.7);
+      }
+      #docs-accordion .docs-toggle-bar {
+        position: absolute;
+        width: 11px;
+        height: 1.75px;
+        border-radius: 9999px;
+        background: rgb(var(--color-neutral-500));
+        transition: transform 480ms cubic-bezier(0.32, 0.72, 0, 1), opacity 300ms ease, background-color 350ms ease;
+      }
+      #docs-accordion .docs-toggle-bar-v { transform: rotate(90deg); }
+      #docs-accordion .docs-trigger:hover .docs-toggle,
+      #docs-accordion .docs-drawer[data-open="true"] .docs-toggle {
+        border-color: rgba(var(--color-primary-400), 0.65);
+        background: rgba(var(--color-primary-400), 0.12);
+      }
+      #docs-accordion .docs-trigger:hover .docs-toggle-bar,
+      #docs-accordion .docs-drawer[data-open="true"] .docs-toggle-bar { background: rgb(var(--color-primary-400)); }
+      #docs-accordion .docs-drawer[data-open="true"] .docs-toggle { transform: rotate(180deg); }
+      #docs-accordion .docs-drawer[data-open="true"] .docs-toggle-bar-v { transform: rotate(0deg); opacity: 0; }
+      #docs-accordion .docs-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 560ms cubic-bezier(0.32, 0.72, 0, 1), opacity 320ms ease;
+      }
+      #docs-accordion .docs-drawer[data-open="true"] .docs-panel { grid-template-rows: 1fr; opacity: 1; }
+      #docs-accordion .docs-panel > div { overflow: hidden; }
+      #docs-accordion .docs-inner {
+        padding: 0.25rem 1.5rem 2rem;
+        transform: translateY(8px);
+        transition: transform 560ms cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      #docs-accordion .docs-drawer[data-open="true"] .docs-inner { transform: translateY(0); }
+      #docs-accordion .docs-subhead::before {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 1em;
+        margin-right: 0.75rem;
+        vertical-align: -0.12em;
+        border-radius: 9999px;
+        background: rgba(var(--color-primary-400), 0.7);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #docs-accordion .docs-drawer,
+        #docs-accordion .docs-drawer * { transition-duration: 0.01ms !important; }
+      }
+    </style>
+    <div id="docs-accordion">
       
-      
-        
-          <h3 class="mt-8 mb-6 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-            数据结构
-            <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">6</span>
-          </h3>
-          <div class="grid gap-4 sm:grid-cols-2">
-            
-              
+        <div
+          id="group-0"
+          class="docs-drawer"
+          data-open="false">
+          <button
+            type="button"
+            class="docs-trigger"
+            aria-expanded="false"
+            aria-controls="panel-0">
+            <span class="docs-leading">
+              <span class="docs-index">01</span>
+              <span class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">数据与算法</span>
+            </span>
+            <span class="docs-trailing">
+              <span class="docs-count">14</span>
+              <span class="docs-toggle" aria-hidden="true">
+                <span class="docs-toggle-bar"></span>
+                <span class="docs-toggle-bar docs-toggle-bar-v"></span>
+              </span>
+            </span>
+          </button>
+          <div id="panel-0" class="docs-panel" role="region" inert>
+            <div>
+              <div class="docs-inner">
+                
+                
+                  
+                    <h3 class="docs-subhead mt-4 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
+                      数据结构
+                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">6</span>
+                    </h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1120,8 +1282,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1137,8 +1299,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1154,8 +1316,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1171,8 +1333,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1188,8 +1350,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1205,16 +1367,16 @@
     </div>
   </article>
 
-            
-          </div>
-        
-          <h3 class="mt-8 mb-6 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-            数据库
-            <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
-          </h3>
-          <div class="grid gap-4 sm:grid-cols-2">
-            
-              
+                      
+                    </div>
+                  
+                    <h3 class="docs-subhead mt-12 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
+                      数据库
+                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
+                    </h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1230,8 +1392,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1247,8 +1409,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1264,8 +1426,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1281,16 +1443,16 @@
     </div>
   </article>
 
-            
-          </div>
-        
-          <h3 class="mt-8 mb-6 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-            人工智能
-            <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
-          </h3>
-          <div class="grid gap-4 sm:grid-cols-2">
-            
-              
+                      
+                    </div>
+                  
+                    <h3 class="docs-subhead mt-12 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
+                      人工智能
+                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
+                    </h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1306,8 +1468,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1323,8 +1485,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1340,8 +1502,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1357,26 +1519,50 @@
     </div>
   </article>
 
-            
+                      
+                    </div>
+                  
+                  
+                
+              </div>
+            </div>
           </div>
-        
-        
+        </div>
       
-    
-      <h2 id="group-1" class="mt-12 mb-8 text-2xl font-extrabold text-neutral-900 dark:text-neutral">
-        硬件与体系结构
-        <span class="ms-2 text-base font-normal text-neutral-500 dark:text-neutral-400">12</span>
-      </h2>
-      
-      
-        
-          <h3 class="mt-8 mb-6 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-            组成原理
-            <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
-          </h3>
-          <div class="grid gap-4 sm:grid-cols-2">
-            
-              
+        <div
+          id="group-1"
+          class="docs-drawer"
+          data-open="false">
+          <button
+            type="button"
+            class="docs-trigger"
+            aria-expanded="false"
+            aria-controls="panel-1">
+            <span class="docs-leading">
+              <span class="docs-index">02</span>
+              <span class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">硬件与体系结构</span>
+            </span>
+            <span class="docs-trailing">
+              <span class="docs-count">12</span>
+              <span class="docs-toggle" aria-hidden="true">
+                <span class="docs-toggle-bar"></span>
+                <span class="docs-toggle-bar docs-toggle-bar-v"></span>
+              </span>
+            </span>
+          </button>
+          <div id="panel-1" class="docs-panel" role="region" inert>
+            <div>
+              <div class="docs-inner">
+                
+                
+                  
+                    <h3 class="docs-subhead mt-4 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
+                      组成原理
+                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
+                    </h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1392,8 +1578,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1409,8 +1595,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1426,8 +1612,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1443,16 +1629,16 @@
     </div>
   </article>
 
-            
-          </div>
-        
-          <h3 class="mt-8 mb-6 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-            数字电路
-            <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
-          </h3>
-          <div class="grid gap-4 sm:grid-cols-2">
-            
-              
+                      
+                    </div>
+                  
+                    <h3 class="docs-subhead mt-12 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
+                      数字电路
+                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
+                    </h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1468,8 +1654,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1485,8 +1671,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1502,8 +1688,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1519,16 +1705,16 @@
     </div>
   </article>
 
-            
-          </div>
-        
-          <h3 class="mt-8 mb-6 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-            集成电路
-            <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
-          </h3>
-          <div class="grid gap-4 sm:grid-cols-2">
-            
-              
+                      
+                    </div>
+                  
+                    <h3 class="docs-subhead mt-12 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
+                      集成电路
+                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
+                    </h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1544,8 +1730,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1561,8 +1747,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1578,8 +1764,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1595,26 +1781,50 @@
     </div>
   </article>
 
-            
+                      
+                    </div>
+                  
+                  
+                
+              </div>
+            </div>
           </div>
-        
-        
+        </div>
       
-    
-      <h2 id="group-2" class="mt-12 mb-8 text-2xl font-extrabold text-neutral-900 dark:text-neutral">
-        计算机系统
-        <span class="ms-2 text-base font-normal text-neutral-500 dark:text-neutral-400">12</span>
-      </h2>
-      
-      
-        
-          <h3 class="mt-8 mb-6 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-            计算机网络
-            <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">3</span>
-          </h3>
-          <div class="grid gap-4 sm:grid-cols-2">
-            
-              
+        <div
+          id="group-2"
+          class="docs-drawer"
+          data-open="false">
+          <button
+            type="button"
+            class="docs-trigger"
+            aria-expanded="false"
+            aria-controls="panel-2">
+            <span class="docs-leading">
+              <span class="docs-index">03</span>
+              <span class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">计算机系统</span>
+            </span>
+            <span class="docs-trailing">
+              <span class="docs-count">12</span>
+              <span class="docs-toggle" aria-hidden="true">
+                <span class="docs-toggle-bar"></span>
+                <span class="docs-toggle-bar docs-toggle-bar-v"></span>
+              </span>
+            </span>
+          </button>
+          <div id="panel-2" class="docs-panel" role="region" inert>
+            <div>
+              <div class="docs-inner">
+                
+                
+                  
+                    <h3 class="docs-subhead mt-4 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
+                      计算机网络
+                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">3</span>
+                    </h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1630,8 +1840,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1647,8 +1857,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1664,16 +1874,16 @@
     </div>
   </article>
 
-            
-          </div>
-        
-          <h3 class="mt-8 mb-6 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-            操作系统
-            <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">5</span>
-          </h3>
-          <div class="grid gap-4 sm:grid-cols-2">
-            
-              
+                      
+                    </div>
+                  
+                    <h3 class="docs-subhead mt-12 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
+                      操作系统
+                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">5</span>
+                    </h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1689,8 +1899,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1706,8 +1916,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1723,8 +1933,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1740,8 +1950,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1757,16 +1967,16 @@
     </div>
   </article>
 
-            
-          </div>
-        
-          <h3 class="mt-8 mb-6 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-            汇编与编译
-            <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
-          </h3>
-          <div class="grid gap-4 sm:grid-cols-2">
-            
-              
+                      
+                    </div>
+                  
+                    <h3 class="docs-subhead mt-12 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
+                      汇编与编译
+                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
+                    </h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1782,8 +1992,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1799,8 +2009,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1816,8 +2026,8 @@
     </div>
   </article>
 
-            
-              
+                      
+                        
   <article
     class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
     <a
@@ -1833,12 +2043,45 @@
     </div>
   </article>
 
-            
+                      
+                    </div>
+                  
+                  
+                
+              </div>
+            </div>
           </div>
-        
-        
+        </div>
       
-    
+    </div>
+    <script>
+      (() => {
+        const setDrawer = (drawer, open) => {
+          drawer.dataset.open = String(open);
+          drawer.querySelector("button").setAttribute("aria-expanded", String(open));
+          drawer.querySelector(".docs-panel").toggleAttribute("inert", !open);
+        };
+        document.querySelectorAll("#docs-accordion .docs-drawer").forEach((drawer) => {
+          drawer.querySelector("button").addEventListener("click", () => {
+            setDrawer(drawer, drawer.dataset.open !== "true");
+          });
+        });
+        document.querySelectorAll('a[href^="#group-"]').forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            const id = link.getAttribute("href").slice(1);
+            const drawer = document.getElementById(id);
+            if (!drawer) return;
+            setDrawer(drawer, true);
+            drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+        if (window.location.hash.startsWith("#group-")) {
+          const drawer = document.getElementById(window.location.hash.slice(1));
+          if (drawer) setDrawer(drawer, true);
+        }
+      })();
+    </script>
   
 
         
