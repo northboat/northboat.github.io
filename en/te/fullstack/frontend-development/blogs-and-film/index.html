@@ -320,7 +320,7 @@
     "keywords": ["Frontend Development"],
     
     "mainEntityOfPage": "https://northboat.github.io/en/te/fullstack/frontend-development/blogs-and-film/",
-    "wordCount":  6605 
+    "wordCount":  6607 
   },
   {
     "@context": "https://schema.org",
@@ -549,7 +549,7 @@
     
     
     <a
-      href="/en/archives/"
+      href="/en/posts/"
       
       class="flex items-center bf-icon-color-hover"
       aria-label="Posts"
@@ -875,7 +875,7 @@
         
         
         <a
-          href="/en/archives/"
+          href="/en/posts/"
           aria-label="Posts"
           
           class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
@@ -1165,7 +1165,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2021-02-14T00:00:00&#43;08:00">2021-02-14</time><span class="px-2 text-primary-500">&middot;</span><span>6605 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+      <time datetime="2021-02-14T00:00:00&#43;08:00">2021-02-14</time><span class="px-2 text-primary-500">&middot;</span><span>6607 words</span><span class="px-2 text-primary-500">&middot;</span><span title="Reading time">14 mins</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
   <span
     id="zen-mode-button"
     class="text-lg hover:text-primary-500"
@@ -2331,7 +2331,7 @@
 </span></span><span class="line"><span class="cl">  <span class="nx">showRecent</span> <span class="p">=</span> <span class="kc">true</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">showRecentItems</span> <span class="p">=</span> <span class="mi">6</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">showMoreLink</span> <span class="p">=</span> <span class="kc">true</span>
-</span></span><span class="line"><span class="cl">  <span class="nx">showMoreLinkDest</span> <span class="p">=</span> <span class="s2">&#34;archives&#34;</span>   <span class="c"># “显示更多”跳到归档</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">showMoreLinkDest</span> <span class="p">=</span> <span class="s2">&#34;posts&#34;</span>   <span class="c"># “显示更多”跳到文章列表</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">cardView</span> <span class="p">=</span> <span class="kc">true</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">article</span><span class="p">]</span>
@@ -2373,8 +2373,8 @@
 </span></span><span class="line"><span class="cl">  <span class="nx">weight</span> <span class="p">=</span> <span class="mi">50</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">main</span><span class="p">]]</span>
-</span></span><span class="line"><span class="cl">  <span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;归档&#34;</span>
-</span></span><span class="line"><span class="cl">  <span class="nx">pageRef</span> <span class="p">=</span> <span class="s2">&#34;archives&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;文章&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">pageRef</span> <span class="p">=</span> <span class="s2">&#34;posts&#34;</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">weight</span> <span class="p">=</span> <span class="mi">60</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">main</span><span class="p">]]</span>
@@ -2416,7 +2416,7 @@
 <ul>
 <li><code>layouts/docs/list.html</code>: the section page for <code>type: &quot;docs&quot;</code> (cs / te / sec). Category pills for the second-level directories sit next to the title (anchor links <code>href=&quot;#group-N&quot;</code>), followed by second-level <code>h2</code>, third-level <code>h3</code> headings and article cards rendered from <code>.Sections.ByWeight</code>; the section cover comes from <code>cover</code> in <code>_index.md</code></li>
 <li><code>layouts/blog/list.html</code>: the essays page, listing only posts under <code>content/blog/</code>, sorted by <code>weight</code></li>
-<li><code>layouts/archives/list.html</code>: the archives page, aggregating and paginating all posts within <code>mainSections</code></li>
+<li><code>layouts/posts/list.html</code>: the posts page, aggregating and paginating all posts within <code>mainSections</code></li>
 </ul>
 <p>Multi-level directories rely on <code>_index.md</code>: each second- and third-level directory gets an <code>_index.md</code> with only a title and weight plus <code>build.render: never</code> so the level itself renders no page; the parent template reads it via <code>.Sections.ByWeight</code></p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
@@ -3313,7 +3313,7 @@
             <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
               <a
                 class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
-                href="/en/archives/"
+                href="/en/posts/"
                 title="Posts">
                 
                 Posts

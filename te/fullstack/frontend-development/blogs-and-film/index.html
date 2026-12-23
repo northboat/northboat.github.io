@@ -320,7 +320,7 @@
     "keywords": ["前端开发"],
     
     "mainEntityOfPage": "https://northboat.github.io/te/fullstack/frontend-development/blogs-and-film/",
-    "wordCount":  8324 
+    "wordCount":  8325 
   },
   {
     "@context": "https://schema.org",
@@ -549,7 +549,7 @@
     
     
     <a
-      href="/archives/"
+      href="/posts/"
       
       class="flex items-center bf-icon-color-hover"
       aria-label="文章"
@@ -875,7 +875,7 @@
         
         
         <a
-          href="/archives/"
+          href="/posts/"
           aria-label="文章"
           
           class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
@@ -1165,7 +1165,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2021-02-14T00:00:00&#43;08:00">2021-02-14</time><span class="px-2 text-primary-500">&middot;</span><span>8324 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">17 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+      <time datetime="2021-02-14T00:00:00&#43;08:00">2021-02-14</time><span class="px-2 text-primary-500">&middot;</span><span>8325 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">17 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
   <span
     id="zen-mode-button"
     class="text-lg hover:text-primary-500"
@@ -2333,7 +2333,7 @@
 </span></span><span class="line"><span class="cl">  <span class="nx">showRecent</span> <span class="p">=</span> <span class="kc">true</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">showRecentItems</span> <span class="p">=</span> <span class="mi">6</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">showMoreLink</span> <span class="p">=</span> <span class="kc">true</span>
-</span></span><span class="line"><span class="cl">  <span class="nx">showMoreLinkDest</span> <span class="p">=</span> <span class="s2">&#34;archives&#34;</span>   <span class="c"># “显示更多”跳到归档</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">showMoreLinkDest</span> <span class="p">=</span> <span class="s2">&#34;posts&#34;</span>   <span class="c"># “显示更多”跳到文章列表</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">cardView</span> <span class="p">=</span> <span class="kc">true</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">article</span><span class="p">]</span>
@@ -2375,8 +2375,8 @@
 </span></span><span class="line"><span class="cl">  <span class="nx">weight</span> <span class="p">=</span> <span class="mi">50</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">main</span><span class="p">]]</span>
-</span></span><span class="line"><span class="cl">  <span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;归档&#34;</span>
-</span></span><span class="line"><span class="cl">  <span class="nx">pageRef</span> <span class="p">=</span> <span class="s2">&#34;archives&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;文章&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">pageRef</span> <span class="p">=</span> <span class="s2">&#34;posts&#34;</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">weight</span> <span class="p">=</span> <span class="mi">60</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">main</span><span class="p">]]</span>
@@ -2418,7 +2418,7 @@
 <ul>
 <li><code>layouts/docs/list.html</code>：<code>type: &quot;docs&quot;</code> 的分区页（cs / te / sec）。标题右侧放二级目录胶囊（<code>href=&quot;#group-N&quot;</code> 锚点跳转），下面按 <code>.Sections.ByWeight</code> 渲染二级 <code>h2</code>、三级 <code>h3</code> 标题和文章卡片；分区封面取 <code>_index.md</code> 里的 <code>cover</code></li>
 <li><code>layouts/blog/list.html</code>：随笔页，只列 <code>content/blog/</code> 下的文章，按 <code>weight</code> 排序</li>
-<li><code>layouts/archives/list.html</code>：归档页，聚合同一个 <code>mainSections</code> 范围内的所有文章并分页</li>
+<li><code>layouts/posts/list.html</code>：文章列表页，聚合同一个 <code>mainSections</code> 范围内的所有文章并分页</li>
 </ul>
 <p>多级目录靠 <code>_index.md</code> 实现：每个二级、三级目录写一个只有标题和权重的 <code>_index.md</code>，加 <code>build.render: never</code> 让这一层不单独生成页面，父级模板里用 <code>.Sections.ByWeight</code> 读取</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
@@ -3315,7 +3315,7 @@
             <li class=" flex mb-1 text-end sm:mb-0 sm:me-7 sm:last:me-0 ">
               <a
                 class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
-                href="/archives/"
+                href="/posts/"
                 title="文章">
                 
                 文章
