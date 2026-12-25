@@ -1202,20 +1202,601 @@
       #docs-accordion .docs-drawer[data-open="true"] .docs-panel { grid-template-rows: 1fr; opacity: 1; }
       #docs-accordion .docs-panel > div { overflow: hidden; }
       #docs-accordion .docs-inner {
-        padding: 0.25rem 1.5rem 2rem;
+        padding: 1.25rem 1.25rem 2rem;
         transform: translateY(8px);
         transition: transform 560ms cubic-bezier(0.32, 0.72, 0, 1);
       }
       #docs-accordion .docs-drawer[data-open="true"] .docs-inner { transform: translateY(0); }
-      #docs-accordion .docs-subhead::before {
+      #docs-accordion .docs-nebula-grid {
+        display: grid;
+        grid-template-columns: 1.04fr 0.96fr;
+        align-items: start;
+        gap: 0.25rem 0;
+      }
+      #docs-accordion .docs-nebula-grid > .docs-nebula:only-child {
+        grid-column: 1 / -1;
+        width: min(100%, 62%);
+        justify-self: center;
+      }
+      #docs-accordion .docs-nebula-grid-3 > .docs-nebula:first-child {
+        grid-column: 1 / -1;
+        width: min(100%, 58%);
+        margin-left: -4%;
+        justify-self: center;
+      }
+      #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2) { margin-top: 0; }
+      #docs-accordion .docs-nebula-grid-3 > .docs-nebula:nth-child(2) { margin-top: 0; }
+      #docs-accordion .docs-nebula-grid-3 > .docs-nebula:nth-child(3) { margin-top: 0.25rem; }
+      #docs-accordion .docs-nebula[data-idx="0"] { --sh: 42; }
+      #docs-accordion .docs-nebula[data-idx="1"] { --sh: 8; }
+      #docs-accordion .docs-nebula[data-idx="2"] { --sh: 330; }
+      #docs-accordion .docs-nebula[data-idx="3"] { --sh: 280; }
+      #docs-accordion .docs-nebula[data-idx="4"] { --sh: 232; }
+      #docs-accordion .docs-nebula[data-idx="5"] { --sh: 198; }
+      #docs-accordion .docs-nebula[data-idx="6"] { --sh: 164; }
+      #docs-accordion .docs-nebula[data-idx="7"] { --sh: 112; }
+      #docs-accordion .docs-nebula[data-idx="8"] { --sh: 72; }
+      #docs-accordion .docs-nebula {
+        position: relative;
+        --sh: 42;
+      }
+      #docs-accordion .docs-nebula::before {
         content: "";
-        display: inline-block;
-        width: 4px;
-        height: 1em;
-        margin-right: 0.75rem;
-        vertical-align: -0.12em;
+        position: absolute;
+        inset: -8% -4%;
+        border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%;
+        transform: rotate(-8deg);
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 13% 24%, rgba(var(--color-primary-400), 0.6) 0 1px, transparent 2.6px),
+          radial-gradient(circle at 88% 19%, rgba(var(--color-primary-300), 0.5) 0 1px, transparent 2.6px),
+          radial-gradient(circle at 24% 69%, rgba(var(--color-primary-400), 0.42) 0 1.2px, transparent 2.8px),
+          radial-gradient(circle at 77% 79%, rgba(var(--color-primary-400), 0.55) 0 1px, transparent 2.6px),
+          radial-gradient(circle at 62% 12%, rgba(var(--color-primary-300), 0.42) 0 1px, transparent 2.6px),
+          radial-gradient(circle at 39% 88%, rgba(var(--color-primary-400), 0.38) 0 1px, transparent 2.6px),
+          radial-gradient(circle at 44% 30%, rgba(var(--color-primary-400), 0.32) 0 0.8px, transparent 2.2px),
+          radial-gradient(circle at 69% 62%, rgba(var(--color-primary-300), 0.3) 0 0.8px, transparent 2.2px),
+          radial-gradient(ellipse 54% 42% at 44% 48%, rgba(var(--color-primary-400), 0.26), rgba(var(--color-primary-400), 0.1) 46%, transparent 73%),
+          radial-gradient(ellipse 30% 26% at 72% 66%, rgba(var(--color-primary-300), 0.22), transparent 70%);
+      }
+      .dark #docs-accordion .docs-nebula::before { filter: brightness(1.45) saturate(1.15); }
+      #docs-accordion .docs-nebula:nth-child(2)::before {
+        transform: rotate(12deg) scale(1.05);
+        border-radius: 54% 46% 44% 56% / 44% 54% 46% 56%;
+      }
+      #docs-accordion .docs-nebula:nth-child(3)::before {
+        transform: rotate(-14deg) scale(0.96);
+        border-radius: 48% 52% 58% 42% / 54% 48% 52% 46%;
+      }
+      #docs-accordion .docs-constellation {
+        position: relative;
+        height: 290px;
+      }
+      #docs-accordion .docs-subhead {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+        color: rgb(var(--color-neutral-800));
+        white-space: nowrap;
+      }
+      .dark #docs-accordion .docs-subhead { color: rgb(var(--color-neutral-100)); }
+      #docs-accordion .docs-sun {
+        position: relative;
+        display: block;
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 36% 32%, hsl(var(--sh), 100%, 97%) 0%, hsl(var(--sh), 100%, 88%) 16%, hsl(var(--sh), 98%, 72%) 40%, hsl(var(--sh), 92%, 57%) 68%, hsl(var(--sh), 88%, 47%) 100%);
+        box-shadow:
+          0 0 0 6px hsla(var(--sh), 100%, 62%, 0.12),
+          0 0 24px 4px hsla(var(--sh), 100%, 62%, 0.6),
+          0 0 58px 16px hsla(var(--sh), 100%, 56%, 0.32),
+          inset -6px -8px 14px -6px hsla(var(--sh), 90%, 32%, 0.55),
+          inset 5px 6px 10px -4px rgba(255, 255, 255, 0.8);
+      }
+      #docs-accordion .docs-sun::before {
+        content: "";
+        position: absolute;
+        inset: -13px;
+        border-radius: 50%;
+        background: radial-gradient(circle, hsla(var(--sh), 100%, 64%, 0.5) 0%, hsla(var(--sh), 100%, 58%, 0.18) 42%, transparent 70%);
+        filter: blur(3px);
+        pointer-events: none;
+      }
+      #docs-accordion .docs-sun::after {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        border-radius: 50%;
+        background: repeating-conic-gradient(from 0deg, hsla(var(--sh), 100%, 66%, 0.34) 0deg 1.8deg, transparent 1.8deg 30deg);
+        -webkit-mask-image: radial-gradient(circle, transparent 42%, #000 58%, transparent 80%), conic-gradient(from 240deg, #000 0deg 240deg, transparent 240deg);
+        mask-image: radial-gradient(circle, transparent 42%, #000 58%, transparent 80%), conic-gradient(from 240deg, #000 0deg 240deg, transparent 240deg);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+        pointer-events: none;
+      }
+      #docs-accordion .docs-core-label {
+        position: relative;
+        z-index: 1;
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.35;
+        letter-spacing: 0.01em;
+        text-align: center;
+        color: rgb(var(--color-neutral-700));
+      }
+      .dark #docs-accordion .docs-core-label { color: rgb(var(--color-neutral-300)); }
+      #docs-accordion .docs-sat {
+        position: absolute;
+        left: var(--x, 50%);
+        top: var(--y, 50%);
+        --tip-align: -50%;
+        --h: 205;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.42rem;
+        width: 116px;
+        text-decoration: none;
+      }
+      #docs-accordion .docs-sat:hover,
+      #docs-accordion .docs-sat:focus-visible { z-index: 20; }
+      #docs-accordion .docs-sat:focus-visible { outline: none; }
+      html:lang(en) #docs-accordion .docs-subhead { font-size: 0.76rem; }
+      html:lang(en) #docs-accordion .docs-sun { width: 42px; height: 42px; }
+      html:lang(en) #docs-accordion .docs-core-label {
+        max-width: 10rem;
+        font-size: 0.85rem;
+        line-height: 1.3;
+        white-space: normal;
+      }
+      html:lang(en) #docs-accordion .docs-sat { width: 116px; }
+      html:lang(en) #docs-accordion .docs-constellation { height: 360px; }
+      html:lang(en) #docs-accordion .docs-sat-title {
+        font-size: 0.68rem;
+        line-height: 1.3;
+      }
+      #docs-accordion .docs-sat:nth-of-type(1) { --size: 46px; }
+      #docs-accordion .docs-sat:nth-of-type(2) { --size: 56px; }
+      #docs-accordion .docs-sat:nth-of-type(3) { --size: 50px; }
+      #docs-accordion .docs-sat:nth-of-type(4) { --size: 42px; }
+      #docs-accordion .docs-sat:nth-of-type(5) { --size: 52px; }
+      #docs-accordion .docs-sat:nth-of-type(6) { --size: 48px; }
+      #docs-accordion .docs-planet {
+        --p-hi: hsl(var(--h), 78%, 74%);
+        --p-mid: hsl(var(--h), 62%, 50%);
+        --p-lo: hsl(var(--h), 56%, 20%);
+        --lit: radial-gradient(circle at 32% 27%, rgba(255, 255, 255, 0.16), transparent 46%);
+        --limb: linear-gradient(142deg, rgba(255, 255, 255, 0.05) 0%, transparent 34%, rgba(5, 9, 24, 0.2) 62%, rgba(3, 7, 18, 0.58) 100%);
+        position: relative;
+        display: block;
+        width: var(--size, 50px);
+        height: var(--size, 50px);
+        border-radius: 50%;
+        background-color: var(--p-lo);
+        background-image:
+          var(--lit),
+          var(--limb),
+          radial-gradient(circle at 34% 30%, var(--p-hi) 0%, var(--p-mid) 48%, var(--p-lo) 100%);
+        box-shadow:
+          inset -8px -10px 16px -8px rgba(6, 10, 26, 0.55),
+          inset 4px 5px 12px -6px rgba(255, 255, 255, 0.18),
+          0 12px 24px -14px hsla(var(--h), 70%, 22%, 0.85),
+          0 0 20px -10px hsla(var(--h), 82%, 60%, 0.55);
+        transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 420ms ease;
+      }
+      #docs-accordion .docs-planet::before,
+      #docs-accordion .docs-planet::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+      }
+       
+      #docs-accordion .docs-planet[data-pat="1"] {
+        --p-hi: hsl(var(--h), 80%, 76%);
+        --p-mid: hsl(var(--h), 64%, 50%);
+        --p-lo: hsl(var(--h), 60%, 20%);
+        background-image:
+          var(--lit),
+          radial-gradient(ellipse 24% 15% at 44% 57%, hsla(var(--h), 55%, 80%, 0.4), transparent 72%),
+          radial-gradient(ellipse 18% 11% at 66% 40%, hsla(var(--h), 50%, 72%, 0.3), transparent 72%),
+          radial-gradient(ellipse 16% 10% at 32% 74%, hsla(var(--h), 50%, 68%, 0.32), transparent 72%),
+          var(--limb),
+          radial-gradient(circle at 34% 30%, var(--p-hi) 0%, var(--p-mid) 48%, var(--p-lo) 100%);
+      }
+      #docs-accordion .docs-planet[data-pat="1"]::before,
+      #docs-accordion .docs-planet[data-pat="1"]::after {
+        left: 18%;
+        top: 34%;
+        width: 48%;
+        height: 13%;
         border-radius: 9999px;
-        background: rgba(var(--color-primary-400), 0.7);
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8) 35%, rgba(255, 255, 255, 0.42) 70%, transparent);
+        transform: rotate(-18deg);
+        filter: blur(0.4px);
+      }
+      #docs-accordion .docs-planet[data-pat="1"]::after {
+        left: 42%;
+        top: 57%;
+        width: 34%;
+        height: 9%;
+        opacity: 0.7;
+        transform: rotate(-26deg);
+      }
+       
+      #docs-accordion .docs-planet[data-pat="2"] {
+        --p-hi: hsl(var(--h), 74%, 82%);
+        --p-mid: hsl(var(--h), 58%, 56%);
+        --p-lo: hsl(var(--h), 55%, 24%);
+        background-image:
+          var(--lit),
+          repeating-linear-gradient(172deg, hsla(var(--h), 62%, 90%, 0.26) 0 5%, hsla(var(--h), 55%, 32%, 0.26) 5% 10%, hsla(var(--h), 62%, 80%, 0.12) 10% 14%, hsla(var(--h), 55%, 28%, 0.22) 14% 19%),
+          var(--limb),
+          radial-gradient(circle at 34% 30%, var(--p-hi) 0%, var(--p-mid) 48%, var(--p-lo) 100%);
+      }
+      #docs-accordion .docs-planet[data-pat="2"]::before {
+        left: 54%;
+        top: 56%;
+        width: 29%;
+        height: 16%;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at 42% 40%, hsla(var(--h), 90%, 82%, 0.92), hsla(var(--h), 72%, 36%, 0.58) 62%, transparent 78%);
+        transform: rotate(-8deg);
+        filter: blur(0.2px);
+      }
+       
+      #docs-accordion .docs-planet[data-pat="3"] {
+        --p-hi: hsl(var(--h), 70%, 88%);
+        --p-mid: hsl(var(--h), 52%, 66%);
+        --p-lo: hsl(var(--h), 46%, 34%);
+        background-image:
+          var(--lit),
+          radial-gradient(ellipse 58% 18% at 54% 36%, rgba(255, 255, 255, 0.2), transparent 72%),
+          repeating-linear-gradient(176deg, rgba(255, 255, 255, 0.12) 0 7%, hsla(var(--h), 50%, 24%, 0.14) 7% 14%, rgba(255, 255, 255, 0.06) 14% 21%),
+          var(--limb),
+          radial-gradient(circle at 34% 30%, var(--p-hi) 0%, var(--p-mid) 48%, var(--p-lo) 100%);
+      }
+       
+      #docs-accordion .docs-planet[data-pat="4"] {
+        --p-hi: hsl(var(--h), 82%, 74%);
+        --p-mid: hsl(var(--h), 68%, 46%);
+        --p-lo: hsl(var(--h), 66%, 17%);
+        background-image:
+          var(--lit),
+          repeating-linear-gradient(174deg, rgba(255, 255, 255, 0.12) 0 8%, hsla(var(--h), 60%, 16%, 0.26) 8% 16%, rgba(255, 255, 255, 0.05) 16% 24%),
+          var(--limb),
+          radial-gradient(circle at 34% 30%, var(--p-hi) 0%, var(--p-mid) 48%, var(--p-lo) 100%);
+      }
+      #docs-accordion .docs-planet[data-pat="4"]::before {
+        left: 26%;
+        top: 38%;
+        width: 34%;
+        height: 8%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+        transform: rotate(-22deg);
+        filter: blur(0.4px);
+      }
+      #docs-accordion .docs-planet[data-pat="4"]::after {
+        left: 48%;
+        top: 56%;
+        width: 26%;
+        height: 15%;
+        border-radius: 50%;
+        background: radial-gradient(ellipse, hsla(var(--h), 72%, 12%, 0.78), hsla(var(--h), 70%, 18%, 0.28) 65%, transparent 78%);
+        transform: rotate(-10deg);
+        filter: blur(0.3px);
+      }
+       
+      #docs-accordion .docs-planet[data-pat="5"] {
+        --p-hi: hsl(var(--h), 76%, 86%);
+        --p-mid: hsl(var(--h), 58%, 62%);
+        --p-lo: hsl(var(--h), 52%, 28%);
+        background-image:
+          var(--lit),
+          repeating-linear-gradient(178deg, rgba(255, 255, 255, 0.18) 0 6%, hsla(var(--h), 55%, 24%, 0.24) 6% 12%, rgba(255, 255, 255, 0.09) 12% 18%),
+          var(--limb),
+          radial-gradient(circle at 34% 30%, var(--p-hi) 0%, var(--p-mid) 48%, var(--p-lo) 100%);
+      }
+      #docs-accordion .docs-planet[data-pat="5"]::before,
+      #docs-accordion .docs-planet[data-pat="5"]::after {
+        left: 50%;
+        top: 50%;
+        width: 168%;
+        height: 50%;
+        border-radius: 50%;
+        border: 1.5px solid hsl(var(--h), 78%, 84%);
+        box-shadow: 0 0 0 1px hsla(var(--h), 55%, 34%, 0.45), 0 0 0 2.5px hsla(var(--h), 76%, 80%, 0.35);
+        transform: translate(-50%, -50%) rotate(-18deg);
+      }
+      #docs-accordion .docs-planet[data-pat="5"]::before {
+        -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0, transparent calc(var(--size) / 2 - 0.5px), #000 calc(var(--size) / 2));
+        mask: radial-gradient(circle at 50% 50%, transparent 0, transparent calc(var(--size) / 2 - 0.5px), #000 calc(var(--size) / 2));
+      }
+      #docs-accordion .docs-planet[data-pat="5"]::after {
+        clip-path: inset(50% 0 0 0);
+        -webkit-mask: radial-gradient(circle at 50% 50%, #000 0, #000 calc(var(--size) / 2 - 0.5px), transparent calc(var(--size) / 2));
+        mask: radial-gradient(circle at 50% 50%, #000 0, #000 calc(var(--size) / 2 - 0.5px), transparent calc(var(--size) / 2));
+      }
+       
+      #docs-accordion .docs-planet[data-pat="6"] {
+        --p-hi: hsl(var(--h), 80%, 72%);
+        --p-mid: hsl(var(--h), 62%, 44%);
+        --p-lo: hsl(var(--h), 58%, 18%);
+        background-image:
+          var(--lit),
+          radial-gradient(ellipse 26% 16% at 38% 58%, hsla(var(--h), 55%, 16%, 0.46), transparent 72%),
+          radial-gradient(ellipse 20% 12% at 64% 36%, hsla(var(--h), 55%, 14%, 0.38), transparent 72%),
+          radial-gradient(ellipse 16% 10% at 58% 70%, hsla(var(--h), 70%, 84%, 0.26), transparent 72%),
+          var(--limb),
+          radial-gradient(circle at 34% 30%, var(--p-hi) 0%, var(--p-mid) 48%, var(--p-lo) 100%);
+      }
+      #docs-accordion .docs-planet[data-pat="6"]::before {
+        left: 44%;
+        top: 7%;
+        width: 30%;
+        height: 14%;
+        border-radius: 50%;
+        background: radial-gradient(ellipse, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 72%);
+        transform: rotate(-8deg);
+        filter: blur(0.3px);
+      }
+       
+      #docs-accordion .docs-planet[data-pat="7"] {
+        --p-hi: hsl(var(--h), 34%, 80%);
+        --p-mid: hsl(var(--h), 24%, 54%);
+        --p-lo: hsl(var(--h), 22%, 22%);
+        background-image:
+          var(--lit),
+          radial-gradient(ellipse 13% 9% at 32% 38%, hsla(var(--h), 30%, 14%, 0.42), transparent 68%),
+          radial-gradient(ellipse 10% 7% at 58% 30%, hsla(var(--h), 30%, 14%, 0.36), transparent 68%),
+          radial-gradient(ellipse 12% 8% at 68% 62%, hsla(var(--h), 30%, 14%, 0.42), transparent 68%),
+          radial-gradient(ellipse 9% 7% at 40% 72%, hsla(var(--h), 30%, 14%, 0.32), transparent 68%),
+          radial-gradient(circle at 50% 48%, hsla(var(--h), 30%, 88%, 0.24), transparent 16%),
+          var(--limb),
+          radial-gradient(circle at 34% 30%, var(--p-hi) 0%, var(--p-mid) 48%, var(--p-lo) 100%);
+      }
+       
+      #docs-accordion .docs-planet[data-pat="8"] {
+        --p-hi: hsl(var(--h), 84%, 76%);
+        --p-mid: hsl(var(--h), 64%, 50%);
+        --p-lo: hsl(var(--h), 60%, 21%);
+        background-image:
+          var(--lit),
+          repeating-linear-gradient(148deg, rgba(255, 255, 255, 0.14) 0 6%, transparent 6% 16%),
+          radial-gradient(ellipse 20% 12% at 36% 62%, hsla(var(--h), 70%, 80%, 0.36), transparent 72%),
+          radial-gradient(ellipse 22% 14% at 66% 32%, hsla(var(--h), 65%, 20%, 0.36), transparent 72%),
+          var(--limb),
+          radial-gradient(circle at 34% 30%, var(--p-hi) 0%, var(--p-mid) 48%, var(--p-lo) 100%);
+      }
+       
+      #docs-accordion .docs-sat .docs-red-sun {
+        --size: 56px;
+        background-color: #a81112;
+        background-image: radial-gradient(circle at 36% 32%, #fff8ee 0%, #ffd9ab 16%, #ff9d5c 40%, #ee4a2c 68%, #b31314 100%);
+        box-shadow:
+          0 0 0 5px rgba(239, 68, 68, 0.14),
+          0 0 24px 4px rgba(239, 68, 68, 0.55),
+          0 0 58px 16px rgba(220, 38, 38, 0.3),
+          inset -6px -8px 14px -6px rgba(120, 10, 10, 0.6),
+          inset 5px 6px 10px -4px rgba(255, 255, 255, 0.8);
+      }
+      #docs-accordion .docs-sat .docs-red-sun::before {
+        inset: -12px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(248, 113, 113, 0.55) 0%, rgba(239, 68, 68, 0.2) 42%, transparent 70%);
+        filter: blur(3px);
+      }
+      #docs-accordion .docs-sat .docs-red-sun::after {
+        inset: -18px;
+        border-radius: 50%;
+        background: repeating-conic-gradient(from 0deg, rgba(248, 113, 113, 0.38) 0deg 1.8deg, transparent 1.8deg 30deg);
+        -webkit-mask-image: radial-gradient(circle, transparent 44%, #000 58%, transparent 82%), conic-gradient(from 240deg, #000 0deg 240deg, transparent 240deg);
+        mask-image: radial-gradient(circle, transparent 44%, #000 58%, transparent 82%), conic-gradient(from 240deg, #000 0deg 240deg, transparent 240deg);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+      #docs-accordion .docs-sat-title {
+        display: block;
+        max-width: 100%;
+        font-size: 0.76rem;
+        font-weight: 500;
+        line-height: 1.35;
+        text-align: center;
+        color: rgb(var(--color-neutral-700));
+        text-wrap: balance;
+        transition: color 320ms ease;
+      }
+      .dark #docs-accordion .docs-sat-title { color: rgb(var(--color-neutral-300)); }
+      #docs-accordion .docs-sat:hover .docs-planet,
+      #docs-accordion .docs-sat:focus-visible .docs-planet {
+        transform: translateY(-3px) scale(1.06);
+        box-shadow:
+          inset -8px -10px 16px -8px rgba(6, 10, 26, 0.5),
+          inset 4px 5px 12px -6px rgba(255, 255, 255, 0.22),
+          0 16px 30px -12px hsla(var(--h), 70%, 20%, 0.9),
+          0 0 28px -6px hsla(var(--h), 85%, 62%, 0.68);
+      }
+      #docs-accordion .docs-sat:focus-visible .docs-planet {
+        box-shadow:
+          0 0 0 3px hsla(var(--h), 85%, 65%, 0.4),
+          inset -8px -10px 16px -8px rgba(6, 10, 26, 0.5),
+          inset 4px 5px 12px -6px rgba(255, 255, 255, 0.22),
+          0 16px 30px -12px hsla(var(--h), 70%, 20%, 0.9);
+      }
+      #docs-accordion .docs-sat:hover .docs-red-sun,
+      #docs-accordion .docs-sat:focus-visible .docs-red-sun {
+        box-shadow:
+          0 0 0 5px rgba(239, 68, 68, 0.18),
+          0 0 28px 6px rgba(239, 68, 68, 0.65),
+          0 0 64px 18px rgba(220, 38, 38, 0.36),
+          inset -6px -8px 14px -6px rgba(120, 10, 10, 0.55),
+          inset 5px 6px 10px -4px rgba(255, 255, 255, 0.85);
+      }
+      #docs-accordion .docs-sat:focus-visible .docs-red-sun {
+        box-shadow:
+          0 0 0 3px rgba(248, 113, 113, 0.5),
+          0 0 28px 6px rgba(239, 68, 68, 0.65),
+          inset -6px -8px 14px -6px rgba(120, 10, 10, 0.55),
+          inset 5px 6px 10px -4px rgba(255, 255, 255, 0.85);
+      }
+      #docs-accordion .docs-sat:hover .docs-sat-title,
+      #docs-accordion .docs-sat:focus-visible .docs-sat-title { color: rgb(var(--color-primary-500)); }
+      .dark #docs-accordion .docs-sat:hover .docs-sat-title,
+      .dark #docs-accordion .docs-sat:focus-visible .docs-sat-title { color: rgb(var(--color-primary-300)); }
+      #docs-accordion .docs-sat::after {
+        content: attr(data-desc);
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 0.5rem);
+        width: max-content;
+        max-width: 19rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.85rem;
+        background: rgba(var(--color-neutral-900), 0.92);
+        color: rgb(var(--color-neutral-100));
+        font-size: 0.72rem;
+        font-weight: 400;
+        line-height: 1.5;
+        text-align: center;
+        white-space: normal;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(var(--tip-align), 4px);
+        transition: opacity 240ms ease, transform 360ms cubic-bezier(0.32, 0.72, 0, 1);
+        z-index: 40;
+        box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.5);
+      }
+      .dark #docs-accordion .docs-sat::after {
+        background: rgba(var(--color-neutral-100), 0.94);
+        color: rgb(var(--color-neutral-900));
+      }
+      #docs-accordion .docs-sat:hover::after,
+      #docs-accordion .docs-sat:focus-visible::after {
+        opacity: 1;
+        transform: translate(var(--tip-align), 0);
+      }
+      #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(1)::after,
+      #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(2)::after,
+      #docs-accordion .docs-nebula[data-count="5"] .docs-sat:nth-of-type(2)::after,
+      #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(2)::after {
+        bottom: auto;
+        top: calc(100% + 0.5rem);
+        transform: translate(var(--tip-align), -4px);
+      }
+      #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(1):hover::after,
+      #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(1):focus-visible::after,
+      #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(2):hover::after,
+      #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(2):focus-visible::after,
+      #docs-accordion .docs-nebula[data-count="5"] .docs-sat:nth-of-type(2):hover::after,
+      #docs-accordion .docs-nebula[data-count="5"] .docs-sat:nth-of-type(2):focus-visible::after,
+      #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(2):hover::after,
+      #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(2):focus-visible::after {
+        transform: translate(var(--tip-align), 0);
+      }
+      #docs-accordion .docs-nebula[data-count="1"] .docs-sat:nth-of-type(1) { --x: 50%; --y: 72%; }
+      #docs-accordion .docs-nebula[data-count="2"] .docs-sat:nth-of-type(1) { --x: 21%; --y: 28%; --tip-align: -10%; }
+      #docs-accordion .docs-nebula[data-count="2"] .docs-sat:nth-of-type(2) { --x: 77%; --y: 71%; --tip-align: -100%; }
+      #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(1) { --x: 32%; --y: 19%; }
+      #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(2) { --x: 20%; --y: 72%; --tip-align: -10%; }
+      #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(3) { --x: 80%; --y: 64%; --tip-align: -100%; }
+      #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(1) { --x: 20%; --y: 30%; --tip-align: -10%; }
+      #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(2) { --x: 74%; --y: 17%; --tip-align: -100%; }
+      #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(3) { --x: 85%; --y: 57%; --tip-align: -100%; }
+      #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(4) { --x: 38%; --y: 80%; --tip-align: -50%; }
+      #docs-accordion .docs-nebula[data-count="5"] .docs-sat:nth-of-type(1) { --x: 21%; --y: 28%; --tip-align: -10%; }
+      #docs-accordion .docs-nebula[data-count="5"] .docs-sat:nth-of-type(2) { --x: 70%; --y: 15%; --tip-align: -100%; }
+      #docs-accordion .docs-nebula[data-count="5"] .docs-sat:nth-of-type(3) { --x: 85%; --y: 55%; --tip-align: -100%; }
+      #docs-accordion .docs-nebula[data-count="5"] .docs-sat:nth-of-type(4) { --x: 17%; --y: 69%; --tip-align: -10%; }
+      #docs-accordion .docs-nebula[data-count="5"] .docs-sat:nth-of-type(5) { --x: 54%; --y: 83%; --tip-align: -50%; }
+      #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(1) { --x: 24%; --y: 32%; --tip-align: -10%; }
+      #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(2) { --x: 64%; --y: 18%; }
+      #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(3) { --x: 86%; --y: 44%; --tip-align: -100%; }
+      #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(4) { --x: 14%; --y: 60%; --tip-align: -10%; }
+      #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(5) { --x: 36%; --y: 80%; }
+      #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(6) { --x: 76%; --y: 75%; --tip-align: -100%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="1"] .docs-sat:nth-of-type(1) { --x: 50%; --y: 72%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="2"] .docs-sat:nth-of-type(1) { --x: 19%; --y: 29%; --tip-align: -10%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="2"] .docs-sat:nth-of-type(2) { --x: 81%; --y: 75%; --tip-align: -100%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(1) { --x: 32%; --y: 19%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(2) { --x: 19%; --y: 73%; --tip-align: -10%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(3) { --x: 81%; --y: 64%; --tip-align: -100%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(1) { --x: 24%; --y: 32%; --tip-align: -10%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(2) { --x: 64%; --y: 18%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(3) { --x: 86%; --y: 44%; --tip-align: -100%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(4) { --x: 14%; --y: 60%; --tip-align: -10%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(5) { --x: 36%; --y: 80%; }
+      html:lang(en) #docs-accordion .docs-nebula[data-count="6"] .docs-sat:nth-of-type(6) { --x: 76%; --y: 75%; --tip-align: -100%; }
+      #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="3"] .docs-sat:nth-of-type(1),
+      html:lang(en) #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="3"] .docs-sat:nth-of-type(1) { --x: 28%; --y: 18%; --tip-align: -10%; }
+      #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(3)[data-count="3"] .docs-sat:nth-of-type(1),
+      html:lang(en) #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(3)[data-count="3"] .docs-sat:nth-of-type(1) { --x: 74%; --y: 20%; --tip-align: -100%; }
+      #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="4"] .docs-sat:nth-of-type(2),
+      html:lang(en) #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="4"] .docs-sat:nth-of-type(2) { --x: 79%; --y: 40%; }
+      #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="4"] .docs-sat:nth-of-type(3),
+      html:lang(en) #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="4"] .docs-sat:nth-of-type(3) { --x: 84%; --y: 80%; }
+      #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="5"] .docs-sat:nth-of-type(2),
+      html:lang(en) #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="5"] .docs-sat:nth-of-type(2) { --x: 77%; --y: 42%; }
+      #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="5"] .docs-sat:nth-of-type(3),
+      html:lang(en) #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="5"] .docs-sat:nth-of-type(3) { --x: 86%; --y: 78%; }
+      @media (max-width: 1239px) {
+        #docs-accordion .docs-nebula::before { transform: rotate(0deg); }
+        #docs-accordion .docs-nebula:nth-child(2)::before { transform: rotate(0deg) scale(1.05); }
+        #docs-accordion .docs-nebula:nth-child(3)::before { transform: rotate(0deg) scale(0.96); }
+        #docs-accordion .docs-nebula-grid { grid-template-columns: 1fr; gap: 0.5rem; }
+        #docs-accordion .docs-nebula-grid > .docs-nebula:only-child,
+        #docs-accordion .docs-nebula-grid-3 > .docs-nebula:first-child {
+          width: 100%;
+          margin-left: 0;
+        }
+        #docs-accordion .docs-nebula-grid-3 > .docs-nebula:nth-child(2) { margin-top: 0; }
+        #docs-accordion .docs-nebula-grid-3 > .docs-nebula:nth-child(3) { margin-top: 0; }
+      }
+      @media (max-width: 767px) {
+        #docs-accordion .docs-inner { padding: 1.25rem 1rem 2.5rem; }
+        #docs-accordion .docs-nebula-grid { gap: 0.75rem; }
+        #docs-accordion .docs-constellation,
+        html:lang(en) #docs-accordion .docs-constellation {
+          height: auto;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: flex-start;
+          gap: 1.1rem 0.75rem;
+          padding-top: 0.5rem;
+        }
+        #docs-accordion .docs-subhead {
+          position: static;
+          transform: none;
+          margin: 0 auto 0.25rem;
+          order: -1;
+        }
+        #docs-accordion .docs-sat,
+        html:lang(en) #docs-accordion .docs-sat {
+          position: static;
+          transform: none;
+          width: 96px;
+        }
+        #docs-accordion .docs-sat::after { display: none; }
       }
       @media (prefers-reduced-motion: reduce) {
         #docs-accordion .docs-drawer,
@@ -1223,6 +1804,8 @@
       }
     </style>
     <div id="docs-accordion">
+      
+      
       
         <div
           id="group-0"
@@ -1250,271 +1833,319 @@
               <div class="docs-inner">
                 
                 
+                
                   
-                    <h3 class="docs-subhead mt-4 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-                      密码工程
-                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">6</span>
-                    </h3>
-                    <div class="grid gap-4 sm:grid-cols-2">
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/cryptography-engineering/symmetric-encryption/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      对称加密
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">古典密码、流密码与分组密码的原理和典型算法</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-04-26">2023-04-26</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/cryptography-engineering/asymmetric-encryption/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      非对称加密
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">公钥体制、密钥协商、MAC 与哈希生日攻击，以及数字签名的整体框架</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-08-21">2023-08-21</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/cryptography-engineering/searchable-encryption/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      可搜索加密
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">Java PBC 可搜索加密实现，SE 算法与基于 BM25 的检索系统</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2024-07-23">2024-07-23</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/cryptography-engineering/signature-algorithms/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      签名算法
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">RSA、Schnorr、ElGamal 与可擦除盲签名的原理和测试实现</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2025-05-01">2025-05-01</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      轻量加密综述
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">RFID 认证协议的重量级、中量级与超轻量方案</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2024-09-09">2024-09-09</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      前沿密码研讨
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">区块链与比特币、抗量子加密，以及 Dilithium 后量子签名</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2024-12-16">2024-12-16</time>
-    </div>
-  </article>
-
-                      
-                    </div>
+                    
                   
-                    <h3 class="docs-subhead mt-12 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-                      数论
-                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
-                    </h3>
-                    <div class="grid gap-4 sm:grid-cols-2">
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/number-theory/divisibility-and-congruence/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      整除和同余
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">素数与整除、同余运算，以及常用数论函数和定理</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-06-15">2023-06-15</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/number-theory/linear-congruence-and-quadratic-residues/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      一次同余方程和二次剩余
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">一次同余方程与方程组、二次剩余的求解方法和判定</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-06-15">2023-06-15</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/number-theory/discrete-logarithms-and-elliptic-curves/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      离散对数和椭圆曲线
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">阶与原根、群环域等代数结构，以及椭圆曲线上的离散对数</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-06-15">2023-06-15</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/number-theory/discrete-mathematics-fundamentals/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      离散数学基础
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">数理逻辑、集合论、代数系统与图论四块离散数学基础</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2024-01-04">2024-01-04</time>
-    </div>
-  </article>
-
-                      
-                    </div>
+                    
                   
-                    <h3 class="docs-subhead mt-12 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-                      网络工程
-                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
-                    </h3>
-                    <div class="grid gap-4 sm:grid-cols-2">
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/network-engineering/socket-programming/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      套接字编程
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">TCP、UDP 与 WebSocket 套接字编程，配 C 语言 API 与协议细节</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2022-07-21">2022-07-21</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/network-engineering/penetration-and-code-audit/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      渗透与代码审计
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">渗透测试思路与常用手段，安全左移与静态代码分析</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-06-21">2023-06-21</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/network-engineering/login-and-authentication/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      登录认证
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">JWT 鉴权在 WebSocket 上的落地，以及 2FA 与 SSO 单点登录的选型</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2025-06-22">2025-06-22</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/network-security/network-engineering/gateway-and-proxy/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      网关与代理
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">无 IP 容器访问方案，Apisix 流量转发与 SSH 直连</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2026-05-28">2026-05-28</time>
-    </div>
-  </article>
-
-                      
-                    </div>
+                    
                   
                   
                 
+                <div class="docs-nebula-grid docs-nebula-grid-3">
+                  
+                    
+  
+  
+  <section class="docs-nebula" data-count="6" data-idx="0">
+    <div class="docs-constellation">
+      <h3 class="docs-subhead">
+        <span class="docs-sun" aria-hidden="true"></span>
+        <span class="docs-core-label"><span class="docs-core-name">密码工程</span></span>
+      </h3>
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/cryptography-engineering/symmetric-encryption/"
+    class="docs-sat not-prose"
+    data-desc="古典密码、流密码与分组密码的原理和典型算法"
+    aria-label="对称加密 — 古典密码、流密码与分组密码的原理和典型算法">
+    
+      <span class="docs-planet" data-pat="1" style="--h: 205" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">对称加密</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/cryptography-engineering/asymmetric-encryption/"
+    class="docs-sat not-prose"
+    data-desc="公钥体制、密钥协商、MAC 与哈希生日攻击，以及数字签名的整体框架"
+    aria-label="非对称加密 — 公钥体制、密钥协商、MAC 与哈希生日攻击，以及数字签名的整体框架">
+    
+      <span class="docs-planet" data-pat="2" style="--h: 342" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">非对称加密</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/cryptography-engineering/searchable-encryption/"
+    class="docs-sat not-prose"
+    data-desc="Java PBC 可搜索加密实现，SE 算法与基于 BM25 的检索系统"
+    aria-label="可搜索加密 — Java PBC 可搜索加密实现，SE 算法与基于 BM25 的检索系统">
+    
+      <span class="docs-planet" data-pat="3" style="--h: 119" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">可搜索加密</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/cryptography-engineering/signature-algorithms/"
+    class="docs-sat not-prose"
+    data-desc="RSA、Schnorr、ElGamal 与可擦除盲签名的原理和测试实现"
+    aria-label="签名算法 — RSA、Schnorr、ElGamal 与可擦除盲签名的原理和测试实现">
+    
+      <span class="docs-planet" data-pat="4" style="--h: 256" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">签名算法</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/cryptography-engineering/lightweight-cryptography-survey/"
+    class="docs-sat not-prose"
+    data-desc="RFID 认证协议的重量级、中量级与超轻量方案"
+    aria-label="轻量加密综述 — RFID 认证协议的重量级、中量级与超轻量方案">
+    
+      <span class="docs-planet" data-pat="5" style="--h: 33" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">轻量加密综述</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/cryptography-engineering/frontier-cryptography-seminar/"
+    class="docs-sat not-prose"
+    data-desc="区块链与比特币、抗量子加密，以及 Dilithium 后量子签名"
+    aria-label="前沿密码研讨 — 区块链与比特币、抗量子加密，以及 Dilithium 后量子签名">
+    
+      <span class="docs-planet" data-pat="6" style="--h: 170" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">前沿密码研讨</span>
+  </a>
+
+      
+    </div>
+  </section>
+
+                    
+                    
+                  
+                    
+  
+  
+  <section class="docs-nebula" data-count="4" data-idx="1">
+    <div class="docs-constellation">
+      <h3 class="docs-subhead">
+        <span class="docs-sun" aria-hidden="true"></span>
+        <span class="docs-core-label"><span class="docs-core-name">数论</span></span>
+      </h3>
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/number-theory/divisibility-and-congruence/"
+    class="docs-sat not-prose"
+    data-desc="素数与整除、同余运算，以及常用数论函数和定理"
+    aria-label="整除和同余 — 素数与整除、同余运算，以及常用数论函数和定理">
+    
+      <span class="docs-planet" data-pat="7" style="--h: 307" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">整除和同余</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/number-theory/linear-congruence-and-quadratic-residues/"
+    class="docs-sat not-prose"
+    data-desc="一次同余方程与方程组、二次剩余的求解方法和判定"
+    aria-label="一次同余方程和二次剩余 — 一次同余方程与方程组、二次剩余的求解方法和判定">
+    
+      <span class="docs-planet" data-pat="8" style="--h: 84" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">一次同余方程和二次剩余</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/number-theory/discrete-logarithms-and-elliptic-curves/"
+    class="docs-sat not-prose"
+    data-desc="阶与原根、群环域等代数结构，以及椭圆曲线上的离散对数"
+    aria-label="离散对数和椭圆曲线 — 阶与原根、群环域等代数结构，以及椭圆曲线上的离散对数">
+    
+      <span class="docs-planet" data-pat="1" style="--h: 221" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">离散对数和椭圆曲线</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/number-theory/discrete-mathematics-fundamentals/"
+    class="docs-sat not-prose"
+    data-desc="数理逻辑、集合论、代数系统与图论四块离散数学基础"
+    aria-label="离散数学基础 — 数理逻辑、集合论、代数系统与图论四块离散数学基础">
+    
+      <span class="docs-planet" data-pat="2" style="--h: 358" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">离散数学基础</span>
+  </a>
+
+      
+    </div>
+  </section>
+
+                    
+                    
+                  
+                    
+  
+  
+  <section class="docs-nebula" data-count="4" data-idx="2">
+    <div class="docs-constellation">
+      <h3 class="docs-subhead">
+        <span class="docs-sun" aria-hidden="true"></span>
+        <span class="docs-core-label"><span class="docs-core-name">网络工程</span></span>
+      </h3>
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/network-engineering/socket-programming/"
+    class="docs-sat not-prose"
+    data-desc="TCP、UDP 与 WebSocket 套接字编程，配 C 语言 API 与协议细节"
+    aria-label="套接字编程 — TCP、UDP 与 WebSocket 套接字编程，配 C 语言 API 与协议细节">
+    
+      <span class="docs-planet" data-pat="3" style="--h: 135" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">套接字编程</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/network-engineering/penetration-and-code-audit/"
+    class="docs-sat not-prose"
+    data-desc="渗透测试思路与常用手段，安全左移与静态代码分析"
+    aria-label="渗透与代码审计 — 渗透测试思路与常用手段，安全左移与静态代码分析">
+    
+      <span class="docs-planet" data-pat="4" style="--h: 272" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">渗透与代码审计</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/network-engineering/login-and-authentication/"
+    class="docs-sat not-prose"
+    data-desc="JWT 鉴权在 WebSocket 上的落地，以及 2FA 与 SSO 单点登录的选型"
+    aria-label="登录认证 — JWT 鉴权在 WebSocket 上的落地，以及 2FA 与 SSO 单点登录的选型">
+    
+      <span class="docs-planet" data-pat="5" style="--h: 49" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">登录认证</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/network-security/network-engineering/gateway-and-proxy/"
+    class="docs-sat not-prose"
+    data-desc="无 IP 容器访问方案，Apisix 流量转发与 SSH 直连"
+    aria-label="网关与代理 — 无 IP 容器访问方案，Apisix 流量转发与 SSH 直连">
+    
+      <span class="docs-planet" data-pat="6" style="--h: 186" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">网关与代理</span>
+  </a>
+
+      
+    </div>
+  </section>
+
+                    
+                    
+                  
+                </div>
               </div>
             </div>
           </div>
@@ -1546,203 +2177,247 @@
               <div class="docs-inner">
                 
                 
+                
                   
-                    <h3 class="docs-subhead mt-4 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-                      高等数学
-                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">4</span>
-                    </h3>
-                    <div class="grid gap-4 sm:grid-cols-2">
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/mathematics/advanced-mathematics/functions-limits-and-continuity/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      函数、极限和连续
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">函数、反函数与复合函数，极限的计算和连续性的判定</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-01-14">2023-01-14</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/mathematics/advanced-mathematics/single-variable-calculus/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      一元函数微积分
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">导数与微分的概念计算、中值定理，以及定积分与反常积分</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-01-19">2023-01-19</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      多元函数微积分与微分方程
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">多元函数微分、重积分与曲线曲面积分，以及一二阶微分方程</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-03-09">2023-03-09</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/mathematics/advanced-mathematics/vector-algebra-geometry-and-series/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      向量代数、空间几何和无穷级数
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">向量代数与空间解析几何，常数项级数、幂级数与傅里叶级数</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-05-03">2023-05-03</time>
-    </div>
-  </article>
-
-                      
-                    </div>
+                    
                   
-                    <h3 class="docs-subhead mt-12 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-                      概率论
-                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">3</span>
-                    </h3>
-                    <div class="grid gap-4 sm:grid-cols-2">
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/mathematics/probability-theory/random-variables-and-distributions/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      随机变量及其概率分布
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">随机事件与概率，一维和二维随机变量的分布及其函数分布</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2022-06-01">2022-06-01</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/mathematics/probability-theory/numerical-characteristics-lln-and-clt/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      数字特征、大数定律和中心极限
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">期望方差协方差等数字特征，以及大数定律和中心极限定理</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-06-19">2023-06-19</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/mathematics/probability-theory/statistics-estimation-and-hypothesis-testing/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      数理统计、参数估计和假设检验
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">抽样分布、点估计与区间估计，假设检验流程</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2022-06-19">2022-06-19</time>
-    </div>
-  </article>
-
-                      
-                    </div>
+                    
                   
-                    <h3 class="docs-subhead mt-12 mb-10 text-xl font-bold text-neutral-800 dark:text-neutral-200">
-                      线性代数
-                      <span class="ms-2 text-sm font-normal text-neutral-500 dark:text-neutral-400">3</span>
-                    </h3>
-                    <div class="grid gap-4 sm:grid-cols-2">
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/mathematics/linear-algebra/linear-algebra-done-right/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      Linear Algebra Done Right
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">《Linear Algebra Done Right》前七章，向量空间、线性映射与本征值</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2022-05-27">2022-05-27</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/mathematics/linear-algebra/determinants-and-matrices/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      行列式和矩阵
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">行列式的性质与计算、矩阵运算、逆矩阵与初等变换</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-03-22">2023-03-22</time>
-    </div>
-  </article>
-
-                      
-                        
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      线性方程组与特征值
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">线性方程组的解结构、特征值与相似矩阵，以及二次型标准化</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-04-06">2023-04-06</time>
-    </div>
-  </article>
-
-                      
-                    </div>
+                    
                   
                   
                 
+                <div class="docs-nebula-grid docs-nebula-grid-3">
+                  
+                    
+  
+  
+  <section class="docs-nebula" data-count="4" data-idx="3">
+    <div class="docs-constellation">
+      <h3 class="docs-subhead">
+        <span class="docs-sun" aria-hidden="true"></span>
+        <span class="docs-core-label"><span class="docs-core-name">高等数学</span></span>
+      </h3>
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/mathematics/advanced-mathematics/functions-limits-and-continuity/"
+    class="docs-sat not-prose"
+    data-desc="函数、反函数与复合函数，极限的计算和连续性的判定"
+    aria-label="函数、极限和连续 — 函数、反函数与复合函数，极限的计算和连续性的判定">
+    
+      <span class="docs-planet" data-pat="7" style="--h: 323" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">函数、极限和连续</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/mathematics/advanced-mathematics/single-variable-calculus/"
+    class="docs-sat not-prose"
+    data-desc="导数与微分的概念计算、中值定理，以及定积分与反常积分"
+    aria-label="一元函数微积分 — 导数与微分的概念计算、中值定理，以及定积分与反常积分">
+    
+      <span class="docs-planet" data-pat="8" style="--h: 100" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">一元函数微积分</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/mathematics/advanced-mathematics/multivariable-calculus-and-odes/"
+    class="docs-sat not-prose"
+    data-desc="多元函数微分、重积分与曲线曲面积分，以及一二阶微分方程"
+    aria-label="多元函数微积分与微分方程 — 多元函数微分、重积分与曲线曲面积分，以及一二阶微分方程">
+    
+      <span class="docs-planet" data-pat="1" style="--h: 237" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">多元函数微积分与微分方程</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/mathematics/advanced-mathematics/vector-algebra-geometry-and-series/"
+    class="docs-sat not-prose"
+    data-desc="向量代数与空间解析几何，常数项级数、幂级数与傅里叶级数"
+    aria-label="向量代数、空间几何和无穷级数 — 向量代数与空间解析几何，常数项级数、幂级数与傅里叶级数">
+    
+      <span class="docs-planet" data-pat="2" style="--h: 14" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">向量代数、空间几何和无穷级数</span>
+  </a>
+
+      
+    </div>
+  </section>
+
+                    
+                    
+                  
+                    
+  
+  
+  <section class="docs-nebula" data-count="3" data-idx="4">
+    <div class="docs-constellation">
+      <h3 class="docs-subhead">
+        <span class="docs-sun" aria-hidden="true"></span>
+        <span class="docs-core-label"><span class="docs-core-name">概率论</span></span>
+      </h3>
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/mathematics/probability-theory/random-variables-and-distributions/"
+    class="docs-sat not-prose"
+    data-desc="随机事件与概率，一维和二维随机变量的分布及其函数分布"
+    aria-label="随机变量及其概率分布 — 随机事件与概率，一维和二维随机变量的分布及其函数分布">
+    
+      <span class="docs-planet" data-pat="3" style="--h: 151" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">随机变量及其概率分布</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/mathematics/probability-theory/numerical-characteristics-lln-and-clt/"
+    class="docs-sat not-prose"
+    data-desc="期望方差协方差等数字特征，以及大数定律和中心极限定理"
+    aria-label="数字特征、大数定律和中心极限 — 期望方差协方差等数字特征，以及大数定律和中心极限定理">
+    
+      <span class="docs-planet" data-pat="4" style="--h: 288" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">数字特征、大数定律和中心极限</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/mathematics/probability-theory/statistics-estimation-and-hypothesis-testing/"
+    class="docs-sat not-prose"
+    data-desc="抽样分布、点估计与区间估计，假设检验流程"
+    aria-label="数理统计、参数估计和假设检验 — 抽样分布、点估计与区间估计，假设检验流程">
+    
+      <span class="docs-planet" data-pat="5" style="--h: 65" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">数理统计、参数估计和假设检验</span>
+  </a>
+
+      
+    </div>
+  </section>
+
+                    
+                    
+                  
+                    
+  
+  
+  <section class="docs-nebula" data-count="3" data-idx="5">
+    <div class="docs-constellation">
+      <h3 class="docs-subhead">
+        <span class="docs-sun" aria-hidden="true"></span>
+        <span class="docs-core-label"><span class="docs-core-name">线性代数</span></span>
+      </h3>
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/mathematics/linear-algebra/linear-algebra-done-right/"
+    class="docs-sat not-prose"
+    data-desc="《Linear Algebra Done Right》前七章，向量空间、线性映射与本征值"
+    aria-label="Linear Algebra Done Right — 《Linear Algebra Done Right》前七章，向量空间、线性映射与本征值">
+    
+      <span class="docs-planet" data-pat="6" style="--h: 202" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">Linear Algebra Done Right</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/mathematics/linear-algebra/determinants-and-matrices/"
+    class="docs-sat not-prose"
+    data-desc="行列式的性质与计算、矩阵运算、逆矩阵与初等变换"
+    aria-label="行列式和矩阵 — 行列式的性质与计算、矩阵运算、逆矩阵与初等变换">
+    
+      <span class="docs-planet" data-pat="7" style="--h: 339" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">行列式和矩阵</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/mathematics/linear-algebra/linear-systems-and-eigenvalues/"
+    class="docs-sat not-prose"
+    data-desc="线性方程组的解结构、特征值与相似矩阵，以及二次型标准化"
+    aria-label="线性方程组与特征值 — 线性方程组的解结构、特征值与相似矩阵，以及二次型标准化">
+    
+      <span class="docs-planet" data-pat="8" style="--h: 116" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">线性方程组与特征值</span>
+  </a>
+
+      
+    </div>
+  </section>
+
+                    
+                    
+                  
+                </div>
               </div>
             </div>
           </div>
@@ -1774,78 +2449,100 @@
               <div class="docs-inner">
                 
                 
-                  <div class="grid gap-4 sm:grid-cols-2">
-                    
-                      
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/social-engineering/selected-works/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      毛选
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">读《毛选》的笔记，关于革命策略与权力运作的思考</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2023-12-10">2023-12-10</time>
-    </div>
-  </article>
-
-                    
-                      
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/social-engineering/illustrated-game-theory/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      图解博弈论
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">对称博弈与非对称博弈的模型要素和经典案例</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2026-09-02">2026-09-02</time>
-    </div>
-  </article>
-
-                    
-                      
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/social-engineering/island-economics/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      小岛经济学
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">《小岛经济学》的经济增长与货币起源，寓言化的经济学原理</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2026-09-25">2026-09-25</time>
-    </div>
-  </article>
-
-                    
-                      
-  <article
-    class="group relative overflow-hidden rounded-lg border border-neutral-300/80 bg-white/60 p-4 backdrop-blur-xl transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/50 dark:hover:border-primary-400">
-    <a
-      href="/sec/social-engineering/nonviolent-communication/"
-      class="not-prose text-lg font-bold text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 before:absolute before:inset-0 dark:text-neutral">
-      非暴力沟通
-    </a>
-    
-      <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">《非暴力沟通》的沟通原则，墨菲定律与《思考，快与慢》的认知偏差</p>
-    
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-      <time datetime="2026-09-25">2026-09-25</time>
-    </div>
-  </article>
-
-                    
-                  </div>
                 
+                  
+                
+                <div class="docs-nebula-grid docs-nebula-grid-1">
+                  
+                    
+  
+  
+  <section class="docs-nebula" data-count="4" data-idx="6">
+    <div class="docs-constellation">
+      <h3 class="docs-subhead">
+        <span class="docs-sun" aria-hidden="true"></span>
+        <span class="docs-core-label"><span class="docs-core-name">社会工程</span></span>
+      </h3>
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/social-engineering/selected-works/"
+    class="docs-sat not-prose"
+    data-desc="读《毛选》的笔记，关于革命策略与权力运作的思考"
+    aria-label="毛选 — 读《毛选》的笔记，关于革命策略与权力运作的思考">
+    
+      <span class="docs-planet docs-red-sun" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">毛选</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/social-engineering/illustrated-game-theory/"
+    class="docs-sat not-prose"
+    data-desc="对称博弈与非对称博弈的模型要素和经典案例"
+    aria-label="图解博弈论 — 对称博弈与非对称博弈的模型要素和经典案例">
+    
+      <span class="docs-planet" data-pat="2" style="--h: 30" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">图解博弈论</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/social-engineering/island-economics/"
+    class="docs-sat not-prose"
+    data-desc="《小岛经济学》的经济增长与货币起源，寓言化的经济学原理"
+    aria-label="小岛经济学 — 《小岛经济学》的经济增长与货币起源，寓言化的经济学原理">
+    
+      <span class="docs-planet" data-pat="3" style="--h: 167" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">小岛经济学</span>
+  </a>
+
+      
+        
+  
+  
+  
+  
+  
+  <a
+    href="/sec/social-engineering/nonviolent-communication/"
+    class="docs-sat not-prose"
+    data-desc="《非暴力沟通》的沟通原则，墨菲定律与《思考，快与慢》的认知偏差"
+    aria-label="非暴力沟通 — 《非暴力沟通》的沟通原则，墨菲定律与《思考，快与慢》的认知偏差">
+    
+      <span class="docs-planet" data-pat="4" style="--h: 304" aria-hidden="true"></span>
+    
+    <span class="docs-sat-title">非暴力沟通</span>
+  </a>
+
+      
+    </div>
+  </section>
+
+                    
+                    
+                  
+                </div>
               </div>
             </div>
           </div>
