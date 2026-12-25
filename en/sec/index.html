@@ -1239,7 +1239,9 @@
       #docs-accordion .docs-nebula {
         position: relative;
         --sh: 42;
+        --design-w: 560px;
       }
+      html:lang(en) #docs-accordion .docs-nebula { --design-w: 564px; }
       #docs-accordion .docs-nebula::before {
         content: "";
         position: absolute;
@@ -1720,7 +1722,7 @@
       #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(2) { --x: 20%; --y: 72%; --tip-align: -10%; }
       #docs-accordion .docs-nebula[data-count="3"] .docs-sat:nth-of-type(3) { --x: 80%; --y: 64%; --tip-align: -100%; }
       #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(1) { --x: 20%; --y: 30%; --tip-align: -10%; }
-      #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(2) { --x: 74%; --y: 17%; --tip-align: -100%; }
+      #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(2) { --x: 74%; --y: 19%; --tip-align: -100%; }
       #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(3) { --x: 85%; --y: 57%; --tip-align: -100%; }
       #docs-accordion .docs-nebula[data-count="4"] .docs-sat:nth-of-type(4) { --x: 38%; --y: 80%; --tip-align: -50%; }
       #docs-accordion .docs-nebula[data-count="5"] .docs-sat:nth-of-type(1) { --x: 21%; --y: 28%; --tip-align: -10%; }
@@ -1758,45 +1760,67 @@
       html:lang(en) #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="5"] .docs-sat:nth-of-type(2) { --x: 77%; --y: 42%; }
       #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="5"] .docs-sat:nth-of-type(3),
       html:lang(en) #docs-accordion .docs-nebula-grid > .docs-nebula:nth-child(2)[data-count="5"] .docs-sat:nth-of-type(3) { --x: 86%; --y: 78%; }
+      @media (min-width: 1240px) {
+        #docs-accordion .docs-nebula-grid > .docs-nebula:only-child { --design-w: 598px; }
+        html:lang(en) #docs-accordion .docs-nebula-grid > .docs-nebula:only-child { --design-w: 603px; }
+        #docs-accordion .docs-nebula-grid-2 > .docs-nebula:first-child,
+        #docs-accordion .docs-nebula-grid-3 > .docs-nebula:nth-child(2) { --design-w: 502px; }
+        html:lang(en) #docs-accordion .docs-nebula-grid-2 > .docs-nebula:first-child,
+        html:lang(en) #docs-accordion .docs-nebula-grid-3 > .docs-nebula:nth-child(2) { --design-w: 506px; }
+        #docs-accordion .docs-nebula-grid-2 > .docs-nebula:nth-child(2),
+        #docs-accordion .docs-nebula-grid-3 > .docs-nebula:nth-child(3) { --design-w: 463px; }
+        html:lang(en) #docs-accordion .docs-nebula-grid-2 > .docs-nebula:nth-child(2),
+        html:lang(en) #docs-accordion .docs-nebula-grid-3 > .docs-nebula:nth-child(3) { --design-w: 467px; }
+      }
       @media (max-width: 1239px) {
         #docs-accordion .docs-nebula::before { transform: rotate(0deg); }
         #docs-accordion .docs-nebula:nth-child(2)::before { transform: rotate(0deg) scale(1.05); }
         #docs-accordion .docs-nebula:nth-child(3)::before { transform: rotate(0deg) scale(0.96); }
         #docs-accordion .docs-nebula-grid { grid-template-columns: 1fr; gap: 0.5rem; }
+        #docs-accordion .docs-nebula-grid > .docs-nebula,
         #docs-accordion .docs-nebula-grid > .docs-nebula:only-child,
         #docs-accordion .docs-nebula-grid-3 > .docs-nebula:first-child {
-          width: 100%;
+          width: min(100%, var(--design-w));
           margin-left: 0;
+          justify-self: center;
         }
         #docs-accordion .docs-nebula-grid-3 > .docs-nebula:nth-child(2) { margin-top: 0; }
         #docs-accordion .docs-nebula-grid-3 > .docs-nebula:nth-child(3) { margin-top: 0; }
       }
       @media (max-width: 767px) {
-        #docs-accordion .docs-inner { padding: 1.25rem 1rem 2.5rem; }
-        #docs-accordion .docs-nebula-grid { gap: 0.75rem; }
-        #docs-accordion .docs-constellation,
-        html:lang(en) #docs-accordion .docs-constellation {
-          height: auto;
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          align-items: flex-start;
-          gap: 1.1rem 0.75rem;
-          padding-top: 0.5rem;
-        }
-        #docs-accordion .docs-subhead {
-          position: static;
-          transform: none;
-          margin: 0 auto 0.25rem;
-          order: -1;
-        }
-        #docs-accordion .docs-sat,
-        html:lang(en) #docs-accordion .docs-sat {
-          position: static;
-          transform: none;
-          width: 96px;
-        }
+        #docs-accordion .docs-inner { padding: 1rem 0.5rem 2rem; }
+        #docs-accordion .docs-nebula-grid { gap: 0.5rem; }
+        #docs-accordion .docs-sat-title { font-size: 0.95rem; }
+        html:lang(en) #docs-accordion .docs-sat-title { font-size: 0.82rem; }
+        #docs-accordion .docs-core-label { font-size: 1.2rem; }
+        html:lang(en) #docs-accordion .docs-core-label { font-size: 1rem; }
         #docs-accordion .docs-sat::after { display: none; }
+      }
+      @supports not (zoom: 0.5) {
+        @media (max-width: 767px) {
+          #docs-accordion .docs-constellation,
+          html:lang(en) #docs-accordion .docs-constellation {
+            height: auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 1.1rem 0.75rem;
+            padding-top: 0.5rem;
+          }
+          #docs-accordion .docs-subhead {
+            position: static;
+            transform: none;
+            margin: 0 auto 0.25rem;
+            order: -1;
+          }
+          #docs-accordion .docs-sat,
+          html:lang(en) #docs-accordion .docs-sat {
+            position: static;
+            transform: none;
+            width: 96px;
+          }
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         #docs-accordion .docs-drawer,
@@ -2533,10 +2557,23 @@
     </div>
     <script>
       (() => {
+        const fitNebulae = () => {
+          if (!window.CSS || !CSS.supports("zoom", "0.5")) return;
+          document.querySelectorAll("#docs-accordion .docs-nebula").forEach((nebula) => {
+            const constellation = nebula.querySelector(".docs-constellation");
+            if (!constellation) return;
+            const design = parseFloat(getComputedStyle(nebula).getPropertyValue("--design-w")) || 560;
+            const available = nebula.clientWidth;
+            if (!available) return;
+            const zoom = Math.min(1, available / design);
+            constellation.style.zoom = zoom < 0.999 ? zoom.toFixed(4) : "";
+          });
+        };
         const setDrawer = (drawer, open) => {
           drawer.dataset.open = String(open);
           drawer.querySelector("button").setAttribute("aria-expanded", String(open));
           drawer.querySelector(".docs-panel").toggleAttribute("inert", !open);
+          if (open) fitNebulae();
         };
         document.querySelectorAll("#docs-accordion .docs-drawer").forEach((drawer) => {
           drawer.querySelector("button").addEventListener("click", () => {
@@ -2557,6 +2594,9 @@
           const drawer = document.getElementById(window.location.hash.slice(1));
           if (drawer) setDrawer(drawer, true);
         }
+        fitNebulae();
+        window.addEventListener("resize", fitNebulae);
+        window.addEventListener("load", fitNebulae);
       })();
     </script>
   
