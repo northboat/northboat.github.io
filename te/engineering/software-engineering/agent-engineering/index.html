@@ -322,7 +322,7 @@
     "keywords": ["软件工程"],
     
     "mainEntityOfPage": "https://northboat.github.io/te/engineering/software-engineering/agent-engineering/",
-    "wordCount":  7939 
+    "wordCount":  8545 
   },
   {
     "@context": "https://schema.org",
@@ -1175,7 +1175,7 @@
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-08-19T00:00:00&#43;08:00">2026-08-19</time><span class="px-2 text-primary-500">&middot;</span><span>7939 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">16 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
+      <time datetime="2026-08-19T00:00:00&#43;08:00">2026-08-19</time><span class="px-2 text-primary-500">&middot;</span><span>8545 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">18 分钟</span><span class="px-2 text-primary-500">&middot;</span><span class="mb-[2px]">
   <span
     id="zen-mode-button"
     class="text-lg hover:text-primary-500"
@@ -1300,26 +1300,51 @@
     class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
     <nav id="TableOfContents" aria-label="目录">
   <ul>
-    <li><a href="#提示词工程">提示词工程</a>
+    <li><a href="#prompt-工程">Prompt 工程</a>
       <ul>
-        <li><a href="#tdd-vibe-coding">TDD Vibe Coding</a></li>
-        <li><a href="#spec-coding">Spec Coding</a></li>
-        <li><a href="#pairing-coding">Pairing Coding</a></li>
-        <li><a href="#claude-code">Claude Code</a></li>
+        <li><a href="#vibe-coding">Vibe Coding</a></li>
+        <li><a href="#tdd-和-sdd">TDD 和 SDD</a>
+          <ul>
+            <li><a href="#测试驱动设计">测试驱动设计</a></li>
+            <li><a href="#规范驱动编程">规范驱动编程</a></li>
+          </ul>
+        </li>
+        <li><a href="#harness">Harness</a>
+          <ul>
+            <li><a href="#claude-code">Claude Code</a></li>
+            <li><a href="#pi">Pi</a></li>
+            <li><a href="#dsh">DSH</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
     <li><a href="#harness-工程">Harness 工程</a>
       <ul>
-        <li><a href="#工作流">工作流</a></li>
-        <li><a href="#可复用技能">可复用技能</a></li>
-        <li><a href="#ace-工程">ACE 工程</a></li>
-        <li><a href="#权限控制">权限控制</a></li>
+        <li><a href="#工作流和技能">工作流和技能</a>
+          <ul>
+            <li><a href="#workflow">Workflow</a></li>
+            <li><a href="#skill">Skill</a></li>
+          </ul>
+        </li>
+        <li><a href="#上下文工程">上下文工程</a></li>
+        <li><a href="#agent-runtime">Agent Runtime</a></li>
       </ul>
     </li>
-    <li><a href="#组织与闭环">组织与闭环</a>
+    <li><a href="#递归自我改进">递归自我改进</a>
       <ul>
-        <li><a href="#a2a-和-rsi">A2A 和 RSI</a></li>
-        <li><a href="#智能组织">智能组织</a></li>
+        <li><a href="#a2a">A2A</a>
+          <ul>
+            <li><a href="#智能体通信">智能体通信</a></li>
+            <li><a href="#orca">Orca</a></li>
+          </ul>
+        </li>
+        <li><a href="#rsi-和智能组织">RSI 和智能组织</a>
+          <ul>
+            <li><a href="#递归自我改进-1">递归自我改进</a></li>
+            <li><a href="#智能组织">智能组织</a></li>
+          </ul>
+        </li>
+        <li><a href="#启发式学习">启发式学习</a></li>
       </ul>
     </li>
   </ul>
@@ -1335,26 +1360,51 @@
     class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
     <nav id="TableOfContentsMobile" aria-label="目录">
   <ul>
-    <li><a href="#提示词工程">提示词工程</a>
+    <li><a href="#prompt-工程">Prompt 工程</a>
       <ul>
-        <li><a href="#tdd-vibe-coding">TDD Vibe Coding</a></li>
-        <li><a href="#spec-coding">Spec Coding</a></li>
-        <li><a href="#pairing-coding">Pairing Coding</a></li>
-        <li><a href="#claude-code">Claude Code</a></li>
+        <li><a href="#vibe-coding">Vibe Coding</a></li>
+        <li><a href="#tdd-和-sdd">TDD 和 SDD</a>
+          <ul>
+            <li><a href="#测试驱动设计">测试驱动设计</a></li>
+            <li><a href="#规范驱动编程">规范驱动编程</a></li>
+          </ul>
+        </li>
+        <li><a href="#harness">Harness</a>
+          <ul>
+            <li><a href="#claude-code">Claude Code</a></li>
+            <li><a href="#pi">Pi</a></li>
+            <li><a href="#dsh">DSH</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
     <li><a href="#harness-工程">Harness 工程</a>
       <ul>
-        <li><a href="#工作流">工作流</a></li>
-        <li><a href="#可复用技能">可复用技能</a></li>
-        <li><a href="#ace-工程">ACE 工程</a></li>
-        <li><a href="#权限控制">权限控制</a></li>
+        <li><a href="#工作流和技能">工作流和技能</a>
+          <ul>
+            <li><a href="#workflow">Workflow</a></li>
+            <li><a href="#skill">Skill</a></li>
+          </ul>
+        </li>
+        <li><a href="#上下文工程">上下文工程</a></li>
+        <li><a href="#agent-runtime">Agent Runtime</a></li>
       </ul>
     </li>
-    <li><a href="#组织与闭环">组织与闭环</a>
+    <li><a href="#递归自我改进">递归自我改进</a>
       <ul>
-        <li><a href="#a2a-和-rsi">A2A 和 RSI</a></li>
-        <li><a href="#智能组织">智能组织</a></li>
+        <li><a href="#a2a">A2A</a>
+          <ul>
+            <li><a href="#智能体通信">智能体通信</a></li>
+            <li><a href="#orca">Orca</a></li>
+          </ul>
+        </li>
+        <li><a href="#rsi-和智能组织">RSI 和智能组织</a>
+          <ul>
+            <li><a href="#递归自我改进-1">递归自我改进</a></li>
+            <li><a href="#智能组织">智能组织</a></li>
+          </ul>
+        </li>
+        <li><a href="#启发式学习">启发式学习</a></li>
       </ul>
     </li>
   </ul>
@@ -1488,52 +1538,97 @@
         
 
         <div class="article-content max-w-prose mb-20">
-          <p>软件是现实世界的解决方案在数字世界的映射，程序员的工作是将现实世界的解决方案翻译为在数字世界运行的程序代码</p>
+          <p>软件是现实世界的解决方案在数字世界的映射，程序员的工作是将现实世界的解决方案翻译为在数字世界运行的程序代码，大模型正在摧毁翻译</p>
 
-<h2 class="relative group">提示词工程
-    <div id="提示词工程" class="anchor"></div>
+<h2 class="relative group">Prompt 工程
+    <div id="prompt-工程" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%8f%90%e7%a4%ba%e8%af%8d%e5%b7%a5%e7%a8%8b" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#prompt-%e5%b7%a5%e7%a8%8b" aria-label="锚点">#</a>
     </span>
     
 </h2>
-<blockquote><p>一些有用的 prompt</p>
+
+<h3 class="relative group">Vibe Coding
+    <div id="vibe-coding" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#vibe-coding" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+<blockquote><p>一些有用的 prompt 以及 pairing codeing 经验 —— 最早是 ACM 里的概念，一人编码，一人审查，在结对编程中，编码和审查的角色是随时互换的</p>
 </blockquote><p>网页设计</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">作为品质标准，目标是达到 awwwards、 webby awards、 FWA 能获奖的品质，通过自我检查，反复提升品质，直到达到那个品质标准为止</span></span></code></pre></div></div>
 <p>PRD 对齐</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">用你自己的话重述你认为我的目标是什么，以及我试图解决的问题是什么</span></span></code></pre></div></div>
 <p>工作</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">1.从第一性原理出发，找到最本质原因，修复一下
-</span></span><span class="line"><span class="cl">2.先问一些不清晰的问题，对齐我的喜好，然后再出3版方案
-</span></span><span class="line"><span class="cl">3.不要默认我提出的问题定义就是正确的。你先分析我真正想解决的底层需
-</span></span><span class="line"><span class="cl">求，判断我有没有把症状误认为原因、把手段误认为目标。如果存在更值得解
-</span></span><span class="line"><span class="cl">决的问题，直接指出来
-</span></span><span class="line"><span class="cl">4.不要只考虑这个改动产生的直接效果。继续推它的二阶、三阶影响，尤其
-</span></span><span class="line"><span class="cl">关注对其他模块、用户行为、系统复杂度和长期维护成本的潜在影响
+</span></span><span class="line"><span class="cl">2.先问一些不清晰的问题，对齐我的喜好，然后再出 3 版方案
+</span></span><span class="line"><span class="cl">3.不要默认我提出的问题定义就是正确的。你先分析我真正想解决的底层需求，判断我有没有把症状误认为原因、把手段误认为目标。如果存在更值得解决的问题，直接指出来
+</span></span><span class="line"><span class="cl">4.不要只考虑这个改动产生的直接效果。继续推它的二阶、三阶影响，尤其关注对其他模块、用户行为、系统复杂度和长期维护成本的潜在影响
 </span></span><span class="line"><span class="cl">5.其他领域里有没有类似的方案，用跨领域的方式全面思考，找到最优解
-</span></span><span class="line"><span class="cl">6.先假设你当前认为最合理的方案是错误的。站在最强反对者的角度寻找能
-</span></span><span class="line"><span class="cl">够推翻它的证据、反例和边界情况。然后重新评估方案，看看有没有更好的解
-</span></span><span class="line"><span class="cl">法
-</span></span><span class="line"><span class="cl">7.深入分析整个代的史、关键PR和架构演变过程。找出哪些设计是
-</span></span><span class="line"><span class="cl">有意为之，哪些是历史遗留，哪些是为了解决已经不存在的问题而引入的。识
-</span></span><span class="line"><span class="cl">别可以安全移除的历史包袱
-</span></span><span class="line"><span class="cl">8.假设明天有一个完全不了解项目、但是能力很强的工程师来接手。请评估他
-</span></span><span class="line"><span class="cl">理解整个项目需要付出的认知成本，找出那些命名混乱、抽象过度、职责不清
-</span></span><span class="line"><span class="cl">晰、需要大量上下文才能理解的代码，并提出简化方案
-</span></span><span class="line"><span class="cl">9.全面分析最近XX天里的所有的PR，找出最慢的那几个，看看有没有导致卡
-</span></span><span class="line"><span class="cl">顿、可以优化的地方
-</span></span><span class="line"><span class="cl">10.全面复盘最近 xx 时间的 Bug、返工、回滚和重复修改。不要只统计发生了
-</span></span><span class="line"><span class="cl">什么，要分析这些问题背后有没有共同的根因。把能够预防的共性问题沉淀成
-</span></span><span class="line"><span class="cl">项目规则、自动化或者 Skil,避免我们反复支付同样的成本</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="cl">6.先假设你当前认为最合理的方案是错误的。站在最强反对者的角度寻找能够推翻它的证据、反例和边界情况。然后重新评估方案，看看有没有更好的解法
+</span></span><span class="line"><span class="cl">7.深入分析整个代的史、关键 PR 和架构演变过程。找出哪些设计是有意为之，哪些是历史遗留，哪些是为了解决已经不存在的问题而引入的。识别可以安全移除的历史包袱
+</span></span><span class="line"><span class="cl">8.假设明天有一个完全不了解项目、但是能力很强的工程师来接手。请评估他理解整个项目需要付出的认知成本，找出那些命名混乱、抽象过度、职责不清晰、需要大量上下文才能理解的代码，并提出简化方案
+</span></span><span class="line"><span class="cl">9.全面分析最近XX天里的所有的PR，找出最慢的那几个，看看有没有导致卡顿、可以优化的地方
+</span></span><span class="line"><span class="cl">10.全面复盘最近 xx 时间的 Bug、返工、回滚和重复修改。不要只统计发生了什么，要分析这些问题背后有没有共同的根因。把能够预防的共性问题沉淀成项目规则、自动化或者 Skil,避免我们反复支付同样的成本</span></span></code></pre></div></div>
+<p>人机协同十二原则</p>
+<ol>
+<li>用注释加强 AI 代码理解：先写注释再编码</li>
+<li>代码人易懂 ＝ AI 易懂，提升代码可读性：保持代码风格；有意义的命名；代码块粒度合适（150 行左右）；先搭架子再填空</li>
+<li>留心 AI 能力范围：AI 后台运行，需要定时检查</li>
+<li>准备私域知识：如优质的 few shot、RAG 等</li>
+<li>编码前多提问：了解 AI 意图，明确个人需求</li>
+<li>编码后 AI 审查：让 AI 审查 AI 代码</li>
+<li>写代码前先澄清：清晰代码意图和功能</li>
+<li>让 AI 复用和扩展个人能力：插件、MCP、Skills</li>
+<li>专注于核心业务，杂活全部交给 AI：如复杂的正则表达式</li>
+<li>不会的、不熟悉的让 AI 帮忙</li>
+<li>人是驾驶者，AI 是辅助手</li>
+<li>接受 AI 的不完美</li>
+</ol>
+<p>常见场景</p>
+<ul>
+<li>基于注释生成代码（Comment Driven Coding）</li>
+<li>根据代码生成注释</li>
+<li>充当搜索引擎</li>
+<li>单测文件生成</li>
+</ul>
+<p>一份项目的快速上手经验</p>
+<ol>
+<li>
+<p>第一步：开启全局上下文并做全盘扫描在你的 AI 对话框里，确保你已经唤起了读取整个代码库的指令，然后发送这个破冰指令</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">你现在是一个资深的后端架构师，我已经将整个代码库作为上下文发给了你，请你先不要修改任何代码，只做仔细的阅读和审查。请用中文为我总结这个项目的核心信息
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">1. 这个项目使用的核心技术栈是什么？(包括框架、上下游依赖、状态管理、构建工具等)
+</span></span><span class="line"><span class="cl">2. 请梳理并解释目前的目录结构 (如下各个子目录的作用)
+</span></span><span class="line"><span class="cl">3. 项目的入口文件和核心路由体系是如何组织的，项目暴露了哪些接口</span></span></code></pre></div></div>
+</li>
+<li>
+<p>第二步：深挖工程规范与约定，等它梳理完骨架后，你需要让它提取项目里的“潜规则”这能保证后续它生成的代码风格与现有代码完全一致，而不是自编自导“非常好</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">现在请深入到具体的业务代码层面，帮我总结一下目前项目中的编码约定
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">1. 数据请求：项目里是如何封装和接收 HTTP、MCP 或微服务请求的？(是否有统一的工厂处理模式?)
+</span></span><span class="line"><span class="cl">2. 数据存储：主要有哪些用户数据，存储在哪里，是否采用了缓存设计？
+</span></span><span class="line"><span class="cl">3. 日志处理：是否有统一的日志处理框架，是否用到了消息队列处理日志？
+</span></span><span class="line"><span class="cl">4. 有没有我需要特别注意的特殊逻辑或潜在的技术栈？</span></span></code></pre></div></div>
+</li>
+<li>
+<p>第三步：生成“记忆面包”（沉淀文档），当 AI 完美回答了前两步后，它此时的脑子里包含了这个项目最完整的信息，但只要开启新对话就会遗忘，所以需要让它把这些信息通过文档的方式固化下来</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">基于你刚才的审查结果，请帮我生成一份详尽的 PROJECT.md 文档，这份文档的目的是：以后当我开启新的 AI 会话时，只要让 AI 读取这个文档，就能立刻了解项目的全局规范和架构，请排版清晰，包含技术栈概览、 目录说明、核心开发规范等关键信息</span></span></code></pre></div></div>
+</li>
+</ol>
+<p>拿到生成的 PROJECT. md 后，把它保存在项目根目录下，以后每次你想开发新功能，开启一个新的 AI 对话窗口，第一句话就是：“请先阅读 PROJECT. md，然后帮我实现 xxx 功能”，这样写出来代码质量会相当不错</p>
 
-<h3 class="relative group">TDD Vibe Coding
-    <div id="tdd-vibe-coding" class="anchor"></div>
+<h3 class="relative group">TDD 和 SDD
+    <div id="tdd-和-sdd" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tdd-vibe-coding" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tdd-%e5%92%8c-sdd" aria-label="锚点">#</a>
     </span>
     
 </h3>
@@ -1541,25 +1636,33 @@
 </blockquote><p>Vibe Coding 本质就是自然语言驱动 LLM 直接产出可执行代码（Prompt Engineering），软件从 “工程实践” 退化成 “一个想法”，AI 是编程的义肢，并且随着 Agent 的不断发展，人逐渐编程 AI 的义肢，二者的主导关系在慢慢变化，AI 越来越主动</p>
 <p>事实上，产品给我们提需求实际上也是一种 VIbe Coding（什么碳基 Agent）</p>
 <blockquote><p>程序员本质上是把现实需求转变为数字世界的语言描述的“翻译者”，在 AI 的帮助下，“翻译”工作变得越来越简单（这也是外界不看好这份工作会持续的原因），未来程序员的意义更多在于翻译的信达雅以及现实需求本身的完善，而不是仅仅做好“翻译”这件事 —— 相信 AI 的不断发展，这样的品味优势也会逐渐削弱</p>
-</blockquote><p>TDD 测试驱动设计是较为规范的 Vibe Coding 方式，通过提前定义验收条件，驱动 AI 开发功能，面向测试编程</p>
-<ul>
-<li>在 TDD 里，人类天然可以充当 QA，完成 AI Coding 的质量闭环</li>
-</ul>
-<p>但在实际工程场景中，测试用例总是在开发之后、上线之前，从顺序上还是自上而下的 PRD 开发，而非面向测试开发 TDD。当然，这不意味着 TDD 不好，只是在开发之前，作为 RD 需要去对齐产品和测试验收标准，这需要一定的嗅觉</p>
-<blockquote><p><strong>让测试和验证成为开发过程的核心，这是不可避免的趋势</strong></p>
-</blockquote><p>另外，对于已有代码库，最好的 Vibe 方式是保持已有代码的品味和清洁，让 AI 根据已有代码进行编码 —— AI 很擅长模仿而不善于创造</p>
-
-<h3 class="relative group">Spec Coding
-    <div id="spec-coding" class="anchor"></div>
+</blockquote>
+<h4 class="relative group">测试驱动设计
+    <div id="测试驱动设计" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#spec-coding" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%b5%8b%e8%af%95%e9%a9%b1%e5%8a%a8%e8%ae%be%e8%ae%a1" aria-label="锚点">#</a>
     </span>
     
-</h3>
-<blockquote><p>少写 Prompt，多用规则</p>
-</blockquote><p>规约编程（Spec Coding），或者说规范驱动编程（SDD，Spec-Driven Development），强调在动手编写代码之前，开发者与 AI 需先共同制定一套关于软件架构、功能边界与业务逻辑的详细规约文档，AI 将严格基于此文档逐点执行开发任务，旨在将 AI 编程从“玄学”拉回“工程学”</p>
+</h4>
+<p>TDD 测试驱动设计，通过定义验收条件和测试标准，驱动 AI 开发功能。在 TDD 里，人天然充当 QA 完成 AI Coding 的质量审查</p>
+<p>但在实际工程场景中，测试用例总是在开发之后、上线之前，从顺序上还是自上而下的 PRD 开发，而非面向测试开发 TDD。当然，这不意味着 TDD 不好，只是在开发之前，作为 RD 需要去对齐产品和测试验收标准，这需要一定的嗅觉和品味</p>
+<blockquote><p><strong>让测试和验证成为人类介入工程的核心，这是不可避免的趋势</strong></p>
+</blockquote><p>另外，对于已有代码库，最好的 Vibe 方式是保持已有代码的品味和清洁，让 AI 根据已有代码进行编码 —— AI 很擅长模仿而不善于创造</p>
+
+<h4 class="relative group">规范驱动编程
+    <div id="规范驱动编程" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%a7%84%e8%8c%83%e9%a9%b1%e5%8a%a8%e7%bc%96%e7%a8%8b" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<blockquote><p>少写 Prompt，多用 rules</p>
+</blockquote><p>规范驱动编程（SDD，Spec-Driven Development），或者说规约编程（Spec Coding），都一个意思</p>
+<p>强调在动手编写代码之前制定一套关于软件架构、功能边界与业务逻辑的详细规约文档，开发将严格基于此文档逐点执行，旨在将 AI 编程从“玄学”拉回“工程学”</p>
 <table>
 	<thead>
 			<tr>
@@ -1601,64 +1704,12 @@
 </ul>
 <p>还有一种比较极端的 Spec 方式，直接用 Lint 规则、类型系统和架构约束把不合理的写法直接禁掉</p>
 
-<h3 class="relative group">Pairing Coding
-    <div id="pairing-coding" class="anchor"></div>
+<h3 class="relative group">Harness
+    <div id="harness" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#pairing-coding" aria-label="锚点">#</a>
-    </span>
-    
-</h3>
-<blockquote><p>结对编程最早是 ACM 里的概念，一人编码，一人审查，在结对编程中，编码和审查的角色是随时互换的 —— Comate 厂内的 Copilot</p>
-</blockquote><p>人机协同十二原则</p>
-<ol>
-<li>用注释加强 AI 代码理解：先写注释再编码</li>
-<li>代码人易懂 ＝ AI 易懂，提升代码可读性：保持代码风格；有意义的命名；代码块粒度合适（150 行左右）；先搭架子再填空</li>
-<li>留心 AI 能力范围：AI 后台运行，需要定时检查</li>
-<li>准备私域知识：如优质的 few shot、RAG 等</li>
-<li>编码前多提问：了解 AI 意图，明确个人需求</li>
-<li>编码后 AI 审查：让 AI 审查 AI 代码</li>
-<li>写代码前先澄清：清晰代码意图和功能</li>
-<li>让 AI 复用和扩展个人能力：插件、MCP、Skills</li>
-<li>专注于核心业务，杂活全部交给 AI：如复杂的正则表达式</li>
-<li>不会的、不熟悉的让 AI 帮忙</li>
-<li>人是驾驶者，AI 是辅助手</li>
-<li>接受 AI 的不完美</li>
-</ol>
-<p>常见场景</p>
-<ul>
-<li>基于注释生成代码（Comment Driven Coding）</li>
-<li>根据代码生成注释</li>
-<li>充当搜索引擎</li>
-<li>单测文件生成</li>
-</ul>
-<p>使用经验：在拿到一份项目时</p>
-<p>第一步：开启全局上下文并做全盘扫描在你的 AI 对话框里，确保你已经唤起了读取整个代码库的指令，然后发送这个破冰指令</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">你现在是一个资深的后端架构师，我已经将整个代码库作为上下文发给了你，请你先不要修改任何代码，只做仔细的阅读和审查。请用中文为我总结这个项目的核心信息
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">1.</span> 这个项目使用的核心技术栈是什么？(包括框架、上下游依赖、状态管理、构建工具等)
-</span></span><span class="line"><span class="cl"><span class="k">2.</span> 请梳理并解释目前的目录结构 (如下各个子目录的作用)
-</span></span><span class="line"><span class="cl">3. 项目的入口文件和核心路由体系是如何组织的，项目暴露了哪些接口</span></span></code></pre></div></div>
-<p>第二步：深挖工程规范与约定</p>
-<p>等它梳理完骨架后，你需要让它提取项目里的“潜规则”这能保证后续它生成的代码风格与现有代码完全一致，而不是自编自导“非常好</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">现在请深入到具体的业务代码层面，帮我总结一下目前项目中的编码约定
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">1.</span> 数据请求：项目里是如何封装和接收 HTTP、MCP 或微服务请求的？(是否有统一的工厂处理模式?)
-</span></span><span class="line"><span class="cl"><span class="k">2.</span> 数据存储：主要有哪些用户数据，存储在哪里，是否采用了缓存设计？
-</span></span><span class="line"><span class="cl"><span class="k">3.</span> 日志处理：是否有统一的日志处理框架，是否用到了消息队列处理日志？
-</span></span><span class="line"><span class="cl">4. 有没有我需要特别注意的特殊逻辑或潜在的技术栈？</span></span></code></pre></div></div>
-<p>第三步：生成“记忆面包”（沉淀文档）</p>
-<p>当 AI 完美回答了前两步后，它此时的脑子里包含了这个项目最完整的信息，但只要开启新对话就会遗忘，所以需要让它把这些信息通过文档的方式固化下来</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">基于你刚才的审查结果，请帮我生成一份详尽的 PROJECT.md 文档，这份文档的目的是：以后当我开启新的 AI 会话时，只要让 AI 读取这个文档，就能立刻了解项目的全局规范和架构，请排版清晰，包含技术栈概览、 目录说明、核心开发规范等关键信息</span></span></code></pre></div></div>
-<p>拿到生成的 PROJECT. md 后，把它保存在项目根目录下，以后每次你想开发新功能，开启一个新的 AI 对话窗口，第一句话就是：“请先阅读 PROJECT. md，然后帮我实现 xxx 功能”，这样写出来代码质量会相当不错</p>
-
-<h3 class="relative group">Claude Code
-    <div id="claude-code" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#claude-code" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#harness" aria-label="锚点">#</a>
     </span>
     
 </h3>
@@ -1669,6 +1720,39 @@
 <li>策略：工作流编排和智能体循环，对应 Claude 智能体</li>
 <li>业务：交互逻辑和接口调用，对应 Cli 命令行的交互方式</li>
 </ul>
+
+<h4 class="relative group">Claude Code
+    <div id="claude-code" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#claude-code" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>Claude Code 安装</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">npm install -g @anthropic-ai/claude-code
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">claude --version
+</span></span><span class="line"><span class="cl">claude install
+</span></span><span class="line"><span class="cl">claude update
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 启动 claude 需要开 tun 模式</span>
+</span></span><span class="line"><span class="cl">claude</span></span></code></pre></div></div>
+<p>常用命令</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">/init <span class="c1"># 初始化仓库 Claude.md</span>
+</span></span><span class="line"><span class="cl">/model <span class="c1"># 选模型</span>
+</span></span><span class="line"><span class="cl">/effort <span class="c1"># 努力值</span>
+</span></span><span class="line"><span class="cl">/clear <span class="c1"># 清除当前记忆</span>
+</span></span><span class="line"><span class="cl">/compact <span class="c1"># 整理当前对话</span>
+</span></span><span class="line"><span class="cl">/agents  <span class="c1"># 子 agent</span>
+</span></span><span class="line"><span class="cl">/memory <span class="c1"># 查看记忆文件</span></span></span></code></pre></div></div>
+<p>基本使用路径</p>
+<ol>
+<li>用贵的模型跑 agent.md 理解项目</li>
+<li>然后用 haiku / sonnet 去执行生成任务</li>
+<li>plan mode 理解 → agent mode 修改</li>
+</ol>
 <p>CC Switch：<a href="https://github.com/farion1231/cc-switch/releases/tag/v3.14.1"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">Release CC Switch v3.14.1 · farion1231/cc-switch</a></p>
 <ul>
 <li><a href="https://docs.packyapi.com/docs/ccswitch/2-claude.html"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">Claude Code 配置 | PackyAPI 使用文档</a></li>
@@ -1696,29 +1780,61 @@
 <li>或者使用 <a href="https://github.com/shengcanxu/Reasonix"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">shengcanxu/Reasonix</a>，更符合 DS 体质的 Native Agent，缓存命中率奇高</li>
 <li>或者在 CC 中使用 Kimi 2.5：<a href="https://juejin.cn/post/7611432757572141096"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">Claude Code 换成了 Kimi K2.5 后 - 掘金</a></li>
 </ul>
-<p>Claude Code npm 下载</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">npm install -g @anthropic-ai/claude-code
+
+<h4 class="relative group">Pi
+    <div id="pi" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#pi" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>极简的 Harness 工程实践，依赖强模型，本质上是少了教 Agent 如何去干活的提示词，假设 —— 模型已被后训练训成&quot;知道怎么当 agent&quot;，system prompt 大半是在重教它已经会的东西。上下文相比于 CC 少一个数量级，同样的窗口装得下更多真实代码</p>
+<p>安装</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># windows</span>
+</span></span><span class="line"><span class="cl">npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+</span></span><span class="line"><span class="cl"><span class="c1"># mac</span>
+</span></span><span class="line"><span class="cl">curl -fsSL https://pi.dev/install.sh <span class="p">|</span> sh
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">claude --version
-</span></span><span class="line"><span class="cl">claude install
-</span></span><span class="line"><span class="cl">claude update
+</span></span><span class="line"><span class="cl"><span class="c1"># 使用和 cc 基本一致，具备基本的 compact，ctrl + l 切模型的功能，同样的可以通过 CC-Switch 本地中转模型 API，这里用 OpenRouter 的免费低等模型：https://openrouter.ai/workspaces</span>
+</span></span><span class="line"><span class="cl">pi --continue <span class="c1"># 加载上次上下文</span>
+</span></span><span class="line"><span class="cl">/model
+</span></span><span class="line"><span class="cl">/compact</span></span></code></pre></div></div>
+<p>扩展机制：本质是一个跑在 pi 进程内的 TypeScript 模块（用 jiti 加载的本地 .ts），放在指定目录  <code>~/.pi/agent/extensions/hello.ts</code> 启动钩子加载，通过注册的 <code>/hello</code> 命令触发</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="kr">import</span> <span class="kr">type</span> <span class="p">{</span> <span class="nx">ExtensionAPI</span> <span class="p">}</span> <span class="kr">from</span> <span class="s2">&#34;@earendil-works/pi-coding-agent&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 启动 claude 需要开 tun 模式</span>
-</span></span><span class="line"><span class="cl">claude</span></span></code></pre></div></div>
-<p>常用命令</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">/init <span class="c1"># 初始化仓库 Claude.md</span>
-</span></span><span class="line"><span class="cl">/model <span class="c1"># 选模型</span>
-</span></span><span class="line"><span class="cl">/effort <span class="c1"># 努力值</span>
-</span></span><span class="line"><span class="cl">/clear <span class="c1"># 清除当前记忆</span>
-</span></span><span class="line"><span class="cl">/compact <span class="c1"># 整理当前对话</span>
-</span></span><span class="line"><span class="cl">/agents  <span class="c1"># 子 agent</span>
-</span></span><span class="line"><span class="cl">/memory <span class="c1"># 查看记忆文件</span></span></span></code></pre></div></div>
-<p>基本使用</p>
-<ol>
-<li>用贵的模型跑 agent.md 理解项目</li>
-<li>然后用 haiku / sonnet 去执行生成任务</li>
-<li>plan mode 理解 → agent mode 修改</li>
-</ol>
+</span></span><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">pi</span>: <span class="kt">ExtensionAPI</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">pi</span><span class="p">.</span><span class="nx">registerCommand</span><span class="p">(</span><span class="s2">&#34;hello&#34;</span><span class="p">,</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">description</span><span class="o">:</span> <span class="s2">&#34;Show a greeting&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">handler</span>: <span class="kt">async</span> <span class="p">(</span><span class="nx">name</span><span class="p">,</span> <span class="nx">ctx</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">ctx</span><span class="p">.</span><span class="nx">ui</span><span class="p">.</span><span class="nx">notify</span><span class="p">(</span><span class="sb">`Hello, </span><span class="si">${</span><span class="nx">name</span> <span class="o">||</span> <span class="s2">&#34;world&#34;</span><span class="si">}</span><span class="sb">!`</span><span class="p">,</span> <span class="s2">&#34;info&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="p">});</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+
+<h4 class="relative group">DSH
+    <div id="dsh" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dsh" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>在实践中采用 DSH + Pi 实现子智能体调度</p>
+<ul>
+<li>DSH 作为需求沟通和任务调度的主体</li>
+<li>Pi 作为任务执行的主体，作为 Tool 供前者调用，通过一份 skill 链接</li>
+</ul>
+<p>DSH 即 DeepSeek 的官方 Agent（Electron），以“插件”作为其生态构建的核心，借鉴 Koishi 的插件实现，以 Cordis 为内核构建</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># cli 安装</span>
+</span></span><span class="line"><span class="cl">npm install -g @deepseek-ai/dsh
+</span></span><span class="line"><span class="cl">dsh --version</span></span></code></pre></div></div>
+<ul>
+<li>Koishi 是一套聊天机器人框架，<code>cordis</code> 是 Koishi 的插件/依赖注入内核，作者都是 Shigma</li>
+<li>DSH 插件 = bundle（<code>package.json</code> + <code>cordis.patch.yml</code>），cordis 按 Context/Service 注入依赖，<code>cordis-plugin-loader</code> 管理 EntryTree 实现运行时加载</li>
+</ul>
 
 <h2 class="relative group">Harness 工程
     <div id="harness-工程" class="anchor"></div>
@@ -1737,17 +1853,27 @@
 </ul>
 <p>AI Coding 的演化一定是：SDD（rules） → BDD（harness） → DDD</p>
 
-<h3 class="relative group">工作流
-    <div id="工作流" class="anchor"></div>
+<h3 class="relative group">工作流和技能
+    <div id="工作流和技能" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%b7%a5%e4%bd%9c%e6%b5%81" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%b7%a5%e4%bd%9c%e6%b5%81%e5%92%8c%e6%8a%80%e8%83%bd" aria-label="锚点">#</a>
     </span>
     
 </h3>
 <blockquote><p>工作流是 Agent 的心脏</p>
-</blockquote><p>常见的 Workflow</p>
+</blockquote>
+<h4 class="relative group">Workflow
+    <div id="workflow" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#workflow" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>常见的 Workflow</p>
 <ul>
 <li>Plan &amp; Execute</li>
 <li>reAct</li>
@@ -1755,15 +1881,15 @@
 <p>现在 Workflow 已经变得无比鸡肋，因为模型能力太强了，LLM 完全能够自己规划工作流，根本不需要人为编排</p>
 <p>Agent Loop：旨在“完成任务之前持续工作”，例如 Audit Agent 的循环审计设计和 CodeX 的 Goal 模式。如 Robin 所说，演化能力是 Agent Loop 的精髓，进而演化出 RSI 的概念</p>
 
-<h3 class="relative group">可复用技能
-    <div id="可复用技能" class="anchor"></div>
+<h4 class="relative group">Skill
+    <div id="skill" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%8f%af%e5%a4%8d%e7%94%a8%e6%8a%80%e8%83%bd" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#skill" aria-label="锚点">#</a>
     </span>
     
-</h3>
+</h4>
 <p><strong>MCP</strong>：模块化的、标准化的、微服务化的工具调用（function call），让 LLM 快速获取某项技能，包括但不限于搜索网页、生成文档、读写文件</p>
 <p><strong>Skill</strong>：本质上是渐进式披露的 Markdown 系统提示词，虽然现在还没有明晰的概念提出，但是 Skill 已经明显区分为两类</p>
 <ul>
@@ -1878,16 +2004,16 @@
 	</tbody>
 </table>
 
-<h3 class="relative group">ACE 工程
-    <div id="ace-工程" class="anchor"></div>
+<h3 class="relative group">上下文工程
+    <div id="上下文工程" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ace-%e5%b7%a5%e7%a8%8b" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e4%b8%8a%e4%b8%8b%e6%96%87%e5%b7%a5%e7%a8%8b" aria-label="锚点">#</a>
     </span>
     
 </h3>
-<p>ACE 上下文工程：解决上下文腐烂</p>
+<p>Agent Context Engineering，旨在解决上下文腐烂，减少幻觉</p>
 <ul>
 <li>上下文工程 ≠ 精炼总结，压缩 ≠ 总结</li>
 <li>压缩可逆，总结不可逆，总结的信息丢失程度远大于压缩，就像 Hash 和 Zip</li>
@@ -1899,13 +2025,14 @@
 <li>脚本复用：让 Agent 沉淀可执行的脚本，如”构建单测脚本“，让”任务执行“本身成为一种可复用的能力</li>
 <li>Agent 的动态工具选择：枚举配置工具名，根据 skill 注入 mcp 工具，用 31B 的小模型决定加载哪些 skill，JEV 和 Decision API 就是这个道理</li>
 </ol>
+<p>可以参考长时序智能体（long-horizon agents）的优化，通过减少决策轮次来提供任务成功率和上下文长度：[<a href="https://arxiv.org/abs/2609.02042"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">2609.02042] Act More, Decide Less: Skill-Guided Adaptive Action Chunking for Long-Horizon LLM Agents</a></p>
 
-<h3 class="relative group">权限控制
-    <div id="权限控制" class="anchor"></div>
+<h3 class="relative group">Agent Runtime
+    <div id="agent-runtime" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%9d%83%e9%99%90%e6%8e%a7%e5%88%b6" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#agent-runtime" aria-label="锚点">#</a>
     </span>
     
 </h3>
@@ -1924,67 +2051,84 @@
 <li>Agent 跑在容器外，把 Docker 容器作为一个长期资源分配给 Agent 调用操作</li>
 <li>Workspace 以 Sandbox、云函数的形式提供给 Agent 调用</li>
 </ol>
-<p>AnyDev 给的实际上是 k8s 容器，和 micro-VM 的区别？</p>
+<p>AnyDev 给的实际上是 k8s pod，和 micro-VM 的区别？以及是否会存在资源浪费？</p>
 
-<h2 class="relative group">组织与闭环
-    <div id="组织与闭环" class="anchor"></div>
+<h2 class="relative group">递归自我改进
+    <div id="递归自我改进" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e7%bb%84%e7%bb%87%e4%b8%8e%e9%97%ad%e7%8e%af" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%80%92%e5%bd%92%e8%87%aa%e6%88%91%e6%94%b9%e8%bf%9b" aria-label="锚点">#</a>
     </span>
     
 </h2>
-<p>AI 开发的越快，人工 Review 的积压也越多，效率并没有飞跃 —— 人的注意力是有限的，All We Have is Attention</p>
+<p>AI Coding 的越快，积压的 CR 也越多，效率并没有飞跃 —— 人的注意力是有限的，必须“找到摸鱼的方法实现长期主义”</p>
 
-<h3 class="relative group">A2A 和 RSI
-    <div id="a2a-和-rsi" class="anchor"></div>
+<h3 class="relative group">A2A
+    <div id="a2a" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#a2a-%e5%92%8c-rsi" aria-label="锚点">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#a2a" aria-label="锚点">#</a>
     </span>
     
 </h3>
-<blockquote><p>“找到摸鱼的方法实现长期主义”</p>
-</blockquote><p>Agent 之间的通信，通过通信共享内存（桥接）还是共享内存通信（总机）？</p>
+
+<h4 class="relative group">智能体通信
+    <div id="智能体通信" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%99%ba%e8%83%bd%e4%bd%93%e9%80%9a%e4%bf%a1" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>Agent 之间的通信，通过通信共享内存（桥接）还是共享内存通信（总机）？</p>
 <ol>
 <li>对于 Go 编码者而言，显然通信是更符合直觉的选择，优雅高效，在实践中也确实节省 Token，不需要重复的上下文堆叠</li>
 <li>共享上下文本质上就是 ReRead，这里的操作空间在于，子 Agent 是隔离的，可以用便宜模型，这样也可以实现节省，并且能更大程度上保留语义</li>
 </ol>
 <p>Agent 的内存即上下文 context，在控制 Token 总量相同的前提下，很难量化二者的实际工程效果，更多需要根据隔离性和任务复杂度适当的选择桥接还是总机</p>
-<blockquote><p>这可以引申到另一个争论，即是 Multi Agent 还是 Agent as a Tool，前者对应通信的 A2A 模式，后者对应共享内存的“调用”模式（将子 agent 作为工具调用），优缺点和 Agent 通信大差不差，同样具体问题需要具体分析，到底谁更好尚无定论</p>
-<p>此外，Graph Engineering 是较火的 A2A 方向，旨在将不同智能体的按照领域划分进行组合联系，构成图的协同工作结构，这是更上层的架构设计</p>
-</blockquote><p>在实践中采用 DSH + Pi 实现第二种方式的 A2A（Agent as a Tool），DSH 作为需求沟通和任务调度的主题，Pi 作为任务执行的主体，作为 Tool 供前者调用</p>
 <ul>
-<li>Pi：极简的 Harness 工程实践，依赖强模型，本质上是少了教 Agent 如何去干活的提示词，假设 —— 模型已被后训练训成&quot;知道怎么当 agent&quot;，system prompt 大半是在重教它已经会的东西。上下文相比于 CC 少一个数量级，同样的窗口装得下更多真实代码</li>
+<li>这可以引申到另一个争论，即是 Multi Agent 还是 Agent as a Tool，前者对应通信的 A2A 模式，后者对应共享内存的“调用”模式（将子 agent 作为工具调用），优缺点和 Agent 通信大差不差，同样具体问题需要具体分析，到底谁更好尚无定论</li>
+<li>此外，Graph Engineering 是较火的 A2A 方向，旨在将不同智能体的按照领域划分进行组合联系，构成图的协同工作结构，这是更上层的架构设计</li>
 </ul>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># windows</span>
-</span></span><span class="line"><span class="cl">npm install -g --ignore-scripts @earendil-works/pi-coding-agent
-</span></span><span class="line"><span class="cl"><span class="c1"># mac</span>
-</span></span><span class="line"><span class="cl">curl -fsSL https://pi.dev/install.sh <span class="p">|</span> sh
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 使用和 cc 基本一致，具备基本的 compact，ctrl + l 切模型的功能，同样的可以通过 CC-Switch 本地中转模型 API，这里用 OpenRouter 的免费低等模型：https://openrouter.ai/workspaces</span>
-</span></span><span class="line"><span class="cl">pi --continue <span class="c1"># 加载上次上下文</span>
-</span></span><span class="line"><span class="cl">/model
-</span></span><span class="line"><span class="cl">/compact</span></span></code></pre></div></div>
-<p>Pi 的扩展机制：本质是一个跑在 pi 进程内的 TypeScript 模块（用 jiti 加载的本地 .ts），放在指定目录  <code>~/.pi/agent/extensions/hello.ts</code> 启动钩子加载，通过注册的 <code>/hello</code> 命令触发</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="kr">import</span> <span class="kr">type</span> <span class="p">{</span> <span class="nx">ExtensionAPI</span> <span class="p">}</span> <span class="kr">from</span> <span class="s2">&#34;@earendil-works/pi-coding-agent&#34;</span><span class="p">;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">pi</span>: <span class="kt">ExtensionAPI</span><span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="nx">pi</span><span class="p">.</span><span class="nx">registerCommand</span><span class="p">(</span><span class="s2">&#34;hello&#34;</span><span class="p">,</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="nx">description</span><span class="o">:</span> <span class="s2">&#34;Show a greeting&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">        <span class="nx">handler</span>: <span class="kt">async</span> <span class="p">(</span><span class="nx">name</span><span class="p">,</span> <span class="nx">ctx</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            <span class="nx">ctx</span><span class="p">.</span><span class="nx">ui</span><span class="p">.</span><span class="nx">notify</span><span class="p">(</span><span class="sb">`Hello, </span><span class="si">${</span><span class="nx">name</span> <span class="o">||</span> <span class="s2">&#34;world&#34;</span><span class="si">}</span><span class="sb">!`</span><span class="p">,</span> <span class="s2">&#34;info&#34;</span><span class="p">);</span>
-</span></span><span class="line"><span class="cl">        <span class="p">},</span>
-</span></span><span class="line"><span class="cl">    <span class="p">});</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
-<p>DSH：DeepSeek 的官方 Agent，TypeScript/Node 实现，Desktop 跑在 Electron 里，以“插件”作为其生态构建的核心，借鉴了 Koishi 的插件生态，以 Cordis 为内核构建</p>
+
+<h4 class="relative group">Orca
+    <div id="orca" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#orca" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p><a href="https://github.com/stablyai/orca"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">stablyai/orca: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.</a></p>
 <ul>
-<li>Koishi 是一套聊天机器人框架，<code>cordis</code> 是 Koishi 的插件/依赖注入内核，作者都是 Shigma</li>
-<li>DSH 插件 = bundle（<code>package.json</code> + <code>cordis.patch.yml</code>），cordis 按 Context/Service 注入依赖，<code>cordis-plugin-loader</code> 管理 EntryTree 实现运行时加载</li>
+<li>bot 定义智能体</li>
+<li>群聊 + Work Tree + Git 协作</li>
 </ul>
-<p>递归自我改进：数据是 LLM 的血液，RSI（Recursie Self-Improvement） 的重点在于“数据闭环” —— 一套优良血液循环系统，这是自编译的艺术，例如</p>
+
+<h3 class="relative group">RSI 和智能组织
+    <div id="rsi-和智能组织" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#rsi-%e5%92%8c%e6%99%ba%e8%83%bd%e7%bb%84%e7%bb%87" aria-label="锚点">#</a>
+    </span>
+    
+</h3>
+
+<h4 class="relative group">递归自我改进
+    <div id="递归自我改进-1" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e9%80%92%e5%bd%92%e8%87%aa%e6%88%91%e6%94%b9%e8%bf%9b-1" aria-label="锚点">#</a>
+    </span>
+    
+</h4>
+<p>数据是 LLM 的血液，RSI（Recursie Self-Improvement） 的重点在于“数据闭环”，类似于编译器的自编译，例如</p>
 <ul>
 <li>AnyDev 开发与优化：通过配套的 agent + workspace +  skill 承接真实需求，需求分析 → 人工审核 → 拉分支开发 → 联调 → 人工 PR → MR → 更新 skill</li>
 <li>“工单” Agent：工单场景的数据闭环，agent 创建工单 → 人工标注有误的工单 → 优化 rag 知识库 → 继续创建工单</li>
@@ -1994,10 +2138,9 @@
 <li>codex 的 goal 模式是经典的 loop 实践，让 agent 在 loop 中持续发现、解决问题，实现工作 - 复查闭环</li>
 <li>递归式自我改进是当前 Loop Engineering 的核心，我们不满足在 loop 中解决问题，还需要在 loop 中改进方法论</li>
 </ul>
-<p>这里引申到另一个议题，即长时序智能体（long-horizon agents）的优化，通过减少决策轮次来提供任务成功率和上下文长度：[<a href="https://arxiv.org/abs/2609.02042"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">2609.02042] Act More, Decide Less: Skill-Guided Adaptive Action Chunking for Long-Horizon LLM Agents</a></p>
 <p>腾子的开源 RSI Agent：<a href="https://mp.weixin.qq.com/s/-gagDmalGrKyTtA-1dc8BQ"  target="_blank" rel="noreferrer" data-new-tab-note="在新标签页中打开">LoopForge - 一个云端运行、云端共享、工程级 SOP、无人值守自动化、RSI 自进化的云端 Agent</a></p>
 
-<h3 class="relative group">智能组织
+<h4 class="relative group">智能组织
     <div id="智能组织" class="anchor"></div>
     
     <span
@@ -2005,9 +2148,30 @@
         <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e6%99%ba%e8%83%bd%e7%bb%84%e7%bb%87" aria-label="锚点">#</a>
     </span>
     
+</h4>
+<p>现在的互联网企业遵循的仍然是流水线逻辑，覆盖 PRD、开发、测试、验收，工程师作为零件嵌入到软件开发的各个阶段 —— 这是工业界对成本和效率的综合考量，但随着智力的过分提高，这套标准在阻碍生产力的发展，就像电力没有产生效益直到他变成电机进入工厂一样</p>
+<p>怎么对现有的流水线进行改造来真正的利用智力是管理者需要考虑的问题，对于工程师来说，有一两个浅显易懂的方案可以借鉴</p>
+<ol>
+<li>在晚上跑 Loop，可以是 CR，可以是测试，可以是仿真，第二天早班的工作就是审查 Loop 的情况，例如哪些没完成、从哪中断，对完成的任务进行验收</li>
+<li>对业务进行针对性的沉淀，搭一个 AI 可以持续复用、迭代改进的知识库</li>
+</ol>
+
+<h3 class="relative group">启发式学习
+    <div id="启发式学习" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e5%90%af%e5%8f%91%e5%bc%8f%e5%ad%a6%e4%b9%a0" aria-label="锚点">#</a>
+    </span>
+    
 </h3>
-<blockquote><p>现在的互联网企业遵循的仍然是流水线逻辑，工程师作为零件嵌入到软件开发的各个阶段 —— 这是管理、成本、效率的综合考量，但随着工程师个人智力水平的显著拔高，这套标准在阻碍生产力的发展</p>
-</blockquote><p>Robin 在 26 年百度智能大会上提出的概念 —— 电力没有产生效益直到他变成电机进入工厂，我们现在正处于一个有智力但尚未真正利用起来的阶段 —— 建设组织智脑，让经验可沉淀</p>
+<blockquote><p>翁家翌 26 年 5 月提出的概念，启发式学习 —— 核心观点是只要 agent coding 的速度够快，理论上可以通过现场编写固定的程序解决当下的问题，并且如果固定的程序足够多且足够适用，可以通过“程序”实现人工智能</p>
+</blockquote><p>参考文献：https://mp.weixin.qq.com/s/OU_KPfKmdhiA5uz6nXZISQ</p>
+<p>Heuristic Learning（HL）其实在 Vibe 阶段就初现端倪了 —— 开发过程中会沉淀一些固定的脚本，可能是 bash、python 或者 cicd 流，本意是为了节省 token —— 假设固定代码资产足够多、足够有效，并且能够灵活的编排，就变成了另一种被 agent 调控、被程序驱动的自动化系统 —— 再进一步的，我们所谓的业务本身，无论是产品也好、中台也罢，也可以是一个迭代的 HL 系统</p>
+<ul>
+<li>以往这套系统不 work 的很大原因是，人根本无法覆盖这么大的代码量，随着基模能力不断阶跃，代码正在变成用完即焚的东西</li>
+</ul>
+<p>这套 HL 方案被翁 work 在具身领域（还有下围棋的例子），并发表了一些出圈的暴论 —— “所有训神经网络的具身公司都是骗子”，实际上 HL 可以应用在任意一个人类智力领域 —— 就像人可以 cover 井字棋、五子棋的程序一样，AI 可以覆盖更多领域</p>
 
           
           
